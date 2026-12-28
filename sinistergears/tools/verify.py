@@ -6,7 +6,7 @@ from duplex import plan as shop_plan,file as shop_file
 from thinking_structures import tag
 from swordplay import swordplay
 root=Path(__file__).resolve().parent.parent
-jar=root/'build/libs/sinistergears-1.20.1-1.2.0.jar'
+jar=root/'build/libs/sinistergears-1.20.1-1.3.0.jar'
 res=root/'src/main/resources'
 durability=('', '_cracked', '_fractured')
 costs={'cursed_soldier':7,'ominous_knight':24,'profane_bishop':22,'soul_chariot':44,'iron_queen':59,'false_king':87}
@@ -76,6 +76,8 @@ def inspect_rig(role):
         assert joints['masque']['until']==1 and joints['underface']['damage']==joints['relic']['damage']==2
         assert all('relicArc'+str(i) in joints and 'masqueArc'+str(i) in joints for i in range(5))
     if role=='iron_queen':
+        assert clips['sweep']['sampled'] and clips['sweep']['times'][-1]==28
+        assert {'body.ry','chest.ry','legL.z','head.ry','greatsword.rx','forearmR.rx'}<=set(clips['sweep']['joints'])
         assert {'imprison','release','sweep','cast'}<=set(clips) and 'greatsword' in bones
         assert clips['imprison']['hold']
         for key,values in clips['imprison']['joints'].items():
@@ -188,9 +190,9 @@ with zipfile.ZipFile(jar) as z:
     recipes={key:v for key,v in js.items() if key.startswith('data/sinistergears/recipes/')}
     assert len(recipes)==17
     base='assets/sinistergears/'
-    assert b'version="1.2.0"' in z.read('META-INF/mods.toml')
-    assert b'Implementation-Version: 1.2.0' in z.read('META-INF/MANIFEST.MF')
-    for cl in ('CourtPiece','CourtFormation','CourtRoll','CourtServant','KnightServant','QueenServant','ChestLockEvents','KingRetreatGoal','ChariotFactions','CourtMotion','CourtBolt','TinHeartBlock','HauntedDeployer','CourtRenderer','CourtBlocksRenderer'):
+    assert b'version="1.3.0"' in z.read('META-INF/mods.toml')
+    assert b'Implementation-Version: 1.3.0' in z.read('META-INF/MANIFEST.MF')
+    for cl in ('CourtPiece','CourtFormation','CourtRoll','CourtServant','KnightServant','QueenServant','ChestLockEvents','KingRetreatGoal','KingEscapeGoal','ChariotFactions','CourtMotion','CourtBolt','TinHeartBlock','HauntedDeployer','CourtRenderer','CourtBlocksRenderer'):
         assert 'dev/sinistergears/'+cl+'.class' in names
     inspect_patterns(js['data/sinistergears/court/formations.json'])
     inspect_ledger()

@@ -204,7 +204,7 @@ def generate(dest,lang,pack):
             t('首次锁敌，水平相距至少 5 格时起跳。过远则先接近。跃高 5 格，跳程随目标距离变化，最长 10 格。$(br2)落地时由上向下劈斩，以剑锋落点为中心，半径 2.5 格内的敌人各受 25 点伤害。','On first contact, leap at 5 blocks or farther. Close in first if too far. Rise 5 blocks and travel up to 10 to place the blade on the target.$(br2)The falling edge deals 25 to each enemy within 2.5 blocks of impact.'),
             t('主教翻开经书，举起十字权杖，以晚祷之矢远射。每发基础伤害 13，最远索敌射程 24 格。$(br2)将他放在前排后方，留出视线和射界。','The Bishop opens the missal and lifts his crozier. A Vesper Bolt deals 13 base damage. Firing range is 24 blocks.$(br2)Leave a clear line of sight behind the front rank.'),
             t('发现敌人后冲撞，越过目标约 2 格。沿途主人阵营外的生物各受一次 28 点基础伤害，包括牲畜和村民。$(br2)正撞向前上方抛起，擦撞向对应侧飞出。击退抗性越高，飞得越近。墙壁和断崖会截停战车。','Charges 2 blocks past the mark. Hits each non-ally once for 28, including villagers and livestock.$(br2)Head-on hits lift. Glancing hits throw outward along the run. Knockback resistance reduces both. Walls and drops stop the charge.'),
-            t('优先远射，晚祷之矢伤害 20。敌人进入 6 格内就逼近。距离 3 格内以双手剑横扫前方 150 度扇面，每个命中的敌人承受 40 点伤害。$(br2)首领也会受到正常的剑击。','Fire first for 20. Close in when enemies enter 6 blocks. Within 3, sweep a 150-degree arc with a greatsword for 40 damage to each enemy.$(br2)Bosses can still be hit by the sword.'),
+            t('远射 20。敌人进入 6 格内就逼近。3 格内用双手剑斜斩，横扫前方 150 度，每个敌人各受 40 点伤害。$(br2)高低差过大、剑路受阻或挥空时，皇后会寻找射角。','Bolt for 20. Close in at 6 blocks. Within 3, sweep a 150-degree arc for 40 per foe.$(br2)After a miss or on uneven or blocked ground, she looks for a clear shot.'),
             t('每 10 秒抽取一次赐福，范围 200 格。同一主人在范围内的其他机兵获得相同效果，持续 15 秒。施令者自己除外。$(br2)力量 III、抗性提升 II、生命回复 III 三选一。','Every 10 seconds, roll one blessing for all other courtiers of this owner within 200 blocks. The King excludes himself.$(br2)Strength III, Resistance II or Regeneration III for 15 seconds.')][i]
         extra=[]
         if i==1:
@@ -215,13 +215,15 @@ def generate(dest,lang,pack):
                 txt(t('孤立敌人靠近到 1.75 格，或在剑击后幸存，再次近身时可被收入胸腔。首领免疫。$(br2)持续 5 秒，每秒伤害 10。期间双方不能移动或行动。分开后冷却 10 秒。','Catch an isolated foe at 1.75 blocks or a survivor of the last cut. Bosses are immune.$(br2)Both units are locked for 5 seconds. Deal 10 every second. Cooldown after release is 10 seconds.'),t('胸腔禁锢','Iron prison'))]
         if i==5:
             extra=[picture('king',t('王令不会因撤退中断。','Blessings continue in flight.')),
-                txt(t('国王没有攻击手段。看见 8 格内的敌人会向反方向逃跑，争取拉开到 12 格。退路被堵，会寻找左右两侧的绕行路线。$(br2)给王座留一条出口。','The King never attacks. When he sees an enemy within 8 blocks he flees in the opposite direction, aiming for a gap of 12. He tries side routes if blocked.$(br2)Leave an exit behind the throne.'),t('国王的退路','Escape route'))]
+                txt(t('国王不攻击。见到 8 格内的敌人会撤到 12 格外。受伤远离伤害源，着火寻找浅水，窒息时尝试挤出。$(br2)出口至少留 2 格宽、4 格高。','No attacks. Flee from 8 to 12 blocks. He runs from harm, seeks shallow water when burning and tries to escape suffocation.$(br2)Keep exits 2 wide and 4 high.'),t('国王的退路','Escape route'))]
+        if i in (4,5):
+            repair+='$(br2)'+t('主手空着，右击摘戴面具。','Right-click empty-handed to toggle the mask.')
         entry('court/'+k,item(k),['minecraft:shield','minecraft:iron_sword','minecraft:book','create:cogwheel','minecraft:iron_bars','minecraft:gold_block'][i],
             mob(k,[1.15,.72,.84,.68,.65,.74][i],stat),model,bill1,bill2,txt(skill,t('战斗方式','In battle')),spot(metal,repair),*extra)
     entry('service/repair',t('铆补与裂纹','Metal and cracks'),'goety:cursed_ingot',
         txt(t('持夜班簿右击机兵，核对生命、维修锭和盾牌耐久。主人喂食一锭可补四分之一最大生命。$(br2)诅咒金属锭供机兵、黑骑。金锭供主教。黑暗金属锭供战车、皇后、国王。','Inspect a courtier with the ledger. An ingot restores a quarter of its max HP.$(br2)Cursed ingots for Soldiers and Knights, gold for Bishops, dark metal for Chariots and both royals.'),t('维修清单','Repair bill')),
         txt(t('剩余生命不高于三分之二时，甲面出现第一道裂纹。只剩三分之一时，甲片和面具会崩开。修至阈值以上即可复原。$(br2)机兵不接受灵魂治疗，国王的生命回复赐福仍然有效。','Cracks appear at two thirds HP. Below or at one third, plates and masks split. Repairs above each threshold restore the surface.$(br2)Soul Energy cannot heal the Court. The King’s Regeneration works.'),t('两级破损','Two thresholds')),
-        picture('masks',t('残片下的机械面孔。','Beneath the masks.')),
+        picture('masks',t('空手右击国王或皇后，摘戴面具。','Empty hand toggles royal masks.')),
         picture('bishop',t('长袍破损，机件露出。','Brocade tears away.')))
     entry('service/help',t('停机与未响应','Fault finding'),'create:goggles',
         txt(t('车床没亮，依次检查底部轴、16 RPM、应力、红石、出料槽和相邻匣。阴咒配方要装擒纵器。$(br2)装配停滞，检查手中材料与传送带方向。一般机械手用使用模式，冲压排在最后。','Lathe dark? Check the shaft, 16 RPM, stress, redstone, output and reserve. Grim recipes need an escapement.$(br2)For a stalled belt check direction and hand contents. Use mode. Press last.'),t('机器','Machines')),

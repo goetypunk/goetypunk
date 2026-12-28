@@ -132,6 +132,11 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             int damage = unit.damageStage();
             motion.damage(damage);
             CourtPiece k = unit.piece();
+            if (unit.isUnmasked()) {
+                head.getChild("masque").visible=false;
+                head.getChild("relic").visible=false;
+                head.getChild("underface").visible=true;
+            }
             head.visible=true;
             chest.skipDraw=false;
             if (k==KNIGHT) chest.getChild("cape").visible=true;
@@ -150,6 +155,7 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             float idleAge = (age+Math.floorMod(unit.getId()*31,148)) % 148f;
             boolean quiet = action==0 || t>=switch (action) {
                 case LEAP -> 32;
+                case CUT -> k==QUEEN ? QueenServant.CUT_LENGTH : 24;
                 case CAST -> 26;
                 case DECREE -> 36;
                 case IMPRISON -> 105;
@@ -178,7 +184,8 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             if (clock!=null) clock.zRot += ratchet(clockTime/22f,.81f)*(Mth.PI/8);
             boolean leaping = k==KNIGHT && action==LEAP && t>=0 && t<32;
             float travel = (float)Math.hypot(unit.getX()-unit.xo,unit.getZ()-unit.zo);
-            float locomotion = leaping ? 0 : Math.min(Math.min(strength,1),travel*8f);
+            boolean cutting = k==QUEEN && action==CUT && t>=0 && t<QueenServant.CUT_LENGTH;
+            float locomotion = leaping || cutting ? 0 : Math.min(Math.min(strength,1),travel*8f);
             float pace = k==KNIGHT ? .41f : k==SOLDIER ? .53f : .45f;
             float swing = Mth.cos(ratchet(stride*pace*2/Mth.PI,.23f)*Mth.HALF_PI)*locomotion;
             head.yRot += Mth.clamp(yaw*Mth.DEG_TO_RAD,-.72f,.72f)*(leaping?.17f:.65f);

@@ -22,13 +22,14 @@ final class CourtMotion {
             }
         }
     }
-    private record Clip(float[] times,Channel[] tracks,boolean hold) {
+    private record Clip(float[] times,Channel[] tracks,boolean hold,boolean sampled) {
         void play(float age) {
             if (age < 0 || !hold && age>=times[times.length-1]) return;
             age=Math.min(age,Math.nextDown(times[times.length-1]));
             int k = 0;
             while (age >= times[k+1]) k++;
-            float f = ease((age-times[k])/(times[k+1]-times[k]));
+            float f = (age-times[k])/(times[k+1]-times[k]);
+            if (!sampled) f=ease(f);
             for (Channel track : tracks) track.apply(k,f);
         }
     }
@@ -77,7 +78,8 @@ final class CourtMotion {
                 tracks.add(new Channel(bone,axis,values));
             }
             moves.put(entry.getKey(),new Clip(times,tracks.toArray(Channel[]::new),
-                    clip.has("hold")&&clip.get("hold").getAsBoolean()));
+                    clip.has("hold")&&clip.get("hold").getAsBoolean(),
+                    clip.has("sampled")&&clip.get("sampled").getAsBoolean()));
         }
     }
     void play(String move,float time) {

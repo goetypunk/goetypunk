@@ -19,7 +19,7 @@ import java.util.*;
 import static dev.sinistergears.CourtPiece.*;
 
 final class RidingTest {
-    static final int END=1650;
+    static final int CROWN=1650, END=CROWN+475;
     private static final UUID GUEST = UUID.fromString("12345000-0000-0000-0000-000000000033");
     private ServerLevel world;
     private ServerPlayer player;
@@ -56,6 +56,10 @@ final class RidingTest {
     void client(Minecraft mc) {
         int f=frame;
         if (f<0 || mc.level==null || mc.player==null || mc.screen!=null) return;
+        if (f>=CROWN) {
+            crownFrame(mc,f-CROWN);
+            return;
+        }
         int r=f-570;
         if (r>=65 && r<=209 && mc.level.getEntity(watch) instanceof QueenServant queen) {
             float age=queen.actionAge(0);
@@ -204,7 +208,7 @@ final class RidingTest {
         var wall=ram.blockPosition().east(1);
         world.setBlockAndUpdate(wall,Blocks.OBSIDIAN.defaultBlockState());
         check(Math.abs(ram.getBbWidth()-2.56)<.01 && Math.abs(ram.getBbHeight()-2.46)<.01,"ram volume");
-        check(Math.abs(king.getBbHeight()-3.12)<.01 && king.getBbHeight()<QUEEN.height,"king height");
+        check(king.getBbWidth()==1.625f && king.getBbHeight()==3.125f && king.getBbHeight()<QUEEN.height,"king envelope");
         check(!world.noCollision(ram,ram.getBoundingBox()),"new wheel collision missing");
         world.removeBlock(wall,false);
         check(world.noCollision(ram,ram.getBoundingBox()),"unexpected ram collision");
@@ -739,6 +743,253 @@ final class RidingTest {
         }
     }
 
+    private volatile int maskKing=-1,maskQueen=-1,maskFrames;
+    private boolean contacted,dodged,suffocated,scorched,doused;
+    private void crownFrame(Minecraft mc,int t) {
+        if (t<68 && mc.level.getEntity(maskKing) instanceof CourtServant k
+                && mc.level.getEntity(maskQueen) instanceof CourtServant q) {
+            if (k.isUnmasked()==q.isUnmasked() && k.damageStage()==q.damageStage()) {
+                int state=(k.isUnmasked()?1:0)+(k.damageStage()==2?2:0);
+                maskFrames|=1<<state;
+                if (t>=8) photo(mc,"royal_mask_"+state);
+            }
+        }
+        if (t>=70 && t<102 && mc.level.getEntity(watch) instanceof QueenServant q && q.action()==CourtServant.CUT) {
+            int age=(int)q.actionAge(0);
+            if (age>=0 && age<=QueenServant.CUT_LENGTH && (Boolean.getBoolean("sg.crownSequence")
+                    || age==8 || age==13 || age==17)) photo(mc,"royal_slash_"+age);
+        }
+        if (t>=102 && t<112) photo(mc,"queen_high");
+        if (t>=125 && t<133) photo(mc,"queen_low");
+        if (t>=147 && t<154) photo(mc,"queen_parapet");
+        if (t>=284 && t<290) photo(mc,"king_exit");
+        if (t>=332 && t<338) photo(mc,"king_heat");
+        if (t>=383 && t<390) photo(mc,"king_pool");
+        if (t>=428 && t<437) photo(mc,"king_gate");
+    }
+    private void toggle(CourtServant e,boolean bare) {
+        float hp=e.getHealth();
+        check(e.interact(player,InteractionHand.MAIN_HAND).consumesAction() && e.isUnmasked()==bare
+                && e.getHealth()==hp && player.getMainHandItem().isEmpty(),"mask toggle "+e.piece()+" "+bare);
+    }
+    private void box(int lowX,int highX,int lowY,int highY,int lowZ,int highZ,net.minecraft.world.level.block.Block block) {
+        for (var p:BlockPos.betweenClosed(stage.offset(lowX,lowY,lowZ),stage.offset(highX,highY,highZ)))
+            world.setBlockAndUpdate(p,block.defaultBlockState());
+    }
+    private void aimAt(double z,int y) {
+        primary=mark(0,z,true);
+        primary.setPos(fixed.x,fixed.y+y,fixed.z+z);
+        primary.setOnGround(true);
+        direct();
+    }
+    private void bolt(String label) {
+        log(label+" hp="+primary.getHealth()+" action="+leader.action()+" delta="+leader.position().subtract(fixed));
+        check(primary.getHealth()==180 && leader.action()==CourtServant.CAST && !primary.isPassenger(),label+" expected one bolt");
+        log(label+" PASS 20 magic, no melee or prison");
+        resetCast();
+    }
+    private void crown(int t) {
+        if (t==0) {
+            resetCast();
+            stage=stage.south(8);
+            box(-11,11,0,6,-10,11,Blocks.AIR);
+            box(-11,11,-1,-1,-10,11,Blocks.POLISHED_BLACKSTONE_BRICKS);
+            box(-11,11,-1,-1,-2,-2,Blocks.CUT_COPPER);
+            box(-11,11,-1,-1,2,2,Blocks.CUT_COPPER);
+            for (int x=-10;x<=10;x+=4) box(x,x,-1,-1,-2,-2,Blocks.SHROOMLIGHT);
+            camera(0,1.23,3.15,180,5);
+            player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            player.setShiftKeyDown(false);
+            for (var role:List.of(QUEEN,KING)) {
+                var royal=spawn(role,role==QUEEN?stage.west():stage.east(),true,player.getUUID());
+                check(!royal.isUnmasked(),"mask default");
+                if (role==QUEEN) maskQueen=royal.getId(); else maskKing=royal.getId();
+                cast.add(royal);
+                royal.interact(player,InteractionHand.OFF_HAND);
+                check(!royal.isUnmasked(),"off hand toggle");
+                royal.setOwnerId(GUEST);
+                royal.interact(player,InteractionHand.MAIN_HAND);
+                check(!royal.isUnmasked(),"guest mask toggle");
+                royal.setTrueOwner(player);
+            }
+        }
+        if (t==18 || t==36 || t==52) for (var unit:cast) {
+            CourtServant e=(CourtServant)unit;
+            if (t==36) e.setHealth(e.getMaxHealth()*.27f);
+            toggle(e,t!=36);
+            if (t==36) check(e.damageStage()==2,"mask became repaired");
+        }
+        if (t==68) {
+            for (var unit:cast) {
+                var e=(CourtServant)unit;
+                var saved=e.saveWithoutId(new CompoundTag());
+                var restored=Objects.requireNonNull(e.piece().type.get().create(world));
+                restored.load(saved);
+                check(restored.isUnmasked() && restored.damageStage()==2,"lost mask on NBT reload");
+                var metal=Objects.requireNonNull(ForgeRegistries.ITEMS.getValue(e.piece().repairMaterial()));
+                player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(metal));
+                e.interact(player,InteractionHand.MAIN_HAND);
+                check(e.isUnmasked() && e.damageStage()==1,"repair replaced removed mask");
+                player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                toggle(e,false);
+                saved.remove("MaskRemoved");
+                restored.load(saved);
+                check(!restored.isUnmasked(),"legacy mask import");
+                e.setOwnerId(null);
+                toggle(e,true);
+                toggle(e,false);
+            }
+            log("MASK PASS both royals, owner and neutral, no guest or off hand, damage, repair, NBT, legacy. Client bits "+maskFrames);
+            resetCast();
+        }
+        if (t==70) {
+            camera(5.4,1.4,4.4,119,10);
+            lead(QUEEN,stage);
+            aimAt(2.62,0);
+        }
+        if (t>=71 && t<100 && !contacted && primary.getHealth()<200) {
+            int age=(int)leader.actionAge(0);
+            check(primary.getHealth()==160 && leader.action()==CourtServant.CUT && age==QueenServant.CONTACT,"sword timing "+age);
+            contacted=true;
+            log("EDGE PASS damage 40 at tick "+age);
+        }
+        if (t==100) {
+            check(contacted,"no melee contact");
+            resetCast();
+            camera(5.25,1.52,4.3,119,7);
+            box(-1,1,0,1,2,3,Blocks.CUT_COPPER);
+            lead(QUEEN,stage);
+            aimAt(2,2);
+        }
+        if (t==122) {
+            bolt("HIGH");
+            box(-1,1,0,1,2,3,Blocks.AIR);
+            box(-1,1,0,1,-1,1,Blocks.CUT_COPPER);
+            lead(QUEEN,stage.above(2));
+            aimAt(2.75,-2);
+        }
+        if (t==144) {
+            bolt("LOW");
+            box(-1,1,0,1,-1,1,Blocks.AIR);
+            camera(5.1,.64,4.2,119,6);
+            box(-3,3,0,0,2,2,Blocks.CUT_COPPER);
+            lead(QUEEN,stage);
+            aimAt(2.9,0);
+        }
+        if (t==164) {
+            bolt("PARAPET");
+            box(-9,9,0,5,2,2,Blocks.COPPER_BLOCK);
+            lead(QUEEN,stage);
+            aimAt(3.2,0);
+        }
+        if (t==184) {
+            check(leader.action()!=CourtServant.CAST && primary.getHealth()==200,"fired through full wall");
+            log("COVER PASS solid wall blocked all shots");
+            resetCast();
+            box(-9,9,0,5,2,2,Blocks.AIR);
+            lead(QUEEN,stage);
+            aimAt(2.5,0);
+        }
+        if (t>=185 && t<202 && !dodged && leader.action()==CourtServant.CUT && leader.actionAge(0)>=6) {
+            primary.setPos(fixed.x,fixed.y,fixed.z-2.5);
+            dodged=true;
+        }
+        if (t==209) check(dodged && primary.getHealth()==200,"dodge was hit or countered too early");
+        if (t==227) {
+            bolt("MISSED");
+            box(-9,9,0,0,2,2,Blocks.OAK_FENCE);
+            lead(QUEEN,stage);
+            aimAt(5.5,0);
+        }
+        if (t==243) check(primary.getHealth()==200 && leader.action()!=CourtServant.CAST,"skipped approach");
+        if (t==274) {
+            bolt("BLOCKED");
+            box(-9,9,0,0,2,2,Blocks.AIR);
+        }
+        if (t==276) {
+            camera(5.5,.9,5.1,130,6);
+            lead(KING,stage);
+            world.setBlockAndUpdate(stage.above(2),Blocks.IRON_BLOCK.defaultBlockState());
+        }
+        if (t>=276 && t<317) suffocated|=leader.getHealth()<60;
+        if (t==317) {
+            log("SUFFOCATION HP "+leader.getHealth()+" delta "+leader.position().subtract(fixed));
+            check(suffocated && !leader.isInWall() && leader.position().distanceTo(fixed)>1.4
+                    && world.getBlockState(stage.above(2)).is(Blocks.IRON_BLOCK),"stayed in suffocating block");
+            log("SUFFOCATION PASS left the solid without breaking it");
+            resetCast();
+            world.removeBlock(stage.above(2),false);
+        }
+        if (t==320) {
+            camera(6,.9,6.1,122,10);
+            lead(KING,stage);
+            var nbt=leader.saveWithoutId(new CompoundTag());
+            nbt.putInt("DecreeClock",190);
+            leader.load(nbt);
+            friend=spawn(SOLDIER,stage.east(4),true,player.getUUID());
+            cast.add(friend);
+            world.setBlockAndUpdate(stage.below(),Blocks.NETHERRACK.defaultBlockState());
+            world.setBlockAndUpdate(stage,Blocks.FIRE.defaultBlockState());
+        }
+        if (t>=320 && t<362) scorched|=leader.getHealth()<60;
+        if (t==362) {
+            log("FIRE HP "+leader.getHealth()+" delta "+leader.position().subtract(fixed));
+            check(scorched && leader.position().distanceTo(fixed)>3 && leader.getTarget()==null && !friend.getActiveEffects().isEmpty(),
+                    "failed to flee fire and bless");
+            log("FIRE PASS no enemy, left live flame, still issued decree");
+            resetCast();
+            world.removeBlock(stage,false);
+            world.setBlockAndUpdate(stage.below(),Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+        }
+        if (t==365) {
+            camera(2.5,2.4,7,180,22);
+            box(3,6,-2,-2,-2,2,Blocks.CUT_COPPER);
+            box(3,6,-1,-1,-2,2,Blocks.WATER);
+            lead(KING,stage);
+            leader.setSecondsOnFire(8);
+        }
+        if (t>=366 && t<411) doused|=leader.isInWater() && !leader.isOnFire();
+        if (t==411) {
+            log("WATER HP "+leader.getHealth()+" delta "+leader.position().subtract(fixed)+" fire "+leader.isOnFire()+" wet "+leader.isInWater());
+            check(doused && !leader.isOnFire() && leader.position().distanceTo(fixed)>2,"did not use reachable shallow water");
+            log("WATER PASS entered shallow pool to extinguish");
+            resetCast();
+            box(3,6,-1,-1,-2,2,Blocks.POLISHED_BLACKSTONE_BRICKS);
+        }
+        if (t==413) {
+            camera(.5,.8,10.5,180,5);
+            box(-1,-1,0,3,-2,9,Blocks.CUT_COPPER);
+            box(2,2,0,3,-2,9,Blocks.CUT_COPPER);
+            lead(KING,stage);
+            leader.setPos(leader.position().add(.5,0,0));
+            fixed=leader.position();
+            var b=leader.getBoundingBox();
+            check(leader.getBbWidth()==1.625f && leader.getBbHeight()==3.125f && world.noCollision(leader,b)
+                    && !world.noCollision(leader,b.move(.20,0,0)) && !world.noCollision(leader,b.move(-.20,0,0)),"armour clearance");
+            box(0,1,3,3,0,0,Blocks.CUT_COPPER);
+            check(!world.noCollision(leader,b),"crown clearance");
+            box(0,1,3,3,0,0,Blocks.AIR);
+            primary=mark(.5,-9.6,true);
+            var arrow=new net.minecraft.world.entity.projectile.Arrow(world,primary);
+            arrow.setPos(fixed);
+            check(leader.hurt(world.damageSources().arrow(arrow,primary),5),"projectile refused");
+            arrow.discard();
+        }
+        if (t==459) {
+            Vec3 delta=leader.position().subtract(fixed);
+            log("PASSAGE HP "+leader.getHealth()+" delta "+delta);
+            check(delta.z>4 && Math.abs(delta.x)<.21 && leader.getTarget()==null && primary.getHealth()==200,"passage or shot direction");
+            log("PASSAGE PASS 1.625 x 3.125, ran away from shooter through two-wide gate");
+            resetCast();
+            box(-1,2,0,3,-2,9,Blocks.AIR);
+        }
+        if (t==470) {
+            check(maskFrames==15,"missing royal mask sync "+maskFrames);
+            log("ROYAL PASS masks, sword contact, shots, escape and dimensions");
+            player.teleportTo(world,returnPos.x,returnPos.y,returnPos.z,180,4);
+        }
+    }
+
     void step(ServerLevel level,ServerPlayer master,int t) {
         frame=t;
         if (t==0) {
@@ -831,7 +1082,8 @@ final class RidingTest {
             check(guard.shieldPoints()==1,"shield before save");
             log("SAVE PASS guard with one block left");
         }
-        if(t>=570 && t<END) royal(t-570);
+        if(t>=570 && t<CROWN) royal(t-570);
+        if(t>=CROWN && t<END) crown(t-CROWN);
         if(t==END)log("END");
     }
 }

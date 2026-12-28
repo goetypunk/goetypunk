@@ -33,6 +33,12 @@ def data():
             im=render(k,[23,39,-14,31,-13,-18][i],8,damage=d,S=5,ao=True)
             im.thumbnail((455,516),Image.Resampling.LANCZOS)
             role['preview'].append(png(im))
+        if i in (4,5):
+            role['unmasked']=[]
+            for d in range(3):
+                im=render(k,-13 if i==4 else -18,8,damage=d,S=5,ao=True,pose={'unmasked':True})
+                im.thumbnail((455,516),Image.Resampling.LANCZOS)
+                role['unmasked'].append(png(im))
         if i==0:
             role['damagedShield']=[]
             for charges in range(3):

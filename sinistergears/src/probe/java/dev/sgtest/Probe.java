@@ -199,7 +199,8 @@ public class Probe {
         try {
             ticks++;
             int rideTime=ticks-(rideOnly?20:1350);
-            if (rideTime>0 && Boolean.getBoolean("sg.royalOnly")) rideTime+=569;
+            if (rideTime>0 && rideOnly && Boolean.getBoolean("sg.crownOnly")) rideTime+=RidingTest.CROWN-1;
+            else if (rideTime>0 && Boolean.getBoolean("sg.royalOnly")) rideTime+=569;
             if (rideTime>=0 && rideTime<=RidingTest.END) riding.step(world,player,rideTime);
             if (!rideOnly && !reload && rideTime==RidingTest.END+1) cannons.checkpoint(world,player);
             if (rideTime>=RidingTest.END+5) {

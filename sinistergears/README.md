@@ -2,7 +2,13 @@
 
 这是一个面向 Minecraft Java 1.20.1 的 Forge 附属模组。将机械动力的应力网络、加工配方和序列装配接入诡厄巫法的灵魂、注入器、仆从与施法系统。
 
-当前版本为 **1.2.0 · 铁皮王庭**。玩家请先读[夜班工坊指南](夜班工坊指南.md)，也可直接打开[交互图鉴](铁皮王庭搭建手册.html)或[王庭结构图纸](王庭结构图纸.md)。单独安装时只把 `sinistergears-1.20.1-1.2.0.jar` 与原模组和前置放入 mods。可选的六张骨架蓝图和一张双线工坊蓝图放入实例的 schematics 目录。诡厄朋克 0.1.2 已带模组、蓝图和配套数据。
+当前版本为 **1.3.0 · 铁皮王庭**。玩家请先读[夜班工坊指南](夜班工坊指南.md)，也可直接打开[交互图鉴](铁皮王庭搭建手册.html)或[王庭结构图纸](王庭结构图纸.md)。单独安装时只把 `sinistergears-1.20.1-1.3.0.jar` 与原模组和前置放入 mods。可选的六张骨架蓝图和一张双线工坊蓝图放入实例的 schematics 目录。诡厄朋克 0.2.0 已带模组、蓝图和配套数据。
+
+## 面具之下
+
+- 主手空着，站立右击自己的国王或皇后，或无主的两种机兵，即可摘下面具或戴回。存档中的 `MaskRemoved` 只记录摘戴选择，残面和完整面具仍按当前生命值切换。参见[三种外观对照](gallery/王庭面具.png)。
+- [皇后的双手剑斜斩](gallery/皇后重斩.gif)采用 28 刻动作，命中在第 13 刻。脚步和腰身先启动，双肘与手腕按固定握距求解。高低差过大、剑路受阻或挥空时会寻找可用射角。
+- 国王宽 1.625 格、高 3.125 格。`KingEscapeGoal` 在实际受伤后优先避险，平时由 `KingRetreatGoal` 处理可见敌人。受伤不会改变玩家指令和王令计时。
 
 ## 构建
 
@@ -26,9 +32,11 @@
 
 ## 集成测试
 
+快速检查本版内容可在隔离实例加上 `-Dsg.integrationTest=true -Dsg.rideOnly=true -Dsg.crownOnly=true`。额外加 `-Dsg.crownSequence=true` 按游戏刻截图。核对 `SG RIDE ROYAL PASS` 和 `SG TEST END []`。该组覆盖客户端面具同步、修理与旧存档、斜斩命中时刻、两种高低差、矮墙与整墙、挥空后的射击、窒息、火焰、浅水和两格宽的通道。`python tools/cleave.py` 生成半速演示，青线标示剑尖经过的位置。
+
 `ServantEgg` 继承诡厄巫法的 `ServantSpawnEggItem`。七枚蛋可在刷怪蛋栏、诡厄动力栏和命令中取得，例如 `/give @s sinistergears:soul_chariot_spawn_egg`。普通右击放出无主中立生物，潜行右击绑定给玩家。达到王庭数量上限时阻止新的绑定，普通放置照常。`EggTest` 覆盖两种操作、王后名额和两个创造栏。`tools/eggs.py` 生成[七枚蛋的物品图](gallery/王庭刷怪蛋.png)。测试物品没有生存配方，且不收录进游戏手册。
 
-`src/probe` 是独立的本地测试模组，默认不参与发布构建。`./gradlew -Psgtests jar probeJar` 会额外生成 `sgtest-1.2.0.jar`。只在独立的空白 Forge 客户端实例中将它和正式模组一起加载。把七个蓝图文件各复制一份到测试实例的 `schematics/uploaded/sg_probe/`，模拟蓝图桌完成上传后的状态。设置 JVM 参数 `-Dsg.integrationTest=true` 后，测试程序会从标题画面自动创建测试世界、放置机器、改变测试玩家状态、验证原生配方和法术、召鸦收货、执行思索场景、截图并关闭客户端。整包试验另加 `-Dsg.packTest=true`，中英文均可，额外验证整包《夜班簿》的条目替换和三个实际祭坛。单装版核对 5 个分类、23 个条目、102 页，整合包版核对 5 个分类、24 个条目、104 页。请勿在日常游戏实例中启用测试模组。
+`src/probe` 是独立的本地测试模组，默认不参与发布构建。`./gradlew -Psgtests jar probeJar` 会额外生成 `sgtest-1.3.0.jar`。只在独立的空白 Forge 客户端实例中将它和正式模组一起加载。把七个蓝图文件各复制一份到测试实例的 `schematics/uploaded/sg_probe/`，模拟蓝图桌完成上传后的状态。设置 JVM 参数 `-Dsg.integrationTest=true` 后，测试程序会从标题画面自动创建测试世界、放置机器、改变测试玩家状态、验证原生配方和法术、召鸦收货、执行思索场景、截图并关闭客户端。整包试验另加 `-Dsg.packTest=true`，中英文均可，额外验证整包《夜班簿》的条目替换和三个实际祭坛。单装版核对 5 个分类、23 个条目、102 页，整合包版核对 5 个分类、24 个条目、104 页。请勿在日常游戏实例中启用测试模组。
 
 控制台应以 `SG TEST END []` 收尾。检查九个 `SG PONDER PASS`、六个 `SG PRINT PASS`、`SG COURT FACTORY PASS`、双线工坊的 SG DUPLEX BUILD PASS 与 SG DUPLEX OUTPUT PASS、六次武器命中、三种王令、六组维修结果以及原有车床、储魂、聚晶和报丧鸦测试。《夜班簿》会通过帕秋莉 API 打开每一对页面，检查 `SG LEDGER PASS`、`SG LEDGER ITEM PASS` 以及 51 或 52 条 `SG LEDGER OPEN PASS`。整包另查 3 个 `SG ALTAR PASS` 和 `SG RIDE PARTIES PASS`。
 

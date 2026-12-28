@@ -47,7 +47,7 @@ p{color:var(--dust)}
 #spin button,.turns button{font-size:13px;background:#14171fc9;padding:5px 13px}
 #spin button:first-child,#spin button:last-child,.turns button:first-child,.turns button:last-child{font-size:19px;line-height:1}
 #spin button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
-#sequence,#guard{margin-bottom:15px}
+#sequence,#guard,#royalMask{margin-bottom:15px}
 #moves{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 11px}
 #moves button{padding:5px 10px;font-size:13px;border-radius:4px}
 #moves button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#352a20}
@@ -56,11 +56,12 @@ p{color:var(--dust)}
 #distanceBox input{display:block;accent-color:var(--gold)}
 #distanceBox #gap{color:var(--gold);font-size:12px}
 #moveName{color:var(--gold)}
-#sequence label,#guard{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#sequence label,#guard,#royalMask{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #sequence label{font-size:14px}
 #sequence label span:nth-child(2){font-size:12px;color:var(--dust);font-variant-numeric:tabular-nums}
 #sequence #frame{accent-color:var(--gold);display:block}
-#guard button{padding:5px 13px;font-size:13px}
+#guard button,#royalMask button{padding:5px 13px;font-size:13px}
+#royalMask span{font-size:13px;color:var(--gold)}
 #rivets{color:var(--aqua);font-size:14px;letter-spacing:1px}
 @media(max-width:480px){#spin{gap:4px}#spin button{padding:4px 10px}#sequence label{font-size:13px;gap:4px}}
 .record{padding:34px 40px;display:flex;flex-direction:column;justify-content:center}

@@ -41,8 +41,10 @@ final class KingRetreatGoal extends Goal {
     }
     private Path choose() {
         Vec3 away=king.position().subtract(danger.position()).multiply(1,0,1);
+        return route(king,away,Math.min(10,SAFE+1-away.length()));
+    }
+    static Path route(CourtServant king,Vec3 away,double far) {
         if (away.lengthSqr()<.001) away=Vec3.directionFromRotation(0,king.getYRot());
-        double far=Math.min(10,SAFE+1-away.length());
         away=away.normalize();
         // Prefer a straight path, then flank around a wall. Do not select unloaded
         // terrain or an unreachable point above a drop just because it is far away.
@@ -55,7 +57,7 @@ final class KingRetreatGoal extends Goal {
             Path path=king.getNavigation().createPath(end.x,end.y,end.z,0);
             if (path==null || path.getEndNode()==null || path.getNodeCount()<2) continue;
             Vec3 delta=path.getEntityPosAtNode(king,path.getNodeCount()-1).subtract(king.position());
-            if (Math.abs(delta.y)>2.1 || delta.dot(away)<=.4) continue;
+            if (Math.abs(delta.y)>2.1 || delta.dot(away)<=.4 || !KingEscapeGoal.safePath(king,path)) continue;
             if (path.canReach()) return path;
             if (delta.dot(away)>best) {
                 backup=path;

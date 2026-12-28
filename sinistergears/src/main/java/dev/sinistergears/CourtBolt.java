@@ -19,8 +19,11 @@ public final class CourtBolt extends ThrowableProjectile {
     public CourtBolt(CourtServant caster) {
         this(SinisterGears.BOLT.get(),caster.level());
         setOwner(caster);
-        setPos(caster.getX(),caster.getY(.73),caster.getZ());
+        setPos(origin(caster));
         power = caster.piece().shot;
+    }
+    static Vec3 origin(CourtServant caster) {
+        return new Vec3(caster.getX(),caster.getY(.73),caster.getZ());
     }
     @Override protected void defineSynchedData() {}
     @Override public Packet<ClientGamePacketListener> getAddEntityPacket() { return NetworkHooks.getEntitySpawningPacket(this); }

@@ -38,9 +38,11 @@ public class CourtServant extends Summoned {
     public static final int CUT = 1, CAST = 2, BRACE = 3, CHARGE = 4, DECREE = 5, IMPACT = 6, LEAP = 7,
             IMPRISON = 8, RELEASE = 9;
     public static final int SHIELD_MAX = 3;
+    protected static final double SWEEP_HEIGHT=1.65;
     private static final EntityDataAccessor<Long> ACTION = SynchedEntityData.defineId(CourtServant.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> SHIELD = SynchedEntityData.defineId(CourtServant.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Long> BLOCK_AT = SynchedEntityData.defineId(CourtServant.class,EntityDataSerializers.LONG);
+    private static final EntityDataAccessor<Boolean> UNMASKED = SynchedEntityData.defineId(CourtServant.class,EntityDataSerializers.BOOLEAN);
     private static final MobEffect[] DECREES = {MobEffects.DAMAGE_BOOST, MobEffects.DAMAGE_RESISTANCE, MobEffects.REGENERATION};
     private final CourtPiece kind;
     private int decreeClock;
@@ -48,6 +50,7 @@ public class CourtServant extends Summoned {
     private LivingEntity cutVictim;
     private long contactTime;
     private boolean impact;
+    private final KingEscapeGoal retreat;
 
     // Goety 2.5.54 has no pacification timer. Resolve availability once so
     // normal combat on .61 still observes the native pacified state.
@@ -64,12 +67,25 @@ public class CourtServant extends Summoned {
     public CourtServant(EntityType<? extends CourtServant> type, Level level, CourtPiece kind) {
         super(type, level);
         this.kind = kind;
-        if (kind==KING && !level.isClientSide) goalSelector.addGoal(1,new KingRetreatGoal(this));
+        retreat=kind==KING && !level.isClientSide ? new KingEscapeGoal(this) : null;
+        if (retreat!=null) {
+            goalSelector.addGoal(0,retreat);
+            goalSelector.addGoal(1,new KingRetreatGoal(this));
+        }
         setMaxUpStep(kind == KNIGHT || kind == CHARIOT ? 1.1f : .65f);
     }
 
     public CourtPiece piece() { return kind; }
+    private boolean hasMask() { return kind==KING || kind==QUEEN; }
+    public boolean isUnmasked() { return hasMask() && entityData.get(UNMASKED); }
     public int shieldPoints() { return kind == SOLDIER ? entityData.get(SHIELD) : 0; }
+    @Override public boolean hurt(DamageSource source,float amount) {
+        if (retreat==null) return super.hurt(source,amount);
+        float hp=getHealth()+getAbsorptionAmount();
+        boolean accepted=super.hurt(source,amount);
+        if (accepted && isAlive() && getHealth()+getAbsorptionAmount()<hp) retreat.alarm(source);
+        return accepted;
+    }
     public float blockAge(float partial) { return level().getGameTime() - entityData.get(BLOCK_AT) + partial; }
     @Override public boolean isDamageSourceBlocked(DamageSource source) {
         if (kind != SOLDIER) return super.isDamageSourceBlocked(source);
@@ -112,6 +128,18 @@ public class CourtServant extends Summoned {
     }
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand) {
         ItemStack offered = player.getItemInHand(hand);
+        // Keep Goety's crouch commands and off-hand items independent. A mask is a
+        // visual state, never an item or a way to repair a cracked faceplate.
+        if (hasMask() && isAlive() && !player.isSpectator() && hand==InteractionHand.MAIN_HAND
+                && offered.isEmpty() && !player.isShiftKeyDown()
+                && (getOwnerId()==null || getOwnerId().equals(HauntedDeployer.ownerOf(player)))) {
+            if (!level().isClientSide) {
+                boolean remove=!isUnmasked();
+                entityData.set(UNMASKED,remove);
+                playSound(remove ? SoundEvents.CHAIN_HIT : SoundEvents.ARMOR_EQUIP_IRON,.7f,remove ? 1.25f : .8f);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         var id = ForgeRegistries.ITEMS.getKey(offered.getItem());
         if (!isAlive() || player.isSpectator() || getOwnerId() == null
                 || !getOwnerId().equals(HauntedDeployer.ownerOf(player))) return super.mobInteract(player,hand);
@@ -149,6 +177,7 @@ public class CourtServant extends Summoned {
         entityData.define(ACTION, 0L);
         entityData.define(SHIELD, SHIELD_MAX);
         entityData.define(BLOCK_AT,-100L);
+        entityData.define(UNMASKED,false);
     }
 
     protected final void cue(int key) { entityData.set(ACTION,(level().getGameTime()<<4) | key); }
@@ -252,12 +281,14 @@ public class CourtServant extends Summoned {
         super.addAdditionalSaveData(tag);
         tag.putInt("DecreeClock",decreeClock);
         tag.putInt("CourtCooldown",cooldown);
+        if (hasMask()) tag.putBoolean("MaskRemoved",isUnmasked());
         if (kind == SOLDIER) tag.putInt("ShieldPoints",shieldPoints());
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         decreeClock = Mth.clamp(tag.getInt("DecreeClock"),0,199);
         cooldown = Mth.clamp(tag.getInt("CourtCooldown"),0,80);
+        if (hasMask()) entityData.set(UNMASKED,tag.getBoolean("MaskRemoved"));
         if (kind == SOLDIER) entityData.set(SHIELD,tag.contains("ShieldPoints",99)
                 ? Mth.clamp(tag.getInt("ShieldPoints"),0,SHIELD_MAX) : SHIELD_MAX);
     }
@@ -278,20 +309,24 @@ public class CourtServant extends Summoned {
     protected final List<LivingEntity> sweepTargets(Vec3 center,double radius,Vec3 facing,
                                                    double cosine,UUID intended) {
         var result = new ArrayList<LivingEntity>();
-        Vec3 origin = center.add(0,.84,0);
         AABB volume = new AABB(center,center).inflate(radius,1.9,radius);
         for (var unit : level().getEntitiesOfClass(LivingEntity.class,volume)) {
             if (!canSweep(unit,intended)) continue;
             Vec3 delta = unit.position().subtract(center).multiply(1,0,1);
-            if (delta.horizontalDistanceSqr() > radius*radius || Math.abs(unit.getY()-center.y)>1.65) continue;
+            if (delta.horizontalDistanceSqr() > radius*radius) continue;
             if (facing!=null && delta.lengthSqr()>.01 && facing.dot(delta.normalize())<cosine) continue;
-            if (!hasLineOfSight(unit)) continue;
-            Vec3 point = new Vec3(unit.getX(),unit.getY(.55),unit.getZ());
-            if (level().clip(new ClipContext(origin,point,ClipContext.Block.COLLIDER,
-                    ClipContext.Fluid.NONE,this)).getType()!=HitResult.Type.MISS) continue;
-            result.add(unit);
+            if (sweepClear(center,unit)) result.add(unit);
         }
         return result;
+    }
+    protected final boolean clearRay(Vec3 from,Vec3 to) {
+        return level().clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;
+    }
+    /** Use the identical vertical tolerance and low blade ray for planning and contact. */
+    protected final boolean sweepClear(Vec3 center,LivingEntity unit) {
+        return Math.abs(unit.getY()-center.y)<=SWEEP_HEIGHT && hasLineOfSight(unit)
+                && clearRay(center.add(0,.84,0),new Vec3(unit.getX(),unit.getY(.55),unit.getZ()));
     }
     private boolean canSweep(LivingEntity unit,UUID intended) {
         if (!valid(unit) || unit.isSpectator() || isAlliedTo(unit) || MobUtil.areAllies(this,unit)
@@ -310,12 +345,14 @@ public class CourtServant extends Summoned {
         cooldown = kind == KNIGHT ? 18 : 22;
     }
     protected boolean openingStrike(LivingEntity enemy,boolean sight,double distance) { return false; }
-    private void fire(LivingEntity enemy) {
+    protected final Vec3 leadShot(LivingEntity enemy) {
+        Vec3 aim = new Vec3(enemy.getX(), enemy.getY(.56), enemy.getZ()).subtract(CourtBolt.origin(this));
+        Vec3 lead = enemy.getDeltaMovement().multiply(1,0,1).scale(Math.min(aim.length()/1.4,8));
+        return aim.add(lead);
+    }
+    protected final void fire(Vec3 v) {
         cue(CAST);
         CourtBolt shot = new CourtBolt(this);
-        Vec3 aim = new Vec3(enemy.getX(), enemy.getY(.56), enemy.getZ()).subtract(shot.position());
-        Vec3 lead = enemy.getDeltaMovement().multiply(1,0,1).scale(Math.min(aim.length()/1.4,8));
-        Vec3 v = aim.add(lead);
         shot.shoot(v.x,v.y,v.z,1.4f,0);
         level().addFreshEntity(shot);
         playSound(SoundEvents.EVOKER_CAST_SPELL,.75f,kind == QUEEN ? .77f : 1.45f);
@@ -363,21 +400,20 @@ public class CourtServant extends Summoned {
                 return;
             }
             if (kind == KNIGHT && openingStrike(enemy,sight,distance)) return;
-            boolean ranged = kind == BISHOP || (kind == QUEEN && distance > Mth.square(2*kind.reach));
-            double range = ranged ? 24 : kind.reach;
+            if (CourtServant.this instanceof QueenServant queen) {
+                if (!queen.engage(enemy,sight,distance)) approach(enemy);
+                else getNavigation().stop();
+                return;
+            }
+            double range = kind == BISHOP ? 24 : kind.reach;
             if (!sight || distance > range*range) {
                 approach(enemy);
                 return;
             }
             getNavigation().stop();
             if (cooldown > 0) return;
-            if (ranged) {
-                fire(enemy);
-            } else if (kind == SOLDIER || kind == KNIGHT) {
-                startCut(enemy);
-            } else if (CourtServant.this instanceof QueenServant queen) {
-                queen.strike(enemy);
-            }
+            if (kind == BISHOP) fire(leadShot(enemy));
+            else startCut(enemy);
         }
         // A centred blow on level ground peaks just below three blocks to avoid
         // an extra point of ordinary falling damage on top of the ram's 28.

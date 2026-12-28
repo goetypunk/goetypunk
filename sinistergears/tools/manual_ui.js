@@ -8,8 +8,8 @@ const lore=[
  '初次接敌至少相距 5 格才会跃起，过远先接近。跃高 5 格，剑锋瞄准起跳时的目标，落点半径 2.5 格内各受 25 点伤害。脱战 2 秒重置。主人空手右击免鞍骑乘，按住跳跃蓄力，松开起跳，潜行下马。骑乘仍可护主。',
  '翻开经书，举起十字权杖，向 24 格内看得见的敌人发射晚祷之矢。受损的长袍下能看见肘部轴承和胸前活塞。',
  '发现敌人后冲撞，越过目标约 2 格。沿途非友方生物各受一次 28 点伤害，包括村民和牲畜。正撞抛高，擦撞向外，击退抗性削弱力度。车宽 2.56 格、高 2.46 格，墙和断崖会截停战车。',
- '远射 20。进入 6 格后逼近，3 格内以双手剑横扫前方 150°。孤立敌人进入 1.75 格，或在剑击后幸存，可能被关入胸腔 5 秒。双方锁定，每秒 10 点伤害，解除后冷却 10 秒。首领免疫禁锢。',
- '不攻击。见到 8 格内的敌人会向反方向逃，争取拉开到 12 格。每 10 秒为 200 格内同主的其他机兵抽取同一种王令，持续 15 秒。力量 III、抗性提升 II 或生命回复 III。'
+ '远射 20。进入 6 格后逼近，3 格内双手斜斩，横扫前方 150°。高低差过大、受阻或挥空时会找射角。孤立敌人进入 1.75 格，或在剑击后幸存，可能被禁锢 5 秒。双方锁定，每秒 10 点伤害，冷却 10 秒。首领免疫禁锢。',
+ '不攻击。遇敌由 8 格退到 12 格，受伤远离伤害源，着火寻找浅水，窒息寻找出口。通道留 2 格宽、4 格高。每 10 秒为 200 格内同主的其他机兵抽取力量 III、抗性提升 II 或生命回复 III，持续 15 秒。'
 ];
 const ingots=['诅咒金属锭','诅咒金属锭','金锭','黑暗金属锭','黑暗金属锭','黑暗金属锭'];
 const viewer=courtViewer(byId('figure'),byId('fallback'));
@@ -47,6 +47,9 @@ function show(i){
   byId('restore').textContent='每锭回复 '+fmt(c.hp/4)+' 点生命'+(i===0?' 和 1 格盾耐久':'');
   shield=3;
   byId('guard').hidden=i!==0;
+  byId('royalMask').hidden=i!==4&&i!==5;
+  byId('toggleMask').textContent='摘下面具';
+  press(byId('toggleMask'),false);
   byId('sequence').hidden=byId('spin').hidden;
   byId('action').textContent=['劈砍','跳劈','翻书','冲撞','横扫','王令'][i];
   byId('slash').hidden=i!==1;
@@ -177,6 +180,13 @@ byId('next').onclick=()=>turn(angle+90);
 byId('layer').oninput=byId('slice').onchange=()=>{selected=null;drawPlan()};
 byId('hp').oninput=e=>setHP(Number(e.target.value));
 byId('block').onclick=()=>{if(current===0 && shield>0){shield--;setHP(hp)}};
+byId('toggleMask').onclick=()=>{
+  if(current!==4&&current!==5)return;
+  const b=byId('toggleMask'),off=b.getAttribute('aria-pressed')!=='true';
+  press(b,off);
+  b.textContent=off?'戴回面具':'摘下面具';
+  viewer.mask(off);
+};
 byId('feed').onclick=()=>{if(current===0)shield=Math.min(3,shield+1);setHP(hp+25)};
 for(const el of document.querySelectorAll('button[data-v]'))el.onclick=()=>setHP(Number(el.dataset.v));
 function route(pack){

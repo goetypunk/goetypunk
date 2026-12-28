@@ -2,14 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>铁皮王庭 · 诡厄动力 1.2.0</title>
+<title>铁皮王庭 · 诡厄动力 1.3.0</title>
 <style>/*COURT_CSS*/</style>
 </head>
 <body>
 <header><div class="page mast">
 <div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M26 2 48 14v24L26 50 4 38V14ZM12 17l7 6 7-11 7 11 7-6-3 15-11 9-11-9Z"/><path fill="var(--aqua)" d="m26 20 6 7-6 7-6-7z"/></svg><span>诡厄动力<small>SINISTER GEARS</small></span></div>
 <nav aria-label="手册章节"><a href="#court">机兵图鉴</a><a href="#assembly">搭建图纸</a><a href="#factory">生产流程</a></nav>
-<span class="ver">MC 1.20.1&nbsp;&nbsp; / &nbsp;&nbsp;v1.2.0</span>
+<span class="ver">MC 1.20.1&nbsp;&nbsp; / &nbsp;&nbsp;v1.3.0</span>
 </div></header>
 <main class="page" id="court">
 <div class="heading"><span class="kicker">THE CLOCKWORK COURT</span><h1>铁皮王庭</h1><p>六具钢铁之躯，一颗跳动的心脏。</p></div>
@@ -36,6 +36,7 @@
 <input type="range" id="distance" min="5" max="12.875" step=".125" value="12.875"></div>
 </div>
 <div id="guard" hidden><span id="rivets" aria-live="polite"></span><button id="block">试挡一次</button></div>
+<div id="royalMask" hidden><span>主手空着，右击切换</span><button id="toggleMask" aria-pressed="false">摘下面具</button></div>
 <div class="hpblock">
 <label for="hp">装甲状态 <strong id="current"></strong></label>
 <input type="range" min="1" max="100" step="1" id="hp" value="100" aria-label="当前生命比例">

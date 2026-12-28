@@ -43,30 +43,27 @@ def backdrop(im,x,y,r,h,hot=False):
     d.line((x-r-9,y+h,x+r+9,y+h),fill='#675044',width=2)
 
 def crown_sheet():
-    w,h=1984,974
-    im=panel(w,h,'王庭双相   /   冠与残面','THE CLOCKWORK COURT     •     I R O N   &   G O L D')
+    w,h=1590,1420
+    im=panel(w,h,'冠与残面   /   双王','THE CLOCKWORK COURT     •     I R O N   &   G O L D')
     d=ImageDraw.Draw(im)
-    for n,(k,wear,az) in enumerate([(4,0,-12),(4,2,10),(5,0,12),(5,2,-10)]):
-        x=281+474*n
-        backdrop(im,x,134,210,615,k==5)
-        S=10.5
-        el=3
-        mesh,base=render(names[k],az=az,el=el,damage=wear,S=S,with_origin=True,ao=True)
-        face=rot((el,0,0))@rot((0,az,0))@[0,(-99.46 if k==4 else -74.9),-8.5]
-        dx,dy=(base+S*face[:2]).round().astype(int)
-        # Keep the broken fragments and the inner mechanism at the same camera scale.
-        tile=mesh.crop((dx-202,dy-336,dx+202,dy+251))
-        im.paste(tile,(x-202,161),tile)
-        d.line((x-209,749,x+209,749),GOLD)
-        for u in (-1,1):diamond(d,x+u*204,749,7,7,GOLD)
-        text(d,x,794,NAMES[k],35,IVORY,'title',7)
-        text(d,x,846,'二级破损   /   生命 ≤ 1⁄3' if wear else '完好   /   生命 > 2⁄3',21,OXIDE if wear else AQUA,'cn',1)
-        for j in range(3):
-            c=[AQUA,OXIDE][int(bool(wear))] if j<3-wear else '#3d3439'
-            d.rectangle((x-112+76*j,887,x-42+76*j,891),fill=c)
-    d.line((w//2,165,w//2,872),'#5f493e',2)
-    for y in [165,518,872]:diamond(d,w//2,y,9,15,INK,GOLD,2)
-    text(d,w//2,929,'SINISTER GEARS    /    1.2.0',12,GOLD,'serif',4)
+    for row,(k,az) in enumerate([(4,-10),(5,10)]):
+        top=132+row*589
+        for n,(wear,bare,detail) in enumerate([(0,False,'完好'),(2,False,'二级破损'),(0,True,'摘下面具')]):
+            x=297+498*n
+            backdrop(im,x,top,219,480,k==5)
+            S=10.6
+            el=3
+            mesh,base=render(names[k],az=az,el=el,damage=wear,S=S,with_origin=True,ao=True,pose={'unmasked':bare})
+            face=rot((el,0,0))@rot((0,az,0))@[0,(-99.46 if k==4 else -74.9),-8.5]
+            dx,dy=(base+S*face[:2]).round().astype(int)
+            tile=mesh.crop((dx-208,dy-303,dx+208,dy+162))
+            im.paste(tile,(x-208,top+14),tile)
+            d.line((x-217,top+480,x+217,top+480),GOLD)
+            for u in (-1,1):diamond(d,x+u*214,top+480,7,7,INK,GOLD)
+            text(d,x,top+521,NAMES[k]+'  ·  '+detail,26,[IVORY,OXIDE,AQUA][n],'title',4)
+    d.line((84,1280,w-84,1280),'#5f493e',2)
+    text(d,w/2,1320,'主手空着右击摘下面具   /   再次右击戴回   /   面具破损随生命值变化',22,IVORY,'cn',2)
+    text(d,w/2,1364,'SINISTER GEARS    /    1.3.0',13,GOLD,'serif',4)
     return im
 
 def unit(im,k,az,el,x,y,S,clip,t,wear=0,motion=None):
@@ -140,7 +137,7 @@ def rites(base,t):
     im=base.copy()
     l,a,r,b=unit(im,2,-59,22,222,548,4.0,'cast',min(t,26))
     assert 20<l<r<435 and a>90,(t,l,a,r,b)
-    l,a,r,b=unit(im,4,-42,10,639,548,3.23,'sweep',min(t,24))
+    l,a,r,b=unit(im,4,-42,10,639,548,3.23,'sweep',min(t,28))
     assert 372<l<r<937 and a>90,(t,l,a,r,b)
     release=t>19
     l,a,r,b=unit(im,4,10,7,1094,548,3.46,'release' if release else 'imprison',min(t-19,18) if release else min(t,16))

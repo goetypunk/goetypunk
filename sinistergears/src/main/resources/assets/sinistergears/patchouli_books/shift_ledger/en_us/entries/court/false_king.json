@@ -96,7 +96,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "goety:dark_ingot",
-      "text": "Feed one ingot to restore 15 HP. Soul Energy cannot mend these machines.$(br2)At one third HP, a lens shows through a broken eye socket."
+      "text": "Feed one ingot to restore 15 HP. Soul Energy cannot mend these machines.$(br2)At one third HP, a lens shows through a broken eye socket.$(br2)Right-click empty-handed to toggle the mask."
     },
     {
       "type": "patchouli:image",
@@ -108,7 +108,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The King never attacks. When he sees an enemy within 8 blocks he flees in the opposite direction, aiming for a gap of 12. He tries side routes if blocked.$(br2)Leave an exit behind the throne.",
+      "text": "No attacks. Flee from 8 to 12 blocks. He runs from harm, seeks shallow water when burning and tries to escape suffocation.$(br2)Keep exits 2 wide and 4 high.",
       "title": "Escape route"
     }
   ]

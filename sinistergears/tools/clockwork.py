@@ -32,20 +32,23 @@ def bake(times,values,hold=False):
     if hold:cue['hold']=True
     return cue
 
-def sword_cycle(keys,extra=None,hold=False):
+def sword_frames(times,states,hold=False):
     # IK samples keep both wrists at their grip marks during a three-axis swing.
-    times=[i/2 for i in range(keys[-1][0]*2+1)]
     neutral=armature([*GRIP,0,0,0,0])
     rows={n:[] for n in neutral}
-    for t in times:
-        frame=armature(interpolate(keys,t))
+    for state in states:
+        frame=armature(state)
         for n,(pos,angle) in frame.items():
             origin,axis=neutral[n]
             angles=angle-axis
             prev=rows[n][-1][:3] if rows[n] else np.zeros(3)
             angles-=360.*np.round((angles-prev)/360.)
             rows[n].append(np.r_[angles,(pos-origin)*[2,-2,-2]])
-    ret=bake(times,rows,hold)
+    return bake(times,rows,hold)
+
+def sword_cycle(keys,extra=None,hold=False):
+    times=[i/2 for i in range(keys[-1][0]*2+1)]
+    ret=sword_frames(times,(interpolate(keys,t) for t in times),hold)
     for k,j in (extra or {}).items():
         ret['joints'][k]=[round(float(interpolate(j,t)[0]),4) for t in times]
     return ret
@@ -53,11 +56,75 @@ def sword_cycle(keys,extra=None,hold=False):
 def doors(frames):
     return {'gateL.ry':[(t,-v) for t,v in frames],'gateR.ry':frames}
 
+def flowing(times, keys):
+    """Monotone Hermite spans. Tangents vanish only at a change of direction."""
+    data=np.array(keys,dtype=float)
+    t,p=data[:,0],data[:,1:]
+    dt=np.diff(t)[:,None]
+    d=np.diff(p,axis=0)/dt
+    slope=np.zeros_like(p)
+    a,b=d[:-1],d[1:]
+    np.divide(2*a*b,a+b,out=slope[1:-1],where=a*b>0)
+    i=np.clip(np.searchsorted(t,times,side='right')-1,0,len(t)-2)
+    u=np.clip((np.asarray(times)-t[i])[:,None]/dt[i],0,1)
+    w=u*u*(3-2*u)
+    return p[i]*(1-w)+p[i+1]*w+dt[i]*u*(1-u)*((1-u)*slope[i]-u*slope[i+1])
+
+def greatsword_cut():
+    # Time in game ticks. The weight transfers before the shoulders turn. Pull
+    # the pommel with the left hand, push behind the guard with the right. The
+    # tip is the LAST thing to change direction. Keep the cutting edge leading.
+    times=[i/4 for i in range(28*4+1)]
+    # Right high guard, extension past centre, left low guard, return point down.
+    # Grip xyz in shoulder space, in author pixels.
+    grip=flowing(times,[(0,*GRIP),(3,-2,34.2,18.1),(6,-3.4,39.4,20.1),
+        (8.5,-3.6,41.4,20.4),(10,-3.7,39.2,20.1),(11.5,-3.5,35.6,18.7),
+        (13,-2.8,30.3,16.35),(14.5,-3.6,30.4,14.7),(17,-4,30.7,14.6),
+        (20,-3.7,31.2,14.7),(24,.2,32.9,15.8),(28,*GRIP)])
+    # Elevation, azimuth and roll about the long axis. Roll presents the narrow
+    # edge to the descending cut without flipping a wrist through the grip.
+    aim=flowing(times,[(0,-90,0,0),(3,-65,8,-11),(6,-4,18,-20),
+        (8.5,30,25,-22),(10,30.5,28,-22),(11.5,15,26,-20),
+        (13,-7,13.4,-17),(14.5,-20,1,-13),(16.5,-24,-6,-8),
+        (18,-23,-8,-3),(21,-39,-6,-2),(24,-69,-12,1),(28,-90,0,0)])
+    # Pelvis yaw, shoulder yaw relative to hips, forward bend, side bend, lateral
+    # and vertical weight shift, forward displacement (in model texels).
+    core=flowing(times,[(0,0,0,0,0,0,0,0),(4,24,12,-2,-1,-1.3,1,.4),
+        (7.5,44,21,-4,-3,-2.2,-1.4,-.9),(9,42,24,-4.5,-3.6,-2.4,-1.7,-1),
+        (10.5,31,23,-2.5,-2,-1.8,-1,.3),(12,4,19,3,1,-.4,1.3,2.4),
+        (13,-19,8,6.3,3,1.1,2.8,3.8),(14.5,-42,-13,9,4.6,2.6,3.8,4.3),
+        (17,-55,-26,8,4,3.2,3,3.4),(20,-46,-22,5,2.2,2,2.1,2),
+        (24,-14,-8,1,0,.4,.7,.5),(28,0,0,0,0,0,0,0)])
+    # Front foot advances while the rear foot pivots under load. Keep the
+    # planted boots fixed in world space while the gate and skirt follow the hips.
+    step=flowing(times,[(0,0,0),(7,0,0),(9,2,2.2),(11.75,7.8,0),
+        (19,7.8,0),(22,4.7,1.6),(25,0,0),(28,0,0)])
+    swivel=flowing(times,[(0,-26,26),(4,-15,22),(8,-25,62),(11,-14,79),
+        (13,-25,48),(15,-42,32),(18,-38,34),(23,-28,43),(28,-26,26)])
+    states=[]
+    prev=np.zeros(3)
+    body={n:[] for n in ('body','chest','head','legR','legL')}
+    for h,(elev,yaw,roll),(hips,twist,lean,tilt,x,y,z),(forward,lift) in zip(grip,aim,core,step):
+        blade=rot([-90-elev,yaw,0])@rot([0,roll,0])
+        prev=relative_angles(blade,prev)
+        states.append([*h,*prev,0,*swivel[len(states)]])
+        body['body'].append([0,hips,0,0,0,0])
+        body['chest'].append([lean,twist,tilt,x,y,-z])
+        # Keep the mask on the opponent. A small residual turn leads the blade.
+        body['head'].append([-lean*.72,-.88*(hips+twist),-tilt*.82,0,0,0])
+        for side,s in [('R',-1),('L',1)]:
+            p=rot([0,-hips,0])@[s*5.971,0,-forward if s>0 else 0]
+            body['leg'+side].append([0,-hips*.74,0,p[0]-s*5.971,-lift if s>0 else 0,p[2]])
+    cut=sword_frames(times,states)
+    cut['joints'].update(bake(times,body)['joints'])
+    # Already eased on the authoring curves. Re-easing each IK sample would
+    # introduce four tiny stops per tick, including the instant of contact.
+    cut['sampled']=True
+    return cut
+
 def royal_actions():
     still=(*GRIP,0,0,0,0)
     raise_hilt=(0,34.,15.,-4,0,0,0)
-    high=(-4.5,35.,12.5,-108,72,-5,0)
-    low=(4.8,29.,12.5,-76,-72,5,0)
     # The sword moves clear before the steel doors unlock. Her right hand
     # keeps hold of the weapon, and her left follows the hinge outwards.
     clear=(-15.,33.6,10.6,-7,4,8,1)
@@ -68,11 +135,7 @@ def royal_actions():
             (13,0,35,15,-4,0,0,0),(22,0,35,15,-4,0,0,0),
             (25,*raise_hilt),(29,*raise_hilt),(33,*still)],
             {'head.rx':[(0,0),(5,0),(9,6),(23,6),(27,0)]}),
-        sweep=sword_cycle([(0,*still),(2,-2,35,14,-42,33,-7,0),(5,*high),(7,*high),
-            (9,-2.4,29.,15.2,-96,33,-1,0),(10,0,26.8,16,-87,0,0,0),
-            (11,2.4,27.5,15.2,-82,-36,3,0),(13,*low),(15,*low),
-            (19,3,32,14,-38,-30,3,0),(21,3,32,14,-38,-30,3,0),(24,*still)],
-            {'head.ry':[(0,0),(5,16),(7,16),(13,-16),(15,-16),(21,0)]}),
+        sweep=greatsword_cut(),
         imprison=sword_cycle([(0,*still),(2,*lift),(4,*clear),(7,*side),(12,*side),(16,*clear)],
             {**doors([(0,0),(3,0),(7,99),(11,99),(14,0),(15,2),(16,0)]),
              'head.rx':[(0,0),(5,10),(10,10),(15,5)]},True),

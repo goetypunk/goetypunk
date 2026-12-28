@@ -19,7 +19,7 @@
       "images": [
         "sinistergears:textures/gui/ledger/masks.png"
       ],
-      "text": "残片下的机械面孔。",
+      "text": "空手右击国王或皇后，摘戴面具。",
       "border": false
     },
     {

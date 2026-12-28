@@ -18,7 +18,7 @@ def keypose(id, clip, tick):
     tick=min(tick,times[-1]-.00001)
     j=next(j for j,t in enumerate(times) if t>tick)
     step=(tick-times[j-1])/(times[j]-times[j-1])
-    step=step*step*(3-2*step)
+    if not anim.get('sampled'):step=step*step*(3-2*step)
     pose={}
     for key,track in anim['joints'].items():
         name,channel=key.split('.')
@@ -30,8 +30,10 @@ def mesh(id,pose,view,damage=0):
     data=json.loads((ASSETS/'rigs'/(id+'.json')).read_text('utf8'))
     mats={}
     for part in data['parts']:
-        if part.get('damage',0)>damage or part.get('until',2)<damage:continue
         n=part['name']
+        if pose.get('unmasked') and n in ('masque','relic','underface'):
+            if n!='underface':continue
+        elif part.get('damage',0)>damage or part.get('until',2)<damage:continue
         if part['parent'] and part['parent'] not in mats or n in pose.get('hidden',()):continue
         p,m=mats.get(part['parent'],(np.zeros(3),view))
         p=p+m@part['pivot']

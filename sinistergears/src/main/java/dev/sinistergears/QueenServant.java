@@ -21,7 +21,9 @@ import java.util.UUID;
 /** A sword stroke commits to its arc. A closing breastplate instead commits both actors for five seconds. */
 public final class QueenServant extends CourtServant {
     public static final int CAPTURE_TICKS = 100, PULSE = 20, PULSE_DAMAGE = 10, REST = 200;
+    public static final int CONTACT = 13, CUT_LENGTH = 28;
     public static final double SWEEP_RADIUS = 3.0, HALF_ANGLE = 75;
+    private static final double CLOSE_RANGE=SWEEP_RADIUS*2, BOLT_RANGE=24;
     private static final TagKey<EntityType<?>> IMMUNE = TagKey.create(Registries.ENTITY_TYPE,
             SinisterGears.id("uncapturable"));
     private static final String STOPPED = "SinisterGearsChestLock";
@@ -42,8 +44,12 @@ public final class QueenServant extends CourtServant {
     private LivingEntity captive;
     private Vec3 anchor, entry;
     private float fixedAngle;
-    private int remaining, lockDelay, swing;
+    private int remaining, lockDelay;
+    private boolean swinging;
     private UUID resume, sweepTarget, lastStruck;
+    private UUID pursuing,missed;
+    private double bestDistance;
+    private int lastProgress,retryUntil;
     private Vec3 bladeFacing = Vec3.ZERO;
 
     public QueenServant(EntityType<? extends CourtServant> type,Level world) {
@@ -58,7 +64,7 @@ public final class QueenServant extends CourtServant {
     }
     public boolean holding() { return captive!=null || resume!=null; }
     public int captiveTicks() { return remaining; }
-    @Override protected boolean committed() { return holding() || swing>0; }
+    @Override protected boolean committed() { return holding() || swinging; }
     @Override public boolean isEffectiveAi() { return !holding() && super.isEffectiveAi(); }
     @Override public boolean isPushable() { return !holding() && super.isPushable(); }
     @Override public void travel(Vec3 movement) {
@@ -69,8 +75,61 @@ public final class QueenServant extends CourtServant {
     @Override public boolean canBeRidden(LivingEntity passenger) { return passenger==captive; }
     @Override protected boolean canAddPassenger(Entity entity) { return entity==captive && !isVehicle(); }
 
-    void strike(LivingEntity victim) {
+    /** Return false to keep moving. A point above a parapet may be visible to
+     * the bolt even though a blade cannot reach the target's feet. */
+    boolean engage(LivingEntity victim,boolean sight,double distanceSqr) {
+        UUID id=victim.getUUID();
+        if (distanceSqr>BOLT_RANGE*BOLT_RANGE) {
+            pursuing=null;
+            return false;
+        }
+        double gap=Math.sqrt(distanceSqr);
+        boolean close=gap<=SWEEP_RADIUS;
+        boolean retry=id.equals(missed) && tickCount<=retryUntil;
+        if (!id.equals(pursuing) || gap<bestDistance-.25 || gap>CLOSE_RANGE || close) {
+            pursuing=id;
+            bestDistance=gap;
+            lastProgress=tickCount;
+        }
+        // A reachable foe between three and six blocks still gets a melee
+        // approach. A stalled path (fence, gap, low ceiling) gets one second.
+        boolean melee=close && sight && sweepClear(position(),victim);
+        if (!retry && melee) {
+            if (cooldown==0) strike(victim);
+            return true;
+        }
+        if (!retry && !close && gap<=CLOSE_RANGE && Math.abs(victim.getY()-getY())<=SWEEP_HEIGHT
+                && tickCount-lastProgress<20) return false;
+
+        Vec3 aim=shotAt(victim);
+        if (aim!=null) {
+            if (cooldown==0) {
+                fire(aim);
+                pursuing=missed=null;
+            }
+            return true;
+        }
+        if (melee && cooldown==0) strike(victim);
+        return melee;
+    }
+
+    private Vec3 shotAt(LivingEntity victim) {
+        Vec3 from=CourtBolt.origin(this);
+        Vec3 lead=leadShot(victim);
+        // Check the actual firing point, not just eye-to-eye sight. Require
+        // a clear ray to the body before leading a moving target.
+        Vec3 center=new Vec3(victim.getX(),victim.getY(.56),victim.getZ());
+        if (clearRay(from,center))
+            return clearRay(from,from.add(lead)) ? lead : center.subtract(from);
+        Vec3 high=new Vec3(victim.getX(),victim.getY(.9),victim.getZ());
+        if (clearRay(from,high)) return high.subtract(from);
+        Vec3 low=new Vec3(victim.getX(),victim.getY(.2),victim.getZ());
+        return clearRay(from,low) ? low.subtract(from) : null;
+    }
+
+    private void strike(LivingEntity victim) {
         if (committed() || cooldown>0 || !inReach(victim)) return;
+        missed=pursuing=null;
         Vec3 line=victim.position().subtract(position()).multiply(1,0,1);
         bladeFacing=line.lengthSqr()>.001 ? line.normalize() : Vec3.directionFromRotation(0,getYRot());
         fixedAngle=(float)(Mth.atan2(-bladeFacing.x,bladeFacing.z)*Mth.RAD_TO_DEG);
@@ -84,7 +143,7 @@ public final class QueenServant extends CourtServant {
         cue(CUT);
         sweepTarget=victim.getUUID();
         cooldown=30;
-        swing=10;
+        swinging=true;
         playSound(SoundEvents.IRON_GOLEM_REPAIR,.54f,.66f);
     }
 
@@ -97,19 +156,25 @@ public final class QueenServant extends CourtServant {
         setXRot(0);
     }
     private void sweep(ServerLevel world) {
+        UUID focus=sweepTarget;
+        sweepTarget=null;
         lastStruck=null;
         if (isNoAi() || isStaying() || isCommanded() || pacified()) return;
-        for (var victim : targets(sweepTarget)) {
-            if (doHurtTarget(victim) && victim.getUUID().equals(sweepTarget)) lastStruck=sweepTarget;
+        for (var victim : targets(focus)) {
+            if (!doHurtTarget(victim)) continue;
+            if (victim.getUUID().equals(focus)) lastStruck=focus;
+            world.sendParticles(ParticleTypes.CRIT,victim.getX(),victim.getY(.63),victim.getZ(),
+                    7,.12,.17,.12,.12);
         }
-        for (int i=0;i<=14;i++) {
-            Vec3 edge=bladeFacing.yRot((float)Math.toRadians(HALF_ANGLE*(1-i/7.))).scale(2.72);
-            world.sendParticles(ParticleTypes.CRIT,getX()+edge.x,getY()+1.34-i*.034,getZ()+edge.z,1,.04,.034,.04,.018);
+        if (lastStruck==null) {
+            // A dodge during the wind-up earns one ranged attempt against
+            // that opponent after normal recovery, never a free second hit.
+            missed=focus;
+            retryUntil=tickCount+45;
         }
-        world.sendParticles(ParticleTypes.SWEEP_ATTACK,getX()+bladeFacing.x*1.6,getY()+1.12,getZ()+bladeFacing.z*1.6,
+        world.sendParticles(ParticleTypes.SWEEP_ATTACK,getX()+bladeFacing.x*1.96,getY()+1.53,getZ()+bladeFacing.z*1.96,
                 1,.03,.02,.03,.005);
         playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.1f,.62f);
-        sweepTarget=null;
     }
     private boolean capture(LivingEntity victim) {
         if (immune(victim) || isVehicle() || isPassenger() || victim.isVehicle() || victim.isPassenger()
@@ -252,9 +317,15 @@ public final class QueenServant extends CourtServant {
                         getZ()+bladeFacing.z*.46,9,.21,.51,.18,.036);
             }
             if (captive!=null && (remaining<=0 || !captive.isAlive())) release();
-        } else if (isAlive() && swing>0) {
+        } else if (isAlive() && swinging) {
+            // AI can start this stroke inside super.tick(). Use the same
+            // absolute action clock that the renderer samples, including tick 0.
+            int age=(int)actionAge(0);
             faceStrike();
-            if (--swing==0) sweep(world);
+            getNavigation().stop();
+            if (age==CONTACT-3) playSound(SoundEvents.IRON_GOLEM_ATTACK,.65f,.68f);
+            if (age>=CONTACT && sweepTarget!=null) sweep(world);
+            if (age>=CUT_LENGTH) swinging=false;
         }
     }
     @Override public void die(DamageSource source) {

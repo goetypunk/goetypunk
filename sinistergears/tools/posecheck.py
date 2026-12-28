@@ -2,6 +2,7 @@
 import numpy as np
 from court_preview import names,keypose,rot
 from blades import parts,blade
+from royal import wrist as wrist_joint
 
 def frame(unit,clip,time,stage=0,stride=0):
     role=names[unit]
@@ -58,23 +59,48 @@ def inspect():
     print('Bishop shaft center to robe or head, min floor clearance, reading cosine',clear,base,align)
     assert clear[0]>2.14 and base>0 and align>.96
     wrist,reach=0.,0.
-    for cue,last in [('idle',33),('sweep',24),('imprison',16),('release',18),('cast',22)]:
+    arc=[]
+    for cue,last in [('idle',33),('sweep',28),('imprison',16),('release',18),('cast',22)]:
         for i in range(last*8+1):
             m=frame(4,cue,i/8)
             grip,r,_=m['greatsword']
-            if cue=='sweep' and i==80:
+            if cue=='sweep':
                 point=grip+r@[0,60.46,0]
-                reach=np.linalg.norm(point[[0,2]])/32
+                arc.append((point/32,r[:,0]))
+                assert point[1]<0
+                if i==13*8:
+                    reach=np.linalg.norm(point[[0,2]])/32
+                    assert abs(point[0])<2 and 1.15<-point[1]/32<1.6
             for side,s in [('R',-1),('L',1)]:
-                palm=m['fist'+side][0]
+                palm,hand,_=m['fist'+side]
                 if side=='R' or cue in ('sweep','idle'):
                     assert np.linalg.norm(grip+r@[0,-4.52*s,0]-palm)<.25
                 o,axis,_=m['forearm'+side]
                 elbow=m['arm'+side]
-                wrist=max(wrist,np.linalg.norm(o+axis@[0,28,0]-palm),
+                hinge=palm+hand@(np.array(wrist_joint(s))*2)
+                wrist=max(wrist,np.linalg.norm(o+axis@[0,28,0]-hinge),
                           np.linalg.norm(elbow[0]+elbow[1]@[0,23,0]-o))
     print('Queen maximum wrist and elbow error',round(wrist/32,5),'reach',round(reach,3))
-    assert 2.8<reach<3.12 and wrist<1.
+    assert 2.9<reach<3.10 and wrist<1.
+    angles=[]
+    for i in range(11*8,15*8+1):
+        velocity=(arc[i+1][0]-arc[i-1][0])*4
+        # Positive local X is the leading edge. Absolute dot products would
+        # also pass a reversed grip. Check direction and slicing plane together.
+        assert velocity[0]>0 and velocity[1]>0 and np.linalg.norm(velocity)>.52
+        angles.append(np.degrees(np.arccos(np.clip(velocity@arc[i][1]/np.linalg.norm(velocity),-1,1))))
+    assert max(angles)<18
+    print('Queen edge deviation in degrees, max and contact',np.round([max(angles),angles[16]],2))
+    for stage in range(3):
+        bounds=[]
+        for start,r,boxes in frame(5,'idle',0,stage).values():
+            for b in boxes:
+                half=np.array(b[3:6])*.5
+                mid=start+r@(np.array(b[:3])+half)
+                bounds.append(np.abs(mid)+np.abs(r)@(half+b[8]))
+        x,y,z=np.max(bounds,axis=0)/32
+        assert 1.60<2*x<=1.625 and 2*z<=1.625 and 3.09<y<=3.125
+    print('King at rest, XYZ extents in blocks',np.round([2*x,y,2*z],3))
     for i,role in enumerate(names):
         end=frame(i,'death',20,2)
         assert np.linalg.norm(end['head'][0]-frame(i,'death',0,2)['head'][0])>16

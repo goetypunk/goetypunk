@@ -138,7 +138,7 @@
   "court.sinistergears.inspect": "%s · HP %s/%s · repair with %s",
   "court.sinistergears.shield": " · Shield %s/%s",
   "book.sinistergears.name": "Shift Ledger",
-  "book.sinistergears.subtitle": "Sinister Gears · 1.2.0",
+  "book.sinistergears.subtitle": "Sinister Gears · 1.3.0",
   "book.sinistergears.landing": "Take the late shift. Listen. The first click is a cog, the second is a Tin Heart. At the third, give the Bishop back his smoking book.$(br2)Start at First shift or browse the plans on the right.",
   "item.sinistergears.cursed_soldier_spawn_egg": "Cursed Soldier Spawn Egg",
   "item.sinistergears.ominous_knight_spawn_egg": "Ominous Knight Spawn Egg",

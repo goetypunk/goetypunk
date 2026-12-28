@@ -5,13 +5,14 @@ function courtViewer(canvas,poster){
   if(!gl){
     byId('spin').hidden=true;
     canvas.hidden=true;
-    let active=1,guard=3,damage=0;
+    let active=1,guard=3,damage=0,bare=false;
     function swap(i,d){
       active=i;damage=d;
-      poster.src=i===0&&guard<3?COURT[i].damagedShield[guard][d]:COURT[i].preview[d];
-      poster.alt=COURT[i].zh+['完好','细裂','重伤'][d]+'外观';
+      poster.src=bare?COURT[i].unmasked[d]:i===0&&guard<3?COURT[i].damagedShield[guard][d]:COURT[i].preview[d];
+      poster.alt=COURT[i].zh+['完好','细裂','重伤'][d]+(bare?'摘下面具':'外观');
     }
-    return {set:(i,d)=>{guard=3;swap(i,d)},stage:d=>swap(active,d),guard:s=>{guard=s;swap(active,damage)}};
+    return {set:(i,d)=>{bare=false;guard=3;swap(i,d)},stage:d=>swap(active,d),
+            mask:off=>{bare=off;swap(active,damage)},guard:s=>{guard=s;swap(active,damage)}};
   }
   const prog=gl.createProgram();
   function shader(type,src){
@@ -48,7 +49,7 @@ function courtViewer(canvas,poster){
   const point=(m,v,p=[0,0,0])=>[0,3,6].map((k,i)=>p[i]+m[k]*v[0]+m[k+1]*v[1]+m[k+2]*v[2]);
   const poses=[22,41,-14,31,-13,-18];
   let index=1,damage=0,az=41,el=9,drag=null,valid=false,stamp=0,action=0,frame=0;
-  let fit=null,move='leap',tick=0,studs=3,scrubbing=false;
+  let fit=null,move='leap',tick=0,studs=3,scrubbing=false,bare=false;
   const scrub=byId('frame');
   const channels={rx:0,ry:1,rz:2,x:3,y:4,z:5};
   function evaluate(clip,t){
@@ -56,7 +57,7 @@ function courtViewer(canvas,poster){
     t=Math.min(t,clip.times.at(-1)-.00001);
     const b=clip.times.findIndex(k=>k>t),a=b-1,pts={};
     let w=(t-clip.times[a])/(clip.times[b]-clip.times[a]);
-    w=w*w*(3-2*w);
+    if(!clip.sampled)w=w*w*(3-2*w);
     for(const [key,values] of Object.entries(clip.joints)){
       const [name,axis]=key.split('.');
       (pts[name]??=[0,0,0,0,0,0])[channels[axis]]=values[a]+w*(values[b]-values[a]);
@@ -92,6 +93,7 @@ function courtViewer(canvas,poster){
     byId('distanceBox').hidden=!leap;
     byId('gap').textContent=Number(distance.value).toFixed(2)+' 格　跳程 '+range().toFixed(2)+' 格';
     const title=leap?tick<.1?'跳劈':tick<10?'举剑':tick<16?'蓄势':tick<20?'纵劈':tick<24?'落地':'收剑':
+      move==='sweep'&&tick>.1?tick<8?'转身提剑':tick<11?'踏步蓄力':tick<12.75?'斜斩':tick<13.25?'命中':tick<18?'顺势送剑':'收剑':
       move==='cut'&&tick>.1?tick<4?'引剑':tick<8?'出刃':'收剑':titles(move);
     byId('moveName').textContent=title;
     const hint={idle:'齿轮止动',death:'机件脱落',imprison:'禁锢 5 秒',release:'胸门开启',decree:'赐福 15 秒',guard:'格挡 1 次',
@@ -110,8 +112,9 @@ function courtViewer(canvas,poster){
     const pieces=[];
     let minX=1e5,minY=1e5,maxX=-1e5,maxY=-1e5;
     for(const node of rig.parts){
-      if(node.damage>damage||(node.until??2)<damage)continue;
       const n=node.name;
+      if(bare&&(n==='masque'||n==='relic'))continue;
+      if(!(bare&&n==='underface')&&(node.damage>damage||(node.until??2)<damage))continue;
       if(node.parent&&!mats[node.parent])continue;
       if(index===0&&((n==='shield'&&studs===0)||(n==='guard2'&&studs<2)||(n==='guard3'&&studs<3)))continue;
       const parent=mats[node.parent]||{p:[0,0,0],m:base};
@@ -213,7 +216,7 @@ function courtViewer(canvas,poster){
   function set(i,d,keep=false){
     index=i;damage=d;action=0;fit=null;
     if(!keep){
-      az=poses[i];el=9;studs=3;tick=0;scrubbing=false;
+      az=poses[i];el=9;studs=3;tick=0;scrubbing=false;bare=false;
       move=main[i];buttons();
       scrub.max=clipFor(move).times.at(-1);
       byId('action').removeAttribute('aria-pressed');
@@ -254,5 +257,6 @@ function courtViewer(canvas,poster){
     scrubbing=true;action=0;tick=Number(e.target.value);label();request();
   };
   new ResizeObserver(request).observe(canvas);
-  return {set,stage:d=>{if(d!==damage)set(index,d,true)},guard:k=>{if(studs!==k){studs=k;fit=null;request()}}};
+  return {set,stage:d=>{if(d!==damage)set(index,d,true)},mask:off=>{bare=off;fit=null;request()},
+          guard:k=>{if(studs!==k){studs=k;fit=null;request()}}};
 }

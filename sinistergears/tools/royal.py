@@ -111,8 +111,9 @@ def reveal(r,king):
     br='gold' if king else 'silver'
     edge='brass' if king else 'worn'
     s=1 if king else -1
+    surface=face
     def add(mat,x,dy,dz,w,h,d):
-        b(face,mat,s*x,y+dy,z+dz,w,h,d)
+        b(surface,mat,s*x,y+dy,z+dz,w,h,d)
     # A recessed dark skull, bolted temple rails, crossed tendons and a toothed jaw.
     add('pitch',0,.32,-1.48,9,8,2.5)
     add('plate',0,2.73,-.63,8,1.5,1.5)
@@ -140,8 +141,9 @@ def reveal(r,king):
     add('worn',0,.41,.13,1,2,1.5)
     add('steel',0,-.52,.62,1.5,.5,.5)
     for sign in (-1,1):add('pitch',.63*sign,-.72,.8,.5,.5,.5)
-    # The king has two unequal clock lenses. The queen has one intact porcelain half.
-    for sign in (-1,1) if king else (-1,):
+    # Both sockets need a real lens when the player removes the entire mask.
+    # The smaller queen lens normally sits behind the surviving porcelain.
+    for sign in (-1,1):
         x=sign*2.08
         big=sign<0
         a=3.5 if big else 3.
@@ -158,6 +160,10 @@ def reveal(r,king):
         add('frost' if color=='soul' else 'ember',x-.15,1.32,1.34,.5,.5,.5)
         for k in (-1,1):add(edge,x+k*.68,2.87,.37,.5,.5,.5)
     # Sheared cheek plates and a stair-stepped crack under the brow.
+    # Attach the torn lip to the removable mask instead of the exposed skull.
+    shell=r.joint('relic','head',(s*3.5,y+2.7,z+1.6),(.6,s*1.6,-s*1.4))
+    r.nodes[shell]['damage']=2
+    surface=shell
     if king:
         add('gold',3.99,2.36,.62,1.5,3.5,1)
         add('gold',2.9,3.27,.68,2,1,1)
@@ -182,8 +188,6 @@ def reveal(r,king):
 
     # Reuse the painted mask at exact texel positions. The king loses an eye
     # socket and cheek. The queen has an oblique break from brow to jaw.
-    shell=r.joint('relic','head',(s*3.5,y+2.7,z+1.6),(.6,s*1.6,-s*1.4))
-    r.nodes[shell]['damage']=2
     spans=(
         [(0,2,4,5),(2,3,4,7),(3,4,3,7),(4,5,2,8),(5,7,0,9),(7,9,0,8),
          (9,10,1,7),(10,11,0,6),(11,12,0,8),(12,13,2,7),(13,14,4,6),
@@ -210,8 +214,12 @@ def reveal(r,king):
 
 SHOULDER_X=9.02
 SHOULDER_Y=41.05
-GRIP=(0.,32.,14.4)
+GRIP=(0.,32.,16.)
 UPPER,LOWER=11.5,14.
+def wrist(side):
+    # The hinge is on the outside heel of the gauntlet. Solving an arm to
+    # the centre of its fist would send the cuff straight into the hilt.
+    return [side*1.85,0,1.84]
 def rot(v):
     x,y,z=np.deg2rad(v)
     cx,cy,cz=np.cos((x,y,z))
@@ -234,17 +242,22 @@ def armature(state):
         if s==1 and loose:
             free=np.array([15.8,-28.3,-9.6])
             palm+=loose[0]*(free-palm)
-        d=palm-shoulder
+        hand=np.array([rx,ry,rz])*(1-loose[0] if s==1 and loose else 1)
+        hinge=palm+rot(hand)@wrist(s)
+        d=hinge-shoulder
         length=np.linalg.norm(d)
         assert abs(UPPER-LOWER)+.1<length<UPPER+LOWER,(state,side,length)
         u=d/length
         pole=np.array([s*.87,1.,-.10])
         perp=pole-u*(pole@u)
+        # Swivel about the shoulder-to-wrist line without changing the reach.
+        a=math.radians(loose[1 if s<0 else 2] if len(loose)>1 else s*26)
+        perp=perp*math.cos(a)+np.cross(u,perp)*math.sin(a)
         angle=(UPPER**2-LOWER**2+length**2)/(2*length)
         elbow=shoulder+u*angle+perp/np.linalg.norm(perp)*math.sqrt(UPPER**2-angle**2)
         pose['arm'+side]=(shoulder*axis,aim(elbow-shoulder))
-        pose['forearm'+side]=(elbow*axis,aim(palm-elbow))
-        pose['fist'+side]=(palm*axis,np.array([rx,ry,rz])*(1-loose[0] if s==1 and loose else 1))
+        pose['forearm'+side]=(elbow*axis,aim(hinge-elbow))
+        pose['fist'+side]=(palm*axis,hand)
     return pose
 
 def sword(r):
@@ -286,27 +299,27 @@ def sword(r):
         b(a,'steel',x+s*2.16,y-10.84,z,1,2.5,2.5)
         b(a,'bronze',x+s*2.7,y-10.84,z,.5,1.5,1.5)
         a,x,y,z=joint('forearm'+side)
-        b(a,'pitch',x,y-6.65,z,3,13.5,3,'flutes')
+        b(a,'pitch',x,y-6.2,z,2.5,12.5,2.5,'flutes')
         b(a,'bronze',x,y-2.5,z,4,1.5,4)
         b(a,'blue',x,y-5.5,z,5,6,5)
         b(a,'worn',x,y-3,z,5.5,1,5.5)
-        b(a,'plate',x,y-8.85,z,4.5,4,4.5)
-        b(a,'silver',x,y-10.6,z,4.5,1,4.5)
-        b(a,'steel',x,y-12,z,3,2,3)
+        b(a,'plate',x,y-8.2,z,3.5,2.5,3.5)
+        b(a,'silver',x,y-9.6,z,3,1,3)
+        b(a,'steel',x,y-12,z,2,3.5,2)
         b(a,'worn',x,y-6.58,z+2.42,1.5,7,1)
         a,x,y,z=joint('fist'+side)
-        b(a,'pitch',x,y,z,3.5,3.5,3.5)
+        b(a,'pitch',x+s*.08,y,z+.12,3.5,3.5,3.5)
         b(a,'steel',x+s*1.6,y,z,1.5,3.5,3.5)
         for k in (-1,0,1):
             b(a,'worn',x+s*.2,y+k*1.12,z+1.32,3.5,1,1.5)
             b(a,'plate',x-s*1.4,y+k*1.12,z+.31,1,1,1.5)
-        b(a,'silver',x-s*1.57,y-.74*s,z-.38,1.5,1.5,2)
+        b(a,'silver',x-s*1.33,y-.42*s,z+.77,1.5,1.5,1.5)
     a,x,y,z=joint('greatsword')
     b(a,'pitch',x,y+.2,z,1.5,12.5,1.5)
-    for h in [-4.25,0,4.34,5.47]:b(a,'bronze',0,y+h,z,2,.5,2)
-    b(a,'worn',0,y+6.84,z,3,3,3)
-    b(a,'steel',0,y+8.54,z,1.5,1,1.5)
-    b(a,'soul',0,y+6.9,z+1.57,1.5,1.5,.5)
+    for h in [-4.25,0,4.34,5.47]:b(a,'bronze',0,y+h,z,1.5 if h>0 else 2,.5,1.5 if h>0 else 2)
+    b(a,'worn',0,y+6.58,z,2,2,2)
+    b(a,'steel',0,y+7.82,z,1.5,.5,1.5)
+    b(a,'soul',0,y+6.58,z+1.06,1.5,1.5,.5)
     # Quillons, chappe, armour-piercing central ridge and two tapering steel edges.
     b(a,'pitch',0,y-5.47,z,15.5,2,2.5)
     b(a,'worn',0,y-5.38,z,13,1.5,3)

@@ -89,13 +89,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Fire first for 20. Close in when enemies enter 6 blocks. Within 3, sweep a 150-degree arc with a greatsword for 40 damage to each enemy.$(br2)Bosses can still be hit by the sword.",
+      "text": "Bolt for 20. Close in at 6 blocks. Within 3, sweep a 150-degree arc for 40 per foe.$(br2)After a miss or on uneven or blocked ground, she looks for a clear shot.",
       "title": "In battle"
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:dark_ingot",
-      "text": "Feed one ingot to restore 65 HP. Soul Energy cannot mend these machines.$(br2)At one third HP, the silver mask breaks from brow to jaw."
+      "text": "Feed one ingot to restore 65 HP. Soul Energy cannot mend these machines.$(br2)At one third HP, the silver mask breaks from brow to jaw.$(br2)Right-click empty-handed to toggle the mask."
     },
     {
       "type": "patchouli:image",
