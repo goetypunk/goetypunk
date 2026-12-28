@@ -1,7 +1,7 @@
-"""Build the editable mrpack and wrap it with the original PCL files."""
+"""Build a launcher-free Modrinth pack under both PCL-supported extensions."""
 
 import argparse
-import hashlib
+import shutil
 import json
 import re
 import tempfile
@@ -9,8 +9,6 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent
-BASE = ROOT / "base" / "诡厄朋克-0.0.12-goetypunk.zip"
-BASE_SHA256 = "721079e7d926747bb248fcdb8fe316605b4c024f786221c755abe28e7f99d4c0"
 SRC = ROOT / "src"
 INDEX = SRC / "modrinth.index.json"
 OUT = ROOT.parent / "dist" / "goetypunk"
@@ -44,8 +42,6 @@ def prepare_index(bump):
 
 def build(bump=None):
     version, manifest = prepare_index(bump)
-    if hashlib.sha256(BASE.read_bytes()).hexdigest() != BASE_SHA256:
-        raise ValueError("原始 ZIP 与 0.0.12 基线不一致")
     if not (SRC / "overrides").is_dir():
         raise ValueError("缺少 overrides 目录")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -58,14 +54,15 @@ def build(bump=None):
             for folder in ("overrides", "client-overrides", "server-overrides"):
                 for path in sorted((SRC / folder).rglob("*")):
                     if path.is_file():
+                        if path.suffix.lower() in {".exe", ".msi", ".mrpack"}:
+                            raise ValueError(f"整合包不应包含启动器或嵌套整合包，检查 {path}")
                         inner.write(path, path.relative_to(SRC).as_posix())
-        with ZipFile(BASE) as original, ZipFile(bundle, "w", ZIP_DEFLATED) as outer:
-            outer.write(pack, "modpack.mrpack")
-            for name in ("Plain Craft Launcher.exe", "PCL/Setup.ini"):
-                outer.writestr(original.getinfo(name), original.read(name))
-        with ZipFile(pack) as inner, ZipFile(bundle) as outer:
-            if inner.testzip() or outer.testzip() or outer.read("modpack.mrpack") != pack.read_bytes():
-                raise ValueError("压缩包校验失败")
+        # PCL detects a Modrinth pack by the root manifest for either extension.
+        # Keep overrides/PCL/ for the game instance, without bundling a launcher.
+        with ZipFile(pack) as archive:
+            if archive.testzip() or archive.read(INDEX.name) != manifest:
+                raise ValueError("整合包压缩或清单校验失败")
+        shutil.copyfile(pack, bundle)
         for path in (pack, bundle):
             print(path.replace(OUT / path.name))
         if bump:

@@ -12,12 +12,12 @@
 
 | 用途 | 文件 |
 | --- | --- |
-| 用 PCL 导入整合包 | `诡厄朋克-0.1.2-goetypunk.zip` |
+| 用已安装的 PCL 直接导入 | `诡厄朋克-0.1.2-goetypunk.zip` |
 | 用支持 Modrinth 整合包的启动器导入 | `诡厄朋克-0.1.2-goetypunk.mrpack` |
 | 已有机械动力和诡厄巫法，只装附属模组 | `sinistergears-1.20.1-1.2.0.jar` |
 | 离线旋转模型、演示动作、计算材料和下载蓝图 | `铁皮王庭搭建手册.html` |
 
-整合包已经带有诡厄动力、七份蓝图和配方适配。首次导入需要联网下载清单依赖。GitHub 自动生成的 **Source code** 压缩包用于开发。
+ZIP 和 MRPACK 内容相同，均不含启动器。用已安装的 PCL 选择「安装整合包」，直接选择下载的 ZIP 或 MRPACK，无需解压。整合包已经带有诡厄动力、七份蓝图和配方适配。首次导入需要联网下载清单依赖。GitHub 自动生成的 **Source code** 压缩包用于开发。
 
 单装模组需要机械动力、诡厄巫法、Curios 和帕秋莉手册等前置。客户端与服务端使用相同的 JAR。另将 [schematics](sinistergears/schematics) 下的七份文件放入实例的同名目录。
 
@@ -42,6 +42,12 @@
 
 ## 开发目录
 
-- [goetypunk/src](goetypunk/src) 保存整合包清单、配置、资源、KubeJS 适配与图纸。清单的 `versionId` 是整合包版本。用 `python goetypunk/build.py` 重打当前版本。PCL 封装需要在 `goetypunk/base` 放入原始的 `诡厄朋克-0.0.12-goetypunk.zip`。
+- [goetypunk/src](goetypunk/src) 保存整合包清单、配置、资源、KubeJS 适配与图纸。清单的 `versionId` 是整合包版本。
 - [sinistergears](sinistergears) 是诡厄动力的 Forge 工程。参见[构建与测试说明](sinistergears/README.md)、[Blockbench 工程](sinistergears/artwork)及[美术工具](sinistergears/tools)。
 - 诡厄动力与整合包单独编号。原包内其他模组和素材保留各自的授权条件。
+
+### 从团队仓库重打整合包
+
+在 `main` 分支的仓库根目录执行 `python goetypunk/build.py`。打包脚本直接读取 `goetypunk/src`，无需原始 ZIP 或启动器。脚本保持当前版本，在 `dist/goetypunk/` 生成内容相同的 ZIP 与 MRPACK。两个文件的根目录均有 `modrinth.index.json` 和 `overrides/`。其中 `overrides/PCL/` 保存游戏实例设置。
+
+若修改了诡厄动力，先将新 JAR 放入 `goetypunk/src/overrides/mods`，再重建配套图纸与仪式。
