@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "goety:cursed_ingot"
+    }
+  ],
+  "results": [
+    {
+      "item": "sinistergears:mourning_sheet"
+    }
+  ]
+}

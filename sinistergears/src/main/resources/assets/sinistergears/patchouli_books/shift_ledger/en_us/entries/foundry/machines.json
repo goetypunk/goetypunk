@@ -1,0 +1,28 @@
+{
+  "name": "Two machines",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_lathe",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:soul_lathe",
+      "text": "Convert a Cursed Infuser. The crystal sits on top. Connect the shaft below."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:reliquary",
+      "text": "The Reliquary feeds adjacent lathes. A pickaxe recovers either machine."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:shaft",
+      "text": "Connect a vertical shaft underneath. Use at least 16 RPM in either direction at 4 SU per RPM. Place a Reliquary against any horizontal side."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:goggles",
+      "text": "Wear goggles to check speed and souls. Use an iron ingot on the Lathe. When it finishes, use an empty hand to collect the output."
+    }
+  ]
+}

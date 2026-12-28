@@ -1,0 +1,8 @@
+{
+  "type": "goety:cursed_infuser_recipes",
+  "ingredient": {
+    "item": "sinistergears:hollow_cog"
+  },
+  "result": "sinistergears:soul_cog",
+  "cookingTime": 120
+}

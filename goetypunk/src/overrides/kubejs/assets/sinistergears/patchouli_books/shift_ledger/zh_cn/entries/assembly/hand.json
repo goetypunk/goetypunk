@@ -1,0 +1,27 @@
+{
+  "name": "缠魂机械手",
+  "category": "sinistergears:assembly",
+  "icon": "sinistergears:soulbound_deployer",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "sinistergears:altar",
+      "recipe": "sinistergears:soulbound_deployer"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:soulbound_deployer",
+      "text": "亲手放下完成绑定。戴工程师护目镜查看主人。它保留机械手的使用、攻击和装配功能。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "让手掌正对第 2 格的铁皮心脏，中间留空一格。保持使用模式，给它接动力并送入活力核心。$(br2)唤醒的机兵归放置者所有，共享名额。普通机械手能参与零件装配，唤醒要用已绑定的手。",
+      "title": "自动唤醒"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "拿扳手点掌切换到攻击模式。由它击杀的生物会按诡厄巫法的规则为主人结算灵魂能量。记得随身带上储魂容器。$(br2)主人离线时应得的灵魂会记账，等下次登录结算。",
+      "title": "代收灵魂"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "name": "Iron Queen",
+  "category": "sinistergears:court",
+  "icon": "minecraft:iron_bars",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:iron_queen",
+      "scale": 0.65,
+      "text": "260 HP   Armor 24$(br)Bolt 20, sweep 40. Limit 2."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Awakening",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       "
+          ],
+          [
+            "   G   ",
+            "  T T  "
+          ],
+          [
+            "   W   ",
+            "  IAI  "
+          ],
+          [
+            "   X   ",
+            "  TIT  "
+          ],
+          [
+            "  BMB  ",
+            " MX0XM "
+          ],
+          [
+            "  DAD  ",
+            " WCDCW "
+          ],
+          [
+            "  WMW  ",
+            " BWTWB "
+          ],
+          [
+            "  ITI  ",
+            " T I T "
+          ],
+          [
+            "  CTC  ",
+            " M I M "
+          ],
+          [
+            " MXDXM ",
+            "XXMIMXX"
+          ],
+          [
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "59 blocks. Ponder scene 5."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "7 wide, 9 high, 2 deep$(br2)1 × Tin Heart$(br)9 × Hexed Casing$(br)7 × Cogwheel$(br)4 × Block of Brass$(br)8 × Block of Iron$(br)4 × Cut Copper$(br)1 × Block of Gold",
+      "title": "Materials"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "2 × Amethyst Block$(br)9 × Iron Bars$(br)10 × Cursed Metal Block$(br)4 × Dark Alloy Block$(br2)Face the front. Heart in the first row, 4 from the left and 6 from the ground.$(br2)Use one Animation Core on the heart.",
+      "title": "Heart position"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fire first for 20. Close in when enemies enter 6 blocks. Within 3, sweep a 150-degree arc with a greatsword for 40 damage to each enemy.$(br2)Bosses can still be hit by the sword.",
+      "title": "In battle"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "Feed one ingot to restore 65 HP. Soul Energy cannot mend these machines.$(br2)At one third HP, the silver mask breaks from brow to jaw."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/vault.png"
+      ],
+      "text": "Open, draw in, seal.",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Catch an isolated foe at 1.75 blocks or a survivor of the last cut. Bosses are immune.$(br2)Both units are locked for 5 seconds. Deal 10 every second. Cooldown after release is 10 seconds.",
+      "title": "Iron prison"
+    }
+  ]
+}

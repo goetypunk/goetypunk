@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "hexed_casing",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "uuid": "fc971986-cd0d-5aa6-8bb5-827e227292bd",
+      "name": "Hex plate",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "north"
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "1b463680-7884-51c4-aa30-f0e75132483b",
+      "name": "Case",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "color": 1,
+      "children": [
+        "fc971986-cd0d-5aa6-8bb5-827e227292bd"
+      ],
+      "isOpen": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "hexed_casing.png",
+      "id": "casing",
+      "uuid": "cc64e05f-90e7-5dc1-b86c-3d4e97bc26df",
+      "folder": "block",
+      "namespace": "sinistergears",
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "frame_time": 1,
+      "particle": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABH0lEQVR42nWSsWpCQRBF9xOEtEGQ1NpIrEWJX/AgEO1SCimCgmChqexttQiBVPmBfIJgZ2MtaQJ+RHIeR9Z1QRied+/cmZ25a6hVG81GZ1C89NqPRsQZiQxx4OdvP/n9KohRqw5F3FRuCTGkWWSIA6Xbty493p/uCSiwUgBHeTAyxAFENRSd6OoY6KzkCEkKATKYssAzCfD0dQFwBgBHSIAdywJvT/e2WFG2cbm0ahNgGy+LT8KrXMY5Ty5pCIC1wMPW/LhbHdY/fMEwSgUXBQ7zcNf/mD1/jzd8wXlBNpI1NLY3x3ykuHR0U391M/p7Xjq1Va9sLKM/F7ZmDxdvj3PmD+eu8R6lcU6z9jYb9N4Zrv35zPomIW2WrpiC9Np/XT3V/MdvJFAAAAAASUVORK5CYII="
+    }
+  ]
+}

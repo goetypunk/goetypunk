@@ -1,0 +1,22 @@
+sourceSets {
+    probe {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+tasks.register('probeJar', Jar) {
+    from sourceSets.probe.output
+    archiveBaseName='sgtest'
+}
+reobf { probeJar {} }
+// Supply the named mod classes when resolving inherited vanilla methods on custom types.
+def probeRef = tasks.register('probeReference', Jar) {
+    from sourceSets.main.output
+    archiveBaseName = 'named-workshop'
+    destinationDirectory = layout.buildDirectory.dir('probe-reference')
+}
+tasks.named('reobfProbeJar').configure {
+    dependsOn probeRef
+    libraries.from(probeRef.flatMap { it.archiveFile })
+}
+tasks.named('probeJar').configure { finalizedBy 'reobfProbeJar' }
+

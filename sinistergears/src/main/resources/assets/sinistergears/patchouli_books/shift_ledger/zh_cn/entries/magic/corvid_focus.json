@@ -1,0 +1,29 @@
+{
+  "name": "铜羽聚晶",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:corvid_focus",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:corvid_focus",
+      "text": "把聚晶装进魔杖。默认耗 16 SE，施法 1 秒，冷却 3 秒。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:brass_corvid",
+      "scale": 1.45,
+      "text": "生命 20，护甲 4，攻击 5。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "瞄准 8 格内能从上方接收物品的容器施法。鸦会收集容器周围 8 格的掉落物，衔回并放入容器。$(br2)对空施法让它跟随。空手右击取回喙里的货。",
+      "title": "设定收货站"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "若附近已有你的报丧鸦，聚晶会优先指挥 32 格内最近的一只。否则它会尝试在你身边召来新鸦。$(br2)让肩膀两侧留空，给收货站留一条飞行通道。",
+      "title": "召回与改派"
+    }
+  ]
+}

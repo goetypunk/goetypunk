@@ -1,0 +1,108 @@
+{
+  "name": "Ominous Knight",
+  "category": "sinistergears:court",
+  "icon": "minecraft:iron_sword",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:ominous_knight",
+      "scale": 0.72,
+      "text": "100 HP   Armor 16$(br)Dive 25, slash 20. Limit 6."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Awakening",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "     ",
+            "     "
+          ],
+          [
+            "     ",
+            "     ",
+            "T A  "
+          ],
+          [
+            "     ",
+            "     ",
+            "T I  "
+          ],
+          [
+            "     ",
+            "     ",
+            "GW0XI"
+          ],
+          [
+            " WMW ",
+            "  X  ",
+            " CMC "
+          ],
+          [
+            " C C ",
+            "     ",
+            " W W "
+          ],
+          [
+            " I I ",
+            "     ",
+            " I I "
+          ],
+          [
+            "     ",
+            "     ",
+            "     "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "24 blocks. Ponder scene 2."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "5 wide, 6 high, 3 deep$(br2)1 × Tin Heart$(br)2 × Hexed Casing$(br)5 × Cogwheel$(br)6 × Block of Iron$(br)4 × Cut Copper$(br)1 × Block of Gold$(br)1 × Amethyst Block",
+      "title": "Materials"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "2 × Iron Bars$(br)2 × Cursed Metal Block$(br2)Face the front. Heart in the first row, 3 from the left and 4 from the ground.$(br2)Use one Animation Core on the heart.",
+      "title": "Heart position"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "On first contact, leap at 5 blocks or farther. Close in first if too far. Rise 5 blocks and travel up to 10 to place the blade on the target.$(br2)The falling edge deals 25 to each enemy within 2.5 blocks of impact.",
+      "title": "In battle"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:cursed_ingot",
+      "text": "Feed one ingot to restore 25 HP. Soul Energy cannot mend these machines.$(br2)Still guards its rider with the sword."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/dive.png"
+      ],
+      "text": "Aim locks at takeoff.",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Slash for 20 up close or under low ceilings. Reset after 2 seconds out of combat.$(br2)Mount empty-handed. No saddle. Steer, hold jump and release. Sneak to dismount. The rider controls jumps.",
+      "title": "Riding"
+    }
+  ]
+}

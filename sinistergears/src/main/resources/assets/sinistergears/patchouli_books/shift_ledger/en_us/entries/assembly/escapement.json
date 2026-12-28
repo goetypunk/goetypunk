@@ -1,0 +1,18 @@
+{
+  "name": "Dusk Escapement",
+  "category": "sinistergears:assembly",
+  "icon": "sinistergears:dusk_escapement",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:incomplete_escapement",
+      "text": "Start with a Soulbound Cog. Deploy an Electron Tube, then a brass sheet. Press and repeat all three steps once."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:dusk_escapement",
+      "text": "Two tubes and two sheets in total. Use on a Lathe to unlock grim recipes and save 1 in every 3 SE. Mine the Lathe to recover it."
+    }
+  ]
+}

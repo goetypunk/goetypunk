@@ -1,0 +1,9 @@
+
+[sclp]
+
+	[sclp.settings]
+		#是否翻译模组名
+		isTransModName = true
+		#Show support btn in options menu
+		shouldShowSupportPage = true
+

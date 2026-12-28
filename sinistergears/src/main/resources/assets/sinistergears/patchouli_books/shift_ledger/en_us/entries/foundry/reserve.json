@@ -1,0 +1,28 @@
+{
+  "name": "Reliquary",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:reliquary",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:reliquary",
+      "text": "Capacity 1000 SE. Feed Soul Absorber fuels. Every 5 ticks the box tries to consume one. It waits until the whole charge fits."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:wraith_briquette",
+      "text": "Mix 2 rotten flesh, bone meal, charcoal and lapis in an unheated basin. Each briquette yields 12 SE here or in a Soul Absorber."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:soul_sand",
+      "text": "Soul sand yields 25 SE. Use a charged totem to deposit or an empty one to withdraw. The block keeps its reserve when mined."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:comparator",
+      "text": "Comparators read stored energy on the box and output quantity on the Lathe. Signals run from 0 to 15. Redstone pauses the Lathe."
+    }
+  ]
+}

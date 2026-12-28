@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "has_source": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sinistergears:soul_cog"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "sinistergears:flywheel_focus"
+    ]
+  }
+}

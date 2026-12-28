@@ -1,0 +1,114 @@
+{
+  "name": "铁面皇后",
+  "category": "sinistergears:court",
+  "icon": "minecraft:iron_bars",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:iron_queen",
+      "scale": 0.65,
+      "text": "生命 260  护甲 24$(br)远射 20，横扫 40。限 2。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       "
+          ],
+          [
+            "   G   ",
+            "  T T  "
+          ],
+          [
+            "   W   ",
+            "  IAI  "
+          ],
+          [
+            "   X   ",
+            "  TIT  "
+          ],
+          [
+            "  BMB  ",
+            " MX0XM "
+          ],
+          [
+            "  DAD  ",
+            " WCDCW "
+          ],
+          [
+            "  WMW  ",
+            " BWTWB "
+          ],
+          [
+            "  ITI  ",
+            " T I T "
+          ],
+          [
+            "  CTC  ",
+            " M I M "
+          ],
+          [
+            " MXDXM ",
+            "XXMIMXX"
+          ],
+          [
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "含心脏共 59 块。思索第 5 幕。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 9 × 深 2$(br2)1 × 铁皮心脏$(br)9 × 咒纹机壳$(br)7 × 小齿轮$(br)4 × 黄铜块$(br)8 × 铁块$(br)4 × 切制铜块$(br)1 × 金块",
+      "title": "备料清单"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "2 × 紫水晶块$(br)9 × 铁栏杆$(br)10 × 诅咒金属块$(br)4 × 黑暗金属块$(br2)面向正面，心脏在第一排，左起第 4 列，地面往上数第 6 层。$(br2)另备一颗活力核心，右击心脏。",
+      "title": "定位与唤醒"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "优先远射，晚祷之矢伤害 20。敌人进入 6 格内就逼近。距离 3 格内以双手剑横扫前方 150 度扇面，每个命中的敌人承受 40 点伤害。$(br2)首领也会受到正常的剑击。",
+      "title": "战斗方式"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "主人持此锭右击，每锭回复 65 点生命。灵魂能量无法修补。$(br2)重伤时银面会从眉角裂向下颌。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/vault.png"
+      ],
+      "text": "开胸，合拢，封锁。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "孤立敌人靠近到 1.75 格，或在剑击后幸存，再次近身时可被收入胸腔。首领免疫。$(br2)持续 5 秒，每秒伤害 10。期间双方不能移动或行动。分开后冷却 10 秒。",
+      "title": "胸腔禁锢"
+    }
+  ]
+}

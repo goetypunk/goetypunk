@@ -1,0 +1,28 @@
+{
+  "name": "Tin Heart",
+  "category": "sinistergears:assembly",
+  "icon": "sinistergears:tin_heart",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:precision_mechanism",
+      "text": "Start with a Precision Mechanism. A Deployer installs a Soulbound Cog to make an incomplete heart."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:incomplete_heart",
+      "text": "The second hand adds redstone dust. The third fits a Mourning Sheet. Finish with one press to start the heartbeat."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:tin_heart",
+      "text": "All six plans start here. Use empty-handed to rotate. Sneak-use to switch plans. Check materials with the ledger."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Hearts and cores run on separate lines. The heart goes in the frame. Use a core to awaken the finished frame.$(br2)$(l:sinistergears:assembly/cores)Make an Animation Core$()$(br)$(l:sinistergears:assembly/duplex)Print the twin belts$()$(br)$(l:sinistergears:court/plans)Align the frame$()",
+      "title": "Heart and core"
+    }
+  ]
+}

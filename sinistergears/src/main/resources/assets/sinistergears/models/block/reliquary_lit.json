@@ -1,0 +1,1125 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sinistergears:block/reliquary_lid",
+    "glass": "sinistergears:block/soul_glass_lit",
+    "metal": "sinistergears:block/foundry_hardware",
+    "lid": "sinistergears:block/reliquary_lid"
+  },
+  "elements": [
+    {
+      "name": "Plinth",
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            9,
+            14,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            9,
+            14,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            9,
+            14,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            9,
+            14,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#lid",
+          "uv": [
+            0,
+            0,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bottle seat",
+      "from": [
+        2,
+        3,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            10,
+            4,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bottled souls",
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            10,
+            9
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            10,
+            9
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            10,
+            9
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            0,
+            10,
+            9
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Tie rod 1",
+      "from": [
+        1.5,
+        3,
+        1.5
+      ],
+      "to": [
+        3.5,
+        12,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tie rod 2",
+      "from": [
+        12.5,
+        3,
+        1.5
+      ],
+      "to": [
+        14.5,
+        12,
+        3.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tie rod 3",
+      "from": [
+        12.5,
+        3,
+        12.5
+      ],
+      "to": [
+        14.5,
+        12,
+        14.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tie rod 4",
+      "from": [
+        1.5,
+        3,
+        12.5
+      ],
+      "to": [
+        3.5,
+        12,
+        14.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            13,
+            0,
+            16,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rune bolt 1",
+      "from": [
+        1,
+        5.5,
+        1
+      ],
+      "to": [
+        4,
+        8.5,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            10,
+            4,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rune bolt 2",
+      "from": [
+        12,
+        5.5,
+        1
+      ],
+      "to": [
+        15,
+        8.5,
+        4
+      ],
+      "faces": {
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            10,
+            4,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rune bolt 3",
+      "from": [
+        12,
+        5.5,
+        12
+      ],
+      "to": [
+        15,
+        8.5,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            10,
+            4,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rune bolt 4",
+      "from": [
+        1,
+        5.5,
+        12
+      ],
+      "to": [
+        4,
+        8.5,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            5,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            10,
+            4,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Capitals 1",
+      "from": [
+        1,
+        10,
+        1
+      ],
+      "to": [
+        4,
+        12,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Capitals 2",
+      "from": [
+        12,
+        10,
+        1
+      ],
+      "to": [
+        15,
+        12,
+        4
+      ],
+      "faces": {
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Capitals 3",
+      "from": [
+        12,
+        10,
+        12
+      ],
+      "to": [
+        15,
+        12,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Capitals 4",
+      "from": [
+        1,
+        10,
+        12
+      ],
+      "to": [
+        4,
+        12,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            10,
+            0,
+            13,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Seal",
+      "from": [
+        1,
+        12,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            13,
+            14,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            13,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            13,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#glass",
+          "uv": [
+            0,
+            13,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#lid",
+          "uv": [
+            0,
+            0,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lid",
+      "from": [
+        2,
+        14,
+        2
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lid",
+          "uv": [
+            0,
+            14,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lid",
+          "uv": [
+            0,
+            14,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lid",
+          "uv": [
+            0,
+            14,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lid",
+          "uv": [
+            0,
+            14,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#lid",
+          "uv": [
+            1,
+            1,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "name": "Keyway",
+      "from": [
+        4,
+        15,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            8,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            8,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            8,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            0,
+            0,
+            8,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#lid",
+          "uv": [
+            3,
+            3,
+            11,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ]
+}

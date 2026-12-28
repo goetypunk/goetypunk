@@ -1,0 +1,93 @@
+{
+  "processor": "com.Polarice3.Goety.compat.patchouli.RitualRecipeProcessor",
+  "components": [
+    {
+      "type": "patchouli:image",
+      "image": "sinistergears:textures/gui/ledger/altar.png",
+      "u": 0,
+      "v": 0,
+      "width": 114,
+      "height": 80,
+      "x": 0,
+      "y": 12
+    },
+    {
+      "type": "patchouli:text",
+      "text": "#craftType",
+      "x": 1,
+      "y": 0
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#activation_item",
+      "x": 32,
+      "y": 44
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#output",
+      "x": 94,
+      "y": 44
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient1",
+      "x": 32,
+      "y": 14
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient2",
+      "x": 62,
+      "y": 44
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient3",
+      "x": 32,
+      "y": 74
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient4",
+      "x": 2,
+      "y": 44
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient5",
+      "x": 11,
+      "y": 23
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient6",
+      "x": 53,
+      "y": 23
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient7",
+      "x": 53,
+      "y": 65
+    },
+    {
+      "type": "patchouli:item",
+      "item": "#ingredient8",
+      "x": 11,
+      "y": 65
+    },
+    {
+      "type": "patchouli:text",
+      "text": "#soulCost",
+      "x": 1,
+      "y": 96
+    },
+    {
+      "type": "patchouli:text",
+      "text": "#duration",
+      "x": 1,
+      "y": 110
+    }
+  ]
+}

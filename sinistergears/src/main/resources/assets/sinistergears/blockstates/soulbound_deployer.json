@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "axis_along_first=true,facing=north": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 0,
+      "y": 180
+    },
+    "axis_along_first=false,facing=north": {
+      "model": "sinistergears:block/soulbound_deployer_vertical",
+      "x": 0,
+      "y": 180
+    },
+    "axis_along_first=true,facing=south": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 0,
+      "y": 0
+    },
+    "axis_along_first=false,facing=south": {
+      "model": "sinistergears:block/soulbound_deployer_vertical",
+      "x": 0,
+      "y": 0
+    },
+    "axis_along_first=true,facing=east": {
+      "model": "sinistergears:block/soulbound_deployer_vertical",
+      "x": 0,
+      "y": 270
+    },
+    "axis_along_first=false,facing=east": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 0,
+      "y": 270
+    },
+    "axis_along_first=true,facing=west": {
+      "model": "sinistergears:block/soulbound_deployer_vertical",
+      "x": 0,
+      "y": 90
+    },
+    "axis_along_first=false,facing=west": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 0,
+      "y": 90
+    },
+    "axis_along_first=true,facing=up": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 90,
+      "y": 0
+    },
+    "axis_along_first=false,facing=up": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=true,facing=down": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 270,
+      "y": 0
+    },
+    "axis_along_first=false,facing=down": {
+      "model": "sinistergears:block/soulbound_deployer_horizontal",
+      "x": 270,
+      "y": 90
+    }
+  }
+}

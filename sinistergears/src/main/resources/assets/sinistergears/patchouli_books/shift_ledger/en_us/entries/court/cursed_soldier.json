@@ -1,0 +1,67 @@
+{
+  "name": "Cursed Soldier",
+  "category": "sinistergears:court",
+  "icon": "minecraft:shield",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:cursed_soldier",
+      "scale": 1.15,
+      "text": "44 HP   Armor 8$(br)Melee 9. No limit."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Awakening",
+      "multiblock": {
+        "pattern": [
+          [
+            "   "
+          ],
+          [
+            "TI "
+          ],
+          [
+            "W0X"
+          ],
+          [
+            " IC"
+          ],
+          [
+            "   "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "T": "minecraft:iron_bars"
+        }
+      },
+      "enable_visualize": false,
+      "text": "7 blocks. Ponder scene 1."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "3 wide, 3 high, 1 deep$(br2)1 × Tin Heart$(br)1 × Hexed Casing$(br)1 × Cogwheel$(br)2 × Block of Iron$(br)1 × Cut Copper$(br)1 × Iron Bars",
+      "title": "Materials"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Face the front. Heart in the first row, 2 from the left and 2 from the ground.$(br2)Use one Animation Core on the heart.",
+      "title": "Heart position"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Melee hits deal 9. Each lit rivet blocks a hit. The shield breaks on the third block.$(br2)This is the cheapest plan. Bring cursed ingots to rebuild the shield in the field.",
+      "title": "In battle"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:cursed_ingot",
+      "text": "Feed one ingot to restore 11 HP. Soul Energy cannot mend these machines.$(br2)Also restores one block, even at full HP or after the shield breaks."
+    }
+  ]
+}

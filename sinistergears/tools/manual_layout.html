@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>铁皮王庭 · 诡厄动力 1.2.0</title>
+<style>/*COURT_CSS*/</style>
+</head>
+<body>
+<header><div class="page mast">
+<div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M26 2 48 14v24L26 50 4 38V14ZM12 17l7 6 7-11 7 11 7-6-3 15-11 9-11-9Z"/><path fill="var(--aqua)" d="m26 20 6 7-6 7-6-7z"/></svg><span>诡厄动力<small>SINISTER GEARS</small></span></div>
+<nav aria-label="手册章节"><a href="#court">机兵图鉴</a><a href="#assembly">搭建图纸</a><a href="#factory">生产流程</a></nav>
+<span class="ver">MC 1.20.1&nbsp;&nbsp; / &nbsp;&nbsp;v1.2.0</span>
+</div></header>
+<main class="page" id="court">
+<div class="heading"><span class="kicker">THE CLOCKWORK COURT</span><h1>铁皮王庭</h1><p>六具钢铁之躯，一颗跳动的心脏。</p></div>
+<div class="roster" id="roster" role="group" aria-label="选择机兵"></div>
+<section class="folio" aria-label="机兵档案">
+<div class="stage">
+<svg id="astrolabe" viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="250" cy="250" r="209"/><circle cx="250" cy="250" r="198" stroke-width="4" stroke-dasharray="1 9.365"/><circle cx="250" cy="250" r="173"/><circle cx="250" cy="250" r="162" stroke-dasharray="2 6"/><path d="M250 5 422 250 250 495 78 250ZM5 250 250 78 495 250 250 422Z"/><path d="M250 30V470M30 250H470" stroke-dasharray="8,6"/><g id="ticks"></g></g></svg>
+<div class="plinth"></div>
+<img id="fallback" alt="机兵模型预览">
+<canvas id="figure" width="600" height="580" aria-label="机兵立体模型，可拖动旋转"></canvas>
+<div class="titlebar"><span id="plateID"></span><span class="point" id="wear"></span></div>
+<div id="spin"><button id="left" aria-label="向左转" title="向左转">↶</button><button id="straight">正面</button><button id="action">演示动作</button><button id="slash" hidden>挥砍</button><button id="right" aria-label="向右转" title="向右转">↷</button></div>
+</div>
+<article class="record">
+<div class="eyebrow"><span id="kind"></span><span id="quota"></span></div>
+<h2 id="name"></h2>
+<p id="bio"></p>
+<dl class="stats" id="stats"></dl>
+<div id="sequence" hidden>
+<div id="moves" aria-label="机兵动作"></div>
+<label for="frame"><span id="moveName">动作</span><span id="frameLabel"></span></label>
+<input type="range" min="0" max="32" step=".1" value="0" id="frame" aria-label="拖动逐帧查看动作">
+<div id="distanceBox" hidden><label for="distance"><span>初次接敌距离</span><span id="gap"></span></label>
+<input type="range" id="distance" min="5" max="12.875" step=".125" value="12.875"></div>
+</div>
+<div id="guard" hidden><span id="rivets" aria-live="polite"></span><button id="block">试挡一次</button></div>
+<div class="hpblock">
+<label for="hp">装甲状态 <strong id="current"></strong></label>
+<input type="range" min="1" max="100" step="1" id="hp" value="100" aria-label="当前生命比例">
+<div class="labels"><button data-v="33">重伤 ⅓</button><button data-v="66">细裂 ⅔</button><button data-v="100">完好</button></div>
+</div>
+<div class="fix"><div><span id="metal"></span><small id="restore"></small></div><button id="feed">喂食一锭</button></div>
+<a class="primary" href="#assembly">查看搭建图纸 <span>↓</span></a>
+</article>
+</section>
+<section id="impactLab" hidden aria-labelledby="impactTitle">
+<div class="impactPlot">
+<svg viewBox="0 0 338 308" role="img" aria-labelledby="impactTitle impactHint">
+  <defs>
+    <pattern id="metalGrid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" stroke="#313642" fill="none"/></pattern>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10 2 5Z" fill="#71e6d3"/></marker>
+    <g id="tyre"><rect width="12" height="26" x="-6" y="-13" rx="3" fill="#090d16" stroke="#97816b"/><path d="M-5 -9H5M-5 -3H5M-5 3H5M-5 9H5" stroke="#7b7370" stroke-width="2"/></g>
+  </defs>
+  <circle r="137" cx="169" cy="154" fill="url(#metalGrid)" stroke="#756045"/>
+  <circle r="130" cx="169" cy="154" stroke="#756045" stroke-dasharray="1 9.21" fill="none" stroke-width="6"/>
+  <g transform="translate(169 154)"><g id="ramAxis">
+    <path d="M-33 113V-112M33 113V-112" stroke="#a77945" opacity=".47" stroke-dasharray="4 4"/>
+    <path d="M0 111V-118M-5 -109L0 -118 5 -109" stroke="#f6bd77" fill="none" stroke-width="1.6"/>
+    <rect x="-25" y="12" width="50" height="76" rx="5" fill="#302b28" stroke="#cc985b" stroke-width="2"/>
+    <path d="M-30 20L-18 10H18L30 20V28H-30Z" fill="#596073" stroke="#edd2a6"/>
+    <path d="M-20 24V10M-10 23V7M0 23V7M10 23V7M20 24V10" stroke="#eed9b7" stroke-width="4"/>
+    <use href="#tyre" x="-27" y="38"/><use href="#tyre" x="27" y="38"/><use href="#tyre" x="-27" y="75"/><use href="#tyre" x="27" y="75"/>
+    <path d="M0 33L17 58 0 80 -17 58Z" stroke="#f2bc79" fill="#1d2332"/><circle cx="0" cy="58" r="7" stroke="#edb471" stroke-width="3" fill="#9adde0"/>
+    <g id="ramTarget"><path id="ramVector" d="" fill="none" stroke="#71e6d3" stroke-width="3.5" marker-end="url(#tip)"/><circle r="7.5" fill="#121821" stroke="#ffc37c" stroke-width="2.5"/><circle r="3" fill="#f3ede6"/></g>
+  </g></g>
+</svg>
+<div class="legendRam"><span>金线 · 冲锋轨迹</span><span>青箭 · 水平击飞</span></div>
+</div>
+<div class="impactControls">
+<span class="kicker">CHARGE &nbsp; / &nbsp; 28</span>
+<h3 id="impactTitle">车头击飞方向</h3>
+<p id="impactHint">调节碰撞位置，观察战车转向时两侧目标的去向。速度按平地、静止目标计算，仅表示命中瞬间的增量。</p>
+<label for="contactSide">碰撞位置 <output id="sideLabel"></output></label>
+<input type="range" min="-100" max="100" step="1" value="60" id="contactSide">
+<label for="headingRam">冲锋方向 <output id="headingLabel"></output></label>
+<input type="range" min="-65" max="65" step="1" value="-18" id="headingRam">
+<label for="resistRam">击退抗性 <output id="resistLabel"></output></label>
+<input type="range" min="0" max="100" value="0" id="resistRam">
+<dl class="stats" id="impactStats" aria-live="polite"></dl>
+<div class="impactChoices"><label><input id="friendRam" type="checkbox"> 主人阵营</label><button type="button" id="resetRam">正面冲撞</button></div>
+<p id="ramNote"></p>
+</div>
+</section>
+<section id="assembly">
+<div class="chapter"><div><span class="kicker">01 &nbsp; / &nbsp; FORMATION</span><h2 id="planTitle">多方块图纸</h2></div><label class="picker">图纸<select id="selectUnit" aria-label="选择图纸"></select></label></div>
+<div class="workbench">
+<div class="blueprint">
+<div class="titlebar"><span id="dimensions"></span><span id="viewlabel"></span></div>
+<div id="schema"></div>
+<div class="turns"><button id="prev" aria-label="逆时针旋转">↶</button><button id="iso">立体</button><button id="front">正面</button><button id="rear">背面</button><button id="next" aria-label="顺时针旋转">↷</button></div>
+<div class="level"><label for="layer">自下而上 <span id="yLabel"></span></label><input id="layer" type="range" min="1" max="3" step="1" value="3"><label class="only"><input id="slice" type="checkbox">仅此层</label></div>
+<p class="readout" id="cell" aria-live="polite"></p>
+</div>
+<aside>
+<div class="sum"><h3>备料清单</h3><span id="blockCount"></span></div>
+<div id="materials"></div>
+<div class="activation"><span>激活另备</span><strong>活力核心 × 1</strong></div>
+<a class="save" id="download" href="#" download>保存机械动力蓝图 <span>.nbt ↓</span></a>
+<p>点选材料可在图纸中高亮。点选方块可查看相对铁皮心脏的坐标。切制铜块接受全部氧化阶段，包括涂蜡版本。</p>
+</aside>
+</div>
+<div class="sheets"><div class="shead"><h3>逐排对照</h3><p>面对正面，从前往后读。空位留空，图中的 H 是唯一的铁皮心脏。</p></div><div id="rows"></div></div>
+<div class="steps">
+<section><b>Ⅰ</b><h3>先定位心脏</h3><p>按底层高度留足空间。潜行空手右击心脏切换投影，空手右击旋转。关闭投影可以自动识别六种结构。</p></section>
+<section><b>Ⅱ</b><h3>检查材料</h3><p>跟随小方块放置，红框标出错料。用夜班簿右击心脏，会提示第一个缺口的方块和相对坐标。</p></section>
+<section><b>Ⅲ</b><h3>激活与维修</h3><p>让开落脚点，用活力核心右击心脏。成功后消耗结构和一颗核心。拿夜班簿右击仆从可查维修材料。</p></section>
+</div>
+</section>
+<section id="factory">
+<div class="chapter"><div><span class="kicker">02 &nbsp; / &nbsp; THE FOUNDRY</span><h2>工坊生产流程</h2></div>
+<div class="switch" role="group" aria-label="切换版本"><button id="solo">独立版</button><button id="pack">诡厄朋克</button></div></div>
+<div class="foundry">
+<h3>开工前</h3>
+<p>用书、齿轮和骨粉合成帕秋莉《夜班簿》。右击翻开第一章「开炉」，可查工艺、法术与所有图纸。工作台中央放安山机壳，上下各一块黄铜板，左右各一块诅咒金属锭，得到两个咒纹机壳。</p>
+<div id="route"></div>
+<h3>两条装配线</h3>
+<p>摄魂车床底部接入至少 16 RPM，缄魂匣贴在水平侧面。诅咒金属锭冲压成丧钟薄板，机械手把薄板装在齿轮上形成空腔齿轮，送入车床消耗 12 SE 得到缚魂齿轮。</p>
+<div class="line"><b>甲</b><span>精密构件</span><i>装缚魂齿轮</i><i>装红石粉</i><i>装丧钟薄板</i><i>冲压</i><strong>铁皮心脏</strong></div>
+<div class="line"><b>乙</b><span>空法术聚晶</span><i>活力核心母模</i><i>装缚魂齿轮</i><i>装黄铜板</i><i>冲压</i><strong>活力核心</strong></div>
+<p>首颗活力核心由诡厄巫法的活力仪式获得。乙线的第一只机械手保留母模。两条线各跑一轮，成品都能继续送入下游。</p>
+<div class="mill" id="mill">
+<div><h3>第七张蓝图 · 双线工坊</h3>
+<p>整机宽 7、深 3、高 5 格。在进料端任选一条传送带的外侧轴接入动力，实测使用 96 RPM。两条带子都应朝灯笼转。普通灯笼标记心脏线，灵魂灯笼标记核心线。</p>
+<a class="save" id="shopFile" download="sg_07_duplex_foundry.nbt" href="/*COURT_FACTORY*/">保存双线工坊蓝图 <span>.nbt ↓</span></a></div>
+<div><h3>开机前核对</h3>
+<p>传动杆 ×4、传送带 ×2、齿轮 ×7、机械手 ×6、动力冲压机 ×2、安山漏斗 ×2、木桶 ×10、原版漏斗 ×8、黄铜块 ×2、普通灯笼与灵魂灯笼各一盏。另备动力源和火药。</p>
+<p>从进料端算起，按甲、乙两线的顺序装好上层三桶辅料。确认转向再向低处的进料桶投入坯件。灯笼下方的木桶收成品。</p></div>
+</div>
+<div class="shopViews">
+<div role="group" aria-label="双线工坊实机视角">
+<button data-shop="in" aria-pressed="false">进料端</button><button data-shop="side" aria-pressed="false">装配工位</button><button data-shop="out" aria-pressed="true">出料端</button>
+</div>
+<div aria-live="polite">
+<figure id="shop-in" hidden><img loading="lazy" decoding="async" width="1380" height="830" src="/*COURT_IN*/" alt="进料端外侧轴接上一个马达，两排低位木桶和中间传动齿轮"><figcaption>从进料端看，图中左下方的紫色测试马达接在其中一根外侧轴上。生存模式在此接入自己的动力。两只朝向你的木桶分别接收坯件。</figcaption></figure>
+<figure id="shop-side" hidden><img loading="lazy" decoding="async" width="1380" height="830" src="/*COURT_SIDE*/" alt="三只机械手后接一台冲压机，上层三只木桶向机械手供料"><figcaption>从正面看，传送带向右运转。上方三桶各供给一只机械手，第四站是动力冲压机。图中靠近你的这一排制作铁皮心脏。</figcaption></figure>
+<figure id="shop-out"><img loading="lazy" decoding="async" width="1380" height="830" src="/*COURT_OUT*/" alt="传送带末端的安山漏斗把成品送入普通灯笼和灵魂灯笼下方的不同木桶"><figcaption>橙灯下收铁皮心脏，蓝灯下收活力核心。蓝图只含机器与料桶等工坊部件，实机图中的动力源、墙面和地面另搭。</figcaption></figure>
+</div></div>
+<h3>自动唤醒与回魂</h3>
+<p>整合包已备好六张骨架蓝图和一张双线工坊蓝图。独立版可将随附的 .nbt 放入游戏实例的 schematics 目录。在蓝图桌选择图纸，用蓝图加农炮和装有整套材料的容器搭建。骨架默认正面朝南。</p>
+<div class="line short"><b>丙</b><span>放置者</span><i>缠魂机械手</i><i>留空一格</i><strong>结构正面的心脏</strong></div>
+<p>亲手放下缠魂机械手，给侧轴接入动力，保持使用模式，供给活力核心。结构完成后，新仆从归放置者所有。缺料、站位受阻或满员时，材料和核心都会保留。</p>
+<p>扳手点掌切换攻击模式。击杀产生的灵魂能量存入主人的诡厄巫法储魂系统。机兵不接受灵魂治疗，仍可受益于国王的生命回复 III。</p>
+</div>
+</section>
+<section id="batch">
+<div class="chapter"><div><span class="kicker">03 &nbsp; / &nbsp; BILL OF MATERIALS</span><h2>批量备料</h2></div><button id="emptyBatch">全部清零</button></div>
+<div class="foundry">
+<p>填入这次要唤醒的数量。自动按单人上限计算，已拥有的仆从请自行扣除。诅咒机兵不限量。</p>
+<div id="order"></div>
+<div id="billResults" aria-live="polite"></div>
+</div>
+</section>
+<footer><span>诡厄动力 &nbsp;·&nbsp; 铁皮王庭</span><a href="#court">回到图鉴 ↑</a></footer>
+</main>
+<script>const COURT=/*COURT_DATA*/;</script>
+<script>/*COURT_JS*/</script>
+</body></html>

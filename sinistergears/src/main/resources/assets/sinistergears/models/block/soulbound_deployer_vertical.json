@@ -1,0 +1,2322 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sinistergears:block/crown_casting",
+    "eye": "sinistergears:block/captive_eye",
+    "plate": "sinistergears:block/crown_casting",
+    "alloy": "sinistergears:block/crown_metals"
+  },
+  "elements": [
+    {
+      "name": "Housing",
+      "from": [
+        0.45,
+        0.45,
+        0.5
+      ],
+      "to": [
+        15.55,
+        15.55,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shoulder",
+      "from": [
+        2.4,
+        2.4,
+        11.4
+      ],
+      "to": [
+        13.6,
+        13.6,
+        12.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            14,
+            8,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            14,
+            8,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            14,
+            8,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            14,
+            8,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            14,
+            8,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            14,
+            8,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cylinder",
+      "from": [
+        3.55,
+        3.55,
+        12.24
+      ],
+      "to": [
+        12.45,
+        12.45,
+        13.16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Oil seal",
+      "from": [
+        4.42,
+        4.42,
+        13.1
+      ],
+      "to": [
+        11.58,
+        11.58,
+        13.56
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pupil",
+      "from": [
+        6,
+        6,
+        0.15
+      ],
+      "to": [
+        10,
+        10,
+        0.62
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Rail0",
+      "from": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "to": [
+        2.88,
+        2.88,
+        12.12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clip0",
+      "from": [
+        0,
+        0,
+        1.2
+      ],
+      "to": [
+        3,
+        3,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Guard0",
+      "from": [
+        0,
+        0,
+        9.8
+      ],
+      "to": [
+        3,
+        3,
+        12.280000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stud0",
+      "from": [
+        0.79,
+        0.79,
+        12.2
+      ],
+      "to": [
+        2.21,
+        2.21,
+        12.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vein0",
+      "from": [
+        0.8,
+        0.8,
+        7.4
+      ],
+      "to": [
+        2.2,
+        2.2,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Rail1",
+      "from": [
+        13.12,
+        0.12,
+        0.12
+      ],
+      "to": [
+        15.88,
+        2.88,
+        12.12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clip1",
+      "from": [
+        13,
+        0,
+        1.2
+      ],
+      "to": [
+        16,
+        3,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Guard1",
+      "from": [
+        13,
+        0,
+        9.8
+      ],
+      "to": [
+        16,
+        3,
+        12.280000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stud1",
+      "from": [
+        13.79,
+        0.79,
+        12.2
+      ],
+      "to": [
+        15.21,
+        2.21,
+        12.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vein1",
+      "from": [
+        13.8,
+        0.8,
+        7.4
+      ],
+      "to": [
+        15.2,
+        2.2,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Rail2",
+      "from": [
+        13.12,
+        13.12,
+        0.12
+      ],
+      "to": [
+        15.88,
+        15.88,
+        12.12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clip2",
+      "from": [
+        13,
+        13,
+        1.2
+      ],
+      "to": [
+        16,
+        16,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Guard2",
+      "from": [
+        13,
+        13,
+        9.8
+      ],
+      "to": [
+        16,
+        16,
+        12.280000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stud2",
+      "from": [
+        13.79,
+        13.79,
+        12.2
+      ],
+      "to": [
+        15.21,
+        15.21,
+        12.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vein2",
+      "from": [
+        13.8,
+        13.8,
+        7.4
+      ],
+      "to": [
+        15.2,
+        15.2,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Rail3",
+      "from": [
+        0.12,
+        13.12,
+        0.12
+      ],
+      "to": [
+        2.88,
+        15.88,
+        12.12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            9,
+            0,
+            13,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clip3",
+      "from": [
+        0,
+        13,
+        1.2
+      ],
+      "to": [
+        3,
+        16,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Guard3",
+      "from": [
+        0,
+        13,
+        9.8
+      ],
+      "to": [
+        3,
+        16,
+        12.280000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Stud3",
+      "from": [
+        0.79,
+        13.79,
+        12.2
+      ],
+      "to": [
+        2.21,
+        15.21,
+        12.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            1,
+            10,
+            4,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vein3",
+      "from": [
+        0.8,
+        13.8,
+        7.4
+      ],
+      "to": [
+        2.2,
+        15.2,
+        12.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Tube0",
+      "from": [
+        2.68,
+        0.16,
+        2
+      ],
+      "to": [
+        3.96,
+        1.6,
+        11.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Return0",
+      "from": [
+        2.68,
+        14.4,
+        2
+      ],
+      "to": [
+        3.96,
+        15.84,
+        11.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tube1",
+      "from": [
+        12.04,
+        0.16,
+        2
+      ],
+      "to": [
+        13.319999999999999,
+        1.6,
+        11.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Return1",
+      "from": [
+        12.04,
+        14.4,
+        2
+      ],
+      "to": [
+        13.319999999999999,
+        15.84,
+        11.96
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Axle0",
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Axle1",
+      "from": [
+        4,
+        15,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 8,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

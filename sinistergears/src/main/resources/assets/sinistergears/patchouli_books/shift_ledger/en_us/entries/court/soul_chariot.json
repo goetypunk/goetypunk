@@ -1,0 +1,87 @@
+{
+  "name": "Soul Chariot",
+  "category": "sinistergears:court",
+  "icon": "create:cogwheel",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:soul_chariot",
+      "scale": 0.68,
+      "text": "180 HP   Armor 20$(br)Ram 28. Limit 6."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Awakening",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       ",
+            "       "
+          ],
+          [
+            " B   B ",
+            "       ",
+            "   A   "
+          ],
+          [
+            " CWGWC ",
+            "  CXC  ",
+            " BX0XB "
+          ],
+          [
+            " IMDMI ",
+            "W CIC W",
+            "IIMMMII"
+          ],
+          [
+            "WW   WW",
+            "       ",
+            "WTITITW"
+          ],
+          [
+            "       ",
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "44 blocks. Ponder scene 4."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "7 wide, 4 high, 3 deep$(br2)1 × Tin Heart$(br)3 × Hexed Casing$(br)10 × Cogwheel$(br)4 × Block of Brass$(br)9 × Block of Iron$(br)6 × Cut Copper$(br)1 × Block of Gold",
+      "title": "Materials"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "1 × Amethyst Block$(br)3 × Iron Bars$(br)5 × Cursed Metal Block$(br)1 × Dark Alloy Block$(br2)Face the front. Heart in the first row, 4 from the left and 3 from the ground.$(br2)Use one Animation Core on the heart.",
+      "title": "Heart position"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Charges 2 blocks past the mark. Hits each non-ally once for 28, including villagers and livestock.$(br2)Head-on hits lift. Glancing hits throw outward along the run. Knockback resistance reduces both. Walls and drops stop the charge.",
+      "title": "In battle"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "Feed one ingot to restore 45 HP. Soul Energy cannot mend these machines.$(br2)Inspect its health with this book."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "亵渎主教",
+  "category": "sinistergears:court",
+  "icon": "minecraft:book",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:profane_bishop",
+      "scale": 0.84,
+      "text": "生命 76  护甲 11$(br)晚祷之矢 13。限 6。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       "
+          ],
+          [
+            " G     "
+          ],
+          [
+            "BGB A  "
+          ],
+          [
+            " T BGB "
+          ],
+          [
+            " T  M  "
+          ],
+          [
+            " BWX0W "
+          ],
+          [
+            " C  X  "
+          ],
+          [
+            " I XMX "
+          ],
+          [
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "含心脏共 22 块。思索第 3 幕。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 7 × 深 1$(br2)1 × 铁皮心脏$(br)4 × 咒纹机壳$(br)2 × 小齿轮$(br)5 × 黄铜块$(br)1 × 铁块$(br)1 × 切制铜块$(br)3 × 金块",
+      "title": "备料清单"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "1 × 紫水晶块$(br)2 × 铁栏杆$(br)2 × 诅咒金属块$(br2)面向正面，心脏在第一排，左起第 5 列，地面往上数第 3 层。$(br2)另备一颗活力核心，右击心脏。",
+      "title": "定位与唤醒"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "主教翻开经书，举起十字权杖，以晚祷之矢远射。每发基础伤害 13，最远索敌射程 24 格。$(br2)将他放在前排后方，留出视线和射界。",
+      "title": "战斗方式"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:gold_ingot",
+      "text": "主人持此锭右击，每锭回复 19 点生命。灵魂能量无法修补。$(br2)袍子受损时，袖内关节和胸前活塞会逐步露出。"
+    }
+  ]
+}

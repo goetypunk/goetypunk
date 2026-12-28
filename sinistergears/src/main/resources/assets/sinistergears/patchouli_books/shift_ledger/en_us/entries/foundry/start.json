@@ -1,0 +1,28 @@
+{
+  "name": "The first night",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:shift_ledger",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:shift_ledger",
+      "text": "Combine a book, cogwheel and bone meal. Use in air to read, on a heart to inspect, or on a courtier to check repairs."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:hexed_casing",
+      "text": "This makes two casings. Save one for the Soul Lathe and the other for the Reliquary."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Run one iron ingot before you leave. If it comes back cursed, the machines can finish the shift.$(br2)$(l:sinistergears:foundry/machines)1. Install both machines$()$(br)$(l:sinistergears:foundry/reserve)2. Store Soul Energy$()$(br)$(l:sinistergears:foundry/cogs)3. Make the first cog$()$(br)$(l:sinistergears:assembly/heart)4. Build a Tin Heart$()$(br)$(l:sinistergears:court/plans)5. Awaken a Soldier$()",
+      "title": "First orders"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Follow the teal links between entries. Hold W over a Lathe, Reliquary, Heart or Deployer to open Ponder.$(br2)$(l:sinistergears:assembly/duplex)Twin belts and printing$()$(br)$(l:sinistergears:magic/corvid_focus)Corvid delivery station$()$(br)$(l:sinistergears:service/repair)Metal and cracks$()$(br)$(l:sinistergears:service/help)Fault finding$()",
+      "title": "Shortcuts"
+    }
+  ]
+}

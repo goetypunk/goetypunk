@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "GIG",
+    " H "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "I": {
+      "item": "goety:cursed_infuser"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "H": {
+      "item": "sinistergears:hexed_casing"
+    }
+  },
+  "result": {
+    "item": "sinistergears:soul_lathe"
+  }
+}

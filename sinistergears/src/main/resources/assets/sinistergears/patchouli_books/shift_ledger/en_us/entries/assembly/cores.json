@@ -1,0 +1,27 @@
+{
+  "name": "The master core",
+  "category": "sinistergears:assembly",
+  "icon": "goety:animation_core",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "sinistergears:altar",
+      "recipe": "goety:animation_core"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:animation_core",
+      "text": "Make your first Animation Core by ritual. Set it aside as a reusable master. It can still awaken a servant, so store it separately."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:incomplete_core",
+      "text": "Pass an Empty Focus under a Deployer holding the master. The master stays in its hand. The blank becomes an incomplete core."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Next fit a Soulbound Cog and a brass sheet, then press once. Each pass makes one new Animation Core. Leave one master in the first hand.$(br2)$(l:sinistergears:assembly/duplex)Collect under the soul lantern.$()",
+      "title": "One per pass"
+    }
+  ]
+}

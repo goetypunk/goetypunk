@@ -1,0 +1,34 @@
+{
+  "name": "Metal and cracks",
+  "category": "sinistergears:service",
+  "icon": "goety:cursed_ingot",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Inspect a courtier with the ledger. An ingot restores a quarter of its max HP.$(br2)Cursed ingots for Soldiers and Knights, gold for Bishops, dark metal for Chariots and both royals.",
+      "title": "Repair bill"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cracks appear at two thirds HP. Below or at one third, plates and masks split. Repairs above each threshold restore the surface.$(br2)Soul Energy cannot heal the Court. The King’s Regeneration works.",
+      "title": "Two thresholds"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/masks.png"
+      ],
+      "text": "Beneath the masks.",
+      "border": false
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/bishop.png"
+      ],
+      "text": "Brocade tears away.",
+      "border": false
+    }
+  ]
+}

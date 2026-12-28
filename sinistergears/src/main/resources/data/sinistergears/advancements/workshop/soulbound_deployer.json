@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "sinistergears:soulbound_deployer"
+    },
+    "title": {
+      "translate": "adv.sinistergears.soulbound_deployer"
+    },
+    "description": {
+      "translate": "adv.sinistergears.soulbound_deployer.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sinistergears:soulbound_deployer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "sinistergears:workshop/tin_heart"
+}

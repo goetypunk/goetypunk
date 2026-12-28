@@ -1,0 +1,18 @@
+{
+  "name": "Workshop records",
+  "category": "sinistergears:service",
+  "icon": "sinistergears:dusk_escapement",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Check the workshop advancements as you collect key parts. From the casing, make the two machines and a Soulbound Cog.$(br2)Go on to an escapement and Corvid Focus, or a Tin Heart and bound hand.",
+      "title": "Advancements"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Unfinished cores, hearts and escapements still need work. Route each back to its next station.$(br2)$(l:sinistergears:assembly/cores)Animation Cores$()$(br)$(l:sinistergears:assembly/heart)Tin Hearts$()$(br)$(l:sinistergears:assembly/escapement)Escapements$()",
+      "title": "Work in progress"
+    }
+  ]
+}

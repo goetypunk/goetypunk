@@ -1,0 +1,115 @@
+{
+  "name": "虚伪国王",
+  "category": "sinistergears:court",
+  "icon": "minecraft:gold_block",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:false_king",
+      "scale": 0.74,
+      "text": "生命 60  护甲 10$(br)无攻击。限 2。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       "
+          ],
+          [
+            "   G   ",
+            " G E G "
+          ],
+          [
+            " GWCWG ",
+            " BGGGB "
+          ],
+          [
+            " XIIIX ",
+            "  WGW  "
+          ],
+          [
+            " BMAMB ",
+            "  GGG A"
+          ],
+          [
+            " WDMDW ",
+            "BMX0XMB"
+          ],
+          [
+            "  XDX  ",
+            "WXMDMXW"
+          ],
+          [
+            " IWMWI ",
+            " CBGBC "
+          ],
+          [
+            " CXXXC ",
+            " XMAMX "
+          ],
+          [
+            "BMMNMMB",
+            "BGMDMGB"
+          ],
+          [
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block",
+          "E": "minecraft:diamond_block",
+          "N": "minecraft:netherite_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "含心脏共 87 块。思索第 6 幕。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 9 × 深 2$(br2)1 × 铁皮心脏$(br)13 × 咒纹机壳$(br)10 × 小齿轮$(br)12 × 黄铜块$(br)5 × 铁块$(br)5 × 切制铜块$(br)15 × 金块",
+      "title": "备料清单"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "3 × 紫水晶块$(br)16 × 诅咒金属块$(br)5 × 黑暗金属块$(br)1 × 钻石块$(br)1 × 下界合金块$(br2)面向正面，心脏在第一排，左起第 4 列，地面往上数第 5 层。$(br2)另备一颗活力核心，右击心脏。",
+      "title": "定位与唤醒"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每 10 秒抽取一次赐福，范围 200 格。同一主人在范围内的其他机兵获得相同效果，持续 15 秒。施令者自己除外。$(br2)力量 III、抗性提升 II、生命回复 III 三选一。",
+      "title": "战斗方式"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "主人持此锭右击，每锭回复 15 点生命。灵魂能量无法修补。$(br2)重伤时笑面会露出一只镜眼。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/king.png"
+      ],
+      "text": "王令不会因撤退中断。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "国王没有攻击手段。看见 8 格内的敌人会向反方向逃跑，争取拉开到 12 格。退路被堵，会寻找左右两侧的绕行路线。$(br2)给王座留一条出口。",
+      "title": "国王的退路"
+    }
+  ]
+}

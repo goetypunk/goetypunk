@@ -1,0 +1,21 @@
+{
+  "name": "荒古守卫者",
+  "icon": "goetypunk_servants:ancient_guardian_servant_spawn_egg",
+  "category": "goety:legendary_servants",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "沉睡在荒古要塞的岩石哨兵。\n\n击杀后掉落怪怖之锚与尖刺之盾；喂食荒古尖刺可回复 20 点生命。\n\n大地类仆从，可被大地长袍回血。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetypunk_servants:ancient_guardian_servant",
+      "scale": 0.45,
+      "text": "以仪式召唤，见下一页。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetypunk_servants:summon_ancient_guardian_servant"
+    }
+  ]
+}

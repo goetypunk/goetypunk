@@ -1,0 +1,27 @@
+{
+  "name": "活力核心的母模",
+  "category": "sinistergears:assembly",
+  "icon": "goety:animation_core",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "sinistergears:altar",
+      "recipe": "goety:animation_core"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:animation_core",
+      "text": "用活力仪式取得第一颗核心，把它留在生产线上。母模也是核心，能唤醒机兵。请单独存放，避免误用。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:incomplete_core",
+      "text": "空法术聚晶先经过手持母模的普通机械手。母模保留，聚晶变为待铆合的活力核心。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "接下来依次装缚魂齿轮和黄铜板，最后冲压一次。每轮得到一颗新的活力核心。只在第一台手里放一颗母模。$(br2)$(l:sinistergears:assembly/duplex)灵魂灯笼下收核心。$()",
+      "title": "一轮一颗"
+    }
+  ]
+}

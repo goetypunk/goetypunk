@@ -1,0 +1,115 @@
+{
+  "name": "False King",
+  "category": "sinistergears:court",
+  "icon": "minecraft:gold_block",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:false_king",
+      "scale": 0.74,
+      "text": "60 HP   Armor 10$(br)No attack. Limit 2."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Awakening",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       "
+          ],
+          [
+            "   G   ",
+            " G E G "
+          ],
+          [
+            " GWCWG ",
+            " BGGGB "
+          ],
+          [
+            " XIIIX ",
+            "  WGW  "
+          ],
+          [
+            " BMAMB ",
+            "  GGG A"
+          ],
+          [
+            " WDMDW ",
+            "BMX0XMB"
+          ],
+          [
+            "  XDX  ",
+            "WXMDMXW"
+          ],
+          [
+            " IWMWI ",
+            " CBGBC "
+          ],
+          [
+            " CXXXC ",
+            " XMAMX "
+          ],
+          [
+            "BMMNMMB",
+            "BGMDMGB"
+          ],
+          [
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block",
+          "E": "minecraft:diamond_block",
+          "N": "minecraft:netherite_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "87 blocks. Ponder scene 6."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "7 wide, 9 high, 2 deep$(br2)1 × Tin Heart$(br)13 × Hexed Casing$(br)10 × Cogwheel$(br)12 × Block of Brass$(br)5 × Block of Iron$(br)5 × Cut Copper$(br)15 × Block of Gold",
+      "title": "Materials"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "3 × Amethyst Block$(br)16 × Cursed Metal Block$(br)5 × Dark Alloy Block$(br)1 × Diamond Block$(br)1 × Netherite Block$(br2)Face the front. Heart in the first row, 4 from the left and 5 from the ground.$(br2)Use one Animation Core on the heart.",
+      "title": "Heart position"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Every 10 seconds, roll one blessing for all other courtiers of this owner within 200 blocks. The King excludes himself.$(br2)Strength III, Resistance II or Regeneration III for 15 seconds.",
+      "title": "In battle"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "Feed one ingot to restore 15 HP. Soul Energy cannot mend these machines.$(br2)At one third HP, a lens shows through a broken eye socket."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/king.png"
+      ],
+      "text": "Blessings continue in flight.",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The King never attacks. When he sees an enemy within 8 blocks he flees in the opposite direction, aiming for a gap of 12. He tries side routes if blocked.$(br2)Leave an exit behind the throne.",
+      "title": "Escape route"
+    }
+  ]
+}

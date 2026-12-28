@@ -1,0 +1,79 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "goety:empty_focus"
+  },
+  "transitionalItem": {
+    "item": "sinistergears:incomplete_core"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_core"
+        },
+        {
+          "item": "goety:animation_core"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_core"
+        }
+      ],
+      "keepHeldItem": true
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_core"
+        },
+        {
+          "item": "sinistergears:soul_cog"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_core"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_core"
+        },
+        {
+          "item": "create:brass_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_core"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_core"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_core"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "goety:animation_core"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Flywheel Focus",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:flywheel_focus",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:flywheel_focus",
+      "text": "Wind. Base cost 12 SE. Cast 0.5 s, cooldown 2 s."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sweep visible enemies around you for 6 base damage in a radius of 4. Aim at a running machine within 8 blocks to center the sweep on its face.$(br2)At 128 RPM the bonus caps at +1 radius and +6 damage.",
+      "title": "Remote sweep"
+    }
+  ]
+}

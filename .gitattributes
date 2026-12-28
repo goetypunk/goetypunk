@@ -1,0 +1,10 @@
+* -text
+*.jar binary
+*.nbt binary
+*.png binary
+*.gif binary
+*.ogg binary
+*.zip binary
+*.ttf binary
+*.otf binary
+sinistergears/gradlew text eol=lf

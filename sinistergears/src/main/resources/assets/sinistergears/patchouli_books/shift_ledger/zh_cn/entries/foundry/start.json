@@ -1,0 +1,28 @@
+{
+  "name": "第一夜",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:shift_ledger",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:shift_ledger",
+      "text": "把书、齿轮和骨粉放进工作台。对空右击翻阅，拿着它点心脏查缺口，点机兵查维修。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:hexed_casing",
+      "text": "一份配料恰好做出两个机壳。一个留给摄魂车床，另一个留给缄魂匣。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "夜里收工前，让铁在车床上走一遍。若它带着诅咒出炉，就可以把后半夜交给机器。$(br2)$(l:sinistergears:foundry/machines)① 安装两台机器$()$(br)$(l:sinistergears:foundry/reserve)② 存入灵魂$()$(br)$(l:sinistergears:foundry/cogs)③ 做出第一枚缚魂齿轮$()$(br)$(l:sinistergears:assembly/heart)④ 装配铁皮心脏$()$(br)$(l:sinistergears:court/plans)⑤ 唤醒一名诅咒机兵$()",
+      "title": "值班次序"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每个章节都能从目录打开。点青色字可直接跳转。长按 W 查看车床、缄魂匣、铁皮心脏或缠魂机械手的思索演示。$(br2)$(l:sinistergears:assembly/duplex)双线工坊与蓝图炮$()$(br)$(l:sinistergears:magic/corvid_focus)铜羽报丧鸦的收货站$()$(br)$(l:sinistergears:service/repair)喂食与裂纹$()$(br)$(l:sinistergears:service/help)工坊排障$()",
+      "title": "常用页"
+    }
+  ]
+}

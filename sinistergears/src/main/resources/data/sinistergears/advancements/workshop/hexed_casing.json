@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "sinistergears:hexed_casing"
+    },
+    "title": {
+      "translate": "adv.sinistergears.hexed_casing"
+    },
+    "description": {
+      "translate": "adv.sinistergears.hexed_casing.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sinistergears:hexed_casing"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

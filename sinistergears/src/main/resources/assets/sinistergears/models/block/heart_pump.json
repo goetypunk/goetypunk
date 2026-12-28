@@ -1,0 +1,938 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sinistergears:block/blood_bell",
+    "pulse": "sinistergears:block/blood_bell",
+    "alloy": "sinistergears:block/crown_metals",
+    "eye": "sinistergears:block/captive_eye"
+  },
+  "elements": [
+    {
+      "name": "Ventricle",
+      "from": [
+        4,
+        6,
+        4.7
+      ],
+      "to": [
+        12,
+        10.5,
+        11.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 12,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 12,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 12,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 12,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 12,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "forge_data": {
+            "block_light": 12,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Left atrium",
+      "from": [
+        3.6,
+        9.15,
+        4.98
+      ],
+      "to": [
+        7.7,
+        11.7,
+        11.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Right atrium",
+      "from": [
+        8.3,
+        9.15,
+        4.98
+      ],
+      "to": [
+        12.4,
+        11.7,
+        11.02
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Lobe",
+      "from": [
+        5.02,
+        4.7,
+        5.1
+      ],
+      "to": [
+        10.98,
+        6.1,
+        10.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#pulse",
+          "uv": [
+            0,
+            0,
+            8,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Apex",
+      "from": [
+        6.5,
+        3.68,
+        6.3
+      ],
+      "to": [
+        9.5,
+        4.85,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#pulse",
+          "uv": [
+            8,
+            0,
+            16,
+            7
+          ],
+          "forge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Artery",
+      "from": [
+        5,
+        11,
+        6.6
+      ],
+      "to": [
+        6.9,
+        13.2,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            13,
+            0,
+            16,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "name": "Vein",
+      "from": [
+        9.1,
+        11,
+        6.6
+      ],
+      "to": [
+        11,
+        12.9,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Front seal",
+      "from": [
+        6.45,
+        6.78,
+        4.35
+      ],
+      "to": [
+        9.55,
+        9.88,
+        5.18
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Front gem",
+      "from": [
+        7.07,
+        7.36,
+        4.13
+      ],
+      "to": [
+        8.93,
+        9.29,
+        5.3999999999999995
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Back seal",
+      "from": [
+        6.45,
+        6.78,
+        10.82
+      ],
+      "to": [
+        9.55,
+        9.88,
+        11.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#alloy",
+          "uv": [
+            0,
+            9,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "Back gem",
+      "from": [
+        7.07,
+        7.36,
+        10.6
+      ],
+      "to": [
+        8.93,
+        9.29,
+        11.870000000000001
+      ],
+      "faces": {
+        "north": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#eye",
+          "uv": [
+            5,
+            5,
+            7,
+            7
+          ],
+          "forge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

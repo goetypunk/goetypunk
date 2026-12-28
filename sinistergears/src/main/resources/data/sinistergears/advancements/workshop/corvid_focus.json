@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "sinistergears:corvid_focus"
+    },
+    "title": {
+      "translate": "adv.sinistergears.corvid_focus"
+    },
+    "description": {
+      "translate": "adv.sinistergears.corvid_focus.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sinistergears:corvid_focus"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "sinistergears:workshop/dusk_escapement"
+}

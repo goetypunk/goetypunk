@@ -1,0 +1,26 @@
+{
+  "name": "两台机器",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_lathe",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "sinistergears:altar",
+      "recipe": "sinistergears:soul_lathe"
+    },
+    {
+      "type": "sinistergears:altar",
+      "recipe": "sinistergears:reliquary"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:shaft",
+      "text": "在车床底部接竖直轴，转速至少 16 RPM，正反转均可。每 RPM 占 4 SU。把匣贴在车床任意水平侧面。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:goggles",
+      "text": "戴上工程师护目镜，确认车床已收到转速和灵魂。先拿铁锭右击试车，水晶亮起后空手取走成品。"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "goety:empty_focus"
+    },
+    {
+      "item": "sinistergears:soul_cog"
+    },
+    {
+      "item": "create:propeller"
+    },
+    {
+      "item": "sinistergears:mourning_sheet"
+    }
+  ],
+  "result": {
+    "item": "sinistergears:flywheel_focus"
+  }
+}

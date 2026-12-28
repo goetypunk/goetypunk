@@ -1,0 +1,34 @@
+{
+  "name": "铆补与裂纹",
+  "category": "sinistergears:service",
+  "icon": "goety:cursed_ingot",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "持夜班簿右击机兵，核对生命、维修锭和盾牌耐久。主人喂食一锭可补四分之一最大生命。$(br2)诅咒金属锭供机兵、黑骑。金锭供主教。黑暗金属锭供战车、皇后、国王。",
+      "title": "维修清单"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "剩余生命不高于三分之二时，甲面出现第一道裂纹。只剩三分之一时，甲片和面具会崩开。修至阈值以上即可复原。$(br2)机兵不接受灵魂治疗，国王的生命回复赐福仍然有效。",
+      "title": "两级破损"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/masks.png"
+      ],
+      "text": "残片下的机械面孔。",
+      "border": false
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/bishop.png"
+      ],
+      "text": "长袍破损，机件露出。",
+      "border": false
+    }
+  ]
+}

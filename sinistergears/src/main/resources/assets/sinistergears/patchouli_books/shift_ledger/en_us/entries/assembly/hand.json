@@ -1,0 +1,28 @@
+{
+  "name": "Soulbound Deployer",
+  "category": "sinistergears:assembly",
+  "icon": "sinistergears:soulbound_deployer",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:soulbound_deployer",
+      "text": "Upgrade a Deployer with an Animation Core, two Soulbound Cogs and a Hexed Casing."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:soulbound_deployer",
+      "text": "Place the hand yourself to bind it. Read its owner with goggles. It retains the usual Use, Punch and assembly functions."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Point at a heart two blocks away with one clear space. Supply power and a core in Use mode.$(br2)Servants count toward the placer’s limit. Ordinary Deployers assemble parts. Only the bound hand can awaken them.",
+      "title": "Awakening"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Wrench the palm to switch to Punch. Kills credit the owner according to Goety’s soul rules. Carry a soul vessel.$(br2)If the owner is offline, the credit is held until login.",
+      "title": "Soul collection"
+    }
+  ]
+}

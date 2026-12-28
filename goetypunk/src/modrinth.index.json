@@ -1,0 +1,1297 @@
+{
+  "game": "minecraft",
+  "formatVersion": 1,
+  "versionId": "0.1.2",
+  "name": "诡厄朋克",
+  "summary": "诡厄朋克 0.1.2 · 王庭夜班。诡厄动力 1.2.0 将工坊、三种聚晶、仪式和机兵图纸收入帕秋莉《夜班簿》。重制金属骨架、发条关节和破损外观。黑骑范围跃击，皇后横扫与禁锢，战车沿途冲撞并按轨迹和抗性击飞，国王遇敌撤退。新增七枚创造刷怪蛋，潜行使用可认主。保留缠魂曲柄和登神主线。",
+  "files": [
+    {
+      "path": "mods/balm-forge-1.20.1-7.3.44.jar",
+      "hashes": {
+        "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
+        "sha512": "bdabc656c7f60d6476a7d8c3d1f7a3d174854c9c4a466a9ff9b220737b717bc8069229471f7cf7eac574ba15e1263b76da8fef2ed1a5273d53e1c9cbf041ad9b"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar"
+      ],
+      "fileSize": 561741
+    },
+    {
+      "path": "mods/bclib-3.0.14.jar",
+      "hashes": {
+        "sha1": "34be724165bfe1207542f26551b10925d099eee1",
+        "sha512": "bc35cc37a221fbc6f7fca293e72aad0877d8c9d07067ff0b4c8f51dcddbb82ac7cbbb86d1550eef7690bcd1ecf09625f0389f39ae9a252eec5d8511ba7deec4a"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/4971/470/bclib-3.0.14.jar",
+        "https://edge.forgecdn.net/files/4971/470/bclib-3.0.14.jar",
+        "https://cdn.modrinth.com/data/BgNRHReB/versions/TPC86Pyz/bclib-3.0.14.jar"
+      ],
+      "fileSize": 2312835
+    },
+    {
+      "path": "mods/citadel-2.6.3-1.20.1.jar",
+      "hashes": {
+        "sha1": "fb0b1fa96ce28e4be77b38ad95d83c3da7ec8316",
+        "sha512": "42e3fa0ddefb1ebdbba4242d81caede834cd0bbd96e4e90b12b2157a5b07c68b625f64046de1f9e1ad4d6056d3536e17207be5f4b24960582052d713b13f22c0"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/jJfV67b1/versions/lTAAe4sZ/citadel-2.6.3-1.20.1.jar"
+      ],
+      "fileSize": 3185275
+    },
+    {
+      "path": "mods/cobweb-forge-1.20.1-1.0.1.jar",
+      "hashes": {
+        "sha1": "607bbb82656d28ddfaa5ef2ec6e9c413859f5956",
+        "sha512": "fc152db7f2f0a2676ab570033945c03b5547bee667788305899371b7d421e9103ebeda5e839a644d36e6ed9b6d7c1a2b4c0db7ceae1888559d7e34f35ee6bfdb"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/6089/406/cobweb-forge-1.20.1-1.0.1.jar",
+        "https://edge.forgecdn.net/files/6089/406/cobweb-forge-1.20.1-1.0.1.jar",
+        "https://cdn.modrinth.com/data/dQcfqGbl/versions/6tcgyNkq/cobweb-forge-1.20.1-1.0.1.jar"
+      ],
+      "fileSize": 87042
+    },
+    {
+      "path": "mods/Corgilib-Forge-1.20.1-4.0.3.6.jar",
+      "hashes": {
+        "sha1": "dc26327631fa34c25139e2d3c95b3274e8978336",
+        "sha512": "877085c2cab93fe23b09b3e52063fee0c2cfa83dfcd40c62c3c130b8a721e68b1b46bd7cda0b15b86e5d00aae7f0132c8438c9a3287846db2b2a1c489d20cf0b"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/ziOp6EO8/versions/OtJzHtsl/Corgilib-Forge-1.20.1-4.0.3.6.jar"
+      ],
+      "fileSize": 318788
+    },
+    {
+      "path": "mods/curios-forge-5.14.1+1.20.1.jar",
+      "hashes": {
+        "sha1": "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480",
+        "sha512": "1373f95fd111c977db2f6adcef8e4eb486a2d926a3e17374692dee4ac3d65857de6446c16922b531aa5ace2c23c666a7fcc28c720b2917c1e04808d15648ba87"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/vvuO3ImH/versions/IPQlZkz1/curios-forge-5.14.1%2B1.20.1.jar"
+      ],
+      "fileSize": 398066
+    },
+    {
+      "path": "mods/embeddium-0.3.31+mc1.20.1.jar",
+      "hashes": {
+        "sha1": "bb2fa8f3e493af16af9160d049f96c614a1faf2f",
+        "sha512": "ffbf2da4685260a4d5c14c621708bd20722563f084f042d3dfb0a7b87f048e39299648c854a93939129da0d23a15a91ec628560d601e76074b08e275f6e132e9"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5681/725/embeddium-0.3.31%2bmc1.20.1.jar",
+        "https://edge.forgecdn.net/files/5681/725/embeddium-0.3.31%2bmc1.20.1.jar",
+        "https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar"
+      ],
+      "fileSize": 1320675
+    },
+    {
+      "path": "mods/expandability-9.0.4.jar",
+      "hashes": {
+        "sha1": "2ea3c2ec654e11a5548f33d0d733aa6ecd9a0d6d",
+        "sha512": "1894912ec74d1379cbe86e0197955daadf3998f398abe8d01d5f8636e8035db87bc0c0f786c726426cd465ec9ecdcd89f62e5b5ceb23ac4f506632e84295e2ca"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5301/414/expandability-9.0.4.jar",
+        "https://edge.forgecdn.net/files/5301/414/expandability-9.0.4.jar"
+      ],
+      "fileSize": 80765
+    },
+    {
+      "path": "mods/ForgeConfigAPIPort-v8.0.3-1.20.1-Fabric.jar",
+      "hashes": {
+        "sha1": "41f146d16a37f62e84e60cab226058d1a87f9cec",
+        "sha512": "15144d6d7b74dfbe2eede6e3b0aa0c841670be1bd6121608bc28f3b1e46846ccd36b506060a081c988da96cf46fce8bf2e55601e3934b9a52d22dc2fa6cbfd32"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7260/491/ForgeConfigAPIPort-v8.0.3-1.20.1-Fabric.jar",
+        "https://edge.forgecdn.net/files/7260/491/ForgeConfigAPIPort-v8.0.3-1.20.1-Fabric.jar",
+        "https://cdn.modrinth.com/data/ohNO6lps/versions/HvR3IdRE/ForgeConfigAPIPort-v8.0.3-1.20.1-Fabric.jar"
+      ],
+      "fileSize": 396628
+    },
+    {
+      "path": "mods/fragmentum-5.6.0+1.20.1-forge.jar",
+      "hashes": {
+        "sha1": "805bfa2440af5efd09bdb5396da3002f780a5e52",
+        "sha512": "a1ba2643648e5ca7db725cddeaf26f3b947a3c0afd95ca610bc9c337bfadf896eb962c45d3fa9f18d128b0a90a2fbe1b1a221a3abccf3308d39aba1fe7aa9a04"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/49C5QgTK/versions/J9xiBCRi/fragmentum-5.6.0%2B1.20.1-forge.jar"
+      ],
+      "fileSize": 8855301
+    },
+    {
+      "path": "mods/framework-forge-1.20.1-0.8.0.jar",
+      "hashes": {
+        "sha1": "27347879f8760a7bc0b4bd71977abc50e498811c",
+        "sha512": "489320e5e5496a569b5c05e5b0b37c6a688f7d2166f42f88588fe433664a035d2ea8a6d270b32aa26a1018302c9066b88b39104507919800954b58d20ff850d7"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7573/740/framework-forge-1.20.1-0.8.0.jar",
+        "https://edge.forgecdn.net/files/7573/740/framework-forge-1.20.1-0.8.0.jar"
+      ],
+      "fileSize": 383868
+    },
+    {
+      "path": "mods/geckolib-forge-1.20.1-4.8.6.jar",
+      "hashes": {
+        "sha1": "ca68c29d37e658d25e4281194b2b94d980268d89",
+        "sha512": "48492c749e3ef4ed12ee4211430e51b67c4aa05ac022fe18b498686769b430b2de925966b6739d6f277fa8c25dc92028892e4e4259d90f1816ce1415cd37113e"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/8BmcQJ2H/versions/l8N3pwg6/geckolib-forge-1.20.1-4.8.6.jar"
+      ],
+      "fileSize": 1045192
+    },
+    {
+      "path": "mods/irons_lib-1.20.1-2.4.0.jar",
+      "hashes": {
+        "sha1": "30f90c83ac5a2c0f1ccc9a11666a1d5469b524c0",
+        "sha512": "583d8354257e39583124b6150c6b0f0109267bcbfbdbe046451157bc5066515d0e691f8c4a5776034569275dd878ad1f6e94a1f50d00037d34ae6a977265242c"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/9nfaJPtX/versions/GxKHQobH/irons_lib-1.20.1-2.4.0.jar"
+      ],
+      "fileSize": 1152936
+    },
+    {
+      "path": "mods/kotlinforforge-4.13.0-all.jar",
+      "hashes": {
+        "sha1": "f751c96d858698ddf944cdf45badd0065ddf7e8d",
+        "sha512": "1a49bac34deb37bb21f8238deb121ab0bcd3dd03c4232da7fb49d7f9e14823c622f70c782d32069b85528371c534ae81dbdc17be5a578a8fcc635709e1792f90"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/ordsPcFz/versions/mgARHmaN/kotlinforforge-4.13.0-all.jar"
+      ],
+      "fileSize": 8131545
+    },
+    {
+      "path": "mods/libIPN-forge-1.20-4.0.2.jar",
+      "hashes": {
+        "sha1": "3e7c7fcdc037a6ae3d9146e718d87fc83f88f6d5",
+        "sha512": "be677ed6dd4aa60a67ec1b83c89db8ed7460c34f54e5783df94245b9e0a5af9d3e12ebb322cb04210dfaa6527ad1e555a998931adfd69c5a4c57ac0e4dc15819"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5208/511/libIPN-forge-1.20-4.0.2.jar",
+        "https://edge.forgecdn.net/files/5208/511/libIPN-forge-1.20-4.0.2.jar",
+        "https://cdn.modrinth.com/data/onSQdWhM/versions/pdAXmKcS/libIPN-forge-1.20-4.0.2.jar"
+      ],
+      "fileSize": 693301
+    },
+    {
+      "path": "mods/lionfishapi-3.0.jar",
+      "hashes": {
+        "sha1": "79d0404f87fa066480b18c844c1e0b1c5f5475f9",
+        "sha512": "a7cf6c9bf27a77b45efe434a166f9c99efdb6db14e5d88ce8417c6364aea9d250a9f43627e9e0ac162e106517fccf51cebb5035852c8449fb7fb299a083770c4"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/8095/554/lionfishapi-3.0.jar",
+        "https://edge.forgecdn.net/files/8095/554/lionfishapi-3.0.jar",
+        "https://cdn.modrinth.com/data/FoVacERa/versions/CPftDBcY/lionfishapi-3.0.jar"
+      ],
+      "fileSize": 101931
+    },
+    {
+      "path": "mods/lootr-forge-1.20-0.7.35.94.jar",
+      "hashes": {
+        "sha1": "1ec77a7df8adbf3290a296bf25b8f99f37a60020",
+        "sha512": "a04c6371376bfdac2b10cbb2bb9af7ded10ac26faaeb252b59aab2f02c2b2064c2c4ab665fb6ea218243e89d6f237d878c6951638bb948edead2c0a604dd023a"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7263/76/lootr-forge-1.20-0.7.35.94.jar",
+        "https://edge.forgecdn.net/files/7263/76/lootr-forge-1.20-0.7.35.94.jar",
+        "https://cdn.modrinth.com/data/EltpO5cN/versions/mWTXC1ZX/lootr-forge-1.20-0.7.35.94.jar"
+      ],
+      "fileSize": 463485
+    },
+    {
+      "path": "mods/MoogsEndStructures-universal-1.20-2.2.0.jar",
+      "hashes": {
+        "sha1": "f34f71768bf7fa8ab48904f1d7710d643e73e635",
+        "sha512": "25b833b12e1f8579be256db192bf3acd3162d410be151ad072a9cb8f88bf30e7f4a41aade53d8dab8395bc74af53c640a7ff5c14716a43531e69cf5d9597ef64"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/r4PuRGfV/versions/go76wyIR/MoogsEndStructures-universal-1.20-2.2.0.jar"
+      ],
+      "fileSize": 2326634
+    },
+    {
+      "path": "mods/MoogsStructureLib-forge-1.20-4.1.1.jar",
+      "hashes": {
+        "sha1": "748f16adf06414d052a3965ef061427a145b8517",
+        "sha512": "0b1dcf8acad268fecdd164716ad63b795d7255193aff3bc94229245c6346a5b4ed8170edfa89c9a26276151b5ca08abe9791f9d0788fcc6406ec88a05fdf814e"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/1oUDhxuy/versions/GHmWIkZq/MoogsStructureLib-forge-1.20-4.1.1.jar"
+      ],
+      "fileSize": 1189992
+    },
+    {
+      "path": "mods/moonlight-1.20-2.16.39-forge.jar",
+      "hashes": {
+        "sha1": "12405de298c0d6c8ba53effdc5c8f28edee3aadc",
+        "sha512": "972d18375a4d028e421d755c111d0a523787b831fabb3160d5c5eced0df9b863f2fb515582b6fc117995c2abf908e17eb6fd17e88cf62e0c8f6adcbd777a3f17"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/twkfQtEc/versions/rF6052yd/moonlight-1.20-2.16.39-forge.jar"
+      ],
+      "fileSize": 1423451
+    },
+    {
+      "path": "mods/mutil-1.20.1-6.3.0.jar",
+      "hashes": {
+        "sha1": "29a233bbe5b156f16bfe67e402681a490c843062",
+        "sha512": "c66851d7a1b8ae8faed39fb2974e126433db3ca107ead21edae99788cd335700073812920648bcc2b0d30ef1712697ded050c2e0c314484c6f420d5150a0bdeb"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7772/906/mutil-1.20.1-6.3.0.jar",
+        "https://edge.forgecdn.net/files/7772/906/mutil-1.20.1-6.3.0.jar",
+        "https://cdn.modrinth.com/data/HWHl8Evb/versions/ls59E7KT/mutil-1.20.1-6.3.0.jar"
+      ],
+      "fileSize": 100449
+    },
+    {
+      "path": "mods/obscure_api-18.jar",
+      "hashes": {
+        "sha1": "d395153341a9a732fc80463c475b202d78675e28",
+        "sha512": "c266efd30b8814166b457e421517c1afebdab1b3406d863acc894e778287482c2b0e63133d7fdf05c5758c480f65c008b70e6f67f82eac22c8dbb4dce5b369ce"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7171/906/obscure_api-18.jar",
+        "https://edge.forgecdn.net/files/7171/906/obscure_api-18.jar",
+        "https://cdn.modrinth.com/data/fU7jbFHc/versions/7sZmDObM/obscure_api-18.jar"
+      ],
+      "fileSize": 1128392
+    },
+    {
+      "path": "mods/Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar",
+      "hashes": {
+        "sha1": "43b2a909525a0dc24a27ab60cd4abeee63a94d18",
+        "sha512": "dd38a4af1a591cf2fcda2c3eedbb2f1aaae924edf443f56833595455dbe91528539ad73b5cedba398b6de095c75ec94c262d260eaef8be79a826c742a72e2ba1"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/g8NOG5OR/versions/rs8XaUUr/Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar"
+      ],
+      "fileSize": 181357
+    },
+    {
+      "path": "mods/open-parties-and-claims-forge-1.20.1-0.34.1.jar",
+      "hashes": {
+        "sha1": "f4282730ca767fa75a865964df7656913e120400",
+        "sha512": "18d31c97aa8cbc42f422fed4e7eae519dbd4dde21fde8e9d0faa3584b3fd64d4192db2be59fda62936692f7e724b4977093911da334aaa28dfbcfa70bbea0077"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/gF3BGWvG/versions/guurXl3W/open-parties-and-claims-forge-1.20.1-0.34.1.jar"
+      ],
+      "fileSize": 2054971
+    },
+    {
+      "path": "mods/player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "hashes": {
+        "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+        "sha512": "cb9f6a3aaa943823a85fdd716ddb3c7623af2b3520926c3a98d170c52d31908894808fb61c52bea39bae622dbab59d50b4bad56f7ca0533a9c3350d412c33729"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/4587/214/player-animation-lib-forge-1.0.2-rc1%2b1.20.jar",
+        "https://edge.forgecdn.net/files/4587/214/player-animation-lib-forge-1.0.2-rc1%2b1.20.jar",
+        "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar"
+      ],
+      "fileSize": 181437
+    },
+    {
+      "path": "mods/soul-fire-d-forge-1.20.1-4.0.11.jar",
+      "hashes": {
+        "sha1": "d5073a142e0b5caf024cfbc812fe08bc14e9570b",
+        "sha512": "edb4deb4f8d337585359cb799d050d84ea2646725162915b1af703ea82771619a10dbb91e8376f70d3e851adff73ea62de7377b6ac6827a3278ceb816ff8fbd4"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/6248/77/soul-fire-d-forge-1.20.1-4.0.11.jar",
+        "https://edge.forgecdn.net/files/6248/77/soul-fire-d-forge-1.20.1-4.0.11.jar",
+        "https://cdn.modrinth.com/data/d6MhxwRo/versions/apBXawEC/soul-fire-d-forge-1.20.1-4.0.11.jar"
+      ],
+      "fileSize": 341463
+    },
+    {
+      "path": "mods/tetra-1.20.1-6.17.0.jar",
+      "hashes": {
+        "sha1": "8da82a8f2c289fb1e731134a6af891503f2d1a4a",
+        "sha512": "17ce8382fa923208f36413f576769fa2fbaae9e6b2347edf6bf9edb3884c73ff864d2ce69efffd72fd31bbe839f806fd3130f3d8052e9d1a27e27bc14b96f48d"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/8570/756/tetra-1.20.1-6.17.0.jar",
+        "https://edge.forgecdn.net/files/8570/756/tetra-1.20.1-6.17.0.jar"
+      ],
+      "fileSize": 4109300
+    },
+    {
+      "path": "mods/YungsApi-1.20-Forge-4.0.6.jar",
+      "hashes": {
+        "sha1": "af584b690f5646c6032002b58abc4591beed3833",
+        "sha512": "7d83d94a90e55a712f6508485c044ff202916e9b9b9166b75177cb8f2eb919543bbbe1547d11c41cfd4763820f934235f47c0b26dd9e89bc1030954afa9fb889"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5769/971/YungsApi-1.20-Forge-4.0.6.jar",
+        "https://edge.forgecdn.net/files/5769/971/YungsApi-1.20-Forge-4.0.6.jar",
+        "https://cdn.modrinth.com/data/Ua7DFN59/versions/PJOYAmAs/YungsApi-1.20-Forge-4.0.6.jar"
+      ],
+      "fileSize": 370524
+    },
+    {
+      "path": "mods/[Alex 的洞穴] alexscaves-2.0.2.jar",
+      "hashes": {
+        "sha1": "a1e5c7b7c7eadda4c8e954acbcbaf75a7b500d53",
+        "sha512": "d23092cf507f4cf66ead45d7b393393ea83a9002056962ee6c341e91323ae39e10f2aefbbbc9f5e54409eb3ee522ad0c2dd5661077b09f1e37d034cfdd4333a0"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5848/216/alexscaves-2.0.2.jar",
+        "https://edge.forgecdn.net/files/5848/216/alexscaves-2.0.2.jar",
+        "https://cdn.modrinth.com/data/U6GY0xp0/versions/lC8HHXOF/alexscaves-2.0.2.jar"
+      ],
+      "fileSize": 74871657
+    },
+    {
+      "path": "mods/[Alex 的生物] alexsmobs-1.22.9.jar",
+      "hashes": {
+        "sha1": "dbf93d2f1da19e16739e91e8ea0fc6f4bc2f228f",
+        "sha512": "b50280057926d750f9ffbf6a8df36deb37529356895f6bf59f25d272ecf69afccec65ec1a5c3a8bfad24f9475c15b93c5ec4666447b1fce26a90c41445bbfb04"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5698/791/alexsmobs-1.22.9.jar",
+        "https://edge.forgecdn.net/files/5698/791/alexsmobs-1.22.9.jar",
+        "https://cdn.modrinth.com/data/2cMuAZAp/versions/XoIASRVU/alexsmobs-1.22.9.jar"
+      ],
+      "fileSize": 26350793
+    },
+    {
+      "path": "mods/irons_spellbooks-1.20.1-3.16.4.jar",
+      "hashes": {
+        "sha1": "7b41fc23ef37f9fa6f1ba747e5d24dae8ac4c3ed",
+        "sha512": "c370a1d5f63a4d1b0fc6102acb01bde5af0512cc3aa8ef501f02c14b38ebc26eb12860dc1107b53128920b99919ffdd7850faffae2e4b3af3e16b243b16938f9"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/s4OWxYQQ/versions/cBUZsds9/irons_spellbooks-1.20.1-3.16.4.jar"
+      ],
+      "fileSize": 15553271
+    },
+    {
+      "path": "mods/jei-1.20.1-forge-15.75.0.244.jar",
+      "hashes": {
+        "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
+        "sha512": "dcb04b804b8bda623708f7740714ddec55d5e6bc5a657f79268c2880216f4cf2911141f61d998bb78ca5d121646a9fb5c122c686f64f2a1084ed751c3bf33910"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/u6dRKJwZ/versions/8v3RFqan/jei-1.20.1-forge-15.75.0.244.jar"
+      ],
+      "fileSize": 6629966
+    },
+    {
+      "path": "mods/[Mowzie的生物] mowziesmobs-1.8.2.jar",
+      "hashes": {
+        "sha1": "25ffcd175cc03650e38e60d3cb7b3e038d9d3345",
+        "sha512": "c1c5f7b8cba4dbbe57f8eb7150bea94a72076ef4ae923adf7fe1147eef703e4fedc7914a12d51fb4152faccaad94c4053ce3ff21cca8905bf2da17de61db43b0"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7815/705/mowziesmobs-1.8.2.jar",
+        "https://edge.forgecdn.net/files/7815/705/mowziesmobs-1.8.2.jar",
+        "https://cdn.modrinth.com/data/BFbX9xcm/versions/acYEfsJa/mowziesmobs-1.8.2.jar"
+      ],
+      "fileSize": 36033850
+    },
+    {
+      "path": "mods/xaeroworldmap-forge-1.20.1-1.47.0.jar",
+      "hashes": {
+        "sha1": "6715c1d3758a3805589d82c41dc581537fe185cd",
+        "sha512": "a8c775ad1645cd3dc922072955fff65f7874bd6a1c99e6a61d370e7a9a5880e450ba61dafa6c719ad8f719fcff3b17ec6124b7f47288009547b4b136d81e5657"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/NcUtCpym/versions/KtEupJvB/xaeroworldmap-forge-1.20.1-1.47.0.jar"
+      ],
+      "fileSize": 1429424
+    },
+    {
+      "path": "mods/xaerominimap-forge-1.20.1-26.6.0.jar",
+      "hashes": {
+        "sha1": "ee73886f2f5f27bf28cffa7cc8f2b9b4540df2aa",
+        "sha512": "9c566a2b9537c37b438a38a060cc251187e6643e96522466c50c90c7fa747a4e4edc3a5fff0f31fb042e1eeefd047df2a57d1bbe6a3d741837cef8cdb6426a25"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/1bokaNcj/versions/dB6E0CY9/xaerominimap-forge-1.20.1-26.6.0.jar"
+      ],
+      "fileSize": 2196194
+    },
+    {
+      "path": "mods/[YUNG 的末地岛屿优化] YungsBetterEndIsland-1.20-Forge-2.0.6.jar",
+      "hashes": {
+        "sha1": "4e7bf109981593061b8100bc8bf23e1c9bbcbb76",
+        "sha512": "a51b76fc41d19276bea2ebe081b153d3be53c502ef9de93593990f8b7bf644e3e4fd4cff17477abce16692f23aff3077be1762606f10ca1058771741ad652e2e"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5193/815/YungsBetterEndIsland-1.20-Forge-2.0.6.jar",
+        "https://edge.forgecdn.net/files/5193/815/YungsBetterEndIsland-1.20-Forge-2.0.6.jar",
+        "https://cdn.modrinth.com/data/2BwBOmBQ/versions/Izqhg3Va/YungsBetterEndIsland-1.20-Forge-2.0.6.jar"
+      ],
+      "fileSize": 387111
+    },
+    {
+      "path": "mods/[一键背包整理Next] InventoryProfilesNext-forge-1.20-1.10.20.jar",
+      "hashes": {
+        "sha1": "979e74fa10b24a7d7c4d9aeb5824b80f4f9235cf",
+        "sha512": "8d2ecb06d6cebe56b1e55c1cf535bd4aefd8c1bd7642741435ea0c07a1073e275c40c6b2bfd9c3f2d8fd73b711422e4e2b5e39f84ae756028517715633ed5658"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7565/992/InventoryProfilesNext-forge-1.20-1.10.20.jar",
+        "https://edge.forgecdn.net/files/7565/992/InventoryProfilesNext-forge-1.20-1.10.20.jar",
+        "https://cdn.modrinth.com/data/O7RBXm3n/versions/CrtAI3P9/InventoryProfilesNext-forge-1.20-1.10.20.jar"
+      ],
+      "fileSize": 1457354
+    },
+    {
+      "path": "mods/[世界内物品放置] plonk-1.20.1-10.0.5-forge.jar",
+      "hashes": {
+        "sha1": "ae6401fc5f277f2c80abedc46f0267d23582e59e",
+        "sha512": "f10d0e5a758138991ab0418862e3b7a62bde46208fde54e9617e7cc82884d3eb9843eb78f770d5f601536362ba3f7839c2f6a1f7d618c9f8f627ca4eec2102fa"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5095/685/plonk-1.20.1-10.0.5-forge.jar",
+        "https://edge.forgecdn.net/files/5095/685/plonk-1.20.1-10.0.5-forge.jar",
+        "https://cdn.modrinth.com/data/EUmBPkQn/versions/V1OyyHVE/plonk-1.20.1-10.0.5-forge.jar"
+      ],
+      "fileSize": 151684
+    },
+    {
+      "path": "mods/legendarymonsters-2.2.4 MC 1.20.1.jar",
+      "hashes": {
+        "sha1": "80513118bd77ea215416e4d6657458dbf42c73e7",
+        "sha512": "4556c2ca3893a35d7beaf41ea0d387d0621bba1241724a87006fb63a5bc2fd75bb2594f228c47f1af77018f7f7a3c303130888b641a54cd5adee539bf696841d"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/9d9Bkqva/versions/IznH3qje/legendarymonsters-2.2.4%20MC%201.20.1.jar"
+      ],
+      "fileSize": 44963734
+    },
+    {
+      "path": "mods/waystones-forge-1.20.1-14.1.21.jar",
+      "hashes": {
+        "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+        "sha512": "3798eef2f81c2f6066d9dc2dc22bbe9d1c4b62d5aa494c592ffe67ee7f4fb8021361505b3c0b1358d4f9af27e50b1f12d29afb3b4b0b362b5ab227e8be171047"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar"
+      ],
+      "fileSize": 536782
+    },
+    {
+      "path": "mods/FarmersDelight-1.20.1-1.3.4.jar",
+      "hashes": {
+        "sha1": "26f615fd35f652021f5b0f1cba68afa7d578fe15",
+        "sha512": "932ae0ab95fa0755bb5a79fbf1d1e31d0e86f3c0f5186796ed06973a3019a618ee8c66a4eae5b901909aed6232abb2bd3b1ff0e1905f74fc70644fada94a80b5"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/R2OftAxM/versions/SiIpcZzM/FarmersDelight-1.20.1-1.3.4.jar"
+      ],
+      "fileSize": 3311051
+    },
+    {
+      "path": "mods/[匠魂] TConstruct-1.20.1-3.11.2.166.jar",
+      "hashes": {
+        "sha1": "94d07ec0ff45c49f5908beff7acb9fbec43fdde5",
+        "sha512": "69da7399162b4de18b3eedf701f6013727ec4ae14b1b746265513bea6c4e88ad64ccb1187d3abca2387aafd37a91c21c56ce9b6fa7b0c26df17dfc1ac8d6a916"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7449/219/TConstruct-1.20.1-3.11.2.166.jar",
+        "https://edge.forgecdn.net/files/7449/219/TConstruct-1.20.1-3.11.2.166.jar",
+        "https://cdn.modrinth.com/data/rxIIYO6c/versions/kJ9LD194/TConstruct-1.20.1-3.11.2.166.jar"
+      ],
+      "fileSize": 21572031
+    },
+    {
+      "path": "mods/[哥布林商人] goblintraders-forge-1.20.1-1.11.5.jar",
+      "hashes": {
+        "sha1": "12bf1775fae7132c4f10ce3f61122bc0a2f171d6",
+        "sha512": "21dab6a7dacacace13131b753e323facc93d6050650084754fd78a370b89563c886d357c7ffa405e241c717a06f704844c2938e9694d309b7a87b6164d183f38"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/6891/922/goblintraders-forge-1.20.1-1.11.5.jar",
+        "https://edge.forgecdn.net/files/6891/922/goblintraders-forge-1.20.1-1.11.5.jar"
+      ],
+      "fileSize": 328727
+    },
+    {
+      "path": "mods/Mantle-1.20.1-1.11.128.jar",
+      "hashes": {
+        "sha1": "602bcad5fcb9f7a49c57f897cf4abe28bc8261d7",
+        "sha512": "cf28e764f786b4ae5ad579e069848a5ef465f27d6bab013ea81cb663b18f2d8b6f7f80e5c663c3631b5513b81a4ad24e390aec8cb52eb89dfb2630f6259b0a6d"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/Cg6Uc79H/versions/WWRIIbP8/Mantle-1.20.1-1.11.128.jar"
+      ],
+      "fileSize": 1668148
+    },
+    {
+      "path": "mods/[地牢浮现之时] DungeonsArise-1.20.x-2.1.58-release.jar",
+      "hashes": {
+        "sha1": "30b4520e4fab40a6bb6153a2c72e34bcb721f0a5",
+        "sha512": "021bc9558af43492c45c05874fa9f2e87f1e90298b70681f8d3b845716d29b4a5eae57d06c3c4308fd7d7cd45194dea513e78c891d1f546a8f5474acc204153d"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/4983/862/DungeonsArise-1.20.x-2.1.58-release.jar",
+        "https://edge.forgecdn.net/files/4983/862/DungeonsArise-1.20.x-2.1.58-release.jar",
+        "https://cdn.modrinth.com/data/8DfbfASn/versions/6hQpx5Tc/DungeonsArise-1.20.x-2.1.58-release.jar"
+      ],
+      "fileSize": 8762342
+    },
+    {
+      "path": "mods/[天境] aether-1.20.1-1.5.2-neoforge.jar",
+      "hashes": {
+        "sha1": "fb6af601028e399016271bc166fd1de888680de7",
+        "sha512": "e45d040345b86b7bb9f4548477937932c3fc2bcb72bad0f0246b50282eaf445f70c8af8264ee6290bc24ef9981802f791c0ee0cb9b710b07d1d99bf360f48131"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/6134/920/aether-1.20.1-1.5.2-neoforge.jar",
+        "https://edge.forgecdn.net/files/6134/920/aether-1.20.1-1.5.2-neoforge.jar"
+      ],
+      "fileSize": 39746319
+    },
+    {
+      "path": "mods/Patchouli-1.20.1-85-FORGE.jar",
+      "hashes": {
+        "sha1": "d4614507d6e4c7cb464bba5eca891978272062ef",
+        "sha512": "15aedda4efcc553d5e3c83aa867b62554bc2fab298b43f55ed324e10507a3605f0ec2c59c01476e6d80b2a49275ef080142e43a6e663f9463b62f520960fc203"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/nU0bVIaL/versions/94dtOLgZ/Patchouli-1.20.1-85-FORGE.jar"
+      ],
+      "fileSize": 642732
+    },
+    {
+      "path": "mods/[幽邃黑暗] deeperdarker-forge-1.20.1-1.3.3.jar",
+      "hashes": {
+        "sha1": "12f95fa85c62123140d1962702a97a3bb746bbf5",
+        "sha512": "fcf08e2d1bfb0bf40120f426826b25e6d483a83cf7f04d221798bcc8cb46cedb9065dc5c0d33213f5c708cebd0081aba4ca7265fcd96c76b16d2f99bd4297aae"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5906/86/deeperdarker-forge-1.20.1-1.3.3.jar",
+        "https://edge.forgecdn.net/files/5906/86/deeperdarker-forge-1.20.1-1.3.3.jar",
+        "https://cdn.modrinth.com/data/fnAffV0n/versions/e2oirgc2/deeperdarker-forge-1.20.1-1.3.3.jar"
+      ],
+      "fileSize": 17844266
+    },
+    {
+      "path": "mods/Oh-The-Biomes-Weve-Gone-Forge-1.8.3.jar",
+      "hashes": {
+        "sha1": "5e68e0034417d9f9a2676f6abffa77e62e1b0c8e",
+        "sha512": "975e6e170138afb8058de8ccc4d237dc3922779a0d5d26d849da8d6470eff0c7903ef67373eeae631c15dee4acbcf69c49ebeb52291be6c4de710df61419a5ce"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/NTi7d3Xc/versions/XVIwgA4K/Oh-The-Biomes-Weve-Gone-Forge-1.8.3.jar"
+      ],
+      "fileSize": 19072021
+    },
+    {
+      "path": "mods/[搬运] carryon-forge-1.20.1-2.1.2.7.jar",
+      "hashes": {
+        "sha1": "9999714ca3dd2f2401f0396ca44f3b27c3784c4f",
+        "sha512": "4f75afb703dd71c322d4e2e27d28d7ab4afeb0c242bcee6d1eb5fef59ee4347352f1ca55f1826743957d2e95a951ed13884356485b0a979b14010915079e2c29"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/4882/500/carryon-forge-1.20.1-2.1.2.7.jar",
+        "https://edge.forgecdn.net/files/4882/500/carryon-forge-1.20.1-2.1.2.7.jar",
+        "https://cdn.modrinth.com/data/joEfVgkn/versions/edGQD16r/carryon-forge-1.20.1-2.1.2.7.jar"
+      ],
+      "fileSize": 439457
+    },
+    {
+      "path": "mods/[暮色森林] twilightforest-1.20.1-4.3.2508-universal.jar",
+      "hashes": {
+        "sha1": "fa3b506a45d3e9c465551cd533fd50c899496e9f",
+        "sha512": "340b42ca27cac8c011a97eff5999b675e5f7e13f9d5b035ca94767ce3868d2168dd3ad81448a2d5e7bdf06cf08ed6b4bcf90edf8df68e452d222448868aa6a7c"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/5468/648/twilightforest-1.20.1-4.3.2508-universal.jar",
+        "https://edge.forgecdn.net/files/5468/648/twilightforest-1.20.1-4.3.2508-universal.jar"
+      ],
+      "fileSize": 23332091
+    },
+    {
+      "path": "mods/create-1.20.1-6.0.8.jar",
+      "hashes": {
+        "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+        "sha512": "5b51f5d31437d9bfbf221b67459abd87260d284874e1e23b7ed1d522b23a48059a3b1d2c1c541428da35dc6be15561b4f3c7f36aac6df3a0e8db6a278f6b0316"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/LNytGWDc/versions/8amzvn9x/create-1.20.1-6.0.8.jar"
+      ],
+      "fileSize": 19170905
+    },
+    {
+      "path": "mods/[村民物品化／简单村民] easy-villagers-forge-1.20.1-1.1.39.jar",
+      "hashes": {
+        "sha1": "5b264d682b070eaea1b6d14c67f075a2e5d40156",
+        "sha512": "e87b807213149ed270e809b68c27c23afeee5165bd247c036b97aa1a601e874497a21c235990bc6233acc1c73cba8be45727cad08a5b91fb1f61c57bda661119"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7202/309/easy-villagers-forge-1.20.1-1.1.39.jar",
+        "https://edge.forgecdn.net/files/7202/309/easy-villagers-forge-1.20.1-1.1.39.jar"
+      ],
+      "fileSize": 414686
+    },
+    {
+      "path": "mods/[汤姆的简易存储] toms_storage-1.20-1.7.1.jar",
+      "hashes": {
+        "sha1": "8b70aed9e35ad78fdc2f9fcb94a29dc64ba8d757",
+        "sha512": "ac5a057a9fdafa851fca05be77ba68548082119e0b7ac19f2197e418da703bf60f341e65ec76ddc73003682b89159850f6b9dff65147df3c0c9b8e6f58460ce0"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/6418/133/toms_storage-1.20-1.7.1.jar",
+        "https://edge.forgecdn.net/files/6418/133/toms_storage-1.20-1.7.1.jar",
+        "https://cdn.modrinth.com/data/XZNI4Cpy/versions/XELeoPjZ/toms_storage-1.20-1.7.1.jar"
+      ],
+      "fileSize": 520148
+    },
+    {
+      "path": "mods/[海灵物语] aquamirae-forge-1.20.1-7.1.14.jar",
+      "hashes": {
+        "sha1": "5b84a5387300910aef9c07c33308ce33110be515",
+        "sha512": "b39a086c3c8432cf1d21f8fd4aa707c031d897189fd5fc42eafb0fd2b5065c699732c5ebfe7bc9201ba0555cf90f66cf58a09ba5db05a5a80a9588630b3757d3"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/8921/983/aquamirae-forge-1.20.1-7.1.14.jar",
+        "https://edge.forgecdn.net/files/8921/983/aquamirae-forge-1.20.1-7.1.14.jar",
+        "https://cdn.modrinth.com/data/k23mNPhZ/versions/rRfT3ynS/aquamirae-forge-1.20.1-7.1.14.jar"
+      ],
+      "fileSize": 25920958
+    },
+    {
+      "path": "mods/[灾变] L_Enders_Cataclysm-3.31.jar",
+      "hashes": {
+        "sha1": "4f1165cb39521292e826b471b4808bb89f0f4f3f",
+        "sha512": "0dccedd79e3e555f5a38075612d91aec23e1f6ca674e7637ea88c669095b44554385abb75826dfa5a0170585c6b3c3b6d9465bed049c0186d80f75d88f45c5e8"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/8246/47/L_Enders_Cataclysm-3.31.jar",
+        "https://edge.forgecdn.net/files/8246/47/L_Enders_Cataclysm-3.31.jar",
+        "https://cdn.modrinth.com/data/46KJle7n/versions/C3H0azzB/L_Enders_Cataclysm-3.31.jar"
+      ],
+      "fileSize": 73916104
+    },
+    {
+      "path": "mods/Jade-1.20.1-Forge-11.13.3.jar",
+      "hashes": {
+        "sha1": "d08e64e66521d69e083c8525f1fc507f1c202384",
+        "sha512": "72025c4ad6d26522bafe3d5d6ac9d4702c006a868312cb34df8a7a2398a4618205839607b129c167fd176e58cb7655f08e3afbf1993925c80d4fcc559c45a037"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/nvQzSEkH/versions/xJQHCmWJ/Jade-1.20.1-Forge-11.13.3.jar"
+      ],
+      "fileSize": 553487
+    },
+    {
+      "path": "mods/modernfix-forge-5.28.9+mc1.20.1.jar",
+      "hashes": {
+        "sha1": "3bc9424f39067142bea6852c33cd6e88d8e9adf9",
+        "sha512": "3030c924c9b059fe7154c06d4c6c061eb152c5c543207cdf1e884775aac34842b8c2d279abf13e97a077a2835b845efddc717f11d6f134c99d5335d120754026"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/nmDcB62a/versions/bN1zN6sT/modernfix-forge-5.28.9%2Bmc1.20.1.jar"
+      ],
+      "fileSize": 1045690
+    },
+    {
+      "path": "mods/[窗帘] curtain-mc1.20.1-1.3.2.jar",
+      "hashes": {
+        "sha1": "9f84c5e9760e08a7b9cf388d6c03f2a29e90ba32",
+        "sha512": "8db6a8d6de4b5e279e2a8b76ab3edce8b7cac044b0a4bc085d8343c62565dfc4094d85f66c04f95c7732d4cc4dafe582c97f9eabc587196c4e7599c1b32cf8a5"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/4704/521/curtain-mc1.20.1-1.3.2.jar",
+        "https://edge.forgecdn.net/files/4704/521/curtain-mc1.20.1-1.3.2.jar",
+        "https://cdn.modrinth.com/data/2Vw36Ezz/versions/4gKjMbeX/curtain-mc1.20.1-1.3.2.jar"
+      ],
+      "fileSize": 597481
+    },
+    {
+      "path": "mods/sophisticatedcore-1.20.1-1.5.47.2523.jar",
+      "hashes": {
+        "sha1": "0e786d55da2089cd2faf151ef90e8d0ea345a501",
+        "sha512": "92fbb2ba92749d7fdf5a8aa16e282da0389e2ea1eed4f792ddbfa580d35637b8b6d17efc9586443893c1cdb83ab5ccc11aeb543c5bb3d4d485660f3f7b572b8a"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/nmoqTijg/versions/dhjpc9g6/sophisticatedcore-1.20.1-1.5.47.2523.jar"
+      ],
+      "fileSize": 1811716
+    },
+    {
+      "path": "mods/sophisticatedbackpacks-1.20.1-3.26.27.2293.jar",
+      "hashes": {
+        "sha1": "2cb4af9d24eea23fbf4844ecac915a5633b020ac",
+        "sha512": "36f0ac4b20237f1e2fb5c5559f1cb2a528a45dc6e9e0a4ee8623ce1f435682083caff88cfdd223c11f2239c186a505f8d6b4ac7f35642aa48704f990a5a1abc8"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/TyCTlI4b/versions/WVSWWqHW/sophisticatedbackpacks-1.20.1-3.26.27.2293.jar"
+      ],
+      "fileSize": 1350084
+    },
+    {
+      "path": "mods/[自然罗盘／生物群系指南针] NaturesCompass-1.20.1-1.12.0-forge.jar",
+      "hashes": {
+        "sha1": "a8589de59cdd8fed9c29610e624063a2990e422b",
+        "sha512": "885671553f322c3125557343a66260b0723e6ad474d6786b1f252712162fee6175666f6ec640969dd9e0e09a26e95a69c3ab3626d78341644d3c0c86a244939c"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7892/948/NaturesCompass-1.20.1-1.12.0-forge.jar",
+        "https://edge.forgecdn.net/files/7892/948/NaturesCompass-1.20.1-1.12.0-forge.jar",
+        "https://cdn.modrinth.com/data/fPetb5Kh/versions/eRSDvCjN/NaturesCompass-1.20.1-1.12.0-forge.jar"
+      ],
+      "fileSize": 227495
+    },
+    {
+      "path": "mods/[苹果皮] appleskin-forge-mc1.20.1-2.5.1.jar",
+      "hashes": {
+        "sha1": "81919356f84eab14258db98924b66c3c38e372b1",
+        "sha512": "3176f928fb6c60d27f5edb610ca4ab0236175404eebf32797a1ec6cdd794bb294a260231579578536d03571377e43c6181adc75d8dd2c0733f17fce4f7e636b9"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/4770/828/appleskin-forge-mc1.20.1-2.5.1.jar",
+        "https://edge.forgecdn.net/files/4770/828/appleskin-forge-mc1.20.1-2.5.1.jar",
+        "https://cdn.modrinth.com/data/EsAfCjCV/versions/XdXDExVF/appleskin-forge-mc1.20.1-2.5.1.jar"
+      ],
+      "fileSize": 47428
+    },
+    {
+      "path": "mods/[试验假人] dummmmmmy-1.20-2.0.12-forge.jar",
+      "hashes": {
+        "sha1": "3b6da54436955ea2ca6e8891ef69d0f6621ab878",
+        "sha512": "3ad3237a847cdbfc93df1eb0eaa75552e9a1aca871e04106948317ee930b04e6e1d84fb776f3d21bd17ceb5bf033833562bf7294c7579a4e6f5abbf86f1aa32f"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7963/208/dummmmmmy-1.20-2.0.12-forge.jar",
+        "https://edge.forgecdn.net/files/7963/208/dummmmmmy-1.20-2.0.12-forge.jar",
+        "https://cdn.modrinth.com/data/Adega8YN/versions/c1HMqDvI/dummmmmmy-1.20-2.0.12-forge.jar"
+      ],
+      "fileSize": 839685
+    },
+    {
+      "path": "mods/goety-2.5.61.1.jar",
+      "hashes": {
+        "sha1": "06c0faa06e76cd118f7560244234ee83613f5516",
+        "sha512": "d52d0f6b3be14923a8b9494c5fc47f346b041e31f64885843c125737cc1eb515639f7fedf1f57cfd33d6c669d9257702d2bee8fb7e5d10aa2bb0c967ec73a009"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/4ZVIxU8x/versions/a2sxG7G0/goety-2.5.61.1.jar"
+      ],
+      "fileSize": 102064744
+    },
+    {
+      "path": "mods/GoetyRevelation-2.3.6.jar",
+      "hashes": {
+        "sha1": "34a5014ba0f734214c808159f722f6a875a58963",
+        "sha512": "fc40f600e788cc6cf486829400c7dfbae89fc16df206e2c2590b4b3e15f0e64010e8413bf94474cacc76d8aa2d4f2bdce623a321cb4c10defe4e051fe0c04764"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/VayV26Pa/versions/BAH9TQcK/GoetyRevelation-2.3.6.jar"
+      ],
+      "fileSize": 18713888
+    },
+    {
+      "path": "mods/GoetyAwaken-26.11.1.jar",
+      "hashes": {
+        "sha1": "c5f60064157143d327c773da5969ced72f70746f",
+        "sha512": "cee57eb06e94b2912c3a8e374b61e402ff147afa29148d99ebd9b47ffada24ddc4bc40ab0d25bfdda82aa2345f7560b0fd6a82b74f5a936a0c61d27b1e01b824"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/td0qLuyC/versions/H2fPnhY9/GoetyAwaken-26.11.1.jar"
+      ],
+      "fileSize": 33875578
+    },
+    {
+      "path": "mods/goety_cataclysm-1.20-1.9.3.jar",
+      "hashes": {
+        "sha1": "734f489ec61bc44c9c236d98af33341794a6a2e1",
+        "sha512": "b5dcbb3c5b24ab15d7e68e66b088f9f2b43a8944917b18fc76798c54b2c3012daa864fe64c6bd2d2175e79b50f4c5c37c6d87bc7936fa9f6ba063dab19f710df"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/YwmuwbXi/versions/zZceS24H/goety_cataclysm-1.20-1.9.3.jar"
+      ],
+      "fileSize": 1836414
+    },
+    {
+      "path": "mods/jecharacters-1.20.1-forge-4.6.12.jar",
+      "hashes": {
+        "sha1": "d5f0f8447612b30ae9b94ddd2b4d711cdf6d0f57",
+        "sha512": "49263809e710bfd081d25b2a033894dccd7642a5f80300ab6ff7e2a8486722ede3acabb05526bf6c7bf9c1d149dae9311e4e227f898328a64375f3291508e327"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/I7k4B65h/versions/pdLyf9hN/jecharacters-1.20.1-forge-4.6.12.jar"
+      ],
+      "fileSize": 273197
+    },
+    {
+      "path": "mods/bygonenether-1.4.0-1.20.1-forge.jar",
+      "hashes": {
+        "sha1": "97b2bfefba4ea238fb0db021e96eb4d4e0f52756",
+        "sha512": "bbd2a54c8008719eeb30c3861c86daf42a3088f1c5d64dcd4d749130daf4d4fb4f945f419fc50ccbf2d09b5be4bfc6242ad8c5155ea5a4d4c6208b395574e08b"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/kt3BLgXB/versions/1uvkdYxt/bygonenether-1.4.0-1.20.1-forge.jar"
+      ],
+      "fileSize": 9113924
+    },
+    {
+      "path": "mods/embeddium-chinese-localized-pack-1.5.9+mc1.20.1-unknown.jar",
+      "hashes": {
+        "sha1": "8c440713f09fc08431af1384dc0270395f9c197e",
+        "sha512": "f6fb5e382cd17ec8723f9164cfc4ffeca9dec40fc1227457429291c916ff1a15f66728701abf91ba1927be8b372b13abdd958dfc83b85aff325ff3be20889e86"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/5vV6tCDu/versions/8NgvQF2l/embeddium-chinese-localized-pack-1.5.9%2Bmc1.20.1-unknown.jar"
+      ],
+      "fileSize": 323010
+    },
+    {
+      "path": "mods/[铁氧体磁芯] ferritecore-6.0.1-forge.jar",
+      "hashes": {
+        "sha1": "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
+        "sha512": "a1960a7c03dc32d4ccaccaf28afdd9b078758bbd62d15a91d4039a83fa9397a098e89b69591f6bd5190254d9ee97e502504154b9aec764adb8c65f000b75ba2c"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/4810/975/ferritecore-6.0.1-forge.jar",
+        "https://edge.forgecdn.net/files/4810/975/ferritecore-6.0.1-forge.jar",
+        "https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar"
+      ],
+      "fileSize": 123034
+    },
+    {
+      "path": "mods/[锻造之艺] art_of_forging-1.8.5-1.20.1.jar",
+      "hashes": {
+        "sha1": "790c3403f3fc9c986f7c9848570a8b9f20611a07",
+        "sha512": "9095d0c6beff326bb386d1bbfdef97dac464b4af3d7228d8cf332f914eb4a81febcefd27639b43ef9dddc215e403bd9f892738136aebab529cb48ac6766604f9"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7790/817/art_of_forging-1.8.5-1.20.1.jar",
+        "https://edge.forgecdn.net/files/7790/817/art_of_forging-1.8.5-1.20.1.jar",
+        "https://cdn.modrinth.com/data/Y9qsR64e/versions/7NBc4tke/art_of_forging-1.8.5-1.20.1.jar"
+      ],
+      "fileSize": 557900
+    },
+    {
+      "path": "shaderpacks/photon_v1.3b.zip",
+      "hashes": {
+        "sha1": "d975d25c9686de5f10e8b86c8518613cdf3f040a",
+        "sha512": "40bcbac9c656f2965f543e4b35cd0698723b2db8b67662f1b53c14223cfbef7d60d7fbf0176f73fcadd0d1e19ba60d951ed77e9eece8c8df7dca4d2be6315309"
+      },
+      "downloads": [
+        "https://mediafilez.forgecdn.net/files/7927/503/photon_v1.3b.zip",
+        "https://edge.forgecdn.net/files/7927/503/photon_v1.3b.zip",
+        "https://cdn.modrinth.com/data/lLqFfGNs/versions/gUv7fBPN/photon_v1.3b.zip"
+      ],
+      "fileSize": 3800987
+    },
+    {
+      "path": "mods/caelus-forge-3.2.0+1.20.1.jar",
+      "hashes": {
+        "sha1": "d14e8ee892d4d8764f523ad0e89bdcfc061fb007",
+        "sha512": "906baad404c33288d8daf8937bc6a85d3bcc03db67a4a68395b8f01eea57f773420ff97919aadb08a7618b62b0c6c3db72270f9c3af836b822385464f509cf78"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/40FYwb4z/versions/mRry0DgY/caelus-forge-3.2.0%2B1.20.1.jar"
+      ],
+      "fileSize": 40125
+    },
+    {
+      "path": "mods/dontcuttripwire-1.20.1-0.2.0.jar",
+      "hashes": {
+        "sha1": "0ba90f4a7efae1713f015b0581f1604f1974c347",
+        "sha512": "04420cb272b728efd186649581f62f2ceb374dc1764329737342bdd7640cf870bc34c1164f3a3c67e3e9cc7b5527739fd055e5b2017d23ba5971ae5cced9efb1"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/x0ACCADi/versions/YeXIGdE8/dontcuttripwire-1.20.1-0.2.0.jar"
+      ],
+      "fileSize": 7610
+    },
+    {
+      "path": "mods/TerraBlender-forge-1.20.1-3.0.1.11.jar",
+      "hashes": {
+        "sha1": "ee0e4263fe48320ee6a79939be7299497f695744",
+        "sha512": "a784082052e229167f52f01a4ec5d0a7d94a27f2832f5df6918a99f5b680818c8d7c0116fd4897cdff044e9d2bc3129a13ba1454d1cd3ec9d851260d8c2c97fc"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/kkmrDlKT/versions/IfcgopfA/TerraBlender-forge-1.20.1-3.0.1.11.jar"
+      ],
+      "fileSize": 107575
+    },
+    {
+      "path": "mods/traderefresh-2.5.2.jar",
+      "hashes": {
+        "sha1": "98b36cdd8782a217c320a624c0b31945e1afa8c7",
+        "sha512": "75cfb9436d8a32763c6789db5d476e23e38b183b942ca3e3ee83fac6eec1f0da6030494118f6e13cafcf9d8dca69304c2ceb116a3dd49a8c21a0ecba774ff002"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/OlAQOlqx/versions/8mBfDh7d/traderefresh-2.5.2.jar"
+      ],
+      "fileSize": 113339
+    },
+    {
+      "path": "mods/[墓碑] gravestone-forge-1.20.1-1.0.35.jar",
+      "hashes": {
+        "sha1": "9ec9da5da2a5884b6abff5f74a763a4f3e54fa38",
+        "sha512": "0f1b3f80ddb2fc76cfe64a52d9cc6a04b57151d592d4f85dd03f5714d6917a1e5e7c0fc1a572c9cf2e307e8008743f0a6872fd5875380995cccaccd3e5e084ab"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/RYtXKJPr/versions/q9kZE5Xo/gravestone-forge-1.20.1-1.0.35.jar"
+      ],
+      "fileSize": 317181
+    },
+    {
+      "path": "mods/entityculling-forge-1.12.3-mc1.20.1.jar",
+      "hashes": {
+        "sha1": "07642eb0a0ad168c1299bf33ca41a8f044d9f42e",
+        "sha512": "064a3b6f7bc625fe3dfe467eae4533cc7c53df4eacba53d81d945881900d906d1491875038cd1971806295d4150e0f44cfb70c7d982f3a86cb744771c0839ac3"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar"
+      ],
+      "fileSize": 1532642
+    },
+    {
+      "path": "mods/[是，史蒂夫模型] ysm-2.6.5-forge+mc1.20.1-release.jar",
+      "hashes": {
+        "sha1": "151ac7b24da8beeca1a20864565743cfd77af286",
+        "sha512": "f3b2c5e7a6928582c7af58c1011a7347558af221389d32d3727af93cdf21f8971de634be3ce62a03859f60f6272f767e037b5ae22918d6dcec37548f56664aa7"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/86xjpqqS/versions/Zqooxsd2/ysm-2.6.5-forge%2Bmc1.20.1-release.jar"
+      ],
+      "fileSize": 63269843
+    },
+    {
+      "path": "mods/sophisticatedstorage-1.20.1-1.5.29.2277.jar",
+      "hashes": {
+        "sha1": "8688b4985ff43def3d0b2bb87d74c3d191449555",
+        "sha512": "f6157a64a364f44661e084f1c94a437b41dbb21a6a129378d94246ee10062833256cd48f23665780efbd521eda4cd1681007ca1d4bed96f1ac1809ec5f074c37"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/hMlaZH8f/versions/i41v0lcg/sophisticatedstorage-1.20.1-1.5.29.2277.jar"
+      ],
+      "fileSize": 2124668
+    },
+    {
+      "path": "mods/EndingLibrary-1.20.1-2.2.3-all.jar",
+      "hashes": {
+        "sha1": "f3611807027931440ef6b2f399efdf3054eb29af",
+        "sha512": "8ff4873487831d230ed6c45fb15b73aa90ddb43496b854b159bf73106a5e0fd2e165263d6b26da73bbebe6da1f00a6139c172af1b18e7c569041272acb2edb3c"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/tMycyukv/versions/c92g58AC/EndingLibrary-1.20.1-2.2.3-all.jar"
+      ],
+      "fileSize": 2440165
+    },
+    {
+      "path": "mods/architectury-9.2.14-forge.jar",
+      "hashes": {
+        "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
+        "sha512": "cf67f2050cafa00f0bee42e6d7bef77fdb808ac4f71742f7b4d6d5c1e6ffb49561a5a252f332d2b78a9767bdb5faa284611790dba303fbdc736ae36d794f61c7"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar"
+      ],
+      "fileSize": 580602
+    },
+    {
+      "path": "mods/rhino-forge-2001.2.3-build.10.jar",
+      "hashes": {
+        "sha1": "c83c9b719a6bab33fbd2b3f2f680eb3adbfc1aa1",
+        "sha512": "4eb6a635f3eff3baa158539bd55344421cf69b15e28f7da8bf55f370a11c071f3525063a6f81b67fbfca550ad8aaab7e6208df87f65ca6ed2851edd46f032b58"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/sk9knFPE/versions/uNALdylI/rhino-forge-2001.2.3-build.10.jar"
+      ],
+      "fileSize": 1798244
+    },
+    {
+      "path": "mods/kubejs-forge-2001.6.5-build.26.jar",
+      "hashes": {
+        "sha1": "8b0cc9797d4ed00fd2d1002d58960af8b32012ae",
+        "sha512": "71ef9e5eb5f3bead86b635b42ad305d075c6487e631217b281d938193dcdc5fe0ff6bae8c86dd4e069726223a66e8690c0610f736c5a62910f60fd80edd575c1"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/umyGl7zF/versions/hVR2xUSr/kubejs-forge-2001.6.5-build.26.jar"
+      ],
+      "fileSize": 1658792
+    },
+    {
+      "path": "mods/ftb-teams-forge-2001.3.2.jar",
+      "hashes": {
+        "sha1": "c49023f5d471aa1ba7fc624d2565fe9e82b7117e",
+        "sha512": "45f8980fa1cfcb7cd772f6a03abb0ac680f7c502dc569839e325553dcaa9105148a2c27a214cd1f1131f6b06bca957f8dd01dfb4a1ccb8e13d49502513480cae"
+      },
+      "downloads": [
+        "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-teams-forge/2001.3.2/ftb-teams-forge-2001.3.2.jar"
+      ],
+      "fileSize": 252579
+    },
+    {
+      "path": "mods/ftb-library-forge-2001.2.13.jar",
+      "hashes": {
+        "sha1": "a5427d5ff07eb044144ed0b54308370d88bce17e",
+        "sha512": "433c890fc64b31f140cdb92c6f03f78400bcc105229d1026dbbecb027ff75a8e2f94af5b1eef083d7cf3d37a9afa176731bc59cfeb771d01738353f9f1c113bf"
+      },
+      "downloads": [
+        "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-forge/2001.2.13/ftb-library-forge-2001.2.13.jar"
+      ],
+      "fileSize": 780558
+    },
+    {
+      "path": "mods/ftb-quests-forge-2001.4.22.jar",
+      "hashes": {
+        "sha1": "70f3bd771ab3b5921ce1ff5f14166fab694ca1aa",
+        "sha512": "7ffec667d4bb73e33e1815655361c93a7564d9040af937b26035bfa3cc26f6125962f173c623eb71cf949b0b0a49181a0459648007b3054e97150bd72fcc0bf8"
+      },
+      "downloads": [
+        "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-forge/2001.4.22/ftb-quests-forge-2001.4.22.jar"
+      ],
+      "fileSize": 1255469
+    },
+    {
+      "path": "mods/canary-mc1.20.1-0.3.3.jar",
+      "hashes": {
+        "sha1": "898abd9e337ef1c677ce93f5589497a09c7e9850",
+        "sha512": "38f0bec7967f9d354e46dacdbe7d284ef823270dc737a7388adde157c45a025e53d77e04a00a582900666b85402c461bee4b80345fc7f03edb5c2b96708442bd"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/qa2H4BS9/versions/lauzXB0n/canary-mc1.20.1-0.3.3.jar"
+      ],
+      "fileSize": 594191
+    },
+    {
+      "path": "mods/saturn-mc1.20.1-0.1.3.jar",
+      "hashes": {
+        "sha1": "ad93f99d46714c46aaa6a4409aeca506e9fcac99",
+        "sha512": "8b4b9a69e7b55df8148e83a6d17ef381b9c412d8730d0068974bd48bbdae1a1a43837a5307471bc5dd2b41d3aa821d73c8683a3f480a9d987b2cf0969aa178cc"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/2eT495vq/versions/Yx85DYaG/saturn-mc1.20.1-0.1.3.jar"
+      ],
+      "fileSize": 92319
+    },
+    {
+      "path": "mods/Clumps-forge-1.20.1-12.0.0.4.jar",
+      "hashes": {
+        "sha1": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+        "sha512": "ffd8ff2438e9f9d260d3926ccdd0cccc4772c6f99f29715690aed4f6e97a76035f3aeaa78168e2a458bc4cccf521e97ebdb6e0b61c819facb04af9ebb3638383"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar"
+      ],
+      "fileSize": 20300
+    },
+    {
+      "path": "mods/FastSuite-1.20.1-5.1.2.jar",
+      "hashes": {
+        "sha1": "32ea4495b0e646f8f060e4e97d17044dd9fdefbd",
+        "sha512": "5c41292a26c7a42ba462d92005afef0df80ce62714d3d47034be4a488c4632dcbf41d647a7825980008bf3970a14dd3cf181063f511231a8d55c235be0db1729"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/roccmqou/versions/nhk4VpGm/FastSuite-1.20.1-5.1.2.jar"
+      ],
+      "fileSize": 26600
+    },
+    {
+      "path": "mods/Placebo-1.20.1-8.6.3.jar",
+      "hashes": {
+        "sha1": "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f",
+        "sha512": "c23990465e26336f476c3b05a897bcf0c8660ae7338756b325f6bf81d0dee34b609474c62293f394acac818637ab03f92c776d104c8b8e86f3786395f5c4d623"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/tCkE8p2N/versions/6SkuAGoz/Placebo-1.20.1-8.6.3.jar"
+      ],
+      "fileSize": 282474
+    },
+    {
+      "path": "mods/memoryleakfix-forge-1.17+-1.1.5.jar",
+      "hashes": {
+        "sha1": "9f60142dd94631800386a16a4ad70ad9e84cd78a",
+        "sha512": "f4d7b0eb70a605ffb81bebd24fd125d8c0bc7917c3e00f27bee64988836323de5a3d205e89a4a5f8ae75741ca874f62996e7c8e5ed489dc3c1824337e93d263f"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/NRjRiSSD/versions/3w0IxNtk/memoryleakfix-forge-1.17%2B-1.1.5.jar"
+      ],
+      "fileSize": 227925
+    },
+    {
+      "path": "mods/BadOptimizations-3.0.1-1.20.1.jar",
+      "hashes": {
+        "sha1": "959ca433a73c221422109a0dd02fd0a6ec75fd3a",
+        "sha512": "cd95bc7ec81455790d2e288d7f29c03e21d92d1646467cd4375653a175e3e8ae5144a9884f39784c8ce6bcb7ba07704edf2f8ca4dec7a1ea2e71f945b7f4fe3a"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/g96Z4WVZ/versions/o0bSalN4/BadOptimizations-3.0.1-1.20.1.jar"
+      ],
+      "fileSize": 444649
+    },
+    {
+      "path": "mods/particle_core-0.3.3+1.20.1+forge.jar",
+      "hashes": {
+        "sha1": "1da5744853d17979033d5ee3cd4251b8340ea7be",
+        "sha512": "46694c2525b1e14b20ec6043ce9f7e7b92b9fe3a7d55c995951ec54d7acecf1c1a8a674d829efb42e6d1d9c7b0a29fd0edc834a876fb5a85ad90f35b932748ff"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/RSeLon5O/versions/cFafZfyr/particle_core-0.3.3%2B1.20.1%2Bforge.jar"
+      ],
+      "fileSize": 773448
+    },
+    {
+      "path": "mods/fzzy_config-0.7.7+1.20.1+forge.jar",
+      "hashes": {
+        "sha1": "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+        "sha512": "d082b2fcdd2411312f0ce096c35e6167c453f85c979c4273cc92cf246cd0855d825865d79d47933a1bf3f1caaaf17b5a9415d4cb58ace26582434843380e3c1d"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar"
+      ],
+      "fileSize": 2397175
+    },
+    {
+      "path": "mods/noisium-forge-2.3.0+mc1.20-1.20.1.jar",
+      "hashes": {
+        "sha1": "7da1cdf00c0ae5cad31e17f765f6ea021c8ac808",
+        "sha512": "5bc43bc1b748edcd63d074a8bb14d393d986c51e1933e1f38cd7a2dd2fd70dba5a46a6415f46d4a52c68e7e1e9ce101e54376ad04273df958608e2fdb43db502"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/KuNKN7d2/versions/gbYUKrDP/noisium-forge-2.3.0%2Bmc1.20-1.20.1.jar"
+      ],
+      "fileSize": 218152
+    },
+    {
+      "path": "mods/async-locator-forge-1.20-1.3.0.jar",
+      "hashes": {
+        "sha1": "fa8e3d65644e5bf1ea62f1ba3c94b0982dfb7357",
+        "sha512": "84cfbd80bf0a5a53ffa42f1c154e8f5991f27e5924df011849693e00310a2654962f9d9e1aaa237931d8fcc2fe13bd2908f1cd92261b1fed8d5fa2b685d83194"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/rkN8aqci/versions/Eip0qUwF/async-locator-forge-1.20-1.3.0.jar"
+      ],
+      "fileSize": 264951
+    },
+    {
+      "path": "mods/packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+      "hashes": {
+        "sha1": "79ebc5e66a5ee3ce92afb340e693d506e97361a0",
+        "sha512": "916501acefab2a33f7b5438375dec0c3d523975d82c807c98496227c107c1efd57c95d9e1501d657513324a9ad617eb8ef7e963921263389af896da55dc707a9"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/c7m1mi73/versions/9F4NGhGR/packetfixer-3.3.2-1.18-1.20.4-merged.jar"
+      ],
+      "fileSize": 188661
+    },
+    {
+      "path": "mods/Fastload-Reforged-mc1.20.1-3.4.0.jar",
+      "hashes": {
+        "sha1": "27d58f123951e0404c94caf16ff9b96b442f371c",
+        "sha512": "b8be6ed0bef707c7c34d84049eb68313a5c787f6e9c9a88fb94daed6bccfedc6c181a1fca431f53b6e8ac03c7baf7653414b5a5792cab6b500c6d66502489431"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/kCpssoSb/versions/5caSj7kt/Fastload-Reforged-mc1.20.1-3.4.0.jar"
+      ],
+      "fileSize": 66989
+    },
+    {
+      "path": "mods/BOMD-Forge-1.20.1-1.1.2.jar",
+      "hashes": {
+        "sha1": "232eb28172423cde46e8e1f038c670a01471fa92",
+        "sha512": "f67acaec9e34ec8b580aaf69f98c05067feff996156c7ee9c2d8372f8544dad73d9fe942a5c43db687caf47c1f0c8f3d3d318e5fb0c87bfcf702242218cf81ab"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/hFUzfDsn/versions/2Kw4xPhp/BOMD-Forge-1.20.1-1.1.2.jar"
+      ],
+      "fileSize": 1753623
+    },
+    {
+      "path": "mods/GoetyTwilight-1.20.1Forge-1.1.0.jar",
+      "hashes": {
+        "sha1": "fab43360ee1e741a85b463130642b3d11253b206",
+        "sha512": "799f71ae671c510c72ef2fcf76a9cb592c36a14c411973f9bc111c534c2e272895ef53391df3f0fbd3ac913bff1179fe44ead3ed01f420e19a506ac9e803f620"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/6il7Iboo/versions/Lv0oLtUT/GoetyTwilight-1.20.1Forge-1.1.0.jar"
+      ],
+      "fileSize": 1312362
+    },
+    {
+      "path": "mods/CerbonsAPI-Forge-1.20.1-1.1.0.jar",
+      "hashes": {
+        "sha1": "83cccb66e679d72345a5194e4ca520f647bc97e6",
+        "sha512": "757e11d6bda175025b88688becd0e70fec8f00d50ee0861537968a79f1053853c4c8845ba62bb689b8734ec7f0c8c2f1029fb1daf897152337662bbc5b47c438"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/GkIc6rRo/versions/XWZQbKsr/CerbonsAPI-Forge-1.20.1-1.1.0.jar"
+      ],
+      "fileSize": 241148
+    },
+    {
+      "path": "mods/cloth-config-11.1.136-forge.jar",
+      "hashes": {
+        "sha1": "c65d07748acc57ceb45d53b3964368b84f34d54f",
+        "sha512": "137c4af99c53d77317cbfb1cc8c49fc2761708b49d1992f51fd846960df41dde3a83519c987e081508d4ed90c603566f3d5a6cb620ad9d85b8f4de59aa9115ef"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/9s6osm5g/versions/t8TXrZvZ/cloth-config-11.1.136-forge.jar"
+      ],
+      "fileSize": 1181413
+    },
+    {
+      "path": "mods/goetydelight-1.5.3fix3.jar",
+      "hashes": {
+        "sha1": "d2f25a51ced7a3ffed9bfc2ff81a8e5c2909a908",
+        "sha512": "449c68a87bbc38f2318ce3c25e208f42fec4ced19dfeeca3f28791409a6c2498a96aaff55e713d55b2490ea052e51c3e96eb00c830aedefcbfd40f20321861af"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/QTy3tT6m/versions/1gDBa59U/goetydelight-1.5.3fix3.jar"
+      ],
+      "fileSize": 4386577
+    },
+    {
+      "path": "mods/mezz_config-1.20.1-forge-0.7.3.jar",
+      "hashes": {
+        "sha1": "343f826f385ba3b2cddf77a4ecff964dc142fc9b",
+        "sha512": "5971a36de0622ded63b9eebe9baffbfb5ff61b1e6eb4461159cdaaa5e31aaf8da055643e044b8f931e75322012cf4e5ed422c5dfcfd6c4bcc5681a47c4d67113"
+      },
+      "env": {
+        "client": "required",
+        "server": "required"
+      },
+      "downloads": [
+        "https://cdn.modrinth.com/data/7tEfOcA7/versions/eqVRAF1i/mezz_config-1.20.1-forge-0.7.3.jar"
+      ],
+      "fileSize": 387068
+    }
+  ],
+  "dependencies": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.20"
+  },
+  "versionNumber": "0.1.2"
+}

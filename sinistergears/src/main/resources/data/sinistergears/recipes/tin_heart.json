@@ -1,0 +1,78 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:precision_mechanism"
+  },
+  "transitionalItem": {
+    "item": "sinistergears:incomplete_heart"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        },
+        {
+          "item": "sinistergears:soul_cog"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        },
+        {
+          "item": "minecraft:redstone"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        },
+        {
+          "item": "sinistergears:mourning_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_heart"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "sinistergears:tin_heart"
+    }
+  ]
+}

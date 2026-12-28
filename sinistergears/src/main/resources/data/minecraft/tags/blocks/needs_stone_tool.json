@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "sinistergears:hexed_casing",
+    "sinistergears:soul_lathe",
+    "sinistergears:reliquary",
+    "sinistergears:tin_heart",
+    "sinistergears:soulbound_deployer"
+  ]
+}

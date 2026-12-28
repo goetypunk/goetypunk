@@ -1,0 +1,21 @@
+{
+  "name": "Sunbird Servant",
+  "icon": "goetypunk_servants:umvuthi_servant_spawn_egg",
+  "category": "goety:legendary_servants",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "An avatar of the Sun Bird. It is bound to the ground: it neither follows nor wanders.\n\nOnly an Esoteric Tesseract or a Call Focus can move it elsewhere.\n\nRight-click it with blocks of gold and it will swallow them, reply in place for a few seconds, then toss the spoils to you, much like a Witch's barter.\n\nThe first trade costs seven blocks of gold and buys the Blessing of the Sun; after that each trade costs one. Its owner trades free of charge. It keeps the gold in its feathers, and its owner may sneak-right-click with an empty hand to have it tossed back.\n\nThe owner may right-click empty-handed for Sun's Blessing. Feed it Blaze Rods to restore 30 health.\n\nThe sacrifice is a chicken."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetypunk_servants:umvuthi_servant",
+      "scale": 0.45,
+      "text": "Summoned by the ritual on the next page."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetypunk_servants:summon_umvuthi_servant"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "搭建与唤醒",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:tin_heart",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:tin_heart",
+      "text": "放下心脏，空手右击转向，潜行空手右击换图。悬浮方块表示缺料，红框标出错放之处。持夜班簿右击核对。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:animation_core",
+      "text": "结构备齐后让开落脚点，持活力核心右击心脏。成功后消耗结构和一颗核心。达到该种上限时会保留材料。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每座结构都从正面读图。心脏放第一排，深度朝后。小齿轮用机械动力的普通齿轮。切制铜块允许任意氧化或涂蜡阶段。$(br2)请用完整切制铜块，台阶、楼梯和普通铜块都不匹配。",
+      "title": "读图"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "蓝图桌选择 sg_01 至 sg_06，与本章顺序相同。长按铁皮心脏的 W 思索键，逐幕看搭法。$(br2)$(l:sinistergears:court/cursed_soldier)1 · 诅咒机兵$()$(br)$(l:sinistergears:court/ominous_knight)2 · 不祥黑骑$()$(br)$(l:sinistergears:court/profane_bishop)3 · 亵渎主教$()$(br)$(l:sinistergears:court/soul_chariot)4 · 灵魂战车$()$(br)$(l:sinistergears:court/iron_queen)5 · 铁面皇后$()$(br)$(l:sinistergears:court/false_king)6 · 虚伪国王$()",
+      "title": "六座结构"
+    }
+  ]
+}

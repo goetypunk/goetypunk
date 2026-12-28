@@ -1,0 +1,33 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:cursed_infuser"
+  },
+  "craftType": "forge",
+  "soulCost": 60,
+  "duration": 8,
+  "ingredients": [
+    {
+      "item": "sinistergears:hexed_casing"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "create:cogwheel"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "sinistergears:mourning_sheet"
+    },
+    {
+      "item": "sinistergears:mourning_sheet"
+    }
+  ],
+  "result": {
+    "item": "sinistergears:soul_lathe"
+  }
+}

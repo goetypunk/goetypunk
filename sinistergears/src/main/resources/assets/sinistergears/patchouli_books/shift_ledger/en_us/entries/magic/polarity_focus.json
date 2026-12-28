@@ -1,0 +1,18 @@
+{
+  "name": "Polarity Focus",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:polarity_focus",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:polarity_focus",
+      "text": "Storm. Base cost 3 SE. Cast 0.3 s, cooldown 0.8 s."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cast to draw visible drops within 8 blocks toward you. Sneak-cast to throw them at the crosshair.$(br2)Pickup delays, other owners’ claims and walls still protect items.",
+      "title": "Draw and throw"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Annihilation Pursuer",
+  "icon": "goetypunk_servants:annihilation_pursuer_servant_spawn_egg",
+  "category": "goety:legendary_servants",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A shadow that hunts between dimensions.\n\nDrops an Eye Crystal.\n\nAn End servant, healed by the Void Robe."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetypunk_servants:annihilation_pursuer_servant",
+      "scale": 0.5,
+      "text": "Summoned by the ritual on the next page."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetypunk_servants:summon_annihilation_pursuer_servant"
+    }
+  ]
+}

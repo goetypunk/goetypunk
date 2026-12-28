@@ -1,0 +1,28 @@
+{
+  "name": "Soul Lathe",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_lathe",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:cursed_ingot",
+      "text": "Try an iron ingot for a cursed ingot. The Lathe reads ordinary Cursed Infuser recipes. Use the original machine for equipment data changes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:empty_focus",
+      "text": "Feed an amethyst shard to produce an Empty Focus. Save it for the Animation Core line or craft one of the three foci."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:hopper",
+      "text": "Use hoppers or chutes for input. Extract with a side funnel or arm. Clear the output if it backs up. A redstone signal pauses work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Lathe advances every 4 ticks up to 256 RPM. One adjacent box must cover the whole cost. Payment occurs on completion.$(br2)$(l:sinistergears:assembly/escapement)Fit an escapement to save SE.$()",
+      "title": "Power and cost"
+    }
+  ]
+}

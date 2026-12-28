@@ -1,0 +1,46 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+group = 'dev.sinistergears'
+version = '1.2.0'
+base.archivesName = 'sinistergears-1.20.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+def deps = file('libs').isDirectory() ? file('libs') : file('../.sg-work/mods')
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.tterrag.com' }
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://maven.createmod.net' }
+    flatDir { dirs deps, file('../.sg-work/compile') }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    compileOnly fg.deobf('com.simibubi.create:create-1.20.1:6.0.8-289:slim') { transitive = false }
+    compileOnly fg.deobf('dev.engine-room.flywheel:flywheel-forge-1.20.1:1.0.5') { transitive = false }
+    compileOnly fg.deobf('net.createmod.ponder:Ponder-Forge-1.20.1:1.0.91') { transitive = false }
+    compileOnly fg.deobf('com.tterrag.registrate:Registrate:MC1.20-1.3.3') { transitive = false }
+    compileOnly fg.deobf('local:goety:2.5.61.1') { transitive = false }
+    compileOnly fileTree(dir: deps, include: 'curios-forge-*.jar')
+    compileOnly fileTree(dir: deps, include: ['Patchouli-*.jar','patchouli-*.jar'])
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+}
+compileJava {
+    options.encoding = 'UTF-8'
+}
+jar {
+    manifest.attributes('Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}
+tasks.register('verifyClasspath') {
+    doLast {
+        def out = file('build/compilepath.txt')
+        out.parentFile.mkdirs()
+        out.text = configurations.compileClasspath.asPath
+    }
+}
+
+if (project.hasProperty('sgtests')) apply from: 'gradle/probe.gradle'
+

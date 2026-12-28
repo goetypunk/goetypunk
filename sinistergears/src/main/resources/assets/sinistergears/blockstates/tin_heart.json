@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "sinistergears:block/tin_heart",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "sinistergears:block/tin_heart",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sinistergears:block/tin_heart",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "sinistergears:block/tin_heart",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Fault finding",
+  "category": "sinistergears:service",
+  "icon": "create:goggles",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lathe dark? Check the shaft, 16 RPM, stress, redstone, output and reserve. Grim recipes need an escapement.$(br2)For a stalled belt check direction and hand contents. Use mode. Press last.",
+      "title": "Machines"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Inspect the frame. Check orientation, full Cut Copper, permissions, a clear base, ownership and limits.$(br2)A master’s limits span all dimensions. Unloading a chunk never frees a seat.",
+      "title": "Tin Hearts"
+    }
+  ]
+}

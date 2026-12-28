@@ -1,0 +1,28 @@
+{
+  "name": "薄板、齿轮与织物",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_cog",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:mourning_sheet",
+      "text": "用动力冲压机把一锭诅咒金属压成丧钟薄板。给每枚空腔齿轮留一张，给每颗铁皮心脏再留一张。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:hollow_cog",
+      "text": "将机械动力的小齿轮放上传送带或置物台，用机械手把一张薄板压在上面，得到空腔齿轮。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:soul_cog",
+      "text": "空腔齿轮经摄魂车床或诅咒注入器转成缚魂齿轮。基础车床耗 12 SE，装上擒纵器后耗 8 SE。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_fabric",
+      "text": "两根线、一份青金石和一块紫水晶碎片送入动力搅拌器。无需加热，得到一份黑暗织物。"
+    }
+  ]
+}

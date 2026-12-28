@@ -1,0 +1,21 @@
+{
+  "name": "The Obliterator",
+  "icon": "goetypunk_servants:obliterator_servant_spawn_egg",
+  "category": "goety:legendary_servants",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A war machine from the deep End, born to annihilate.\n\nDrops 4 Portal Fragments; feed it a Bottle of Annihilation to restore 20 health."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetypunk_servants:obliterator_servant",
+      "scale": 0.5,
+      "text": "Summoned by the ritual on the next page."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetypunk_servants:summon_obliterator_servant"
+    }
+  ]
+}

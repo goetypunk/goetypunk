@@ -1,0 +1,28 @@
+{
+  "name": "缄魂匣",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:reliquary",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:reliquary",
+      "text": "容量 1000 SE。投入灵魂吸收器接受的燃料，每 5 刻尝试吸收一份。余量装不下整份时会等候。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:wraith_briquette",
+      "text": "动力搅拌器中放腐肉两份、骨粉、木炭、青金石各一份。无需加热。每块可在匣或灵魂吸收器中换 12 SE。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:soul_sand",
+      "text": "灵魂沙一份值 25 SE。图腾有魂时右击存入，用空图腾右击取出。拆下缄魂匣时，余量保留在方块物品内。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:comparator",
+      "text": "比较器从匣子读取储量，从车床读取出料槽。两种读数都是 0 到 15。让比较器控制进料，别把红石接回正在工作的车床。"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "The twin belts",
+  "category": "sinistergears:assembly",
+  "icon": "create:schematicannon",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:schematicannon",
+      "text": "Print sg_07_duplex_foundry with a Schematicannon. Clear a 7 by 3 area, 5 blocks tall. Supply gunpowder and the parts opposite."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "6 Deployers, 2 Presses$(br)7 Cogwheels, 4 Shafts$(br)2 Mechanical Belts$(br)2 Andesite Funnels$(br)8 Hoppers, 10 Barrels$(br)2 Brass Blocks$(br)1 Lantern, 1 Soul Lantern$(br2)Bring an external drive.",
+      "title": "Bill · 45 parts"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/hearts.png"
+      ],
+      "text": "Tin Hearts · Lantern",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Low input barrel$()$(br)Precision Mechanisms$(br2)$(bold)Upper barrels$()$(br)Load Soulbound Cogs, redstone dust and Mourning Sheets in belt order.$(br2)Collect Tin Hearts under the lantern.",
+      "title": "Tin Hearts"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/cores.png"
+      ],
+      "text": "Cores · Soul Lantern",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Feed Empty Foci below. Above, load one master, Soulbound Cogs and brass sheets.$(br2)Power an input shaft. Both belts should move toward the lamps. Collect Animation Cores under the soul lantern.",
+      "title": "Animation Cores"
+    }
+  ]
+}

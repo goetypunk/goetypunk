@@ -1,0 +1,29 @@
+{
+  "name": "Corvid Focus",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:corvid_focus",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:corvid_focus",
+      "text": "Fit to a wand. Base cost 16 SE. Cast 1 s, cooldown 3 s."
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:brass_corvid",
+      "scale": 1.45,
+      "text": "20 HP, 4 armor, 5 damage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cast at a container within 8 blocks that accepts items from above. The bird brings drops from an 8-block radius back to it.$(br2)Cast into air for Follow. Use an empty hand to take its cargo.",
+      "title": "Delivery station"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The focus commands your nearest bird within 32 blocks. Otherwise it tries to summon one beside you.$(br2)Leave space beside your shoulders and keep a clear flight path to the station.",
+      "title": "New orders"
+    }
+  ]
+}

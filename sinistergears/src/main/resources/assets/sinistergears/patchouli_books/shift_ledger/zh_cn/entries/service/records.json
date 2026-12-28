@@ -1,0 +1,18 @@
+{
+  "name": "工坊记录",
+  "category": "sinistergears:service",
+  "icon": "sinistergears:dusk_escapement",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "每取得一件关键零件，翻看进度中的工坊分支。咒纹机壳之后，先取得两台机器，再做缚魂齿轮。$(br2)向左可做擒纵器和铜羽聚晶，向右可造心脏和缠魂机械手。",
+      "title": "进度"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "待铆合的活力核心、未完成的心脏和未完成的擒纵器都要继续加工。让分拣器把它们送回对应工序。$(br2)$(l:sinistergears:assembly/cores)活力核心工序$()$(br)$(l:sinistergears:assembly/heart)铁皮心脏工序$()$(br)$(l:sinistergears:assembly/escapement)擒纵器工序$()",
+      "title": "半成品"
+    }
+  ]
+}

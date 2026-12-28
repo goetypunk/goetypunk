@@ -1,0 +1,28 @@
+{
+  "name": "Awakening",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:tin_heart",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:tin_heart",
+      "text": "Place the heart. Use empty-handed to turn it, sneak-use to cycle plans. Ghost blocks show gaps. Red means a mismatch. Inspect with this book."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:animation_core",
+      "text": "Stand clear. Use an Animation Core on the heart. Success consumes the frame and one core. Full rosters keep the materials intact."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Read from the front. The heart goes in the first row. Build deeper rows behind it. Use small Create Cogwheels and full Cut Copper of any wax or oxidation state.$(br2)Slabs, stairs and uncut copper do not fit.",
+      "title": "Orientation"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Schematics sg_01 through sg_06 follow the entries below. Hold W over the Tin Heart for Ponder.$(br2)$(l:sinistergears:court/cursed_soldier)1 · Cursed Soldier$()$(br)$(l:sinistergears:court/ominous_knight)2 · Ominous Knight$()$(br)$(l:sinistergears:court/profane_bishop)3 · Profane Bishop$()$(br)$(l:sinistergears:court/soul_chariot)4 · Soul Chariot$()$(br)$(l:sinistergears:court/iron_queen)5 · Iron Queen$()$(br)$(l:sinistergears:court/false_king)6 · False King$()",
+      "title": "Six plans"
+    }
+  ]
+}

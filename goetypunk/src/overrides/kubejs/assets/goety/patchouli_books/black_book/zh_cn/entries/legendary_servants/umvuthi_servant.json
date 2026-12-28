@@ -1,0 +1,21 @@
+{
+  "name": "太阳鸟仆从",
+  "icon": "goetypunk_servants:umvuthi_servant_spawn_egg",
+  "category": "goety:legendary_servants",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "太阳之鸟的化身。它被封印在地面上，不会跟随，也不会游荡——\n\n想让它换个位置，只能用奥术方匣或召集聚晶将它传送过去。\n\n手持金块右击，它会吞下金块，原地回应数秒后把战利品抛给你，与巫婆的交易如出一辙。\n\n第一次交易要七个金块，换得太阳的祝福；此后每次一个金块。主人手持金块右击不必付账，它照样吞下、照样回礼。它收下的金块都收在羽翼里，主人潜行空手右击，它会把金块抛还给你。\n\n主人空手右击，可获得太阳祝福。喂食烈焰棒可回复 30 点生命。\n\n祭品为一只鸡。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetypunk_servants:umvuthi_servant",
+      "scale": 0.45,
+      "text": "以仪式召唤，见下一页。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetypunk_servants:summon_umvuthi_servant"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "凋零恶煞",
+  "icon": "goetypunk_servants:withered_abomination_servant_spawn_egg",
+  "category": "goety:legendary_servants",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "被凋零腐蚀到只剩憎恨的躯体。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "goetypunk_servants:withered_abomination_servant",
+      "scale": 0.45,
+      "text": "以仪式召唤，见下一页。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetypunk_servants:summon_withered_abomination_servant"
+    }
+  ]
+}

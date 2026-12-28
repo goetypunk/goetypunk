@@ -1,0 +1,28 @@
+{
+  "name": "摄魂车床",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_lathe",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:cursed_ingot",
+      "text": "用铁锭试制诅咒金属锭。车床读取当前诅咒注入器的普通配方。带装备数据变化的加工仍交给原机器。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:empty_focus",
+      "text": "第二份原料换成紫水晶碎片，制出空法术聚晶。将它留给活力核心装配线，或与零件合成三种新聚晶。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:hopper",
+      "text": "用漏斗、溜槽进料。输出槽可从侧面接漏斗或机械臂。出料被堵时清空成品槽。红石信号能暂停，断电后继续。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "车床每 4 刻推进一次，速度收益到 256 RPM 为止。整件加工成功后才扣魂。启动前要有一个相邻匣能独自付清费用。$(br2)$(l:sinistergears:assembly/escapement)安装暮钟擒纵器以节省灵魂。$()",
+      "title": "转速和耗魂"
+    }
+  ]
+}

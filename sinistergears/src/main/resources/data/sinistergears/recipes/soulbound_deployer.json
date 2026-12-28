@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "GDG",
+    " X "
+  ],
+  "key": {
+    "P": {
+      "item": "goety:animation_core"
+    },
+    "G": {
+      "item": "sinistergears:soul_cog"
+    },
+    "D": {
+      "item": "create:deployer"
+    },
+    "X": {
+      "item": "sinistergears:hexed_casing"
+    }
+  },
+  "result": {
+    "item": "sinistergears:soulbound_deployer"
+  }
+}

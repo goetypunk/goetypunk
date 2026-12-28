@@ -1,0 +1,17 @@
+{
+  "name": "缠魂曲柄",
+  "category": "sinistergears:foundry",
+  "icon": "goetypunk_servants:haunted_crank",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "sinistergears:altar",
+      "recipe": "goetypunk_servants:haunted_crank"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goetypunk_servants:haunted_crank",
+      "text": "这是诡厄朋克中的动力来源。给它供应灵魂就能输出转速。长按 W 查看思索。给缠魂机械手的活力仪式另留一只曲柄。"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "LSL",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "S": {
+      "item": "minecraft:soul_lantern"
+    },
+    "H": {
+      "item": "sinistergears:hexed_casing"
+    }
+  },
+  "result": {
+    "item": "sinistergears:reliquary"
+  }
+}

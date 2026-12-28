@@ -1,0 +1,251 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sinistergears:block/soul_spindle_lit",
+    "spindle": "sinistergears:block/soul_spindle_lit"
+  },
+  "elements": [
+    {
+      "name": "Runic flywheel",
+      "from": [
+        4,
+        12,
+        4
+      ],
+      "to": [
+        12,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#spindle",
+          "uv": [
+            0,
+            10,
+            10,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#spindle",
+          "uv": [
+            0,
+            10,
+            10,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#spindle",
+          "uv": [
+            0,
+            10,
+            10,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#spindle",
+          "uv": [
+            0,
+            10,
+            10,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#spindle",
+          "uv": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Prism",
+      "from": [
+        5.625,
+        13,
+        5.625
+      ],
+      "to": [
+        10.375,
+        15,
+        10.375
+      ],
+      "faces": {
+        "north": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            0,
+            16,
+            3
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            0,
+            16,
+            3
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            0,
+            16,
+            3
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            0,
+            16,
+            3
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            3,
+            16,
+            9
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Keystone",
+      "from": [
+        6.5,
+        15,
+        6.5
+      ],
+      "to": [
+        9.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            9,
+            13,
+            11
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            9,
+            13,
+            11
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            9,
+            13,
+            11
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            9,
+            13,
+            11
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#spindle",
+          "uv": [
+            10,
+            11,
+            13,
+            14
+          ],
+          "forge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ]
+}

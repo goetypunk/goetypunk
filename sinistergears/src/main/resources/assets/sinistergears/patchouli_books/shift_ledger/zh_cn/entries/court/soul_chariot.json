@@ -1,0 +1,87 @@
+{
+  "name": "灵魂战车",
+  "category": "sinistergears:court",
+  "icon": "create:cogwheel",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:soul_chariot",
+      "scale": 0.68,
+      "text": "生命 180  护甲 20$(br)冲撞 28。限 6。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       ",
+            "       "
+          ],
+          [
+            " B   B ",
+            "       ",
+            "   A   "
+          ],
+          [
+            " CWGWC ",
+            "  CXC  ",
+            " BX0XB "
+          ],
+          [
+            " IMDMI ",
+            "W CIC W",
+            "IIMMMII"
+          ],
+          [
+            "WW   WW",
+            "       ",
+            "WTITITW"
+          ],
+          [
+            "       ",
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "含心脏共 44 块。思索第 4 幕。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 4 × 深 3$(br2)1 × 铁皮心脏$(br)3 × 咒纹机壳$(br)10 × 小齿轮$(br)4 × 黄铜块$(br)9 × 铁块$(br)6 × 切制铜块$(br)1 × 金块",
+      "title": "备料清单"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "1 × 紫水晶块$(br)3 × 铁栏杆$(br)5 × 诅咒金属块$(br)1 × 黑暗金属块$(br2)面向正面，心脏在第一排，左起第 4 列，地面往上数第 3 层。$(br2)另备一颗活力核心，右击心脏。",
+      "title": "定位与唤醒"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "发现敌人后冲撞，越过目标约 2 格。沿途主人阵营外的生物各受一次 28 点基础伤害，包括牲畜和村民。$(br2)正撞向前上方抛起，擦撞向对应侧飞出。击退抗性越高，飞得越近。墙壁和断崖会截停战车。",
+      "title": "战斗方式"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "主人持此锭右击，每锭回复 45 点生命。灵魂能量无法修补。$(br2)可用夜班簿查询当前生命。"
+    }
+  ]
+}

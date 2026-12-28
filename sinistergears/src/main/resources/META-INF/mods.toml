@@ -1,0 +1,43 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="sinistergears"
+version="1.2.0"
+displayName="诡厄动力 | Sinister Gears"
+logoFile="sinistergears.png"
+authors="Sinister Gears Workshop"
+description='''
+Build the six clockwork courtiers around a beating Tin Heart. Automate your foundry with a Soulbound Deployer, a brass corvid and three wand foci.
+给诅咒注入器接上转轴，用铁皮心脏唤醒六种机兵，让缠魂机械手和铜羽报丧鸦接管工坊的夜班。
+'''
+[[dependencies.sinistergears]]
+modId="forge"
+mandatory=true
+versionRange="[47.3,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.sinistergears]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.sinistergears]]
+modId="create"
+mandatory=true
+versionRange="[6.0.8,6.1)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.sinistergears]]
+modId="patchouli"
+mandatory=true
+versionRange="[1.20.1-84,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.sinistergears]]
+modId="goety"
+mandatory=true
+versionRange="[2.5.54.0,2.6)"
+ordering="AFTER"
+side="BOTH"

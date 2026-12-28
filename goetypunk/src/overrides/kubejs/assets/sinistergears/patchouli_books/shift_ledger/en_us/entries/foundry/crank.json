@@ -1,0 +1,17 @@
+{
+  "name": "Haunted Crank",
+  "category": "sinistergears:foundry",
+  "icon": "goetypunk_servants:haunted_crank",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "sinistergears:altar",
+      "recipe": "goetypunk_servants:haunted_crank"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goetypunk_servants:haunted_crank",
+      "text": "This pack adds a crank that supplies rotation when fed souls. Hold W for Ponder. Keep another crank for the Deployer ritual."
+    }
+  ]
+}

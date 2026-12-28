@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "sinistergears:tin_heart"
+    },
+    "title": {
+      "translate": "adv.sinistergears.tin_heart"
+    },
+    "description": {
+      "translate": "adv.sinistergears.tin_heart.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sinistergears:tin_heart"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "sinistergears:workshop/soul_cog"
+}

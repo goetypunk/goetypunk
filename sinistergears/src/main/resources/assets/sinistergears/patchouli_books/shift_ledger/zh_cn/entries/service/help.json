@@ -1,0 +1,18 @@
+{
+  "name": "停机与未响应",
+  "category": "sinistergears:service",
+  "icon": "create:goggles",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "车床没亮，依次检查底部轴、16 RPM、应力、红石、出料槽和相邻匣。阴咒配方要装擒纵器。$(br2)装配停滞，检查手中材料与传送带方向。一般机械手用使用模式，冲压排在最后。",
+      "title": "机器"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "无法唤醒时，先用夜班簿查缺口。看投影是否对齐，再核对完整切制铜块、权限、落脚空间、绑定主人和名额。$(br2)同一名玩家的名额跨维度共用，离开区块不会释放名额。",
+      "title": "铁皮心脏"
+    }
+  ]
+}

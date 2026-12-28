@@ -1,0 +1,43 @@
+{
+  "palette": {
+    "H": "sinistergears:tin_heart",
+    "X": "sinistergears:hexed_casing",
+    "W": "create:cogwheel",
+    "B": "create:brass_block",
+    "I": "minecraft:iron_block",
+    "C": "minecraft:cut_copper",
+    "G": "minecraft:gold_block",
+    "A": "minecraft:amethyst_block",
+    "T": "minecraft:iron_bars",
+    "M": "goety:cursed_metal_block",
+    "D": "goety:dark_metal_block",
+    "E": "minecraft:diamond_block",
+    "N": "minecraft:netherite_block"
+  },
+  "patterns": {
+    "cursed_soldier": [
+      ["TI.", "WHX", ".IC"]
+    ],
+    "ominous_knight": [
+      ["T.A..", "T.I..", "GWHXI", ".CMC.", ".W.W.", ".I.I."],
+      [".....", ".....", ".....", "..X..", ".....", "....."],
+      [".....", ".....", ".....", ".WMW.", ".C.C.", ".I.I."]
+    ],
+    "profane_bishop": [
+      [".G.....", "BGB.A..", ".T.BGB.", ".T..M..", ".BWXHW.", ".C..X..", ".I.XMX."]
+    ],
+    "soul_chariot": [
+      ["...A...", ".BXHXB.", "IIMMMII", "WTITITW"],
+      [".......", "..CXC..", "W.CIC.W", "......."],
+      [".B...B.", ".CWGWC.", ".IMDMI.", "WW...WW"]
+    ],
+    "iron_queen": [
+      ["..T.T..", "..IAI..", "..TIT..", ".MXHXM.", ".WCDCW.", ".BWTWB.", ".T.I.T.", ".M.I.M.", "XXMIMXX"],
+      ["...G...", "...W...", "...X...", "..BMB..", "..DAD..", "..WMW..", "..ITI..", "..CTC..", ".MXDXM."]
+    ],
+    "false_king": [
+      [".G.E.G.", ".BGGGB.", "..WGW..", "..GGG.A", "BMXHXMB", "WXMDMXW", ".CBGBC.", ".XMAMX.", "BGMDMGB"],
+      ["...G...", ".GWCWG.", ".XIIIX.", ".BMAMB.", ".WDMDW.", "..XDX..", ".IWMWI.", ".CXXXC.", "BMMNMMB"]
+    ]
+  }
+}

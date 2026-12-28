@@ -1,0 +1,83 @@
+{
+  "name": "Profane Bishop",
+  "category": "sinistergears:court",
+  "icon": "minecraft:book",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:profane_bishop",
+      "scale": 0.84,
+      "text": "76 HP   Armor 11$(br)Bolt 13. Limit 6."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Awakening",
+      "multiblock": {
+        "pattern": [
+          [
+            "       "
+          ],
+          [
+            " G     "
+          ],
+          [
+            "BGB A  "
+          ],
+          [
+            " T BGB "
+          ],
+          [
+            " T  M  "
+          ],
+          [
+            " BWX0W "
+          ],
+          [
+            " C  X  "
+          ],
+          [
+            " I XMX "
+          ],
+          [
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "22 blocks. Ponder scene 3."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "7 wide, 7 high, 1 deep$(br2)1 × Tin Heart$(br)4 × Hexed Casing$(br)2 × Cogwheel$(br)5 × Block of Brass$(br)1 × Block of Iron$(br)1 × Cut Copper$(br)3 × Block of Gold",
+      "title": "Materials"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "1 × Amethyst Block$(br)2 × Iron Bars$(br)2 × Cursed Metal Block$(br2)Face the front. Heart in the first row, 5 from the left and 3 from the ground.$(br2)Use one Animation Core on the heart.",
+      "title": "Heart position"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The Bishop opens the missal and lifts his crozier. A Vesper Bolt deals 13 base damage. Firing range is 24 blocks.$(br2)Leave a clear line of sight behind the front rank.",
+      "title": "In battle"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:gold_ingot",
+      "text": "Feed one ingot to restore 19 HP. Soul Energy cannot mend these machines.$(br2)Torn sleeves reveal the wrist. The chest opens up next."
+    }
+  ]
+}

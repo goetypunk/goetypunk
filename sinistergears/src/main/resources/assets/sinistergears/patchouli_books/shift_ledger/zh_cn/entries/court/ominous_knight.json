@@ -1,0 +1,108 @@
+{
+  "name": "不祥黑骑",
+  "category": "sinistergears:court",
+  "icon": "minecraft:iron_sword",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:ominous_knight",
+      "scale": 0.72,
+      "text": "生命 100  护甲 16$(br)跃击 25，挥砍 20。限 6。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "     ",
+            "     "
+          ],
+          [
+            "     ",
+            "     ",
+            "T A  "
+          ],
+          [
+            "     ",
+            "     ",
+            "T I  "
+          ],
+          [
+            "     ",
+            "     ",
+            "GW0XI"
+          ],
+          [
+            " WMW ",
+            "  X  ",
+            " CMC "
+          ],
+          [
+            " C C ",
+            "     ",
+            " W W "
+          ],
+          [
+            " I I ",
+            "     ",
+            " I I "
+          ],
+          [
+            "     ",
+            "     ",
+            "     "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "含心脏共 24 块。思索第 2 幕。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 5 × 高 6 × 深 3$(br2)1 × 铁皮心脏$(br)2 × 咒纹机壳$(br)5 × 小齿轮$(br)6 × 铁块$(br)4 × 切制铜块$(br)1 × 金块$(br)1 × 紫水晶块",
+      "title": "备料清单"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "2 × 铁栏杆$(br)2 × 诅咒金属块$(br2)面向正面，心脏在第一排，左起第 3 列，地面往上数第 4 层。$(br2)另备一颗活力核心，右击心脏。",
+      "title": "定位与唤醒"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "首次锁敌，水平相距至少 5 格时起跳。过远则先接近。跃高 5 格，跳程随目标距离变化，最长 10 格。$(br2)落地时由上向下劈斩，以剑锋落点为中心，半径 2.5 格内的敌人各受 25 点伤害。",
+      "title": "战斗方式"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:cursed_ingot",
+      "text": "主人持此锭右击，每锭回复 25 点生命。灵魂能量无法修补。$(br2)骑乘时仍可挥剑护主。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/dive.png"
+      ],
+      "text": "起跳时确定剑锋落点。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "贴身、顶太低或落地不安全时改用 20 点挥砍。脱战 2 秒后可再次跃击。$(br2)主人主手空着右击即可骑乘，无需马鞍。用移动键操控，按住跳跃蓄力，松开起跳，潜行下马。",
+      "title": "骑乘与护主"
+    }
+  ]
+}

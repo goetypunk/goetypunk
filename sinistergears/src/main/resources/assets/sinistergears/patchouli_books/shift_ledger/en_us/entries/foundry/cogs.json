@@ -1,0 +1,28 @@
+{
+  "name": "Sheets and cogs",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_cog",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:mourning_sheet",
+      "text": "Press one cursed ingot into a Mourning Sheet. Set aside one per Hollow Cog and one more per Tin Heart."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:hollow_cog",
+      "text": "Put a small cogwheel on a depot or belt. Have a Deployer fit a Mourning Sheet to it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:soul_cog",
+      "text": "Infuse a Hollow Cog to get a Soulbound Cog. The Lathe costs 12 SE or 8 SE with an escapement. The Cursed Infuser works too."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_fabric",
+      "text": "Mix two string, one lapis and one amethyst shard in a basin. No heat required. Collect one Dark Fabric."
+    }
+  ]
+}

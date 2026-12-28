@@ -1,0 +1,33 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "minecraft:soul_lantern"
+  },
+  "craftType": "forge",
+  "soulCost": 40,
+  "duration": 6,
+  "ingredients": [
+    {
+      "item": "sinistergears:hexed_casing"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "goety:dark_fabric"
+    },
+    {
+      "item": "goety:dark_fabric"
+    }
+  ],
+  "result": {
+    "item": "sinistergears:reliquary"
+  }
+}

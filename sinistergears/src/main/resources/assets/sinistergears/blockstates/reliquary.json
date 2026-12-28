@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "sinistergears:block/reliquary"
+    },
+    "lit=true": {
+      "model": "sinistergears:block/reliquary_lit"
+    }
+  }
+}

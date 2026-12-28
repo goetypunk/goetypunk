@@ -1,0 +1,39 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "create:deployer"
+  },
+  "craftType": "animation",
+  "soulCost": 120,
+  "duration": 12,
+  "ingredients": [
+    {
+      "item": "goetypunk_servants:haunted_crank"
+    },
+    {
+      "item": "goety:animation_core"
+    },
+    {
+      "item": "sinistergears:soul_cog"
+    },
+    {
+      "item": "sinistergears:soul_cog"
+    },
+    {
+      "item": "sinistergears:mourning_sheet"
+    },
+    {
+      "item": "sinistergears:mourning_sheet"
+    },
+    {
+      "item": "sinistergears:hexed_casing"
+    },
+    {
+      "item": "sinistergears:hexed_casing"
+    }
+  ],
+  "result": {
+    "item": "sinistergears:soulbound_deployer"
+  }
+}

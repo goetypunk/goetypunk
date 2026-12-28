@@ -1,0 +1,22 @@
+{
+  "name": "book.sinistergears.name",
+  "landing_text": "book.sinistergears.landing",
+  "subtitle": "book.sinistergears.subtitle",
+  "version": 0,
+  "dont_generate_book": true,
+  "custom_book_item": "sinistergears:shift_ledger",
+  "text_color": "38221F",
+  "header_color": "6E2C2F",
+  "nameplate_color": "EEC781",
+  "link_color": "086365",
+  "link_hover_color": "A04528",
+  "show_progress": false,
+  "show_toasts": false,
+  "pause_game": false,
+  "show_advancements": false,
+  "open_sound": "minecraft:item.book.page_turn",
+  "flip_sound": "minecraft:item.book.page_turn",
+  "use_resource_pack": true,
+  "i18n": false,
+  "text_overflow_mode": "resize"
+}

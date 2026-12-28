@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "CAC",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "goety:cursed_ingot"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "item": "sinistergears:hexed_casing",
+    "count": 2
+  }
+}

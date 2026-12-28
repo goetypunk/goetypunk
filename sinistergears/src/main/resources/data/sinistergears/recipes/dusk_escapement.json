@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "sinistergears:soul_cog"
+  },
+  "transitionalItem": {
+    "item": "sinistergears:incomplete_escapement"
+  },
+  "loops": 2,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_escapement"
+        },
+        {
+          "item": "create:electron_tube"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_escapement"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_escapement"
+        },
+        {
+          "item": "create:brass_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_escapement"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_escapement"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_escapement"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "sinistergears:dusk_escapement"
+    }
+  ]
+}
