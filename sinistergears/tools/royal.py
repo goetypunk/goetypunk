@@ -1,6 +1,6 @@
 """Geometry and two-link kinematics for the clockwork royal household.
 Authoring units are sixteenths of a block, with up and forward positive.
-The two palms follow two stations of a common sword grip in every sword pose.
+The lower hand supports the pommel while the sword hand changes its grip.
 """
 import math
 import numpy as np
@@ -232,6 +232,7 @@ def aim(delta):
 
 def armature(state):
     x,y,z,rx,ry,rz,*loose=state
+    change,lift=loose[3:5] if len(loose)>=5 else (0,0)
     axis=np.array([1.,-1.,-1.])
     grip=np.array([x,y,z])*axis
     basis=rot([rx,ry,rz])
@@ -239,11 +240,21 @@ def armature(state):
     for side,s in [('R',-1),('L',1)]:
         shoulder=np.array([s*SHOULDER_X,-SHOULDER_Y,-.4])
         palm=grip+basis@[0,-2.26*s,0]
+        if s<0 and lift:
+            # The right gauntlet clears the leather. Keep the left hand on
+            # the pommel while the sword rotates up past the open fingers.
+            palm+=lift*(basis@[-5.7,-2.62,2.1])
         if s==1 and loose:
-            free=np.array([15.8,-28.3,-9.6])
-            palm+=loose[0]*(free-palm)
-        hand=np.array([rx,ry,rz])*(1-loose[0] if s==1 and loose else 1)
-        hinge=palm+rot(hand)@wrist(s)
+            free=np.array([15.8,-28.3,-11.9])
+            palm+=loose[0]*(free-palm)+basis@[0,4.4*loose[0]*(1-loose[0]),0]
+        held=1-loose[0] if s==1 and loose else 1
+        # A forehand grip puts BOTH thumbs at the crossguard end. The
+        # anatomical right thumb points down the handle in the rest pose.
+        # Rotate the detached hand through 180 degrees, then close it with
+        # the heel behind the guard. The supporting hand rolls in place.
+        turn=[180*change,-60*change,0] if s<0 else [0,76*change*held,0]
+        hand=rot(np.array([rx,ry,rz])*held)@rot([turn[0],0,0])@rot([0,turn[1],0])
+        hinge=palm+hand@wrist(s)
         d=hinge-shoulder
         length=np.linalg.norm(d)
         assert abs(UPPER-LOWER)+.1<length<UPPER+LOWER,(state,side,length)
@@ -257,7 +268,7 @@ def armature(state):
         elbow=shoulder+u*angle+perp/np.linalg.norm(perp)*math.sqrt(UPPER**2-angle**2)
         pose['arm'+side]=(shoulder*axis,aim(elbow-shoulder))
         pose['forearm'+side]=(elbow*axis,aim(hinge-elbow))
-        pose['fist'+side]=(palm*axis,hand)
+        pose['fist'+side]=(palm*axis,hand if change else np.array([rx,ry,rz])*held)
     return pose
 
 def sword(r):
@@ -310,10 +321,12 @@ def sword(r):
         a,x,y,z=joint('fist'+side)
         b(a,'pitch',x+s*.08,y,z+.12,3.5,3.5,3.5)
         b(a,'steel',x+s*1.6,y,z,1.5,3.5,3.5)
+        fingers=r.joint('fingers'+side,a,(x+s*1.63,y,z+1.23))
         for k in (-1,0,1):
-            b(a,'worn',x+s*.2,y+k*1.12,z+1.32,3.5,1,1.5)
-            b(a,'plate',x-s*1.4,y+k*1.12,z+.31,1,1,1.5)
-        b(a,'silver',x-s*1.33,y-.42*s,z+.77,1.5,1.5,1.5)
+            b(fingers,'worn',x+s*.2,y+k*1.12,z+1.32,3.5,1,1.5)
+            b(fingers,'plate',x-s*1.4,y+k*1.12,z+.31,1,1,1.5)
+        b(a,'steel',x-s*1.39,y-.71*s,z-.36,1.5,1.5,2)
+        b(a,'silver',x-s*1.45,y-1.11*s,z+.77,1.5,1.5,1.5)
     a,x,y,z=joint('greatsword')
     b(a,'pitch',x,y+.2,z,1.5,12.5,1.5)
     for h in [-4.25,0,4.34,5.47]:b(a,'bronze',0,y+h,z,1.5 if h>0 else 2,.5,1.5 if h>0 else 2)
@@ -329,7 +342,7 @@ def sword(r):
         b(q,'silver',s*8.46,y-4.9,z,3,1,2)
         b(q,'bronze',s*8.82,y-5.81,z,1.5,2,3)
     b(a,'blue',x,y-6.22,z,5,4,3.5)
-    b(a,'steel',x,y-6.08,z,3.5,5,4)
+    b(a,'steel',x,y-6.46,z,3.5,4,4)
     b(a,'pitch',x,y-6.08,z,2.5,3.5,4.5)
     b(a,'soul',x,y-6.08,z,1.5,2.5,5)
     for cy,w,h in [(13.,5.,12.),(22.,4.,6.),(26.,3.,3.),(28.,2.,2.),(29.48,1.,1.5)]:

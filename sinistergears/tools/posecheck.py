@@ -60,7 +60,7 @@ def inspect():
     assert clear[0]>2.14 and base>0 and align>.96
     wrist,reach=0.,0.
     arc=[]
-    for cue,last in [('idle',33),('sweep',28),('imprison',16),('release',18),('cast',22)]:
+    for cue,last in [('idle',33),('ready',8),('sweep',28),('imprison',16),('release',18),('cast',22)]:
         for i in range(last*8+1):
             m=frame(4,cue,i/8)
             grip,r,_=m['greatsword']
@@ -73,8 +73,18 @@ def inspect():
                     assert abs(point[0])<2 and 1.15<-point[1]/32<1.6
             for side,s in [('R',-1),('L',1)]:
                 palm,hand,_=m['fist'+side]
-                if side=='R' or cue in ('sweep','idle'):
+                if cue=='ready' and side=='R' and 0<i<54:
+                    # The sword hand must clear the grip before turning over.
+                    if 24<=i<=40:assert np.linalg.norm(grip+r[:,1]*4.52-palm)>10
+                elif side=='R' or cue in ('sweep','idle','ready'):
                     assert np.linalg.norm(grip+r@[0,-4.52*s,0]-palm)<.25
+                # The thumb plates are mirrored. The right thumb initially
+                # points at the pommel. Both must lead toward the blade in combat.
+                thumb=hand[:,1]*s
+                if cue=='sweep' or cue=='ready' and i>=54:
+                    assert thumb@r[:,1]>.999,(cue,i,side)
+                if cue=='ready' and i==0 and side=='R':assert thumb@r[:,1]<-.999
+                if cue=='sweep' and i in (0,28*8):assert r[1,1]<-.60 and r[2,1]<-.60
                 o,axis,_=m['forearm'+side]
                 elbow=m['arm'+side]
                 hinge=palm+hand@(np.array(wrist_joint(s))*2)

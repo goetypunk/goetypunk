@@ -22,6 +22,7 @@ import java.util.UUID;
 public final class QueenServant extends CourtServant {
     public static final int CAPTURE_TICKS = 100, PULSE = 20, PULSE_DAMAGE = 10, REST = 200;
     public static final int CONTACT = 13, CUT_LENGTH = 28;
+    public static final int GUARD_TICKS=8;
     public static final double SWEEP_RADIUS = 3.0, HALF_ANGLE = 75;
     private static final double CLOSE_RANGE=SWEEP_RADIUS*2, BOLT_RANGE=24;
     private static final TagKey<EntityType<?>> IMMUNE = TagKey.create(Registries.ENTITY_TYPE,
@@ -51,6 +52,60 @@ public final class QueenServant extends CourtServant {
     private double bestDistance;
     private int lastProgress,retryUntil;
     private Vec3 bladeFacing = Vec3.ZERO;
+    // Client pose state belongs to this queen, never the shared renderer.
+    private float oldGuard,guard,guardAtCue;
+    private int guardHold;
+    private long seenCue=Long.MIN_VALUE;
+
+    int swordDuration() {
+        return switch (action()) {
+            case CUT -> CUT_LENGTH;
+            case CAST -> 22;
+            case IMPRISON -> 105;
+            case RELEASE -> 18;
+            default -> 0;
+        };
+    }
+
+    private long swordCue() {
+        return ((level().getGameTime()-(int)actionAge(0))<<4) | action();
+    }
+
+    // If ambushed at rest, spend at most five ticks getting a real grip.
+    // Join the authored stroke at full speed before the contact frame.
+    float drawTicks() {
+        if (action()==RELEASE) return 0;
+        float start=seenCue==swordCue()?guardAtCue:guard;
+        return (GUARD_TICKS-start)*(5f/GUARD_TICKS);
+    }
+
+    public float swordGuard(float partial) {
+        float t=actionAge(partial);
+        if (t>=0 && t<swordDuration())
+            return GUARD_TICKS-Math.max(0,drawTicks()-t)*(GUARD_TICKS/5f);
+        return Mth.lerp(Mth.clamp(partial,0,1),oldGuard,guard);
+    }
+
+    private void updateGuard() {
+        oldGuard=guard;
+        float t=actionAge(0);
+        if (t>=0 && t<swordDuration()) {
+            if (seenCue!=swordCue()) {
+                seenCue=swordCue();
+                // A late tracking packet must not rewind a stroke in progress.
+                guardAtCue=t>=5?GUARD_TICKS:guard;
+            }
+            guard=swordGuard(0);
+            guardHold=12;
+            return;
+        }
+        // Brief footfalls and pauses in pathfinding must not pump the sword.
+        if (isAggressive() || walkAnimation.speed()>.055f) guardHold=12;
+        if (guardHold>0) {
+            guardHold--;
+            guard=Math.min(GUARD_TICKS,guard+1);
+        } else guard=Math.max(0,guard-1);
+    }
 
     public QueenServant(EntityType<? extends CourtServant> type,Level world) {
         super(type,world,CourtPiece.QUEEN);
@@ -294,6 +349,7 @@ public final class QueenServant extends CourtServant {
         }
         boolean locked=captive!=null;
         super.tick();
+        if (level().isClientSide) updateGuard();
         if (!(level() instanceof ServerLevel world)) return;
         if (lockDelay>0) lockDelay--;
         if (captive!=null) {

@@ -3,7 +3,7 @@ loaderVersion="[47,)"
 license="MIT"
 [[mods]]
 modId="sinistergears"
-version="1.3.0"
+version="1.2.1"
 displayName="诡厄动力 | Sinister Gears"
 logoFile="sinistergears.png"
 authors="Sinister Gears Workshop"

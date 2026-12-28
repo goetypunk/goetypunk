@@ -40,8 +40,10 @@ def sword_frames(times,states,hold=False):
         frame=armature(state)
         for n,(pos,angle) in frame.items():
             origin,axis=neutral[n]
-            angles=angle-axis
             prev=rows[n][-1][:3] if rows[n] else np.zeros(3)
+            if angle.ndim==2:
+                angle=relative_angles(angle,axis+prev)
+            angles=angle-axis
             angles-=360.*np.round((angles-prev)/360.)
             rows[n].append(np.r_[angles,(pos-origin)*[2,-2,-2]])
     return bake(times,rows,hold)
@@ -70,23 +72,50 @@ def flowing(times, keys):
     w=u*u*(3-2*u)
     return p[i]*(1-w)+p[i+1]*w+dt[i]*u*(1-u)*((1-u)*slope[i]-u*slope[i+1])
 
+READY_GRIP=(-1.6,32.6,14.4)
+READY_AIM=(42.,22.,-21.)
+READY_ELBOW=(-4.,47.)
+
+def sword_angles(elev,yaw,roll,prev):
+    return relative_angles(rot([-90-elev,yaw,0])@rot([0,roll,0]),prev)
+
+def change_grip():
+    # The left hand never releases the pommel. Before the right thumb turns
+    # over, the fingers open and the gauntlet slides outside the crossguard.
+    times=[i/4 for i in range(33)]
+    grip=flowing(times,[(0,*GRIP),(2,.4,33,16.9),(5,.1,33.9,17.2),(8,*READY_GRIP)])
+    aim=flowing(times,[(0,-90,0,0),(2,-78,0,-1),(4,-37,4,-3),
+                        (6,17,12,-11),(8,*READY_AIM)])
+    hands=flowing(times,[(0,0,0,0),(1,0,.15,1),(2.5,0,1,1),(4,.55,1,1),
+                         (5.25,1,1,1),(6.75,1,0,.5),(7.5,1,0,0),(8,1,0,0)])
+    swivel=flowing(times,[(0,-26,26),(3,-14,31),(5.5,9,42),(8,*READY_ELBOW)])
+    states=[]
+    prev=np.zeros(3)
+    for h,v,(q,d,_),pair in zip(grip,aim,hands,swivel):
+        prev=sword_angles(*v,prev)
+        states.append([*h,*prev,0,*pair,q,d])
+    cue=sword_frames(times,states,True)
+    cue['joints']['fingersR.ry']=np.round(hands[:,2]*48,4).tolist()
+    cue['sampled']=True
+    return cue
+
 def greatsword_cut():
     # Time in game ticks. The weight transfers before the shoulders turn. Pull
     # the pommel with the left hand, push behind the guard with the right. The
     # tip is the LAST thing to change direction. Keep the cutting edge leading.
     times=[i/4 for i in range(28*4+1)]
-    # Right high guard, extension past centre, left low guard, return point down.
+    # Begin and end in the same point-up, thumb-forward travelling guard.
     # Grip xyz in shoulder space, in author pixels.
-    grip=flowing(times,[(0,*GRIP),(3,-2,34.2,18.1),(6,-3.4,39.4,20.1),
+    grip=flowing(times,[(0,*READY_GRIP),(3,-2.4,34.2,16.4),(6,-3.4,39.4,20.1),
         (8.5,-3.6,41.4,20.4),(10,-3.7,39.2,20.1),(11.5,-3.5,35.6,18.7),
         (13,-2.8,30.3,16.35),(14.5,-3.6,30.4,14.7),(17,-4,30.7,14.6),
-        (20,-3.7,31.2,14.7),(24,.2,32.9,15.8),(28,*GRIP)])
+        (20,-3.7,31.2,15.4),(24,.2,32.9,18.75),(28,*READY_GRIP)])
     # Elevation, azimuth and roll about the long axis. Roll presents the narrow
     # edge to the descending cut without flipping a wrist through the grip.
-    aim=flowing(times,[(0,-90,0,0),(3,-65,8,-11),(6,-4,18,-20),
+    aim=flowing(times,[(0,*READY_AIM),(3,47,19,-22),(6,42,18,-23),
         (8.5,30,25,-22),(10,30.5,28,-22),(11.5,15,26,-20),
         (13,-7,13.4,-17),(14.5,-20,1,-13),(16.5,-24,-6,-8),
-        (18,-23,-8,-3),(21,-39,-6,-2),(24,-69,-12,1),(28,-90,0,0)])
+        (18,-23,-8,-3),(21,-16,-7,-4),(24,17,6,-13),(28,*READY_AIM)])
     # Pelvis yaw, shoulder yaw relative to hips, forward bend, side bend, lateral
     # and vertical weight shift, forward displacement (in model texels).
     core=flowing(times,[(0,0,0,0,0,0,0,0),(4,24,12,-2,-1,-1.3,1,.4),
@@ -99,15 +128,14 @@ def greatsword_cut():
     # planted boots fixed in world space while the gate and skirt follow the hips.
     step=flowing(times,[(0,0,0),(7,0,0),(9,2,2.2),(11.75,7.8,0),
         (19,7.8,0),(22,4.7,1.6),(25,0,0),(28,0,0)])
-    swivel=flowing(times,[(0,-26,26),(4,-15,22),(8,-25,62),(11,-14,79),
-        (13,-25,48),(15,-42,32),(18,-38,34),(23,-28,43),(28,-26,26)])
+    swivel=flowing(times,[(0,*READY_ELBOW),(4,-12,41),(8,-25,62),(11,-14,79),
+        (13,-25,48),(15,-42,32),(18,-38,34),(23,-27,43),(25,-3,45),(28,*READY_ELBOW)])
     states=[]
     prev=np.zeros(3)
     body={n:[] for n in ('body','chest','head','legR','legL')}
     for h,(elev,yaw,roll),(hips,twist,lean,tilt,x,y,z),(forward,lift) in zip(grip,aim,core,step):
-        blade=rot([-90-elev,yaw,0])@rot([0,roll,0])
-        prev=relative_angles(blade,prev)
-        states.append([*h,*prev,0,*swivel[len(states)]])
+        prev=sword_angles(elev,yaw,roll,prev)
+        states.append([*h,*prev,0,*swivel[len(states)],1,0])
         body['body'].append([0,hips,0,0,0,0])
         body['chest'].append([lean,twist,tilt,x,y,-z])
         # Keep the mask on the opponent. A small residual turn leads the blade.
@@ -115,33 +143,45 @@ def greatsword_cut():
         for side,s in [('R',-1),('L',1)]:
             p=rot([0,-hips,0])@[s*5.971,0,-forward if s>0 else 0]
             body['leg'+side].append([0,-hips*.74,0,p[0]-s*5.971,-lift if s>0 else 0,p[2]])
-    cut=sword_frames(times,states)
+    cut=sword_frames(times,states,True)
     cut['joints'].update(bake(times,body)['joints'])
     # Already eased on the authoring curves. Re-easing each IK sample would
     # introduce four tiny stops per tick, including the instant of contact.
     cut['sampled']=True
     return cut
 
+def open_cuirass(keys,extra):
+    times=[i/4 for i in range(keys[-1][0]*4+1)]
+    poses=flowing(times,keys)
+    cue=sword_frames(times,poses,True)
+    for k,j in extra.items():
+        cue['joints'][k]=np.round(flowing(times,j).ravel(),4).tolist()
+    cue['joints']['fingersL.ry']=np.round(-32*poses[:,6],4).tolist()
+    cue['sampled']=True
+    return cue
+
 def royal_actions():
     still=(*GRIP,0,0,0,0)
     raise_hilt=(0,34.,15.,-4,0,0,0)
     # The sword moves clear before the steel doors unlock. Her right hand
     # keeps hold of the weapon, and her left follows the hinge outwards.
-    clear=(-15.,33.6,10.6,-7,4,8,1)
-    side=(-17.,32.6,8.8,-7,2,9,1)
-    lift=(-5.8,34.2,15,-8,2,8,.50)
+    forward=(*READY_GRIP,*sword_angles(*READY_AIM,np.zeros(3)),0,*READY_ELBOW,1,0)
+    clear=(-15.,33.6,12.4,-130,28,12,1,-7,26,1,0)
+    side=(-17.,32.6,11.8,-130,32,12,1,-6,26,1,0)
+    lift=(-6.8,34.2,18.25,-124,32,16,.50,-8,34,1,0)
     return dict(
+        ready=change_grip(),
         idle=sword_cycle([(0,*still),(4,*raise_hilt),(10,*raise_hilt),
             (13,0,35,15,-4,0,0,0),(22,0,35,15,-4,0,0,0),
             (25,*raise_hilt),(29,*raise_hilt),(33,*still)],
             {'head.rx':[(0,0),(5,0),(9,6),(23,6),(27,0)]}),
         sweep=greatsword_cut(),
-        imprison=sword_cycle([(0,*still),(2,*lift),(4,*clear),(7,*side),(12,*side),(16,*clear)],
+        imprison=open_cuirass([(0,*forward),(2,*lift),(4,*clear),(7,*side),(12,*side),(16,*clear)],
             {**doors([(0,0),(3,0),(7,99),(11,99),(14,0),(15,2),(16,0)]),
-             'head.rx':[(0,0),(5,10),(10,10),(15,5)]},True),
-        release=sword_cycle([(0,*clear),(4,*side),(8,*side),(11,*clear),(14,*lift),(18,*still)],
+             'head.rx':[(0,0),(5,10),(10,10),(15,5)]}),
+        release=open_cuirass([(0,*clear),(4,*side),(8,*side),(11,*clear),(14,*lift),(18,*forward)],
             {**doors([(0,0),(3,86),(7,86),(11,0)]),'head.rx':[(0,5),(5,10),(10,10),(16,0)]}),
-        cast=sword_cycle([(0,*still),(4,*lift),(7,*clear),(13,*clear),(17,*lift),(22,*still)],
+        cast=open_cuirass([(0,*forward),(4,*lift),(7,*clear),(13,*clear),(17,*lift),(22,*forward)],
             {**doors([(0,0),(5,0),(9,50),(12,50),(16,0)]),
              'head.rx':[(0,0),(5,7),(9,7),(11,-6),(14,-6),(19,0)]}))
 

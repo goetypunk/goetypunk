@@ -1,6 +1,8 @@
 """Build a launcher-free Modrinth pack under both PCL-supported extensions."""
 
 import argparse
+from datetime import datetime, timezone
+import filecmp
 import shutil
 import json
 import re
@@ -40,6 +42,24 @@ def prepare_index(bump):
     return new, data
 
 
+def preserve_previous(files):
+    """Keep the original ZIP and MRPACK together when rebuilding a version."""
+    pairs = [(p, OUT / p.name) for p in files]
+    previous = [(p, old) for p, old in pairs if old.is_file()]
+    if not any(not filecmp.cmp(p, old, shallow=False) for p, old in previous):
+        return
+    history = OUT / "历史版本"
+    history.mkdir(exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    saved = Path(tempfile.mkdtemp(prefix=f"{files[0].stem}-{stamp}-", dir=history))
+    for _, old in previous:
+        copy = saved / old.name
+        shutil.copy2(old, copy)
+        if not filecmp.cmp(old, copy, shallow=False):
+            raise OSError(f"历史版本备份校验失败，停止发布 {old.name}")
+    print(f"同版本旧文件已独立保存至 {saved}")
+
+
 def build(bump=None):
     version, manifest = prepare_index(bump)
     if not (SRC / "overrides").is_dir():
@@ -63,8 +83,12 @@ def build(bump=None):
             if archive.testzip() or archive.read(INDEX.name) != manifest:
                 raise ValueError("整合包压缩或清单校验失败")
         shutil.copyfile(pack, bundle)
+        preserve_previous((pack, bundle))
         for path in (pack, bundle):
-            print(path.replace(OUT / path.name))
+            dest = OUT / path.name
+            if not dest.is_file() or not filecmp.cmp(path, dest, shallow=False):
+                path.replace(dest)
+            print(dest)
         if bump:
             staged_index = Path(staging) / INDEX.name
             staged_index.write_bytes(manifest)

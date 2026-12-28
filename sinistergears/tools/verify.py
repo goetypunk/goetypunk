@@ -6,7 +6,7 @@ from duplex import plan as shop_plan,file as shop_file
 from thinking_structures import tag
 from swordplay import swordplay
 root=Path(__file__).resolve().parent.parent
-jar=root/'build/libs/sinistergears-1.20.1-1.3.0.jar'
+jar=root/'build/libs/sinistergears-1.20.1-1.2.1.jar'
 res=root/'src/main/resources'
 durability=('', '_cracked', '_fractured')
 costs={'cursed_soldier':7,'ominous_knight':24,'profane_bishop':22,'soul_chariot':44,'iron_queen':59,'false_king':87}
@@ -78,8 +78,15 @@ def inspect_rig(role):
     if role=='iron_queen':
         assert clips['sweep']['sampled'] and clips['sweep']['times'][-1]==28
         assert {'body.ry','chest.ry','legL.z','head.ry','greatsword.rx','forearmR.rx'}<=set(clips['sweep']['joints'])
-        assert {'imprison','release','sweep','cast'}<=set(clips) and 'greatsword' in bones
-        assert clips['imprison']['hold']
+        assert {'imprison','release','sweep','cast','ready'}<=set(clips) and 'greatsword' in bones
+        ready=clips['ready']['joints']
+        assert clips['ready']['times'][-1]==8 and clips['ready']['hold']
+        assert all(v[0]==0 for v in ready.values()) and max(ready['fingersR.ry'])>40
+        for cue,i in [('sweep',0),('sweep',-1),('cast',0),('cast',-1),('imprison',0),('release',-1)]:
+            assert clips[cue]['hold'] and clips[cue]['sampled']
+            tracks=clips[cue]['joints']
+            for key in tracks.keys()|ready.keys():
+                assert tracks.get(key,[0])[i]==ready.get(key,[0])[-1],(cue,i,key)
         for key,values in clips['imprison']['joints'].items():
             assert values[-1]==clips['release']['joints'].get(key,[0])[0],key
     if role=='profane_bishop':
@@ -190,8 +197,8 @@ with zipfile.ZipFile(jar) as z:
     recipes={key:v for key,v in js.items() if key.startswith('data/sinistergears/recipes/')}
     assert len(recipes)==17
     base='assets/sinistergears/'
-    assert b'version="1.3.0"' in z.read('META-INF/mods.toml')
-    assert b'Implementation-Version: 1.3.0' in z.read('META-INF/MANIFEST.MF')
+    assert b'version="1.2.1"' in z.read('META-INF/mods.toml')
+    assert b'Implementation-Version: 1.2.1' in z.read('META-INF/MANIFEST.MF')
     for cl in ('CourtPiece','CourtFormation','CourtRoll','CourtServant','KnightServant','QueenServant','ChestLockEvents','KingRetreatGoal','KingEscapeGoal','ChariotFactions','CourtMotion','CourtBolt','TinHeartBlock','HauntedDeployer','CourtRenderer','CourtBlocksRenderer'):
         assert 'dev/sinistergears/'+cl+'.class' in names
     inspect_patterns(js['data/sinistergears/court/formations.json'])

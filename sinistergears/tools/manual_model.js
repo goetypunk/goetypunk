@@ -65,8 +65,8 @@ function courtViewer(canvas,poster){
     return pts;
   }
   const main=['cut','leap','cast','charge','sweep','decree'];
-  const names={cut:'挥砍',guard:'举盾',leap:'跳劈',cast:'翻书施法',charge:'冲撞',decree:'王令',imprison:'禁锢',release:'解锁',sweep:'横扫',idle:'待机',death:'散架'};
-  const choices=[['cut','guard'],['leap','cut'],['cast'],['charge'],['sweep','cast','imprison','release'],['decree']];
+  const names={cut:'挥砍',guard:'举盾',leap:'跳劈',cast:'翻书施法',charge:'冲撞',decree:'王令',imprison:'禁锢',release:'解锁',ready:'换握',sweep:'斜斩',idle:'待机',death:'散架'};
+  const choices=[['cut','guard'],['leap','cut'],['cast'],['charge'],['ready','sweep','cast','imprison','release'],['decree']];
   const distance=byId('distance');
   const range=()=>Number(distance.value)-2.875;
   const charge={times:[0,8,10,14,24,28,32,36],joints:{
@@ -93,11 +93,12 @@ function courtViewer(canvas,poster){
     byId('distanceBox').hidden=!leap;
     byId('gap').textContent=Number(distance.value).toFixed(2)+' 格　跳程 '+range().toFixed(2)+' 格';
     const title=leap?tick<.1?'跳劈':tick<10?'举剑':tick<16?'蓄势':tick<20?'纵劈':tick<24?'落地':'收剑':
-      move==='sweep'&&tick>.1?tick<8?'转身提剑':tick<11?'踏步蓄力':tick<12.75?'斜斩':tick<13.25?'命中':tick<18?'顺势送剑':'收剑':
+      move==='ready'&&tick>.1?tick<2.5?'松开右手':tick<5.25?'翻腕换握':tick<7?'握紧剑柄':'正手备战':
+      move==='sweep'&&tick>.1?tick<8?'转身提剑':tick<11?'踏步蓄力':tick<12.75?'斜斩':tick<13.25?'命中':tick<18?'顺势送剑':tick<27?'收剑':'正手备战':
       move==='cut'&&tick>.1?tick<4?'引剑':tick<8?'出刃':'收剑':titles(move);
     byId('moveName').textContent=title;
     const hint={idle:'齿轮止动',death:'机件脱落',imprison:'禁锢 5 秒',release:'胸门开启',decree:'赐福 15 秒',guard:'格挡 1 次',
-      charge:'贯穿 28',sweep:'扇形 40',cast:index===4?'远射 20':'晚祷之矢 13',cut:index===0?'近战 9':'斜斩 20'};
+      charge:'贯穿 28',ready:'左手托剑，右手换握',sweep:'扇形 40',cast:index===4?'远射 20':'晚祷之矢 13',cut:index===0?'近战 9':'斜斩 20'};
     byId('frameLabel').textContent=tick<=0?'点选动作或拖动逐帧查看':leap?'前进 '+reach.toFixed(2)+' 格　跃高 '+(20*u*(1-u)).toFixed(2)+' 格':
         (tick/20).toFixed(2)+' 秒　'+hint[move];
     byId('action').setAttribute('aria-pressed',String(move===main[index]));

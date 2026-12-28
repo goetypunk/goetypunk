@@ -127,6 +127,26 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             back.getChild("hock"+side).xRot -= Math.max(wave,0)*.59f;
             mount.getChild("flank"+side).zRot += wave*.4f;
         }
+        private void queenPose(QueenServant queen,float t,float grip) {
+            if (t<0 || t>=queen.swordDuration() || grip<QueenServant.GUARD_TICKS) {
+                if (grip>0) motion.play("ready",grip);
+                return;
+            }
+            // Only compress the wind-up left after regripping. Match both
+            // the authored time and velocity well before the damage event.
+            float join=queen.action()==CUT?9:10;
+            float draw=queen.drawTicks();
+            if (draw>0 && t<join) {
+                float x=Mth.clamp((t-draw)/(join-draw),0,1);
+                t=join*x+draw*x*x*(1-x);
+            }
+            switch (queen.action()) {
+                case CUT -> motion.play("sweep",t);
+                case CAST -> motion.play("cast",t);
+                case IMPRISON -> motion.play("imprison",t);
+                case RELEASE -> motion.play("release",t);
+            }
+        }
         @Override public void setupAnim(CourtServant unit,float stride,float strength,float age,float yaw,float pitch) {
             for (var p : parts) p.resetPose();
             int damage = unit.damageStage();
@@ -163,7 +183,8 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 case BRACE, CHARGE -> 26;
                 default -> 24;
             };
-            if (quiet && strength<.085f && !unit.isVehicle() && unit.onGround() && idleAge<35)
+            float grip=unit instanceof QueenServant queen?queen.swordGuard(partial):0;
+            if (quiet && grip==0 && strength<.085f && !unit.isVehicle() && unit.onGround() && idleAge<35)
                 motion.play("idle",idleAge);
             if (k == CHARIOT) {
                 head.yRot += Mth.clamp(yaw*Mth.DEG_TO_RAD,-.85f,.85f)*.28f;
@@ -242,13 +263,8 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             } else if (k==BISHOP) {
                 if (action==CAST && t<26) motion.play("cast",t);
                 else armR.xRot-=.07f*swing;
-            } else if (k==QUEEN) {
-                switch (action) {
-                    case CUT -> motion.play("sweep",t);
-                    case CAST -> motion.play("cast",t);
-                    case IMPRISON -> motion.play("imprison",t);
-                    case RELEASE -> motion.play("release",t);
-                }
+            } else if (unit instanceof QueenServant queen) {
+                queenPose(queen,t,grip);
             } else if (k==KING) {
                 if (action==DECREE) motion.play("decree",t);
             }

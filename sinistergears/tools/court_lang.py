@@ -6,7 +6,7 @@ pairs={}
 def add(k,zh,en):
     pairs[k]=(zh,en)
 add('book.sinistergears.name','夜班簿','Shift Ledger')
-add('book.sinistergears.subtitle','诡厄动力 · 1.3.0','Sinister Gears · 1.3.0')
+add('book.sinistergears.subtitle','诡厄动力 · 1.2.1','Sinister Gears · 1.2.1')
 add('book.sinistergears.landing',
     '若你在掌灯后接班，先听车床。$(br2)一声是齿轮，第二声是铁皮心脏。第三声若从背后传来，记得把冉冉冒烟的经书交还主教。$(br2)从「开炉」起步，或翻开右页查找图纸。',
     'Take the late shift. Listen. The first click is a cog, the second is a Tin Heart. At the third, give the Bishop back his smoking book.$(br2)Start at First shift or browse the plans on the right.')

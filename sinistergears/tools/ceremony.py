@@ -63,7 +63,7 @@ def crown_sheet():
             text(d,x,top+521,NAMES[k]+'  ·  '+detail,26,[IVORY,OXIDE,AQUA][n],'title',4)
     d.line((84,1280,w-84,1280),'#5f493e',2)
     text(d,w/2,1320,'主手空着右击摘下面具   /   再次右击戴回   /   面具破损随生命值变化',22,IVORY,'cn',2)
-    text(d,w/2,1364,'SINISTER GEARS    /    1.3.0',13,GOLD,'serif',4)
+    text(d,w/2,1364,'SINISTER GEARS    /    1.2.1',13,GOLD,'serif',4)
     return im
 
 def unit(im,k,az,el,x,y,S,clip,t,wear=0,motion=None):
@@ -137,10 +137,10 @@ def rites(base,t):
     im=base.copy()
     l,a,r,b=unit(im,2,-59,22,222,548,4.0,'cast',min(t,26))
     assert 20<l<r<435 and a>90,(t,l,a,r,b)
-    l,a,r,b=unit(im,4,-42,10,639,548,3.23,'sweep',min(t,28))
+    l,a,r,b=unit(im,4,-42,10,610,548,3.04,'sweep',min(t,28))
     assert 372<l<r<937 and a>90,(t,l,a,r,b)
     release=t>19
-    l,a,r,b=unit(im,4,10,7,1094,548,3.46,'release' if release else 'imprison',min(t-19,18) if release else min(t,16))
+    l,a,r,b=unit(im,4,-7,7,1094,548,3.46,'release' if release else 'imprison',min(t-19,18) if release else min(t,16))
     assert 870<l<r<1296 and a>90,(t,l,a,r,b)
     return im
 

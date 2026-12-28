@@ -2,7 +2,7 @@
 
 **Minecraft Java 1.20.1　·　Forge 47.4.20　·　Java 17**
 
-[下载诡厄朋克 0.2.0 和诡厄动力 1.3.0](https://github.com/goetypunk/goetypunk/releases/tag/v0.2.0)　·　[更新记录](goetypunk/CHANGELOG.md)　·　[夜班工坊指南](sinistergears/夜班工坊指南.md)　·　[分层图纸](sinistergears/王庭结构图纸.md)
+[下载诡厄朋克 0.1.3 和诡厄动力 1.2.1](https://github.com/goetypunk/goetypunk/releases/tag/v0.1.3)　·　[更新记录](goetypunk/CHANGELOG.md)　·　[夜班工坊指南](sinistergears/夜班工坊指南.md)　·　[分层图纸](sinistergears/王庭结构图纸.md)
 
 ![铁皮王庭六种机兵](sinistergears/gallery/铁皮王庭.png)
 
@@ -12,16 +12,16 @@
 
 | 用途 | 文件 |
 | --- | --- |
-| 用已安装的 PCL 直接导入 | [GoetyPunk-0.2.0-PCL.zip](https://github.com/goetypunk/goetypunk/releases/download/v0.2.0/GoetyPunk-0.2.0-PCL.zip) |
-| 用支持 Modrinth 整合包的启动器导入 | [GoetyPunk-0.2.0.mrpack](https://github.com/goetypunk/goetypunk/releases/download/v0.2.0/GoetyPunk-0.2.0.mrpack) |
-| 已有机械动力和诡厄巫法，只装附属模组 | [sinistergears-1.20.1-1.3.0.jar](https://github.com/goetypunk/goetypunk/releases/download/v0.2.0/sinistergears-1.20.1-1.3.0.jar) |
-| 离线旋转模型、演示动作、计算材料和下载蓝图 | [铁皮王庭搭建手册](https://github.com/goetypunk/goetypunk/releases/download/v0.2.0/SinisterGears-1.3.0-handbook.html) |
+| 用已安装的 PCL 直接导入 | [GoetyPunk-0.1.3-PCL.zip](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/GoetyPunk-0.1.3-PCL.zip) |
+| 用支持 Modrinth 整合包的启动器导入 | [GoetyPunk-0.1.3.mrpack](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/GoetyPunk-0.1.3.mrpack) |
+| 已有机械动力和诡厄巫法，只装附属模组 | [sinistergears-1.20.1-1.2.1.jar](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/sinistergears-1.20.1-1.2.1.jar) |
+| 离线旋转模型、演示动作、计算材料和下载蓝图 | [铁皮王庭搭建手册](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/SinisterGears-1.2.1-handbook.html) |
 
 ZIP 和 MRPACK 内容相同，均不含启动器。用已安装的 PCL 选择「安装整合包」，直接选择下载的 ZIP 或 MRPACK，无需解压。整合包已经带有诡厄动力、七份蓝图和配方适配。首次导入需要联网下载清单依赖。GitHub 自动生成的 **Source code** 压缩包用于开发。
 
 单装模组需要机械动力、诡厄巫法、Curios 和帕秋莉手册等前置。客户端与服务端使用相同的 JAR。另将 [schematics](sinistergears/schematics) 下的七份文件放入实例的同名目录。
 
-升级前请先备份存档。从 0.1.2 升级可沿用现有七张蓝图。手动更新时请移走诡厄动力 1.2.0 再放入 1.3.0。早期本地同号构建「铁骑出阵」已归档，可按副标题与模组版本区分。
+升级前请先备份存档。从 0.1.2 升级可沿用现有七张蓝图。手动更新时请移走诡厄动力 1.2.0 再放入 1.2.1。
 
 ## 面具之下
 
@@ -29,7 +29,7 @@ ZIP 和 MRPACK 内容相同，均不含启动器。用已安装的 PCL 选择「
 
 ![王后完好、残损与摘下面具的外观](sinistergears/gallery/王庭面具.png)
 
-皇后踏步转胯，以双手剑斜向挥砍。目标在高台上、追近受阻或挥空时，她会寻找远射角度。国王能躲避射手，着火寻找浅水，窒息时尝试挤出空隙。王座旁请留下宽两格、高四格的出口。
+皇后静立时垂剑，开始移动或接敌时左手托剑，右手翻腕正握。踏步转胯斜斩后仍以正手戒备。目标在高台上、追近受阻或挥空时，她会寻找远射角度。国王能躲避射手，着火寻找浅水，窒息时尝试挤出空隙。王座旁请留下宽两格、高四格的出口。
 
 ![皇后双手重斩的半速演示](sinistergears/gallery/皇后重斩.gif)
 
@@ -59,5 +59,7 @@ ZIP 和 MRPACK 内容相同，均不含启动器。用已安装的 PCL 选择「
 ### 从团队仓库重打整合包
 
 在 `main` 分支的仓库根目录执行 `python goetypunk/build.py`。打包脚本直接读取 `goetypunk/src`，无需原始 ZIP 或启动器。脚本保持当前版本，在 `dist/goetypunk/` 生成内容相同的 ZIP 与 MRPACK。两个文件的根目录均有 `modrinth.index.json` 和 `overrides/`。其中 `overrides/PCL/` 保存游戏实例设置。
+
+每个版本都有独立文件名。同一版本重新打包且内容变化时，脚本先把旧 ZIP 和 MRPACK 成对备份到 `dist/goetypunk/历史版本/`，核对副本后再输出新包。
 
 若修改了诡厄动力，先将新 JAR 放入 `goetypunk/src/overrides/mods`，再重建配套图纸与仪式。

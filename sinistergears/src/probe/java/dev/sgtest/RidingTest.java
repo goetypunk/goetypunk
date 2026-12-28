@@ -19,7 +19,7 @@ import java.util.*;
 import static dev.sinistergears.CourtPiece.*;
 
 final class RidingTest {
-    static final int CROWN=1650, END=CROWN+475;
+    static final int CROWN=1650, END=CROWN+580;
     private static final UUID GUEST = UUID.fromString("12345000-0000-0000-0000-000000000033");
     private ServerLevel world;
     private ServerPlayer player;
@@ -743,7 +743,7 @@ final class RidingTest {
         }
     }
 
-    private volatile int maskKing=-1,maskQueen=-1,maskFrames;
+    private volatile int maskKing=-1,maskQueen=-1,maskFrames,gripFrames;
     private boolean contacted,dodged,suffocated,scorched,doused;
     private void crownFrame(Minecraft mc,int t) {
         if (t<68 && mc.level.getEntity(maskKing) instanceof CourtServant k
@@ -766,6 +766,28 @@ final class RidingTest {
         if (t>=332 && t<338) photo(mc,"king_heat");
         if (t>=383 && t<390) photo(mc,"king_pool");
         if (t>=428 && t<437) photo(mc,"king_gate");
+        if (t>=470 && mc.level.getEntity(watch) instanceof QueenServant q) {
+            float g=q.swordGuard(0);
+            if (t<500 && g>0 && g<QueenServant.GUARD_TICKS) {
+                gripFrames|=1;
+                if (g>=3 && g<=5) photo(mc,"royal_turn");
+            }
+            if (t>=486 && t<500 && !q.isAggressive() && g==QueenServant.GUARD_TICKS) {
+                gripFrames|=2;
+                photo(mc,"royal_march");
+            }
+            if (t>=500 && t<532 && q.action()==CourtServant.CUT) {
+                float age=q.actionAge(0);
+                if (g<QueenServant.GUARD_TICKS) gripFrames|=32;
+                if (age>=0 && age<8) gripFrames|=4;
+                if (age>=16 && age<28) gripFrames|=8;
+                if (Boolean.getBoolean("sg.crownSequence")) photo(mc,"royal_ready_"+(int)age);
+            }
+            if (t>=560 && g==0) {
+                gripFrames|=16;
+                photo(mc,"royal_rest");
+            }
+        }
     }
     private void toggle(CourtServant e,boolean bare) {
         float hp=e.getHealth();
@@ -985,6 +1007,32 @@ final class RidingTest {
         }
         if (t==470) {
             check(maskFrames==15,"missing royal mask sync "+maskFrames);
+            camera(4.5,1.13,4.5,130,9);
+            lead(QUEEN,stage.north(4));
+            leader.setNoAi(true);
+            leader.setYRot(0);
+            leader.yHeadRot=leader.yBodyRot=0;
+        }
+        // Walk without a target, then acquire one without a pause. The client
+        // must not run a second grip change before the cut.
+        if (t>470 && t<=500) leader.setPos(fixed.add(0,0,(t-470)*4./30));
+        if (t==500) {
+            leader.setNoAi(false);
+            fixed=leader.position();
+            aimAt(2.62,0);
+        }
+        if (t==531) {
+            check(primary.getHealth()==160,"advance into forehand strike");
+            primary.discard();
+            leader.setTarget(null);
+            leader.setPriorityTarget(null);
+            leader.setAggressive(false);
+            leader.setNoAi(true);
+        }
+        if (t==575) {
+            check(gripFrames==31,"movement/ready/attack/rest transitions "+gripFrames);
+            log("GRIP PASS walk, no repeated grip change, forehand cut, recovery and rest");
+            resetCast();
             log("ROYAL PASS masks, sword contact, shots, escape and dimensions");
             player.teleportTo(world,returnPos.x,returnPos.y,returnPos.z,180,4);
         }
