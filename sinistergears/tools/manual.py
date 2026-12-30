@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image
 from court import names,ROOT,ASSETS,SKINS
 from court_preview import render
+import gaits
 folder=Path(__file__).parent
 def read(f):return f.read_text('utf8')
 def encode(b,fmt='png'):return 'data:image/'+fmt+';base64,'+base64.b64encode(b).decode('ascii')
@@ -27,6 +28,7 @@ def data():
                   skins=[encode((SKINS/(k+suffix+'.png')).read_bytes()) for suffix in ['','_cracked','_fractured']])
         blueprint=ROOT/'schematics'/f'sg_{i+1:02}_{k}.nbt'
         role['file']=blueprint.name
+        if i==1:role['gaits']=gaits.clips()
         role['schematic']=nbt_url(blueprint)
         role['preview']=[]
         for d in range(3):
@@ -44,7 +46,7 @@ def data():
             for charges in range(3):
                 row=[]
                 for d in range(3):
-                    im=render(k,23,8,damage=d,S=4,ao=True,pose={'hidden':['shield','guard2','guard3'][charges:]})
+                    im=render(k,23,8,damage=d,S=4,ao=True,pose={'studs':charges})
                     im.thumbnail((455,516),Image.Resampling.LANCZOS)
                     row.append(png(im))
                 role['damagedShield'].append(row)

@@ -18,7 +18,7 @@ import static dev.sinistergears.MusterTiming.LOCK;
 
 /**
  * Assembly of one physical chessman in the space of its own tile.
- * The octagonal die shares its pitch with the stepped shoe. All effects
+ * The casting sigil vanishes as the feet meet the floor. All effects
  * are derived from the same clock as the board, including the sparks, so
  * skipping or overturning cannot strand particles or replay the flourish.
  */
@@ -167,7 +167,7 @@ final class MusterForge {
         vertex(v,ms,x+c*size,y,z-s*size,0,0,tint);
         vertex(v,ms,x-s*size*1.35f,y-2*size,z-c*size*1.35f,0,0,tint);
     }
-    static void sigil(PoseStack ms,MultiBufferSource buffers,float shoe,float height,int sign,
+    static void sigil(PoseStack ms,MultiBufferSource buffers,float spread,float height,int sign,
                       int square,boolean late,float t){
         boolean pale=sign>0;
         int metal=pale?0xffdc84:0xcd5c34;
@@ -177,7 +177,7 @@ final class MusterForge {
         float arc=phase*STEP;
         float out=ease((t-LOCK)/6);
         float fade=ease(t/2)*(1-out);
-        float radius=(shoe+.094f)*(.18f+.82f*ease(t/6));
+        float radius=(spread+.094f)*(.18f+.82f*ease(t/6));
         var v=buffers.getBuffer(RenderType.entityTranslucent(HorologistRenderer.FLAT));
 
         // Four jaws round a lit die. Outside diameter stays within a single
@@ -210,7 +210,7 @@ final class MusterForge {
             }
         }
         if(t>=LOCK){
-            ring(v,ms,0,.03f,shoe+.025f+.123f*out,.04f-.02f*out,color(tip,fade));
+            ring(v,ms,0,.03f,spread+.025f+.123f*out,.04f-.02f*out,color(tip,fade));
         }
 
         // Procedural flecks have no world lifetime, extra entities or
@@ -230,7 +230,7 @@ final class MusterForge {
                 float a=2*Mth.PI*i/count+square;
                 float u2=(t-LOCK)/6;
                 float h=.095f+u2*(1-u2)*(late?1.26f:.87f);
-                spark(v,ms,a,shoe*.7f+.24f*ease(u2),h,.026f*(1-out),color(i%2==0?tip:ember,fade));
+                spark(v,ms,a,spread*.7f+.24f*ease(u2),h,.026f*(1-out),color(i%2==0?tip:ember,fade));
             }
         }
     }

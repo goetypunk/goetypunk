@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -41,6 +43,7 @@ import net.minecraftforge.registries.RegistryObject;
  * template, even though its missing blocks must become air underground.
  */
 public final class BuriedCourt extends Structure {
+    private static final int WIDTH=SunkenCourt.SIZE.getX(), HALF=WIDTH/2, RADIUS=HALF+2;
     public static final ResourceKey<Structure> KEY=ResourceKey.create(Registries.STRUCTURE,SinisterGears.id(SunkenCourt.HALL));
     private static final Codec<BuriedCourt> CODEC=simpleCodec(BuriedCourt::new);
     private static final DeferredRegister<StructureType<?>> TYPES=DeferredRegister.create(Registries.STRUCTURE_TYPE,SinisterGears.ID);
@@ -76,7 +79,7 @@ public final class BuriedCourt extends Structure {
         if(high<low)return Optional.empty();
         // Ocean floor ignores surface water. Sample all four corners, the
         // perimeter and the interior without requesting any neighbour chunks.
-        for(int dx:new int[]{-38,-19,0,19,37}){
+        for(int dx:new int[]{-RADIUS,-38,-19,0,19,37,RADIUS-1}){
             for(int dz:new int[]{-42,-21,0,21,41}){
                 int floor=ctx.chunkGenerator().getBaseHeight(x+dx,z+dz,Heightmap.Types.OCEAN_FLOOR_WG,level,ctx.randomState());
                 high=Math.min(high,floor-56);
@@ -94,13 +97,13 @@ public final class BuriedCourt extends Structure {
                 builder->builder.addPiece(new Hall(x,y,z,floorLimit))));
     }
 
-    // Reading all 65k sparse entries per chunk would transform over two
+    // Reading every sparse entry per chunk would transform several
     // million positions. Compile a column-major dry plan once per template.
     // Structure manager reloads create a new key, allowing the old plan to GC.
     private static final Map<StructureTemplate,Plan> PLANS=Collections.synchronizedMap(new WeakHashMap<>());
     private static final class Plan {
-        private final BlockState[] states=new BlockState[72*80*50];
-        private final int[] roof=new int[72*80];
+        private final BlockState[] states=new BlockState[WIDTH*80*50];
+        private final int[] roof=new int[WIDTH*80];
 
         Plan(StructureTemplate sheet){
             var nbt=sheet.save(new CompoundTag());
@@ -111,17 +114,17 @@ public final class BuriedCourt extends Structure {
             for(int i=0;i<blocks.size();i++){
                 var cell=blocks.getCompound(i);
                 var p=cell.getList("pos",Tag.TAG_INT);
-                int column=p.getInt(2)*72+p.getInt(0),h=p.getInt(1);
+                int column=p.getInt(2)*WIDTH+p.getInt(0),h=p.getInt(1);
                 states[column*50+h]=types[cell.getInt("state")];
                 roof[column]=Math.max(roof[column],h);
             }
         }
 
-        BlockState state(int x,int y,int z){
+        BlockState state(int x,int y,int z,int radius){
             if(z>=40 && z<=51 && x>=-7 && x<=6 && y>=2 && y<=16)return gate(x,y,z);
             if(z>41)return null;
-            if(x>=-36 && x<=35 && z>=-40 && z<=39 && y>=-6 && y<=43){
-                int column=(z+40)*72+(x+36),h=y+6;
+            if(x>=2-radius && x<radius-2 && z>=-40 && z<=39 && y>=-6 && y<=43){
+                int column=(z+40)*WIDTH+(x+HALF),h=y+6;
                 if(h<=roof[column]){
                     BlockState state=states[column*50+h];
                     return state!=null?state:Blocks.AIR.defaultBlockState();
@@ -129,9 +132,12 @@ public final class BuriedCourt extends Structure {
             }
             // Two solid courses all around, including under the service void
             // and above the curved roof. No liquid may touch the inner skin.
-            if(y==-7 || y==44 || x==-37 || x==36 || z==-41 || z==40)
+            if(y==-7 || y==44 || x==1-radius || x==radius-2 || z==-41 || z==40)
                 return Blocks.DEEPSLATE_BRICKS.defaultBlockState();
-            return Blocks.DEEPSLATE.defaultBlockState();
+            // Lush cave vegetation from a neighbouring chunk may still run
+            // after this pass. Natural deepslate lets those features cut a
+            // clay pool into the shell. Masonry is outside their replaceable tag.
+            return Blocks.POLISHED_DEEPSLATE.defaultBlockState();
         }
 
         private BlockState gate(int x,int y,int z){
@@ -156,7 +162,7 @@ public final class BuriedCourt extends Structure {
     private static final class Hall extends StructurePiece {
         private static final int FLAGS=Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
         Hall(int x,int y,int z,int floorLimit){
-            super(PIECE.get(),0,new BoundingBox(x-38,floorLimit,z-42,x+37,y+45,z+51));
+            super(PIECE.get(),0,new BoundingBox(x-RADIUS,floorLimit,z-42,x+RADIUS-1,y+45,z+51));
         }
         Hall(StructurePieceSerializationContext ctx,CompoundTag tag){super(PIECE.get(),tag);}
         @Override protected void addAdditionalSaveData(StructurePieceSerializationContext ctx,CompoundTag tag){
@@ -170,7 +176,10 @@ public final class BuriedCourt extends Structure {
             if(sheet.isEmpty() || !sheet.get().getSize().equals(SunkenCourt.SIZE))return;
             Plan plan=PLANS.computeIfAbsent(sheet.get(),Plan::new);
             var bb=getBoundingBox();
-            int cx=bb.minX()+38,cy=bb.maxY()-45,cz=bb.minZ()+42;
+            // Partially generated 1.8 halls keep their original centre and
+            // shell. They must not acquire an inaccessible boss or side loot.
+            int radius=bb.getXSpan()/2;
+            int cx=bb.minX()+radius,cy=bb.maxY()-45,cz=bb.minZ()+42;
             int x0=Math.max(bounds.minX(),bb.minX()),x1=Math.min(bounds.maxX(),bb.maxX());
             int z0=Math.max(bounds.minZ(),bb.minZ()),z1=Math.min(bounds.maxZ(),bb.maxZ());
             int y0=Math.max(bounds.minY(),bb.minY()),y1=Math.min(bounds.maxY(),bb.maxY());
@@ -180,7 +189,7 @@ public final class BuriedCourt extends Structure {
                 if(z>41 && (x< -7 || x>6))continue;
                 int base=z>41?2:-8,cap=z>41?16:45;
                 for(int wy=Math.max(cy+base,y0);wy<=Math.min(cy+cap,y1);wy++){
-                    BlockState state=plan.state(x,wy-cy,z);
+                    BlockState state=plan.state(x,wy-cy,z,radius);
                     pos.set(wx,wy,wz);
                     BlockState old=level.getBlockState(pos);
                     if(old==state || old.is(Blocks.BEDROCK))continue;
@@ -200,6 +209,8 @@ public final class BuriedCourt extends Structure {
                     level.setBlock(pos,Blocks.DEEPSLATE.defaultBlockState(),FLAGS);
                 }
             }
+            if(radius==RADIUS)
+                new SunkenCourt(new Vec3(cx,cy,cz),Direction.SOUTH).inter(level,bounds);
         }
     }
 }

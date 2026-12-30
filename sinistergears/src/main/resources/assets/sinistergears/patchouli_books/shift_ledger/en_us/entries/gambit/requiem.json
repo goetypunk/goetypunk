@@ -33,12 +33,12 @@
     {
       "type": "patchouli:text",
       "title": "Three beats",
-      "text": "Regicide cuts twice, then cleaves down. Wait for the third blow. Cross the three fans of Shattered Crown.$(br2)Stampede changes feet before a final stomp. For the Waltz, move out first and rush back in to avoid the outer ring."
+      "text": "Regicide advances, cuts twice, then cleaves down. Wait for the third blow. Cross the three fans of Shattered Crown.$(br2)Stampede changes feet before a final stomp. For the Waltz, move out first and rush back in to avoid the outer ring."
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:borrowed_second",
-      "text": "The king drops a Borrowed Second and soul-bound gears. Temporary armies drop no equipment."
+      "text": "The king drops a Borrowed Second, the Counterking’s Signet and one blueprint for either the Iron Queen or the False King. Temporary armies drop no equipment."
     },
     {
       "type": "patchouli:text",
@@ -49,6 +49,18 @@
       "type": "patchouli:text",
       "title": "A note in the margin",
       "text": "The watch remembers a place, not lost health or curses. Mark the inside edge of the inner ring. Once the first sweep passes, wind back to the space the blade has left."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Royal exchange",
+      "text": "Aim at your own permanent courtier within 16 blocks and use the signet to swap places. Both must be grounded, with dry space to fit each other. Cooldown 30 seconds.",
+      "item": "sinistergears:regent_signet"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "An empty crown",
+      "text": "Use a Tin Heart on the empty crown left where the king fell to start a fresh encounter on the same board. Success consumes one heart. Mining the crown destroys it.",
+      "item": "sinistergears:tin_heart"
     }
   ]
 }

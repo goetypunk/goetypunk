@@ -10,15 +10,15 @@ const skills=[
   ["双重地震","先退到五格半以外。前足落地后，立刻踏回内圈。"],
   ["封行与列","战车沿目标所在的行与列行进。斜走到相邻棋格。"],
   ["弧形横扫","剑锋从一侧荡向另一侧，扫过两百度。绕到王座背后。"]],
- [["双斩与纵劈","绕背避开两次交错横斩。最后一剑沿原来的中线落下。"],
+ [["双斩与纵劈","六足随剑逼近，每刀最多进半格有余。绕到侧后方避开两斩，留意最后一剑沿中线劈下。"],
   ["三轮散射","每轮都有一道射线穿过原位。先离开中线，随扇面换位。"],
   ["交错践踏","左右六足交替落地。躲开两侧的足印，退到七格外。"],
   ["斜线转直线","主教走斜线，随后黑车封行列。先向一侧移动，再让出直线。"],
-  ["回旋剑风","近圈先受一斩，剑风再扫外圈。先退到六格外，随后回到近处。"]]
+  ["回旋剑风","先王旋身踏进两步。让出亮起的内圈，在第二圈剑风到来前贴近新的落点。"]]
 ];
 const names={idle:"待机",intro:"登场",march:"六足巡行",court:"行棋",shift:"王躯倒悬",fall:"阵亡"};
-const st={phase:0,opened:0,act:"idle",skill:0,t:0,paused:matchMedia("(prefers-reduced-motion: reduce)").matches,
- spin:false,trail:false,speed:1,yaw:-15,elev:5,zoom:1,view:"full",now:0,point:[0,3.8],ledger:[]};
+const st={phase:1,opened:1,act:"rage1",skill:0,t:0,paused:matchMedia("(prefers-reduced-motion: reduce)").matches,
+ spin:false,trail:true,speed:1,yaw:-28,elev:10,zoom:1,view:"full",now:0,point:[0,4.2],ledger:[]};
 const layout=()=>layouts[st.phase][st.skill],attack=()=>/^(strike|rage)/.test(st.act);
 const duration=()=>catalog.duration[st.act],skillName=()=>catalog.titles[st.phase][st.skill];
 const current=()=>attack()?skillName():names[st.act],spell=()=>(st.phase?"rage":"strike")+(st.skill+1);
@@ -197,17 +197,18 @@ function pose(m,t) {
  if(st.act!=="fall"){
   let tooth=wheel(clock/14,.7)*(phase>.52?-1:1);
   for(const [name,q] of [["orrery",30],["watch",-45],["hiddenSun",-30],["bearingR",45],["bearingL",-45]])add(name,2,tooth*q);
-  add("oracle",4,-.91*Math.sin(age*.082));
-  add("aureole",2,.028*Math.sin(age*.053)/rad);
-  add("carriage",4,-.64*Math.sin(age*.067));
+  const life=st.act==="intro"?ease((t-15)/30):1;
+  add("oracle",4,-life*.91*Math.sin(age*.082));
+  add("aureole",2,life*.028*Math.sin(age*.053)/rad);
+  add("carriage",4,-life*.64*Math.sin(age*.067));
   for(let i=0;i<2;i++){
     const side=i?"L":"R";
-    add("flap"+side,0,Math.sin(age*.094+i*2)*.049/rad);
-    add("pennon"+side+"1",2,Math.sin(age*.085+i*1.1)*.045/rad);
+    add("flap"+side,0,life*Math.sin(age*.094+i*2)*.049/rad);
+    add("pennon"+side+"1",2,life*Math.sin(age*.085+i*1.1)*.045/rad);
   }
   if(st.act==="court")add(phase>.52?"ancestor":"visage",0,.108/rad);
  }
- if(st.act!=="idle"&&st.act!=="shift")sample(m,st.act,t);
+ if(st.act!=="idle"&&st.act!=="shift")sample(m,st.act==="march"&&phase===1?"march2":st.act,t);
  matrices(m);
  return phase;
 }
@@ -462,7 +463,13 @@ function tactical(){
    ctx.restore();
  }
  let r=size*.03;
- ctx.save();ctx.rotate(pi/4);ctx.fillStyle="#ffba61";
+ ctx.save();
+ if(v.travel){
+   const k=Math.floor(t),dz=mix(v.travel[k],v.travel[k+1]??v.travel[k],t-k);
+   line(0,0,0,dz,"#ffd385aa",size*.01);
+   ctx.translate(0,dz);
+ }
+ ctx.rotate(pi/4);ctx.fillStyle="#ffba61";
  ctx.fillRect(-r,-r,2*r,2*r);ctx.fillStyle="#301619";ctx.fillRect(-r*.53,-r*.53,r*1.06,r*1.06);ctx.restore();
  function circle(x,z,r,fill,border){ctx.beginPath();ctx.arc(x,z,r,0,pi*2);ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=size*.006;ctx.strokeStyle=border;ctx.stroke()}
  circle(0,v.target,r*.55,"#2117149a","#ffebc1");

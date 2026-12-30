@@ -11,6 +11,7 @@ import net.minecraft.util.Mth;
 import java.util.*;
 
 import static dev.sinistergears.Chess.*;
+import static dev.sinistergears.ChessMotion.*;
 import static dev.sinistergears.ClockMatch.*;
 import static dev.sinistergears.CourtMotion.*;
 
@@ -22,14 +23,8 @@ public final class TableRenderer extends EntityRenderer<TableMan> {
     @Override public ResourceLocation getTextureLocation(TableMan unit){
         return CourtRenderer.colors(Gambit.COURT[unit.kind-1],unit.color(),"");
     }
-    static float travel(Frame f,float age){
-        if(f.move==0) return 0;
-        return ease(f.victim<0?age/STEP:(age-SLIDE)/(LAND-SLIDE));
-    }
-    static float arc(Frame f,float u){
-        return f.move!=0 && Math.abs(f.board.at(f.from))==KNIGHT?.36f*Mth.sin(u*Mth.PI):.09f*Mth.sin(u*Mth.PI);
-    }
-    static boolean visible(Frame f,int sq,float age){return sq!=f.victim || age<SLIDE;}
+    static float travel(Frame f,float age){return f.route.progress(age);}
+    static boolean visible(Frame f,int sq,float age){return sq!=f.victim || age<f.route.clear;}
     @Override public void render(TableMan man,float yaw,float partial,PoseStack ms,MultiBufferSource buffers,int light){
         var host=man.master();
         if(host==null || host.frame()==null) return;
@@ -44,100 +39,40 @@ public final class TableRenderer extends EntityRenderer<TableMan> {
         if(tick<0)return;
         boolean casting=tick<MusterTiming.FINISH;
         ms.pushPose();
-        var a=host.centerOf(square);
-        var b=host.centerOf(f.landing(square));
-        float u=travel(f,age);
+        var step=f.route.at(square,age);
+        var origin=host.centerOf(square).subtract(man.getPosition(partial));
+        double pitch=host.grand()?SunkenCourt.PITCH:Horologist.STEP;
         float ratio=host.grand()?2.98f:1;
-        var position=a.lerp(b,u).subtract(man.getPosition(partial));
-        ms.translate(position.x,position.y+(a.equals(b)?0:arc(f,u)*ratio),position.z);
-        float forward=(sign>0?0:180)-host.south().toYRot();
-        if(square==f.from && f.victim>=0){
-            var dir=host.centerOf(f.victim).subtract(a);
-            float attack=(float)Math.toDegrees(Math.atan2(-dir.x,-dir.z));
-            forward+=Mth.wrapDegrees(attack-forward)*cycle(age,4,SLIDE,LAND);
-        }
-        ms.mulPose(Axis.YP.rotationDegrees(forward));
+        ms.translate(origin.x,origin.y,origin.z);
+        ms.mulPose(Axis.YP.rotationDegrees(-host.south().toYRot()));
+        ms.translate(step.x()*pitch,step.lift()*pitch,-step.z()*pitch);
+        ms.mulPose(Axis.YP.rotationDegrees((sign>0?0:180)+step.yaw()));
         ms.scale(ratio,ratio,ratio);
-        float base=man.kind==PAWN?.34f:.43f;
-        if(casting)MusterForge.sigil(ms,buffers,base,HEIGHT[man.kind],sign,square,host.round()==2,tick);
-        if(square!=f.victim || age<HIT){
-            var v=buffers.getBuffer(RenderType.entityCutoutNoCull(HorologistRenderer.FLAT));
-            if(casting){
-                ms.pushPose();
-                float d=ease((tick-1)/6);
-                float r=.06f+.94f*d;
-                ms.mulPose(Axis.YP.rotationDegrees(sign*45*(1-d)));
-                ms.scale(r,r,r);
-            }
-            if(host.grand())plinth(ms,v,base,sign);
-            else{
-                HorologistRenderer.rect(v,ms,0,.005,0,base,base,sign>0?0xffffeabe:0xff1a1524);
-                HorologistRenderer.rect(v,ms,0,.009,0,base-.035,base-.035,sign>0?0xffba8644:0xff871a2b);
-            }
-            if(casting)ms.popPose();
-        }
+        if(casting)MusterForge.sigil(ms,buffers,man.kind==PAWN?.34f:.43f,HEIGHT[man.kind],sign,square,host.round()==2,tick);
         if(tick<4){ms.popPose();return;}
-        if(host.grand())ms.translate(0,.067,0);
+
         if(casting)MusterForge.rise(ms,tick,sign);
         float scale=HEIGHT[man.kind]/Gambit.COURT[man.kind-1].height;
         ms.scale(scale,-scale,scale);
-        draw(ms,buffers,f,square,age,false,tick);
+        draw(ms,buffers,f,square,age,step,tick);
         ms.popPose();
     }
-    private static final double[] LIP={1,1,.92,.89,.86,.76,.72,0};
-    private static final double[] LEVEL={0,.033,.033,.052,.061,.061,.068,.068};
-    private static final int[] IVORY={0xff745036,0xffe6c27c,0xffad7437,0xffffedaa,0xfff3e7d0,0xffb29368,0xffa38d75};
-    private static final int[] JET={0xff150f1a,0xff833331,0xff451523,0xfffa8750,0xffa32d32,0xff381720,0xff251d2c};
-    private static final double[] PX=new double[8],PZ=new double[8];
-    static {
-        for(int i=0;i<8;i++){
-            double a=(i+.5)*Math.PI/4;
-            PX[i]=Math.sin(a);PZ[i]=Math.cos(a);
-        }
-    }
-    private static void plinth(PoseStack ms,com.mojang.blaze3d.vertex.VertexConsumer v,double radius,int sign){
-        // Recessed enamel on a stepped octagonal shoe. This still moves and
-        // shatters with the piece, and casts no square texture over the board.
-        int[] paint=sign>0?IVORY:JET;
-        for(int i=0;i<8;i++){
-            for(int j=0;j<7;j++){
-                for(int s=0;s<4;s++){
-                    int k=s==1 || s==2?j+1:j;
-                    int corner=(i+s/2)&7;
-                    double length=LIP[k]*radius;
-                    HorologistRenderer.vertex(v,ms,length*PX[corner],LEVEL[k],length*PZ[corner],0,0,paint[j]);
-                }
-            }
-        }
-        int light=sign>0?0xff8affef:0xffff6d56;
-        for(int i=-1;i<=1;i+=2){
-            HorologistRenderer.rect(v,ms,.747*radius*i,.069,0,.32*.054,.31*.13,light);
-            HorologistRenderer.rect(v,ms,0,.069,.747*radius*i,.31*.13,.32*.054,light);
-        }
-    }
-    /** GUI uses the same angles but projects the faces toward the challenger. */
-    static void draw(PoseStack ms,MultiBufferSource buffers,Frame f,int sq,float age,boolean gui){
-        draw(ms,buffers,f,sq,age,gui,Float.POSITIVE_INFINITY);
-    }
-    private static void draw(PoseStack ms,MultiBufferSource buffers,Frame f,int sq,float age,boolean gui,float tick){
+
+    /** GUI uses the same bones and local step clocks as the physical board. */
+    static void draw(PoseStack ms,MultiBufferSource buffers,Frame f,int sq,float age,ChessMotion.Step step,float tick){
         int value=f.board.at(sq);
         int kind=Math.abs(value);
         if(kind==0 || !visible(f,sq,age)) return;
         if(MINI[kind]==null) MINI[kind]=new Miniature(kind);
         var model=MINI[kind];
-        float swing=sq==f.from && f.victim>=0?age:-1;
-        float breakage=sq==f.victim && age>=HIT?ease((age-HIT)/(SLIDE-HIT)):0;
+        float swing=sq==f.from?f.route.swing(age):-1;
+        float breakage=sq==f.victim?f.route.broken(age):0;
         ms.pushPose();
-        if(swing>=0 && swing<SLIDE){
-            float drive=cycle(swing,9,10,SLIDE);
-            if(!gui) ms.translate(0,0,-drive*(kind==ROOK?1.32:.47));
-            else ms.translate(0,-drive*.1,0);
-        }
         if(breakage>0){
             float k=1-breakage*.45f;
             ms.scale(k,k,k);
         }
-        model.pose(swing,breakage);
+        model.pose(step,swing,breakage);
         if(tick<MusterTiming.FINISH){
             model.forge.assemble(tick,value>0?1:-1);
             try{
@@ -152,7 +87,10 @@ public final class TableRenderer extends EntityRenderer<TableMan> {
     }
 
     private static final class Miniature {
-        final ModelPart body,torso;
+        final ModelPart body,torso,robe,mount;
+        final ModelPart[] wheels;
+        final CourtRenderer.Rig.LegRig[] legs;
+        final KnightGait gait;
         final CourtMotion motion;
         final MusterForge forge;
         final int kind;
@@ -164,7 +102,13 @@ public final class TableRenderer extends EntityRenderer<TableMan> {
             var root=CourtRenderer.bake(role.id).bakeRoot();
             motion=new CourtMotion(root,CourtRenderer.data(role.id));
             body=root.getChild("body");
-            torso=(kind==KNIGHT?body.getChild("mount"):body).getChild("chest");
+            mount=kind==KNIGHT?body.getChild("mount"):body;
+            torso=mount.getChild("chest");
+            robe=body.hasChild("robe")?body.getChild("robe"):null;
+            legs=kind==KNIGHT?CourtRenderer.Rig.LegRig.bind(mount):null;
+            gait=kind==KNIGHT?new KnightGait():null;
+            wheels=kind==ROOK?new ModelPart[]{body.getChild("wheelR0"),body.getChild("wheelR1"),
+                    body.getChild("wheelL0"),body.getChild("wheelL1")}:null;
             forge=new MusterForge(kind,body,torso);
             parts=root.getAllParts().toList();
             for(int i=0;i<2;i++){
@@ -176,7 +120,7 @@ public final class TableRenderer extends EntityRenderer<TableMan> {
                 shield.getChild("split1").visible=shield.getChild("split2").visible=false;
             }
         }
-        void pose(float swing,float broken){
+        void pose(Step step,float swing,float broken){
             for(var p:parts) p.resetPose();
             motion.damage(0);
             if(broken>0){
@@ -194,30 +138,77 @@ public final class TableRenderer extends EntityRenderer<TableMan> {
                 }
                 return;
             }
-            if(swing<0 || swing>=SLIDE) return;
-            float k=cycle(swing,9,10,18);
+            if(step!=Step.STILL) travel(step);
+            if(swing<0 || swing>=WINDUP+BREAK){
+                if(kind==QUEEN && step.turn()>0)motion.play("ready",8*step.turn());
+                return;
+            }
+            float k=cycle(swing,WINDUP,WINDUP+1,WINDUP+BREAK);
             switch(kind){
                 case PAWN -> motion.play("cut",retime(swing,6,17));
                 case KNIGHT -> motion.play("cut",retime(swing,7,17));
                 case BISHOP -> motion.play("cast",retime(swing,14,26));
-                case QUEEN -> {
-                    if(swing<=3) motion.play("ready",swing*8/3);
-                    else motion.play("sweep",retime(swing-3,13,28,6,15));
-                }
+                case QUEEN -> motion.play("sweep",retime(swing,13,28));
                 case ROOK -> {
                     torso.xRot+=.12f*k;
                     torso.getChild("ram").z-=6*k;
                 }
                 case KING -> {
-                    motion.play("decree",swing*2);
+                    motion.play("decree",retime(swing,18,36));
                     torso.xRot+=.34f*k;
                     torso.getChild("armR").xRot-=.76f*k;
                 }
             }
         }
-        private float retime(float t,float contact,float end){return retime(t,contact,end,HIT,SLIDE);}
-        private float retime(float t,float contact,float end,float hit,float finish){
-            return t<hit?contact*t/hit:contact+(end-contact)*(t-hit)/(finish-hit);
+        private float retime(float t,float contact,float end){
+            return t<WINDUP?contact*t/WINDUP:contact+(end-contact)*(t-WINDUP)/BREAK;
+        }
+        private void travel(Step step){
+            float drive=step.walk();
+            if(kind==KNIGHT){
+                if(step.lift()>0){
+                    // The forelegs fold first. The rear pair follows a beat
+                    // later and drops beneath the saddle before touchdown.
+                    float t=step.jump(),fold=cycle(t,.32f,.49f,.95f),push=cycle(t,.20f,.30f,.82f);
+                    mount.xRot-=.18f*push-.13f*cycle(t,.72f,.80f,1);
+                    for(String side:List.of("L","R")){
+                        var fore=mount.getChild("fore"+side);
+                        var hind=mount.getChild("hind"+side);
+                        fore.xRot-=.85f*fold;
+                        fore.getChild("knee"+side).xRot+=1.24f*fold;
+                        hind.xRot+=.48f*push;
+                        hind.getChild("hock"+side).xRot-=.66f*cycle(t,.50f,.55f,.91f);
+                    }
+                    torso.xRot+=.16f*fold;
+                    torso.getChild("cape").xRot+=.59f*fold;
+                    mount.getChild("tail").xRot+=.24f*push;
+                }else if(drive>0){
+                    // Only the last short step onto the vacated square is grounded.
+                    gait.solve(step.distance()/.58,.27,drive,1,0,false,false,0);
+                    for(int i=0;i<legs.length;i++) legs[i].use(gait.legs[i]);
+                    mount.y+=gait.drop;
+                    mount.xRot+=gait.pitch;
+                    mount.getChild("tail").xRot+=gait.tail;
+                }
+                return;
+            }
+            if(kind==ROOK){
+                // Twelve identical teeth per wheel. End on a whole tooth when
+                // the server replaces the moving pose with the resting one.
+                float stride=step.distance()*(8*Mth.PI/6)/.44f;
+                CourtMotion.roll(wheels,torso,stride,drive);
+                torso.getChild("clock").zRot+=Mth.PI*step.distance();
+                return;
+            }
+            if(drive<=0)return;
+            float stride=step.distance()*10;
+            float beat=CourtMotion.swing(stride,kind==PAWN?.53f:.45f,drive);
+            CourtMotion.walk(body,torso,robe,kind==PAWN,beat,drive);
+            if(kind==PAWN){
+                torso.getChild("armR").xRot-=beat*.09f;
+                torso.getChild("armL").xRot+=beat*.075f;
+                torso.getChild("armL").getChild("forearmL").xRot+=beat*.055f;
+            }else if(kind==BISHOP)torso.getChild("armR").xRot-=beat*.07f;
         }
         void paint(PoseStack ms,MultiBufferSource buffers,int team,float broken,float tick){
             ms.pushPose();ms.scale(.5f,.5f,.5f);

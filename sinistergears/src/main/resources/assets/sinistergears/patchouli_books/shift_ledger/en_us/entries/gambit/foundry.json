@@ -24,8 +24,8 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Twin hearts",
-      "text": "Use 32 seals of each kind. From the white edge, set two Tin Hearts flush in row 3, columns 25 and 26. Clear the opposite rim.$(br2)Ring either heart. Click a piece and a square. V switches views. Tab shows symbols. Esc leaves, G returns."
+      "title": "The white aisle",
+      "text": "Two Tin Hearts mark the white edge in row 3, columns 25 and 26. Copying a board alone does not summon the king.$(br2)Click a piece and a square. V switches views. Tab shows symbols. Esc leaves, G returns."
     }
   ]
 }

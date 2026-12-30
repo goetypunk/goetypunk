@@ -2,13 +2,13 @@
 
 **Minecraft Java 1.20.1　·　Forge 47.4.20　·　Java 17**
 
-## 诡厄动力独立版 1.8.1 · 铁锈与夜钟
+## 诡厄动力独立版 1.9.0 · 空冠之下
 
-[模组下载](https://github.com/goetypunk/goetypunk/releases/download/sinistergears-v1.8.1/sinistergears-1.20.1-1.8.1.jar)　·　[发布说明与完整包](https://github.com/goetypunk/goetypunk/releases/tag/sinistergears-v1.8.1)　·　[安装与玩法](sinistergears/从这里开始.md)　·　[夜班簿选读](sinistergears/夜班簿-试读.md)
+[模组下载](https://github.com/goetypunk/goetypunk/releases/download/sinistergears-v1.9.0/sinistergears-1.20.1-1.9.0.jar)　·　[发布说明与完整包](https://github.com/goetypunk/goetypunk/releases/tag/sinistergears-v1.9.0)　·　[安装与玩法](sinistergears/从这里开始.md)　·　[实机记录](sinistergears/验证记录.md)
 
-1.8.1 移除了先王两个阶段的全部出招文字，保留地面预警、音效和棋局消息。
+前往落日铸庭，穿过六间随葬墓室，走近黑方半场沉睡的逆刻先王。每次将杀都能赢得一名临时国王。战胜先王后，持铁皮心脏右击它留下的空冠即可重战。
 
-废弃抽水站、锅炉厂和断梭纺机塔中散落着机兵蓝图。用预言仪式寻找地下的沉日铸庭，敲响双响棋钟，挑战逆刻先王。
+![先王的两阶段生命条](sinistergears/gallery/先王生命条.png)
 
 本次只更新独立模组。下方整合包 0.1.3 仍内置诡厄动力 1.2.1。升级旧世界前请备份存档，新版生存模式需要阅读对应蓝图才能唤醒机兵。
 

@@ -8,7 +8,7 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:false_king",
       "scale": 0.74,
-      "text": "生命 60  护甲 10$(br)无攻击。限 2。"
+      "text": "生命 60  护甲 10$(br)无攻击。限 3。"
     },
     {
       "type": "patchouli:spotlight",

@@ -57,8 +57,8 @@ public final class ClockScreen extends Screen {
         text(g,line(seen.result==0?"flip":"ending"),x,y,w-8,CREAM,1f);
         if(flip(mx,my)){
             plaque(g,width-w-6,y-41,w,29,0xdc1c1219,0xff9d7239);
-            text(g,line("cost1"),x,y-33,w-8,RED,.84f);
-            text(g,line("cost2"),x,y-20,w-8,RED,.84f);
+            text(g,line(round==2?"late_cost1":"cost1"),x,y-33,w-8,RED,.84f);
+            text(g,line(round==2?"late_cost2":"cost2"),x,y-20,w-8,RED,.84f);
         }
     }
     private final FoundryCamera view=new FoundryCamera();
@@ -263,10 +263,9 @@ public final class ClockScreen extends Screen {
             }
         }
         pieces(g,age);
-        if(seen.move!=0 && seen.victim>=0 && age>=4 && age<SLIDE) capture(g,age);
+        if(seen.victim>=0 && age>=seen.route.hit-5 && age<seen.route.clear) capture(g,age);
     }
     private void pieces(GuiGraphics g,float age){
-        float travel=TableRenderer.travel(seen,age);
         g.flush();
         lightPieces();
         for(int order=0;order<2;order++) for(int sq=0;sq<64;sq++){
@@ -274,34 +273,27 @@ public final class ClockScreen extends Screen {
             if(v==0 || !TableRenderer.visible(seen,sq,age)) continue;
             boolean involved=seen.move!=0 && (sq==seen.from || sq==seen.victim || sq!=seen.landing(sq));
             if(involved!=(order==1)) continue;
-            int dest=seen.landing(sq);
-            float cx=Mth.lerp(travel,x(sq),x(dest));
-            float cy=Mth.lerp(travel,y(sq),y(dest));
-            if(sq!=dest) cy-=cell*.54f*TableRenderer.arc(seen,travel);
+            var step=seen.route.at(sq,age);
+            float cx=x(sq)+cell*step.x();
+            float cy=y(sq)-cell*(step.z()+.60f*step.lift());
             if(flat && !involved){
                 symbol(g,v,Math.round(cx),Math.round(cy),cell*4/5);continue;
             }
             int role=Math.abs(v);
             float fill=switch(role){case PAWN->.722f;case KNIGHT->.82f;case ROOK->.63f;case KING->.91f;default->.87f;};
             float scale=cell*fill/Gambit.COURT[role-1].height;
-            float size=role==PAWN?.24f:.31f;
-            int foot=(int)(cy+cell*fill*.48f),rad=(int)(cell*size);
-            if(sq!=seen.victim || age<HIT){
-                g.fill((int)cx-rad,foot-1,(int)cx+rad,foot+1,v>0?0xff634831:0xff261721);
-                g.fill((int)cx-rad+1,foot-1,(int)cx+rad-1,foot,v>0?0xffffefb8:0xffdc4f3d);
-            }
             var stack=g.pose();
             stack.pushPose();
             stack.translate(cx,cy+cell*fill*.48f,involved?180:90);
             stack.scale(scale,scale,scale);
             stack.mulPose(Axis.XP.rotationDegrees(9));
             float yaw=180+(v>0?1:-1)*(role==KNIGHT?46:role==ROOK?32:20);
-            if(sq==seen.from && seen.victim>=0){
-                float toward=x(seen.victim)>=cx?1:-1;
-                yaw+=(180+toward*48-yaw)*CourtMotion.cycle(age,4,SLIDE,LAND);
+            if(step.turn()>0){
+                float toward=x(seen.landing(sq))>=x(sq)?1:-1;
+                yaw+=(180+toward*52-yaw)*step.turn();
             }
             stack.mulPose(Axis.YP.rotationDegrees(yaw));
-            TableRenderer.draw(stack,g.bufferSource(),seen,sq,age,true);
+            TableRenderer.draw(stack,g.bufferSource(),seen,sq,age,step,Float.POSITIVE_INFINITY);
             stack.popPose();
         }
         g.flush();
@@ -309,10 +301,11 @@ public final class ClockScreen extends Screen {
     }
     private void capture(GuiGraphics g,float age){
         int a=seen.from,b=seen.victim;
-        float reach=CourtMotion.ease((age-4)/(HIT-4));
+        float delta=age-seen.route.hit;
+        float reach=CourtMotion.ease((delta+5)/5);
         int ink=seen.board.turn>0?0xffffeebb:0xffff7052;
         g.pose().pushPose();g.pose().translate(0,0,320);
-        if(age<12){
+        if(seen.route.kind==BISHOP && delta<3){
             float len=(float)Math.hypot(x(b)-x(a),y(b)-y(a));
             for(int i=0;i<len*.55f*reach;i++){
                 float step=reach-i/(.55f*len);
@@ -321,8 +314,8 @@ public final class ClockScreen extends Screen {
                 g.fill(x-1,y-1,x+1,y+1,ink);
             }
         }
-        if(age>=HIT){
-            float t=(age-HIT)/(SLIDE-HIT);
+        if(delta>=0){
+            float t=delta/ChessMotion.BREAK;
             for(int j=0;j<20;j++){
                 float r=(.27f+.25f*(j%3))*t*cell;
                 int x=x(b)+(int)(r*Mth.cos(j*2.39f)),y=y(b)+(int)(r*Mth.sin(j*2.39f)-t*(1-t)*cell);
@@ -356,11 +349,20 @@ public final class ClockScreen extends Screen {
         g.fill(l,cy+height/2-1,r,cy+height/2,0xffa47445);
         int floor=cy+height/2-12;
         int dim=Math.min((r-l)/3,height-20);
-        float stroke=CourtMotion.cycle(age,HIT,HIT+1,SLIDE);
+        var route=seen.route;
+        float delta=age-route.hit;
         int team=seen.board.turn;
         int attacker=team>0?l+dim/2+10:r-dim/2-10;
         int victim=team<0?l+dim/2+10:r-dim/2-10;
-        int x=attacker+(int)((victim-attacker)*stroke*.29f);
+        var step=route.at(seen.from,age);
+        float progress;
+        if(route.kind==ROOK)progress=(float)Math.hypot(step.x(),step.z())/
+                (float)Math.hypot(file(seen.victim)-file(seen.from),rank(seen.victim)-rank(seen.from));
+        else{
+            float ready=route.kind==BISHOP?0:.46f*CourtMotion.ease(age/(route.hit-ChessMotion.WINDUP));
+            progress=Mth.lerp(CourtMotion.ease((age-route.clear)/(route.land-route.clear)),ready,1);
+        }
+        int x=attacker+(int)((victim-attacker)*progress);
         g.fill(l+6,floor,r-6,floor+1,0xff745038);
         text(g,Component.literal(square(seen.from)),attacker,floor+6,dim,team>0?CREAM:RED,.83f);
         text(g,Component.literal(square(seen.victim)),victim,floor+6,dim,team<0?CREAM:RED,.83f);
@@ -374,25 +376,26 @@ public final class ClockScreen extends Screen {
             if(role==KNIGHT)scale*=.83f;
             var stack=g.pose();
             stack.pushPose();
-            stack.translate(sq==seen.from?x:victim,floor,sq==seen.from?195:110);
+            var pose=sq==seen.from?step:route.at(sq,age);
+            stack.translate(sq==seen.from?x:victim,floor-pose.lift()*dim*.23f,sq==seen.from?195:110);
             stack.scale(scale,scale,scale);
             stack.mulPose(Axis.YP.rotationDegrees(man>0?-115:115));
-            TableRenderer.draw(stack,g.bufferSource(),seen,sq,age,true);
+            TableRenderer.draw(stack,g.bufferSource(),seen,sq,age,pose,Float.POSITIVE_INFINITY);
             stack.popPose();
         }
         g.flush();
         Lighting.setupFor3DItems();
-        if(age>4 && age<SLIDE){
+        if(delta>-5 && age<route.clear){
             g.pose().pushPose();g.pose().translate(0,0,320);
-            float run=CourtMotion.ease((age-4)/(HIT-4));
-            if(age<HIT+2) for(int i=0;i<18;i++){
+            float run=CourtMotion.ease((delta+5)/5);
+            if(route.kind==BISHOP && delta<2) for(int i=0;i<18;i++){
                 float s=run-i/45f;
                 if(s<0)continue;
                 int a=(int)Mth.lerp(s,x,victim),b=floor-dim/2-(int)(Mth.sin(s*Mth.PI)*dim*.11f);
                 g.fill(a-1,b-1,a+1,b+1,team==1?JADE:RED);
             }
-            if(age>=HIT){
-                float k=(age-HIT)/(SLIDE-HIT);
+            if(delta>=0){
+                float k=delta/ChessMotion.BREAK;
                 for(int i=0;i<28;i++){
                     int a=victim+(int)(Mth.cos(i*2.39f)*dim*k*(.3f+i%4*.11f));
                     int b=cy+(int)(Mth.sin(i*2.39f)*dim*k*.57f);
@@ -457,8 +460,8 @@ public final class ClockScreen extends Screen {
         boolean highlight=toggle(mx,my);
         g.fill(panel+8,py+ph-60,panel+pw-8,py+ph-46,highlight?0xff674738:0xff2e2832);
         center(g,line(flat?"sculpt":"flat"),py+ph-53,highlight?CREAM:MUTE);
-        center(g,line("cost1"),py+ph-39,0xfffba386);
-        center(g,line("cost2"),py+ph-29,0xfffba386);
+        center(g,line(round==2?"late_cost1":"cost1"),py+ph-39,0xfffba386);
+        center(g,line(round==2?"late_cost2":"cost2"),py+ph-29,0xfffba386);
         boolean over=flip(mx,my);
         int l=panel+8,t=flipY()-actionHeight()/2;
         g.fill(l,t,panel+pw-8,t+actionHeight(),over?GOLD:0xffb56c47);
@@ -535,12 +538,11 @@ public final class ClockScreen extends Screen {
             }
         }
         if(flat){
-            float travel=TableRenderer.travel(seen,t);
             for(int i=0;i<64;i++){
                 int v=seen.board.at(i);
                 if(v==0 || !TableRenderer.visible(seen,i,t))continue;
-                int to=seen.landing(i);
-                int[] p=view.project((Mth.lerp(travel,file(i),file(to))-3.5)*5,(3.5-Mth.lerp(travel,rank(i),rank(to)))*5,2.3);
+                var step=seen.route.at(i,t);
+                int[] p=view.project((file(i)+step.x()-3.5)*5,(3.5-rank(i)-step.z())*5,2.3+step.lift()*5);
                 int dim=Math.max(11,Math.min(28,height/21)),b=dim/2+1;
                 g.fill(p[0]-b,p[1]-b,p[0]+b,p[1]+b,0xcd100e18);
                 symbol(g,v,p[0],p[1],dim);
@@ -558,8 +560,8 @@ public final class ClockScreen extends Screen {
         plaque(g,6,fy-10,w,20,toggle(mx,my)?0xf0574127:0xe114121a,0xffa9743f);
         text(g,line(flat?"sculpt":"flat"),x,fy,wide,CREAM,.94f);
         plaque(g,width-w-6,fy-44,w,31,0xcd160f17,0xff6a3827);
-        text(g,line("cost1"),right,fy-34,wide,0xffffb38c,.9f);
-        text(g,line("cost2"),right,fy-23,wide,0xffffb38c,.9f);
+        text(g,line(round==2?"late_cost1":"cost1"),right,fy-34,wide,0xffffb38c,.9f);
+        text(g,line(round==2?"late_cost2":"cost2"),right,fy-23,wide,0xffffb38c,.9f);
         plaque(g,width-w-6,fy-10,w,20,flip(mx,my)?0xf2bc3c2c:0xed732532,0xffda9755);
         text(g,line(seen.result==0?"flip":"ending"),right,fy,wide,CREAM,1f);
         if(upgrade>=0){

@@ -1,12 +1,12 @@
 """Check a built release without opening Minecraft. Python 3.10+."""
 from pathlib import Path
-import json,zipfile,hashlib,base64,gzip,struct,math,re
+import json,zipfile,hashlib,base64,gzip,struct,math,re,sys
 from blueprints import encode
 from duplex import plan as shop_plan,file as shop_file
 from thinking_structures import tag
 from swordplay import swordplay
 root=Path(__file__).resolve().parent.parent
-jar=root/'build/libs/sinistergears-1.20.1-1.2.1.jar'
+jar=Path(sys.argv[1]) if len(sys.argv)>1 else root/'build/libs/sinistergears-1.20.1-1.5.0.jar'
 res=root/'src/main/resources'
 durability=('', '_cracked', '_fractured')
 costs={'cursed_soldier':7,'ominous_knight':24,'profane_bishop':22,'soul_chariot':44,'iron_queen':59,'false_king':87}
@@ -76,6 +76,11 @@ def inspect_rig(role):
         assert joints['masque']['until']==1 and joints['underface']['damage']==joints['relic']['damage']==2
         assert all('relicArc'+str(i) in joints and 'masqueArc'+str(i) in joints for i in range(5))
     if role=='iron_queen':
+        for side in 'LR':
+            assert joints['cuirass'+side]['parent']=='chest' and joints['gate'+side]['parent']=='body'
+            for name in ('cast','imprison','release'):
+                tracks=clips[name]['joints']
+                assert tracks['cuirass'+side+'.ry']==tracks['gate'+side+'.ry']
         assert clips['sweep']['sampled'] and clips['sweep']['times'][-1]==28
         assert {'body.ry','chest.ry','legL.z','head.ry','greatsword.rx','forearmR.rx'}<=set(clips['sweep']['joints'])
         assert {'imprison','release','sweep','cast','ready'}<=set(clips) and 'greatsword' in bones
@@ -104,6 +109,17 @@ def inspect_rig(role):
     if role=='cursed_soldier':
         assert joints['shield']['parent']=='fistL'
         assert all(joints['guard'+str(i)]['parent']=='shield' for i in [2,3])
+        assert all(joints[k]['parent']=='shield' and len(joints[k]['boxes'])>=12 for k in ('split1','split2'))
+    if role=='ominous_knight':
+        assert 'dev/sinistergears/KnightGait.class' in names
+        assert joints['mount']['pivot']==[0,-37.9,2]
+        for side in 'LR':
+            assert joints['shoe'+side]['parent']=='knee'+side
+            assert joints['rearShoe'+side]['parent']=='hock'+side
+            for k,y in [('knee',18),('hock',18),('shoe',14.22),('rearShoe',14.68)]:
+                assert joints[k+side]['pivot'][1]==y
+            assert all(joints['flank'+side+'t'+str(n)]['parent']=='flank'+side for n in range(8))
+        assert joints['tailTip']['parent']=='tailMid' and joints['tailMid']['parent']=='tail'
     skins=set()
     for index,suffix in enumerate((*durability,'_glow')):
         filename=role+suffix
@@ -152,7 +168,11 @@ def inspect_ledger():
             p=folder+section+'/'
             return {k[len(p):-5]:v for k,v in js.items() if k.startswith(p)}
         entries,categories=ids('entries'),ids('categories')
-        assert len(categories)==5 and len(entries)==23 and sum(len(e['pages']) for e in entries.values())==102
+        assert len(categories)==6 and len(entries)==27 and sum(len(e['pages']) for e in entries.values())==126
+        engine=entries['foundry/engine']['pages']
+        assert len(engine)==6 and engine[0]['recipe']=='sinistergears:soul_engine'
+        assert engine[4]['multiblock']=={'pattern':[['  ','LR','  '],['  ','0R','  ']], 'mapping':{
+            'L':'sinistergears:soul_lathe','R':'sinistergears:reliquary','0':'sinistergears:soul_engine'}}
         booktext=json.dumps([v for k,v in js.items() if k.startswith(folder)],ensure_ascii=False)
         assert all(t not in booktext for t in ('_spawn_egg',':creative_','刷怪蛋','Spawn Egg'))
         for key,e in entries.items():
@@ -162,7 +182,10 @@ def inspect_ledger():
             for p in e['pages']:
                 if p['type']=='patchouli:image':
                     for tex in p['images']:
-                        assert 'assets/'+tex.replace(':','/') in names,tex
+                        image='assets/'+tex.replace(':','/')
+                        assert image in names,tex
+                        # Patchouli PageImage samples UV [0,200/256] on both axes.
+                        assert struct.unpack('>II',z.read(image)[16:24])==(256,256),tex
         for role,planes in patterns['patterns'].items():
             pages=entries['court/'+role]['pages']
             assert pages[0]['entity']=='sinistergears:'+role
@@ -173,7 +196,54 @@ def inspect_ledger():
             mapping={c:patterns['palette']['H' if c=='0' else c]+('[axis=z]' if c=='W' else '')
                      for layer in expected for row in layer for c in row if c!=' '}
             assert block['mapping']==mapping,role
-        print('Verified ledger',folder.split('/')[-2],len(entries),'entries, 102 pages and 6 exact structures')
+        print('Verified ledger',folder.split('/')[-2],len(entries),'entries, 126 pages and 7 exact structures')
+def inspect_engine():
+    machine='sinistergears:soul_engine'
+    recipe=recipes['data/sinistergears/recipes/soul_engine.json']
+    assert recipe['type']=='minecraft:crafting_shaped' and recipe['result']=={'item':machine}
+    assert recipe['pattern']==[' S ','GLG','MHM']
+    assert {k:v['item'] for k,v in recipe['key'].items()}==dict(
+        S='create:shaft',G='sinistergears:soul_cog',L='minecraft:soul_lantern',
+        M='sinistergears:mourning_sheet',H='sinistergears:hexed_casing')
+    for path in ('mineable/pickaxe','needs_stone_tool'):
+        assert machine in js['data/minecraft/tags/blocks/'+path+'.json']['values']
+    assert machine in json.dumps(js['data/sinistergears/loot_tables/blocks/soul_engine.json'])
+    assert machine in json.dumps(js['data/sinistergears/advancements/workshop/soul_engine.json'])
+    assert base+'ponder/soul_engine.nbt' in names
+    for cl in ('SoulEngineBlock','SoulEngineEntity','ClientEvents$EngineRenderer'):
+        assert 'dev/sinistergears/'+cl+'.class' in names
+    for lang in ('zh_cn','en_us'):
+        locale=js[base+'lang/'+lang+'.json']
+        assert locale['book.sinistergears.subtitle'].endswith('1.5.0')
+        assert locale['hint.sinistergears.engine.reserve'].count('%s')==2
+        assert all('sinistergears.ponder.soul_engine.text_'+str(i) in locale for i in range(1,5))
+        for mode in ('low','high','disconnected','missing','paused','empty','running','overloaded','reverse'):
+            assert locale['hint.sinistergears.engine.'+mode].count('%s')==(2 if mode in ('low','high') else 0)
+    modes=js[base+'blockstates/soul_engine.json']['variants']
+    for lit in (False,True):
+        suffix='_lit' if lit else ''
+        assert modes['lit='+str(lit).lower()]['model']=='sinistergears:block/soul_engine'+suffix
+        def cubes(k):return js[base+'models/block/'+k+'.json']['elements']
+        body=cubes('soul_engine'+suffix)
+        rotor=cubes('engine_flywheel'+suffix)
+        pistons=cubes('engine_pistons')
+        assembly=cubes('soul_engine_whole'+suffix)
+        assert assembly[:len(body)+len(rotor)]==body+rotor
+        assert rotor[-1]['name']=='Flywheel/Shaft' and rotor[-1]['to'][1]==16
+        assert len(assembly)==len(body)+len(rotor)+2*len(pistons)
+        assert len({c['name'] for c in assembly})==len(assembly)
+        model=json.loads((root/'artwork'/('soul_engine'+suffix+'.bbmodel')).read_text('utf8'))
+        assert len(model['elements'])==len(assembly)
+        assert {k['name'] for k in model['outliner']}=={'Frame','Furnace','Flywheel','Pistons A','Pistons B'}
+        links=[c for k in model['outliner'] for c in k['children']]
+        assert len(set(links))==len(links) and set(links)=={e['uuid'] for e in model['elements']}
+    print('Verified Soulfire Engine, recipe, operating states, moving parts, bilingual instructions and Blockbench groups')
+    from engine_manual import article
+    portable=(root/'魂焰引擎.html').read_text('utf8')
+    assert portable==article() and '2,048' in portable and '32 RPM' in portable and '64 RPM' in portable
+    assert portable.count('data:image/png;base64,')==3 and portable.count('data:image/gif;base64,')==1
+    assert all(t not in portable for t in ('http://','https://','file://','@@'))
+    print('Verified portable guide against all four gameplay assets')
 def inspect_sequence(name,start,end,materials):
     recipe=recipes['data/sinistergears/recipes/'+name+'.json']
     assert recipe['type']=='create:sequenced_assembly' and recipe['ingredient']['item']==start
@@ -195,11 +265,12 @@ with zipfile.ZipFile(jar) as z:
         assert z.read(name)==path.read_bytes(),name
     js={n:json.loads(z.read(n)) for n in names if n.endswith(('.json','.mcmeta'))}
     recipes={key:v for key,v in js.items() if key.startswith('data/sinistergears/recipes/')}
-    assert len(recipes)==17
+    assert len(recipes)==19
     base='assets/sinistergears/'
-    assert b'version="1.2.1"' in z.read('META-INF/mods.toml')
-    assert b'Implementation-Version: 1.2.1' in z.read('META-INF/MANIFEST.MF')
-    for cl in ('CourtPiece','CourtFormation','CourtRoll','CourtServant','KnightServant','QueenServant','ChestLockEvents','KingRetreatGoal','KingEscapeGoal','ChariotFactions','CourtMotion','CourtBolt','TinHeartBlock','HauntedDeployer','CourtRenderer','CourtBlocksRenderer'):
+    assert b'version="1.5.0"' in z.read('META-INF/mods.toml')
+    assert b'Implementation-Version: 1.5.0' in z.read('META-INF/MANIFEST.MF')
+    inspect_engine()
+    for cl in ('CourtPiece','CourtFormation','CourtRoll','CourtServant','KnightServant','QueenServant','ChestLockEvents','KingRetreatGoal','KingEscapeGoal','ChariotFactions','RamCourse','BishopFootwork','CourtMotion','CourtBolt','TinHeartBlock','HauntedDeployer','CourtRenderer','CourtBlocksRenderer'):
         assert 'dev/sinistergears/'+cl+'.class' in names
     inspect_patterns(js['data/sinistergears/court/formations.json'])
     inspect_ledger()
@@ -234,7 +305,7 @@ with zipfile.ZipFile(jar) as z:
     assert 'dev/sinistergears/ServantEgg.class' in names
     eggs={k+'_spawn_egg' for k in (*costs,'brass_corvid')}
     models={n.rsplit('/',1)[1][:-5] for n in names if n.startswith(base+'models/item/') and n.endswith('.json')}
-    assert len(models-eggs)==17 and eggs<=models
+    assert len(models-eggs)==20 and eggs<=models
     assert '_spawn_egg' not in json.dumps(recipes)
     icons=set()
     for k in eggs:
@@ -246,11 +317,11 @@ with zipfile.ZipFile(jar) as z:
         icons.add(icon)
     assert len(icons)==len(eggs)==7
     print('Verified 7 distinct spawn eggs. No creative items in the ledger or egg recipes.')
-    assert sum(n.startswith(base+'ponder/') and n.endswith('.nbt') for n in names)==9
+    assert sum(n.startswith(base+'ponder/') and n.endswith('.nbt') for n in names)==10
     print('Passed resource parity, jar layout, textures, models, scenes, recipes, translations.')
 inspect_shop()
 models=sorted((root/'artwork').rglob('*.bbmodel'))
-assert len(models)==26
+assert len(models)==42
 for p in models:
     model=json.loads(p.read_text('utf8'))
     assert model['elements'] and model['textures'],p

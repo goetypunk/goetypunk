@@ -126,8 +126,7 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             shield = kind==SOLDIER ? armL.getChild("forearmL").getChild("fistL").getChild("shield") : null;
             clock = chest.hasChild("clock") ? chest.getChild("clock") : null;
             robe = body.hasChild("robe") ? body.getChild("robe") : null;
-            legs = kind==KNIGHT ? new LegRig[]{new LegRig(mount,"L",true),new LegRig(mount,"L",false),
-                    new LegRig(mount,"R",true),new LegRig(mount,"R",false)} : null;
+            legs = kind==KNIGHT ? LegRig.bind(mount) : null;
             sprocket=kind==KNIGHT ? new ModelPart[16] : null;
             if (sprocket!=null) {
                 for (int i=0;i<16;i++) {
@@ -141,8 +140,12 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
         private float pulse(float age,float length) {
             return Mth.sin(Mth.PI*Mth.clamp(age/length,0,1));
         }
-        private static final class LegRig {
+        static final class LegRig {
             private final ModelPart upper,shin,foot;
+            static LegRig[] bind(ModelPart mount){
+                return new LegRig[]{new LegRig(mount,"L",true),new LegRig(mount,"L",false),
+                        new LegRig(mount,"R",true),new LegRig(mount,"R",false)};
+            }
             LegRig(ModelPart mount,String side,boolean hind) {
                 upper=mount.getChild((hind?"hind":"fore")+side);
                 shin=upper.getChild((hind?"hock":"knee")+side);
@@ -245,12 +248,12 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 head.xRot += Mth.clamp(pitch*Mth.DEG_TO_RAD,-.5f,.5f)*.33f;
                 chest.y += Mth.sin(age*.135f)*.38f+Mth.sin(age*1.41f)*.1f;
                 clock.zRot += age*.06f;
-                for (var wheel : wheels) wheel.xRot -= stride*.44f;
+                CourtMotion.roll(wheels,chest,stride,strength);
                 float brace = action==BRACE ? Mth.clamp(t/9,0,1) : 0;
                 float charge = action==CHARGE && t<CourtServant.CHARGE_TICKS ? 1 : 0;
                 float crash = action==IMPACT ? pulse(t,9) : 0;
                 chest.xRot += .055f*brace-.05f*charge+.09f*crash;
-                chest.y += brace*.72f+Mth.sin(stride*3)*strength*.38f;
+                chest.y += brace*.72f;
                 chest.getChild("ram").z += 3*brace-4*charge+2.55f*crash;
                 return;
             }
@@ -262,7 +265,7 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             boolean cutting = k==QUEEN && action==CUT && t>=0 && t<QueenServant.CUT_LENGTH;
             float locomotion = leaping || cutting ? 0 : Math.min(Math.min(strength,1),travel*8f);
             float pace = k==KNIGHT ? .41f : k==SOLDIER ? .53f : .45f;
-            float swing = Mth.cos(ratchet(stride*pace*2/Mth.PI,.23f)*Mth.HALF_PI)*locomotion;
+            float swing = CourtMotion.swing(stride,pace,locomotion);
             head.yRot += Mth.clamp(yaw*Mth.DEG_TO_RAD,-.72f,.72f)*(leaping?.17f:.65f);
             head.xRot += Mth.clamp(pitch*Mth.DEG_TO_RAD,-.48f,.48f)*(leaping?.12f:.56f);
             if (k == KNIGHT) {
@@ -313,14 +316,7 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 else chest.getChild("cape").xRot += locomotion*.29f;
                 chest.xRot += locomotion*.06f;
             } else {
-                float step = k==SOLDIER ? .69f : .39f;
-                body.getChild("legR").xRot += swing*step;
-                body.getChild("legL").xRot -= swing*step;
-                chest.y -= Math.abs(swing)*.31f;
-                if (robe!=null) {
-                    robe.zRot += swing*.026f;
-                    robe.xRot += .031f*locomotion;
-                }
+                CourtMotion.walk(body,chest,robe,k==SOLDIER,swing,locomotion);
             }
             if (k==SOLDIER || k==KNIGHT) {
                 if (shield!=null) motion.play("guard",unit.blockAge(partial));

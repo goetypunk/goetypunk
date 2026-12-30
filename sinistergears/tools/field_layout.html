@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蹄声与发条 · 诡厄动力 1.4.1 实机回放</title>
+<style>
+:root{color-scheme:dark;--paper:#f0e2c4;--gold:#dcac6f;--light:#b0b4bc;--teal:#7ce6d6;--iron:#10141c;--edge:#373741}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:16px/1.68 "Microsoft YaHei UI",system-ui,sans-serif;background:radial-gradient(ellipse at 68% 0%,#20323b 0,transparent 58%),linear-gradient(120deg,#171720,#0c1016 72%);min-height:100vh}
+main{width:min(1460px,94%);margin:auto;padding:28px 0}
+header,footer,.facts,.row,.tools{display:flex;align-items:center;gap:14px}
+header{margin-bottom:20px}
+h1,h2{font-family:"STZhongsong","SimSun",serif;letter-spacing:.08em;margin:0;font-weight:700}
+h1{font-size:clamp(25px,3vw,40px);line-height:1.28}
+svg{width:63px;height:63px;flex:none}
+small,.serial{color:var(--gold);font-size:12px;letter-spacing:.15em}
+.version{margin-left:auto;color:var(--light);text-align:right;font-size:14px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #6f5444;padding:12px 0;gap:5px}
+button,select{cursor:pointer;font:inherit;color:var(--paper);background:#222532;border:1px solid #484854;padding:7px 14px;border-radius:4px;line-height:1.55}
+button:hover,select:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+nav button{flex:1;background:transparent;white-space:nowrap;letter-spacing:.04em;border-color:transparent;border-radius:0;padding:10px 8px}
+nav button[aria-pressed=true]{color:var(--teal);background:#233b3d;box-shadow:inset 0 -2px var(--teal)}
+button:disabled{opacity:.42;cursor:default}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,22%);background:var(--iron);border:1px solid #574c43;box-shadow:0 12px 35px #0205086b}
+figure{background:#07090e;position:relative;margin:0;display:grid;align-items:center;min-width:0}
+#frame{width:100%;height:auto;display:block;aspect-ratio:1380/830;object-fit:contain}
+aside{display:flex;flex-direction:column;padding:clamp(18px,2.1vw,36px);background:linear-gradient(137deg,#222431,#141921);border-left:1px solid var(--edge)}
+.facts{justify-content:space-between;color:var(--gold);font-size:14px}
+h2{font-size:clamp(22px,2.15vw,34px);line-height:1.45;margin:22px 0 8px}
+#value{font-size:17px;font-weight:600;color:var(--teal)}
+#angles{grid-column:span 2;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin:0 0 15px}
+#angles button{min-width:0;padding:7px 2px;font-size:14px;white-space:nowrap}
+#angles button[aria-pressed=true]{color:var(--teal);background:#213b40;border-color:#528780}
+#text{font-size:16px;line-height:1.93;margin:15px 0 26px;color:#ded6c6}
+#hint{margin-top:auto;color:var(--light);border-top:1px solid #53505a;padding-top:15px;font-size:13px}
+.tools{flex-wrap:wrap;border:1px solid #574c43;border-top:none;padding:15px 20px;background:#1a1d28}
+.row{gap:7px}
+#play{background:var(--teal);color:#082925;border-color:var(--teal);font-weight:bold;min-width:80px}
+#time{font:14px/1.5 Consolas,monospace;text-align:right;color:var(--teal);min-width:110px}
+input{accent-color:var(--teal);flex:1;cursor:pointer;min-width:120px;height:25px}
+footer{justify-content:space-between;font-size:13px;color:var(--light);padding:16px 0;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:980px){
+section{display:block}aside{border-left:0;border-top:1px solid var(--edge);display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.facts{grid-column:span 2}h2,#text,#hint{margin:0}#text,#hint{grid-column:span 2}#text{margin:6px 0}#value{align-self:center}
+nav{display:grid;grid-template-columns:repeat(4,1fr)}.tools{gap:10px}}
+@media(max-width:655px){
+main{width:94%;padding-top:16px}header{gap:9px;margin-bottom:12px}.version{font-size:11px}svg{width:42px;height:42px}small{font-size:10px;letter-spacing:.03em}
+nav{grid-template-columns:repeat(4,1fr);gap:2px;padding:8px 0}nav button{font-size:clamp(12px,3.8vw,14px);padding:6px 2px}
+aside{padding:14px;gap:3px 8px}#value{font-size:14px}#text{font-size:14px;line-height:1.65}#hint{font-size:12px;padding-top:8px}
+.tools{padding:11px;gap:9px;justify-content:space-between}button,select{font-size:14px;padding:7px 9px}#play{min-width:58px}input{order:-2;flex-basis:50%}#time{order:-1;min-width:82px;font-size:12px}.row{gap:4px}footer{gap:6px}}
+@media(max-width:385px){.version{display:none}aside{display:block}h2{display:inline-block;margin-right:8px}#value{display:inline-block}small{font-size:11px}}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<g stroke="#cda170" stroke-width="2" fill="#141922"><path d="M32 2 58 16 58 44 32 62 6 44 6 16Z"/><circle cx="32" cy="31" r="20"/>
+<path d="m18 39 5-12-5-13 9 8 5-16 5 16 9-8-5 13 5 12-14 12Z"/><path d="m25 37 7 6 7-6M32 26v14"/></g>
+<path fill="#79edda" d="m21 26 9 5v4l-8-4zm22 0-9 5v4l8-4z"/></svg>
+<div><small>诡厄动力　/　铁皮王庭</small><h1>蹄声与发条</h1></div>
+<div class="version">实机回放　·　1.4.1<br>Minecraft 1.20.1　/　Forge</div></header>
+<nav id="tabs" aria-label="选择场景"></nav>
+<section>
+<figure><img id="frame" alt=""></figure>
+<aside aria-live="polite">
+<div class="facts"><span id="unit"></span><span class="serial" id="num"></span></div>
+<h2 id="title"></h2><div id="value"></div>
+<p id="text"></p>
+<div id="angles" role="group" aria-label="黑骑攻击方向">
+<button>左 55°</button><button>正前方</button><button>右 55°</button><button>移动护主</button>
+</div>
+<div id="hint"></div>
+</aside>
+</section>
+<div class="tools" id="bar">
+<div class="row"><button id="prev" title="上一帧" aria-label="上一帧">❮</button><button id="play">播放</button><button id="next" title="下一帧" aria-label="下一帧">❯</button></div>
+<input id="seek" type="range" min="0" max="1" value="0" aria-label="切换画面">
+<output id="time" for="seek"></output>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25 倍速</option><option value=".5" selected>0.5 倍速</option><option value="1">原速</option></select>
+</div>
+<footer><span>画面来自独立测试世界。拍摄使用夜视，便于观察暗色甲片。</span><span>每秒 20 个游戏刻　·　全页可离线查看</span></footer>
+</main>
+<script>
+const data=/*FIELD_DATA*/;
+const $=id=>document.getElementById(id);
+let scene=0,index=0,frames=[],timer=0;
+function pause(){
+  clearTimeout(timer);
+  timer=0;
+  $('play').textContent=scene===1?'切换':'播放';
+}
+function display(i){
+  index=Math.max(0,Math.min(frames.length-1,i));
+  $('frame').src=data.images[frames[index]];
+  $('seek').value=String(index);
+  const label=scene===1?['直视 70°','俯视','窄视野 42°','宽视野 90°','第三人称'][index]:((frames[index]-frames[0])/20).toFixed(2)+' / '+((frames.at(-1)-frames[0])/20).toFixed(2)+' s';
+  $('time').textContent=label;
+  $('seek').setAttribute('aria-valuetext',label);
+  $('prev').disabled=index===0;
+  $('next').disabled=index===frames.length-1;
+}
+function schedule(){
+  if(index===frames.length-1){pause();return}
+  $('play').textContent='暂停';
+  const delay=(frames[index+1]-frames[index])*50/Number($('speed').value);
+  timer=setTimeout(()=>{display(index+1);schedule()},delay);
+}
+function face(side,reset=false){
+  const active=timer!==0;
+  const old=[...$('angles').children].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  const tick=reset||old===3||side===3?0:frames[index]-data.starts[old];
+  pause();
+  frames=data.flanks[side];
+  $('seek').max=String(frames.length-1);
+  const delta=t=>Math.abs(t-data.starts[side]-tick);
+  const near=frames.reduce((best,t,i)=>delta(t)<delta(frames[best])?i:best,0);
+  [...$('angles').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===side)));
+  $('frame').alt='不祥黑骑 · 骑乘挥剑 · '+$('angles').children[side].textContent;
+  $('text').textContent=side===3?'从骑手背后看黑骑接近敌人、出剑并继续前进。这一击在出剑后第 3 刻命中，造成 20 点伤害。':data.entries[0][3];
+  display(near);
+  if(active)schedule();
+}
+[...$('angles').children].forEach((b,i)=>b.onclick=()=>face(i));
+function choose(n){
+  scene=n;pause();
+  const [title,unit,value,detail,keys]=data.entries[n];
+  frames=keys;
+  $('title').textContent=title;
+  $('unit').textContent=unit;
+  $('value').textContent=value;
+  $('text').textContent=detail;
+  $('num').textContent=String(order.indexOf(n)+1).padStart(2,'0')+' / '+String(data.entries.length).padStart(2,'0');
+  $('frame').alt=unit+' · '+title;
+  $('hint').textContent=frames.length===1?'静帧对照　·　游戏内原始构图':n===1?'拖动滑块或按左右方向键切换视角。':'拖动滑块逐帧查看。空格播放或暂停，左右方向键切换画面。';
+  $('bar').hidden=frames.length===1;
+  $('speed').hidden=n===1;
+  $('seek').max=String(frames.length-1);
+  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(order[i]===n)));
+  $('angles').hidden=n!==0;
+  if(n===0)face(1,true);
+  else display(0);
+}
+const order=[8,9,10,11,0,1,2,3,4,5,6,7];
+order.forEach(i=>{
+  const button=document.createElement('button');
+  button.textContent=data.entries[i][0];
+  button.onclick=()=>choose(i);
+  $('tabs').appendChild(button);
+});
+$('play').onclick=()=>{
+  if(scene===1){display((index+1)%frames.length);return}
+  if(timer){pause();return}
+  if(index===frames.length-1)display(0);
+  schedule();
+};
+$('prev').onclick=()=>{pause();display(index-1)};
+$('next').onclick=()=>{pause();display(index+1)};
+$('seek').oninput=e=>{pause();display(Number(e.target.value))};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||$('bar').hidden||e.target.matches('select,input'))return;
+  if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();$('play').click()}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$(e.key==='ArrowRight'?'next':'prev').click()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+choose(8);
+</script>
+</html>

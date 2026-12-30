@@ -8,7 +8,7 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:iron_queen",
       "scale": 0.65,
-      "text": "260 HP   Armor 24$(br)Bolt 20, sweep 40. Limit 2."
+      "text": "260 HP   Armor 24$(br)Bolt 20, sweep 40. Limit 3."
     },
     {
       "type": "patchouli:spotlight",

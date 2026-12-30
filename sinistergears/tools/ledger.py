@@ -96,6 +96,7 @@ def generate(dest,lang,pack):
             +l('assembly/heart','④ 装配铁皮心脏','4. Build a Tin Heart')+'$(br)'
             +l('court/plans','⑤ 唤醒一名诅咒机兵','5. Awaken a Soldier'),t('值班次序','First orders')),
         txt(t('每个章节都能从目录打开。点青色字可直接跳转。长按 W 查看车床、缄魂匣、铁皮心脏或缠魂机械手的思索演示。','Follow the teal links between entries. Hold W over a Lathe, Reliquary, Heart or Deployer to open Ponder.')+'$(br2)'
+            +l('foundry/engine','用灵魂驱动工坊','Power from souls')+'$(br)'
             +l('assembly/duplex','双线工坊与蓝图炮','Twin belts and printing')+'$(br)'
             +l('magic/corvid_focus','铜羽报丧鸦的收货站','Corvid delivery station')+'$(br)'
             +l('service/repair','喂食与裂纹','Metal and cracks')+'$(br)'
@@ -121,6 +122,22 @@ def generate(dest,lang,pack):
         spot('hollow_cog',t('将机械动力的小齿轮放上传送带或置物台，用机械手把一张薄板压在上面，得到空腔齿轮。','Put a small cogwheel on a depot or belt. Have a Deployer fit a Mourning Sheet to it.')),
         spot('soul_cog',t('空腔齿轮经摄魂车床或诅咒注入器转成缚魂齿轮。基础车床耗 12 SE，装上擒纵器后耗 8 SE。','Infuse a Hollow Cog to get a Soulbound Cog. The Lathe costs 12 SE or 8 SE with an escapement. The Cursed Infuser works too.')),
         spot('goety:dark_fabric',t('两根线、一份青金石和一块紫水晶碎片送入动力搅拌器。无需加热，得到一份黑暗织物。','Mix two string, one lapis and one amethyst shard in a basin. No heat required. Collect one Dark Fabric.')))
+    entry('foundry/engine',item('soul_engine'),'soul_engine',
+        recipe('soul_engine',t('给两枚缚魂齿轮装上灵魂灯笼。成品顶部的飞轮朝上，侧面留给缄魂匣。',
+            'Set a soul lantern between two Soulbound Cogs. Leave space above the flywheel and beside the engine.')),
+        spot('reliquary',t('把缄魂匣贴在引擎的任一水平侧面，放入怨烬煤饼。给引擎顶部接一根竖直传动轴，魂火便会点燃。$(br2)一块煤饼值 12 SE。单独供给一台引擎，常速能转 60 秒，增压能转 30 秒。',
+            'Set a Reliquary beside the engine. Feed it a Wraith Briquette and fit a vertical shaft on top. The flame will catch.$(br2)One briquette gives 12 SE. A single engine runs for 60 s in low gear or 30 s in high gear.')),
+        txt(t('空手右击引擎换挡。两挡每消耗 1 SE 都能让轴转过相同的圈数。$(br2)$(l)常速$()　32 RPM$(br)提供 2,048 SU$(br)每 5 秒消耗 1 SE$(br2)$(l)增压$()　64 RPM$(br)提供 4,096 SU$(br)每 2.5 秒消耗 1 SE',
+            'Right-click with an empty hand to shift. Both gears turn the shaft the same number of times per SE.$(br2)$(l)Low$() · 32 RPM$(br)2,048 SU$(br)1 SE every 5 s$(br2)$(l)High$() · 64 RPM$(br)4,096 SU$(br)1 SE every 2.5 s'),t('换挡','Shifting gears')),
+        spot('minecraft:lever',t('只要接着轴，空转也会耗魂。收工时用红石信号制动，或断开顶端的轴。$(br2)引擎一次取 1 SE。制动、断轴或过载时，余焰会留在引擎里。匣子耗尽后，最后一份余焰烧完才停机。',
+            'Even an idle shaft burns souls. Brake with redstone or disconnect the shaft.$(br2)The engine draws 1 SE at a time. It keeps unused charge while braked, disconnected or overstressed. An empty box stops it once the last charge burns out.')),
+        dict(type='patchouli:multiblock',name=t('双匣试车','Twin reservoirs'),
+             # Leave room for the corners as Patchouli rotates the model above the caption.
+             multiblock=dict(pattern=[['  ','LR','  '],['  ','0R','  ']],mapping={k:id_of(v) for k,v in
+                 [('L','soul_lathe'),('R','reliquary'),('0','soul_engine')]}),
+             enable_visualize=False,text=t('车床直接坐在引擎上。上匣付加工费，下匣供动力。','Lathe on top. The upper box pays for recipes, the lower one for power.')),
+        spot('create:goggles',t('上下两只匣子都存好魂，再将铁锭交给车床试车。常速下，车床占用 128 SU，余下 1,920 SU。$(br2)戴上工程师护目镜检查转速和停机原因。长按 W 可看引擎的思索演示。',
+            'Charge both boxes and feed iron to the Lathe. At 32 RPM the Lathe uses 128 SU, leaving 1,920 SU.$(br2)Goggles show the gear and any cause of a stall. Hold W over the engine to watch the Ponder scene.')))
     if pack:
         entry('foundry/crank',t('缠魂曲柄','Haunted Crank'),'goetypunk_servants:haunted_crank',
             ritual('goetypunk_servants:haunted_crank'),
@@ -187,8 +204,8 @@ def generate(dest,lang,pack):
         hp=[44,100,76,180,260,60][i]
         ac=[8,16,11,20,24,10][i]
         stat=t(f'生命 {hp}  护甲 {ac}',f'{hp} HP   Armor {ac}')+'$(br)'+t(
-            ['近战 9。数量不限。','跃击 25，挥砍 20。限 6。','晚祷之矢 13。限 6。','冲撞 28。限 6。','远射 20，横扫 40。限 2。','无攻击。限 2。'][i],
-            ['Melee 9. No limit.','Dive 25, slash 20. Limit 6.','Bolt 13. Limit 6.','Ram 28. Limit 6.','Bolt 20, sweep 40. Limit 2.','No attack. Limit 2.'][i])
+            ['近战 9。数量不限。','跃击 25，挥砍 20。限 6。','晚祷之矢 13。限 6。','冲撞 28。限 6。','远射 20，横扫 40。限 3。','无攻击。限 3。'][i],
+            ['Melee 9. No limit.','Dive 25, slash 20. Limit 6.','Bolt 13. Limit 6.','Ram 28. Limit 6.','Bolt 20, sweep 40. Limit 3.','No attack. Limit 3.'][i])
         rows=[f'{bill[c]} × {t(labels,english)[c]}' for c in labels if c in bill]
         size=t(f'宽 {w} × 高 {h} × 深 {d}',f'{w} wide, {h} high, {d} deep')
         pos=t(f'面向正面，心脏在第一排，左起第 {x} 列，地面往上数第 {y} 层。',f'Face the front. Heart in the first row, {x} from the left and {y} from the ground.')
@@ -200,16 +217,18 @@ def generate(dest,lang,pack):
         repair+='$(br2)'+t(['每锭还补回一次格挡。满血或盾碎时也能修。','骑乘时仍可挥剑护主。','袍子受损时，袖内关节和胸前活塞会逐步露出。','可用夜班簿查询当前生命。','重伤时银面会从眉角裂向下颌。','重伤时笑面会露出一只镜眼。'][i],
             ['Also restores one block, even at full HP or after the shield breaks.','Still guards its rider with the sword.','Torn sleeves reveal the wrist. The chest opens up next.','Inspect its health with this book.','At one third HP, the silver mask breaks from brow to jaw.','At one third HP, a lens shows through a broken eye socket.'][i])
         skill=[
-            t('持剑近战，单次 9 点。盾上三枚亮铆钉各代表一次格挡。每挡一次伤害熄灭一枚，第三次盾碎。$(br2)它是最便宜的机兵。带上诅咒金属锭就能在阵前重铆。','Melee hits deal 9. Each lit rivet blocks a hit. The shield breaks on the third block.$(br2)This is the cheapest plan. Bring cursed ingots to rebuild the shield in the field.'),
+            t('持剑近战，单次 9 点。盾上每枚亮铆钉代表一次格挡。第一击崩掉侧沿，第二击裂纹贯穿盾面，第三击碎盾。$(br2)一锭诅咒金属补回一次格挡，满血或盾碎时也能修。','Melee hits deal 9. Count the lit rivets. The first block chips the rim, the second splits the plate, the third shatters it.$(br2)A cursed ingot restores one block even on a broken shield or at full HP.'),
             t('首次锁敌，水平相距至少 5 格时起跳。过远则先接近。跃高 5 格，跳程随目标距离变化，最长 10 格。$(br2)落地时由上向下劈斩，以剑锋落点为中心，半径 2.5 格内的敌人各受 25 点伤害。','On first contact, leap at 5 blocks or farther. Close in first if too far. Rise 5 blocks and travel up to 10 to place the blade on the target.$(br2)The falling edge deals 25 to each enemy within 2.5 blocks of impact.'),
-            t('主教翻开经书，举起十字权杖，以晚祷之矢远射。每发基础伤害 13，最远索敌射程 24 格。$(br2)将他放在前排后方，留出视线和射界。','The Bishop opens the missal and lifts his crozier. A Vesper Bolt deals 13 base damage. Firing range is 24 blocks.$(br2)Leave a clear line of sight behind the front rank.'),
-            t('发现敌人后冲撞，越过目标约 2 格。沿途主人阵营外的生物各受一次 28 点基础伤害，包括牲畜和村民。$(br2)正撞向前上方抛起，擦撞向对应侧飞出。击退抗性越高，飞得越近。墙壁和断崖会截停战车。','Charges 2 blocks past the mark. Hits each non-ally once for 28, including villagers and livestock.$(br2)Head-on hits lift. Glancing hits throw outward along the run. Knockback resistance reduces both. Walls and drops stop the charge.'),
-            t('静立时垂剑，移动或接敌时换为正握。远射 20，6 格内逼近，3 格内斜斩前方 150 度，每个敌人各受 40 点伤害。$(br2)高低差过大、剑路受阻或挥空时，皇后会寻找射角。','Point down at rest. Take a forward grip on the move. Bolt for 20. Close in at 6 blocks. Within 3, cut a 150-degree arc for 40 per foe.$(br2)Seek a clear shot after a miss or on uneven or blocked ground.'),
+            t('主教翻开经书，举起十字权杖。晚祷之矢每发 13 点，射程 24 格。$(br2)他会边施法边横移，见到来箭会尝试闪避。敌人逼近时，他会后撤。记得给两侧留出空地。','The Bishop opens his missal and lifts his crozier. A Vesper Bolt deals 13 at up to 24 blocks.$(br2)He sidesteps while casting, dodges incoming shots and backs away at close range. Leave room on both sides.'),
+            t('战车对准目标起冲，力争冲到目标身后 4 格。可跨一格宽的裂隙，登上一格高的台阶。高墙、宽沟会截停它。$(br2)沿途非友方各受 28 点，包括村民和牲畜。正撞抛高，擦撞向外甩，击退抗性会减弱冲力。','Charge 4 blocks past the mark. Cross a 1-block gap or step. Walls and wide pits stop the run.$(br2)Hit each non-ally once for 28, including villagers and livestock. Launch up on centre hits and out on grazes. Knockback resistance helps.'),
+            t('静立垂剑，接敌换正握。皇后边远射边逼近，每发 20 点。6 格内优先近战，3 格内向前斜斩 150 度，每个敌人各受 40 点。$(br2)遇到高低差、剑路受阻或挥空时，她会寻找射角。','Blade down at rest. The Queen draws into a forward grip and advances while firing for 20. She favours melee within 6 blocks. At 3 she cuts a 150-degree arc for 40 per foe.$(br2)A missed or obstructed swing prompts a shot.'),
             t('每 10 秒抽取一次赐福，范围 200 格。同一主人在范围内的其他机兵获得相同效果，持续 15 秒。施令者自己除外。$(br2)力量 III、抗性提升 II、生命回复 III 三选一。','Every 10 seconds, roll one blessing for all other courtiers of this owner within 200 blocks. The King excludes himself.$(br2)Strength III, Resistance II or Regeneration III for 15 seconds.')][i]
         extra=[]
         if i==1:
             extra=[picture('dive',t('起跳时确定剑锋落点。','Aim locks at takeoff.')),
                 txt(t('贴身、顶太低或落地不安全时改用 20 点挥砍。脱战 2 秒后可再次跃击。$(br2)主人主手空着右击即可骑乘，无需马鞍。用移动键操控，按住跳跃蓄力，松开起跳，潜行下马。','Slash for 20 up close or under low ceilings. Reset after 2 seconds out of combat.$(br2)Mount empty-handed. No saddle. Steer, hold jump and release. Sneak to dismount. The rider controls jumps.'),t('骑乘与护主','Riding'))]
+            extra += [picture('gallop',t('自上而下为左后、右后、左前、右前。青条表示着地。','Left hind, right hind, left fore, right fore. Teal shows contact.')),
+                txt(t('常步时，左后、左前、右后、右前依次落地。提速到快步，对角的两蹄成对落地。$(br2)跑步时，左后蹄先落地，右后和左前同时接地，右前蹄最后落下。疾驰时中间一拍分开，前蹄离地后四蹄腾空。转向起步时左右可对调。','Walk in four beats. Trot in diagonal pairs.$(br2)At a right-lead canter the left hind lands first, then the diagonal pair, then the right fore. At a gallop the pair splits. All four leave the ground before the next stride.'),t('发条与蹄声','Hoofbeats'))]
         if i==4:
             extra=[picture('vault',t('开胸，合拢，封锁。','Open, draw in, seal.')),
                 txt(t('孤立敌人靠近到 1.75 格，或在剑击后幸存，再次近身时可被收入胸腔。首领免疫。$(br2)持续 5 秒，每秒伤害 10。期间双方不能移动或行动。分开后冷却 10 秒。','Catch an isolated foe at 1.75 blocks or a survivor of the last cut. Bosses are immune.$(br2)Both units are locked for 5 seconds. Deal 10 every second. Cooldown after release is 10 seconds.'),t('胸腔禁锢','Iron prison'))]
@@ -222,7 +241,7 @@ def generate(dest,lang,pack):
             mob(k,[1.15,.72,.84,.68,.65,.74][i],stat),model,bill1,bill2,txt(skill,t('战斗方式','In battle')),spot(metal,repair),*extra)
     entry('service/repair',t('铆补与裂纹','Metal and cracks'),'goety:cursed_ingot',
         txt(t('持夜班簿右击机兵，核对生命、维修锭和盾牌耐久。主人喂食一锭可补四分之一最大生命。$(br2)诅咒金属锭供机兵、黑骑。金锭供主教。黑暗金属锭供战车、皇后、国王。','Inspect a courtier with the ledger. An ingot restores a quarter of its max HP.$(br2)Cursed ingots for Soldiers and Knights, gold for Bishops, dark metal for Chariots and both royals.'),t('维修清单','Repair bill')),
-        txt(t('剩余生命不高于三分之二时，甲面出现第一道裂纹。只剩三分之一时，甲片和面具会崩开。修至阈值以上即可复原。$(br2)机兵不接受灵魂治疗，国王的生命回复赐福仍然有效。','Cracks appear at two thirds HP. Below or at one third, plates and masks split. Repairs above each threshold restore the surface.$(br2)Soul Energy cannot heal the Court. The King’s Regeneration works.'),t('两级破损','Two thresholds')),
+        txt(t('六种机兵免疫中毒，火焰伤害减半。灵魂能量无法修补，国王的生命回复仍然有效。$(br2)生命降至三分之二时，甲面开裂。降至三分之一时，甲片和面具崩开。修至阈值以上即可复原。','All six resist poison completely and take half fire damage. The King’s Regeneration works. Soul Energy cannot mend them.$(br2)Cracks appear at two thirds HP. Plates and masks split at one third. Repair to reverse the wear.'),t('防护与破损','Defence and wear')),
         picture('masks',t('空手右击国王或皇后，摘戴面具。','Empty hand toggles royal masks.')),
         picture('bishop',t('长袍破损，机件露出。','Brocade tears away.')))
     entry('service/help',t('停机与未响应','Fault finding'),'create:goggles',
@@ -234,6 +253,12 @@ def generate(dest,lang,pack):
             +l('assembly/cores','活力核心工序','Animation Cores')+'$(br)'
             +l('assembly/heart','铁皮心脏工序','Tin Hearts')+'$(br)'
             +l('assembly/escapement','擒纵器工序','Escapements'),t('半成品','Work in progress')))
+    # Both languages of the chess chapter are handwritten, including the
+    # crypt entrance and the single-use socket. Never recreate the retired recipe.
+    manual=assets/'patchouli_books/shift_ledger'/lang
+    categories['gambit']=json.loads((manual/'categories/gambit.json').read_text('utf8'))
+    for page in (manual/'entries/gambit').glob('*.json'):
+        entries['gambit/'+page.stem]=json.loads(page.read_text('utf8'))
     # Keep both the base book and KubeJS patches limited to survival equipment.
     content=json.dumps([entries,categories],ensure_ascii=False)
     assert '_spawn_egg' not in content and ':creative_' not in content

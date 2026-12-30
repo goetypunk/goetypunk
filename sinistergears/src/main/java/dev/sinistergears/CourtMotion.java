@@ -86,6 +86,24 @@ final class CourtMotion {
         Clip clip = moves.get(move);
         if (clip!=null) clip.play(time);
     }
+    /** Both the living court and the clock's game use the same ratcheted strides. */
+    static float swing(float stride,float pace,float strength) {
+        return Mth.cos(ratchet(stride*pace*2/Mth.PI,.23f)*Mth.HALF_PI)*strength;
+    }
+    static void walk(ModelPart body,ModelPart chest,ModelPart robe,boolean soldier,float swing,float strength) {
+        float step=soldier?.69f:.39f;
+        body.getChild("legR").xRot+=swing*step;
+        body.getChild("legL").xRot-=swing*step;
+        chest.y-=Math.abs(swing)*.31f;
+        if(robe!=null){
+            robe.zRot+=swing*.026f;
+            robe.xRot+=.031f*strength;
+        }
+    }
+    static void roll(ModelPart[] wheels,ModelPart chest,float stride,float strength) {
+        for(var wheel:wheels) wheel.xRot-=stride*.44f;
+        chest.y+=Mth.sin(stride*3)*strength*.38f;
+    }
     static float ease(float x) {
         float a = Mth.clamp(x,0,1);
         return a*a*(3-2*a);

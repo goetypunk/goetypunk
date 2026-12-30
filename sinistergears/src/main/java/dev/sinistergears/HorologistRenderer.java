@@ -33,6 +33,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
     @Override public ResourceLocation getTextureLocation(Horologist h){return (h.round()==2?SECOND:FIRST)[h.guise()];}
     @Override protected int getBlockLightLevel(Horologist h,net.minecraft.core.BlockPos pos){
         int old=super.getBlockLightLevel(h,pos);
+        if(h.sleeping())return Math.max(6,old);
         return h.grand() || h.guise()>=3?Math.max(h.playing()?13:11,old):old;
     }
     @Override protected void setupRotations(Horologist h,PoseStack ms,float age,float yaw,float partial){
@@ -42,6 +43,13 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
             Vec3 delta=h.ceremonialPosition(partial).subtract(h.getPosition(partial));
             ms.translate(delta.x,delta.y,delta.z);
             yaw=h.ceremonialYaw(partial);
+        }else if(h.guise()==4 && h.verdict()!=null && h.verdict().stepping()){
+            // Mob interpolation trails short server steps. Keep the planted
+            // tripod, edge trail and body on the same sub-tick trajectory.
+            Verdict v=h.verdict();
+            Vec3 delta=v.originAt(v.age(h.level().getGameTime())+partial).subtract(h.getPosition(partial));
+            if(delta.lengthSqr()<1)ms.translate(delta.x,0,delta.z);
+            yaw=v.yaw;
         }
         super.setupRotations(h,ms,age,yaw,partial);
     }
@@ -51,6 +59,9 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
         @Override public void render(PoseStack stack,MultiBufferSource buffers,int lightmap,Horologist boss,float a,float b,
                                     float t,float age,float yaw,float pitch){
             float f=boss.guise()!=4 || boss.deathTime==0?1:1-ease((boss.deathTime+t-31)/24f);
+            if(boss.sleeping())f=.065f;
+            else if(boss.guise()==4 && boss.round()==1)
+                f*=.065f+.935f*ease((boss.entrance(t)-4)/18);
             if(!boss.isInvisible() && f>0) getParentModel().renderToBuffer(stack,buffers.getBuffer(RenderType.eyes((boss.round()==2 || boss.venting()?HOT:LIT)[boss.guise()])),
                     LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,.78f*f,.81f*f,.81f*f,1);
         }
@@ -290,16 +301,15 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
                 Vec3 here=boss.centerOf(cell);
                 rect(pen,ms,here.x,y+.006,here.z,half,half,0x68ffbb4b);
             }
-            if(frame.victim>=0){
+            if(frame.victim>=0 && frame.route.kind==Chess.BISHOP){
                 Vec3 a=boss.centerOf(frame.from),b=boss.centerOf(frame.victim);
-                float tick=frame.age(boss.level().getGameTime(),partial);
-                if(tick>5 && tick<13){
-                    double end=ease((tick-5)/4);
+                float tick=frame.age(boss.level().getGameTime(),partial)-frame.route.hit;
+                if(tick>-4 && tick<4){
+                    double end=ease((tick+4)/4);
                     if(boss.grand()){
-                        // Extend the sword stroke along the actual line of capture.
-                        // En passant must hit the pawn on its old square.
+                        // Only the bishop projects a bolt across the board.
                         Vec3 blade=a.add(0,1.63,0), heart=b.add(0,1.26,0);
-                        double start=ease((tick-9)/4);
+                        double start=ease(tick/4);
                         Vec3 prev=arc(blade,heart,start,1.23);
                         int wash=frame.board.turn>0?0xc440ead1:0xddff522b;
                         for(int i=1;i<=27;i++){
@@ -308,8 +318,8 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
                             beam(pen,ms,prev,tip,.043,0xfffff8cb);
                             prev=tip;
                         }
-                        if(tick>8.5){
-                            double r=.12+ease((tick-8.5f)/2.3f)*1.62;
+                        if(tick>-.5){
+                            double r=.12+ease((tick+.5f)/2.3f)*1.62;
                             for(int i=0;i<8;i++){
                                 double t=i*Math.PI/4;
                                 Vec3 ray=new Vec3(Math.sin(t),.4*Math.cos(2*t),Math.cos(t));

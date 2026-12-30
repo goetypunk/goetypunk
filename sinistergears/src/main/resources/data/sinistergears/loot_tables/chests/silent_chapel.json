@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "sinistergears:soul_cog", "weight": 4 },
+        { "type": "minecraft:item", "name": "sinistergears:dusk_escapement", "weight": 1 }
+      ]
+    },
+    {
+      "rolls": 4,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:amethyst_shard", "weight": 4 },
+        { "type": "minecraft:item", "name": "minecraft:clock", "weight": 1 },
+        { "type": "minecraft:item", "name": "minecraft:soul_lantern", "weight": 3 },
+        { "type": "minecraft:item", "name": "minecraft:gold_ingot", "weight": 2 },
+        { "type": "minecraft:item", "name": "create:brass_sheet", "weight": 3 },
+        { "type": "minecraft:item", "name": "create:electron_tube", "weight": 2 },
+        { "type": "minecraft:item", "name": "sinistergears:wraith_briquette", "weight": 3 }
+      ]
+    }
+  ]
+}

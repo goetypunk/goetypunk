@@ -55,7 +55,9 @@ assembly('soul_cog','incomplete_escapement','dusk_escapement',2,['c:electron_tub
 assembly('g:empty_focus','incomplete_core','g:animation_core',1,['*g:animation_core','soul_cog','c:brass_sheet',None])
 assembly('c:precision_mechanism','incomplete_heart','tin_heart',1,['soul_cog','m:redstone','mourning_sheet',None])
 shape('soulbound_deployer','c:deployer',' P /GDG/ X ',dict(P='g:animation_core',G='soul_cog',D='c:deployer',X='hexed_casing'))
-blocks=['hexed_casing','soul_lathe','reliquary','tin_heart','soulbound_deployer']
+shape('soul_engine','soul_cog',' S /GLG/MHM',
+      dict(S='c:shaft',G='soul_cog',L='m:soul_lantern',M='mourning_sheet',H='hexed_casing'))
+blocks=['hexed_casing','soul_lathe','reliquary','tin_heart','soulbound_deployer','soul_engine']
 for s in blocks:
     entry={'type':'minecraft:item','name':name(s)}
     if s=='reliquary':
@@ -70,7 +72,7 @@ write(root/'data/goety/tags/entity_types/no_heal_servants.json',
       dict(replace=False,values=list(map(name,formation_ids))))
 for i in ['shift_ledger','mourning_sheet','hollow_cog','soul_cog','wraith_briquette','incomplete_core','incomplete_escapement','incomplete_heart','dusk_escapement']+focus:
     write(assets/'models/item'/(i+'.json'),{'parent':'minecraft:item/generated','textures':{'layer0':'sinistergears:item/'+i}})
-for s,parent in [('hexed_casing',None),('soul_lathe','hexed_casing'),('reliquary','hexed_casing'),('soul_cog','soul_lathe'),('dusk_escapement','soul_cog'),('corvid_focus','dusk_escapement'),('flywheel_focus','soul_cog'),('polarity_focus','soul_cog'),('tin_heart','soul_cog'),('soulbound_deployer','tin_heart')]:
+for s,parent in [('hexed_casing',None),('soul_lathe','hexed_casing'),('reliquary','hexed_casing'),('soul_cog','soul_lathe'),('dusk_escapement','soul_cog'),('corvid_focus','dusk_escapement'),('flywheel_focus','soul_cog'),('polarity_focus','soul_cog'),('tin_heart','soul_cog'),('soulbound_deployer','tin_heart'),('soul_engine','soul_cog')]:
     key='adv.sinistergears.'+s
     display=dict(icon=item(s),title={'translate':key},description={'translate':key+'.desc'},frame='challenge' if s=='corvid_focus' else 'task',show_toast=True,announce_to_chat=False,hidden=False)
     if not parent:display['background']='minecraft:textures/block/deepslate_tiles.png'

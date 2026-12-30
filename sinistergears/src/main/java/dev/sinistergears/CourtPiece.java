@@ -15,10 +15,10 @@ public enum CourtPiece {
     KNIGHT("ominous_knight", 100, 16, 0.42, 20, 0, 6, 1.45f, 3.45625f, 3.15, .50),
     BISHOP("profane_bishop", 76, 11, 0.24, 0, 13, 6, .96f, 2.78f, 0, .30),
     CHARIOT("soul_chariot", 180, 20, 0.36, 28, 0, 6, 2.56f, 2.46f, 0, .90),
-    QUEEN("iron_queen", 260, 24, 0.28, 40, 20, 2, 1.20f, 3.84f, 3.0, .95),
+    QUEEN("iron_queen", 260, 24, 0.28, 40, 20, 3, 1.20f, 3.84f, 3.0, .95),
     // At rest the two vambraces span 1.615 blocks and the crown reaches 3.109.
     // Round outwards to sixteenths. Gestures never resize a moving hitbox.
-    KING("false_king", 60, 10, 0.23, 0, 0, 2, 1.625f, 3.125f, 0, .40);
+    KING("false_king", 60, 10, 0.23, 0, 0, 3, 1.625f, 3.125f, 0, .40);
 
     public final String id;
     public final int health, armor, melee, shot, limit;

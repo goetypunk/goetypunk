@@ -13,8 +13,8 @@ RES=ROOT/'src/main/resources'
 A=RES/'assets/sinistergears'
 DATA=RES/'data/sinistergears'
 SC=ROOT/'schematics'
-SZ=(72,50,80)
-OFFSET=(36,5,40)
+SZ=(104,50,80)
+OFFSET=(52,5,40)
 # All structural blocks are obtainable in the standard four namespaces.
 dark='goety:crypt_stone_polished'
 ivory='goety:marble'
@@ -53,7 +53,7 @@ fence='iron_bars'
 wax='waxed_oxidized_cut_copper'
 blocks={}
 def setb(x,y,z,block):
-    assert -36<=x<36 and -5<=y<45 and -40<=z<40,(x,y,z,block)
+    assert -52<=x<52 and -5<=y<45 and -40<=z<40,(x,y,z,block)
     assert all(type(v)==int for v in (x,y,z))
     if block is None: blocks.pop((x,y,z),None)
     else: blocks[x,y,z]=block if ':' in block else 'minecraft:'+block
@@ -417,6 +417,201 @@ def rose():
                     setb(x,y,-38,amber if i==1 else iron)
                     setb(x,y,-37,trim)
 
+def crypts():
+    """Paired ossuaries, chapels and crown vaults down two candlelit aisles.
+    No data-bearing containers in the player schematic. SunkenCourt fills
+    each of these six chests only during worldgen or /sgcourt build.
+    """
+    ns='sinistergears:'
+    plate=ns+'riveted_plate'
+    patina=ns+'verdigris_plate'
+    column=ns+'fluted_column[axis=y]'
+    pipe=ns+'flanged_pipe[axis=y]'
+    candle='candle[candles=3,lit=true]'
+    candle2='black_candle[candles=2,lit=true]'
+    slab='polished_blackstone_brick_slab[type=bottom]'
+    for sign in (-1,1):
+        face='east' if sign<0 else 'west'
+        emblem=ns+'gear_relief[facing='+face+']'
+        glass=blueglass if sign<0 else goldglass
+        glow=ns+('vigil_lamp' if sign<0 else 'ember_lamp')
+        tile=patina if sign<0 else bronze
+        runner='cyan_terracotta' if sign<0 else 'red_nether_bricks'
+        def x(d):return reflect(d,sign)
+        def put(d,y,z,b):setb(x(d),y,z,b)
+        def fill(d,y,z,D,Y,Z,b):cub(x(d),y,z,x(D),Y,Z,b)
+        def column_at(d,z,h):
+            for y in range(1,h+1):
+                put(d,y,z,cap if y in (1,h) else plate if y in (2,h-1) else column)
+
+        # Mortuary gallery. Low vaults make the central chamber feel taller.
+        for z in range(-33,34):
+            for d in range(36,52):
+                edge=d==51 or abs(z)==33
+                divider=d==40 or (d>40 and abs(z) in (11,32))
+                h=7 if d<=40 else 13-min(4,abs(d-46)*3//4)
+                put(d,-1,z,bricks)
+                put(d,0,z,trim if d in (36,39,40) else runner if d in (37,38) else black)
+                put(d,h,z,iron if d in (40,46) or z%5==0 else wall)
+                if edge or divider:
+                    for y in range(1,h):put(d,y,z,trim if y in (1,6) else mask if y==3 and z%4==0 else bricks)
+                if d>40 and not edge:
+                    # Deep springers close the steps of the ribbed roof.
+                    put(d,h-1,z,cap if z%5==0 else black)
+                if d<=40 and z%5==0:put(d,6,z,trim)
+            if z%5==0:
+                column_at(36,z,5)
+                put(36,3,z,glow)
+                put(39,5,z,slab)
+            if z%10==0:lamp(x(38),z,4,6,sign<0)
+        for z in (-32,32):
+            for d in (36,39):
+                column_at(d,z,6)
+                put(d,3,z,glow)
+            for d in (37,38):
+                put(d,1,z,cap)
+                put(d,2,z,candle)
+
+        # Doorways bridge the slag gutters at two existing rail bays.
+        # Raise the crank and rehang both ward lamps clear of the arch.
+        for door in (-16,15):
+            for d in range(25,37):
+                for off in range(-1,2):
+                    fill(d,1,door+off,d,4,door+off,None)
+                    put(d,0,door+off,runner if off==0 else trim)
+                    put(d,-1,door+off,bricks)
+                if d>=30:
+                    put(d,5,door,plate if d in (30,35) else black)
+                    for off in (-1,1):put(d,5,door+off,trim)
+            for off in (-2,2):
+                z=door+off
+                for d in (25,34,36):
+                    column_at(d,z,4 if d==25 else 6)
+                    put(d,3,z,glow)
+                put(25,5,z,'goety:blackstone_soul_brazier[lit=true]')
+                put(34,2,z,emblem)
+                put(34,4,z,tile)
+            for off in (-1,1):lamp(x(28),door+off,6,13,sign<0)
+            put(30,5,door,'create:large_cogwheel[axis=x]')
+            put(31,5,door,'create:shaft[axis=x]')
+            put(32,5,door,casing)
+            # A matching pair of high mourning cloths, brass lozenge over
+            # a bone white stripe. These flank rather than obscure the gears.
+            for side in (-1,1):
+                centre=door+4*side
+                for off in (-1,0,1):
+                    z=centre+off
+                    put(26,19,z,trim)
+                    for y in range(8+abs(off),19):
+                        cut=abs(y-15)+abs(off)*2
+                        colour=('yellow_terracotta' if cut==2 or y==18 else
+                                'bone_block' if off==0 and 10<=y<=12 else
+                                'black_terracotta' if off else runner)
+                        put(26,y,z,colour)
+                    fill(26,20,z,26,22,z,chain)
+                    fill(26,23,z,30,23,z,plate)
+            # An unobstructed line through the centre of the passage.
+            fill(36,1,door-1,36,4,door+1,None)
+
+        for centre in (-22,0,22):
+            # Inner arch and axial path to the offering chest.
+            for off in range(-2,3):
+                z=centre+off
+                for d in range(39,51):
+                    put(d,0,z,runner if abs(off)<2 else trim if d%2 else plate)
+                h=6-abs(off)
+                if abs(off)<2:
+                    fill(40,1,z,40,h-1,z,None)
+                    put(40,h,z,trim)
+                else:
+                    column_at(40,z,5)
+                    put(40,3,z,glow)
+                    put(40,4,z,emblem)
+            put(40,6,centre,mask)
+            for off in (-9,-3,3,9):
+                z=centre+off
+                for d in (41,50):
+                    column_at(d,z,8)
+                    put(d,4,z,glow)
+                for d in range(41,51):
+                    h=11-min(4,abs(d-46)*3//4)
+                    put(d,h-1,z,trim)
+                    put(d,h,z,plate)
+                if abs(off)==3:
+                    lamp(x(46),z,6,12,sign<0)
+            # The sealed end is marked by a tall brass and glass lancet.
+            for off in range(-2,3):
+                z=centre+off
+                h=9-abs(off)*2
+                fill(50,1,z,50,h,z,black)
+                for y in range(2,h):
+                    inlay=abs(off)+abs(y-5)
+                    put(50,y,z,trim if inlay==2 else glass if inlay<2 else tile)
+                    put(51,y,z,glow if inlay<2 else bricks)
+                put(50,h,z,trim)
+                if abs(off)==2:
+                    put(49,1,z,cap)
+                    put(49,2,z,candle)
+            put(50,5,centre,emblem)
+            put(49,1,centre,mask)
+            put(49,2,centre,candle2)
+            put(48,1,centre,'chest[facing='+face+',type=single]')
+            for side in (-1,1):
+                def row(n):return centre+side*n
+                # Bone niches, sealed with old bars and blackstone mullions.
+                for d in range(42,50):
+                    for y in range(1,7):
+                        put(d,y,row(10),plate if y in (1,4) else bricks)
+                    if d in (42,49,45,46):
+                        column_at(d,row(9),7)
+                        put(d,3,row(9),mask)
+                    else:
+                        for y in (2,3,5,6):
+                            put(d,y,row(10),'bone_block[axis=z]' if (d+y)%3 else mask)
+                            put(d,y,row(9),fence)
+                        for y in (1,4):put(d,y,row(9),trim)
+                if centre<0:
+                    # An alabaster recumbent effigy on each dark catafalque.
+                    fill(43,1,row(5),48,1,row(7),black)
+                    for d in range(43,49):
+                        put(d,2,row(6),ivory if d<48 else mask)
+                        for off in (5,7):
+                            put(d,2,row(off),slab if 43<d<48 else tile)
+                    put(47,3,row(6),'smooth_quartz_slab[type=bottom]')
+                    put(45,3,row(6),'waxed_cut_copper_slab[type=bottom]')
+                    for off in (5,7):
+                        put(43,3,row(off),candle)
+                        put(48,3,row(off),candle2)
+                    for d in (43,48):
+                        fill(d,5,row(6),d,11,row(6),chain)
+                        put(d,4,row(6),'soul_lantern[hanging=true]')
+                elif centre==0:
+                    # Pipe organ and two pairs of kneelers under a stopped
+                    # escapement. Keep a direct path between the inner piers.
+                    for off in range(4,9):
+                        h=8-abs(off-6)*2
+                        fill(49,1,row(off),49,h,row(off),pipe if off%2 else tile)
+                        put(49,h,row(off),glow)
+                        put(49,2,row(off),trim)
+                    put(48,5,row(6),'create:large_cogwheel[axis=x]')
+                    put(49,5,row(6),'create:shaft[axis=x]')
+                    put(50,5,row(6),casing)
+                    for d in (43,46):
+                        fill(d,1,row(4),d,1,row(7),'dark_oak_stairs[facing='+face+']')
+                        put(d,1,row(8),cap)
+                        put(d,2,row(8),candle)
+                else:
+                    # Narrow, iron-bound rows of horizontal burial drawers.
+                    for d in (42,45,48):
+                        for off in range(5,9):
+                            put(d,1,row(off),plate)
+                            put(d,2,row(off),bricks if off!=5 else mask)
+                            put(d,3,row(off),slab if off%2==0 else tile)
+                        put(d,4,row(5),candle)
+                        put(d,4,row(7),'skeleton_skull[rotation='+str(0 if side<0 else 8)+']')
+                    fill(49,1,row(6),49,4,row(6),pipe)
+                    put(49,5,row(6),glow)
+
 def state(name):
     short,_,props=name.partition('[')
     out={'Name':short}
@@ -430,6 +625,27 @@ def validate():
             x,z=5*i-18,17-5*j
             assert blocks[x,0,z]==sockets[(i+j)&1],(x,z)
     assert blocks[-1,0,22]==blocks[0,0,22]==heart
+    # Flat, three-block clearance throughout both crypts. A complete flood
+    # from the southern landing must reach every sentry and offering chest.
+    free={(x,z) for x,y,z in blocks if y==0 and all((x,k,z) not in blocks for k in (1,2,3))}
+    visited={(0,24)}
+    queue=[(0,24)]
+    for x,z in queue:
+        for q in ((x+1,z),(x-1,z),(x,z+1),(x,z-1)):
+            if q in free and q not in visited:
+                visited.add(q)
+                queue.append(q)
+    assert sum(m.startswith('minecraft:chest[') for m in blocks.values())==6
+    for s in (-1,1):
+        for z in (-22,0,22):
+            assert blocks[reflect(48,s),1,z].startswith('minecraft:chest[')
+            assert (reflect(48,s),2,z) not in blocks
+            for d,off in ((43,-2),(43,2),(47,0)):
+                assert (reflect(d,s),z+off) in visited,('crypt',d,s,z,off)
+        for z in (-16,15):
+            for d in range(25,38):
+                for off in (-1,0,1):
+                    assert (reflect(d,s),z+off) in visited,('door',d,s,z,off)
     for x in range(-25,25):
         for z in range(-25,25):
             assert (x,0,z) in blocks
@@ -461,7 +677,7 @@ def validate():
         if n in ('minecraft:lantern','minecraft:soul_lantern'):
             assert (x,y+1 if 'hanging' in name else y-1,z) in blocks,('lantern',x,y,z)
         assert not name.endswith(':air')
-    print('Verified 8x8, 50x50 clear deck, gateway, cameras and four source namespaces.')
+    print('Verified board, royal path, cameras, 4 doorways, 6 reachable chests and all 16 possible guard positions.')
 def payload(subset):
     palette=sorted(set(subset.values()))
     ids={b:i for i,b in enumerate(palette)}
@@ -553,7 +769,7 @@ def chased_metal():
 
 def build():
     blocks.clear()
-    board(); vault(); rose(); chased_metal()
+    board(); vault(); rose(); chased_metal(); crypts()
     validate()
     return blocks
 if __name__=='__main__':

@@ -36,6 +36,16 @@ def inspect():
     hit=blade(names[1],'leap',20)[0]/np.array([32,-32,-32])
     print('Knight landing XYZ',np.round(hit,4))
     assert abs(hit[2]-2.875)<.09 and abs(hit[0])<.42 and 0<hit[1]<.85
+    clearances=[]
+    for t in np.arange(20,32.01,.125):
+        m=frame(1,'leap',t)
+        for shoe in ['shoeL','shoeR','rearShoeL','rearShoeR']:
+            o,r,boxes=m[shoe]
+            floor=min(-(o+r@(np.asarray(b[:3])+np.asarray(b[3:6])*.5)
+                        +np.abs(r)@(np.asarray(b[3:6])*.5+b[8]))[1]/32 for b in boxes)
+            clearances.append(floor)
+    assert 0<min(clearances) and max(clearances)<.005
+    print('Four shoes, landing through recovery',np.round([min(clearances),max(clearances)],4))
     clear,align,base=(999.,''),1.,999
     for stage in range(3):
         for clip,length in [('idle',34),('cast',26)]:

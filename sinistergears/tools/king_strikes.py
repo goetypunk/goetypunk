@@ -73,9 +73,44 @@ def key(base=Z,right=zero,left=zero,wind=0,gaze=0,feet=None,mad=0,spin=0):
         p['aureole'][2]+=26*mad
     return p
 
-def sequence(keys):
+def brace(p,t,hits,heavy):
+    """Spring pressure in the undercarriage, in 1/32 blocks. The leg
+    assemblies absorb the reaction first. Loose plates trail the strike
+    from the shoulder sockets to the ends of the aureole."""
+    def fade(a,b):
+        x=min(1.,max(0.,(t-a)/(b-a)))
+        return x*x*(3-2*x)
+    def peak(a,b,c):
+        return fade(a,b)-fade(b,c)
+    def add(part,axis,value):
+        p.setdefault(part,[0.]*6)[axis]+=value
+    pressure=0.
+    for i,hit in enumerate(hits):
+        power=(1 if heavy else .66)*(1 if i+1==len(hits) else .77)
+        pressure+=power*(2.5*peak(hit-13,hit-9,hit-5)-1.4*peak(hit-7,hit-4,hit-1)
+                    +5.4*peak(hit-2,hit+1,hit+6)-.84*peak(hit+4,hit+6,hit+10))
+        lag=peak(hit-3,hit+2,hit+7)-.32*peak(hit+4,hit+7,hit+11)
+        turn=1 if i%2==0 else -1
+        for side,s in (('L',1),('R',-1)):
+            add('flap'+side,0,9*lag*power)
+            for k in range(2):
+                tail=peak(hit-1,hit+2+k,hit+7+k)-.26*peak(hit+5,hit+8,hit+11)
+                add('pennon'+side+str(k),2,(s*4+turn*6)*tail*power)
+            for k in range(10):
+                c=hit+1+k*.34
+                add('tablet'+side+str(k),0,(-3.2-.34*k)*peak(c-3,c,c+5)*power)
+        add('aureole',0,-2.5*lag*power)
+        add('oracle',4,3.8*lag*power)
+    if abs(pressure)<1e-6:return
+    add('keel',4,pressure)
+    for s in 'RL':
+        for i in range(3):
+            add('foot'+s+str(i),0,pressure)
+
+def sequence(keys,hits,heavy):
     seq=_frames(keys)
-    for p in seq:
+    for t,p in enumerate(seq):
+        brace(p,t,hits,heavy)
         for track in list(p):
             if track.startswith('foot'):
                 ik(legs,p,track[4:],*p.pop(track)[:2])
@@ -340,10 +375,13 @@ def riot():
         (49,a((8,3,-1,0,6,-4),back,open_hand,22,-7,mad=.64)),
         (53,a((-3,2,1),rest,offer,-7,3,mad=-.27)),(57,{})]
 
+contacts=(((34,),(40,),(28,43),(50,),(38,)),
+          ((18,31,50),(16,27,38),(16,28,43),(24,44),(22,38)))
+
 def strikes():
     # Keep the clips independent. No time-warping a primary attack or
     # replaying its release backwards for the later reign.
-    return {k+str(i):sequence(fn())
+    return {k+str(i):sequence(fn(),contacts[k=='rage'][i-1],i in (1,3,5))
             for k,forms in [('strike',(downward,arcade,tremor,crown,pendulum)),
                             ('rage',(massacre,scattershot,riot,execution,wheel))]
             for i,fn in enumerate(forms,1)}

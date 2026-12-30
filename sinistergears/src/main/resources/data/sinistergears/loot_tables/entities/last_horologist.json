@@ -15,17 +15,20 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "sinistergears:soul_cog",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
+          "name": "sinistergears:regent_signet"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sinistergears:false_king_blueprint"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "sinistergears:iron_queen_blueprint"
         }
       ]
     }

@@ -39,6 +39,7 @@ public class Probe {
     private final EngineTest engine=Boolean.getBoolean("sg.engineOnly")?new EngineTest():null;
     private final FieldTest field=Boolean.getBoolean("sg.field")?new FieldTest():null;
     private final FoundryTest hall=Boolean.getBoolean("sg.vault")?new FoundryTest():null;
+    private final SepulchreTest crypt=Boolean.getBoolean("sg.crypt")?new SepulchreTest():null;
     private final WagerTest wager=Boolean.getBoolean("sg.wager")?new WagerTest():null;
     private final GaitTest gait=Boolean.getBoolean("sg.gait")?new GaitTest():null;
     private final boolean rideOnly=Boolean.getBoolean("sg.rideOnly");
@@ -128,6 +129,7 @@ public class Probe {
             method.setAccessible(true);
             method.invoke(scr);
         }
+        if(crypt!=null){crypt.client(mc);return;}
         if(hall!=null){
             if(mc.level!=null && mc.player!=null && ticks>=30){
                 try{hall.client(mc,ticks);}
@@ -244,6 +246,12 @@ public class Probe {
         ServerPlayer player=world.players().get(0);
         try {
             ticks++;
+            if(crypt!=null){
+                try{
+                    if(crypt.step(world,player,ticks)){System.out.println("SG CRYPT END");stop=true;}
+                }catch(Throwable failure){failure.printStackTrace();System.out.println("SG CRYPT FAILED "+failure);stop=true;}
+                return;
+            }
             if(Boolean.getBoolean("sg.pin")){
                 try {
                     if(ticks==18){

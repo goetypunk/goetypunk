@@ -86,13 +86,13 @@ final class WagerTest {
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,4000,0,false,false,false));
         look(p,home.add(0,0,3.8),home);
         var roll=CourtRoll.get(world);
-        for(int i=0;i<2;i++){
+        for(int i=0;i<CourtPiece.QUEEN.limit;i++){
             CourtServant c=CourtPiece.QUEEN.type.get().create(world);
             c.setTrueOwner(p); c.setNoAi(true); c.setPersistenceRequired();
             c.setPos(home.add(14-i*2,0,14)); world.addFreshEntity(c);
         }
         limit=roll.count(p.getUUID(),CourtPiece.QUEEN);
-        expect(limit==2,"permanent queens already at cap");
+        expect(limit==3,"permanent queens already at cap");
     }
     private void summon(ServerLevel w,ServerPlayer p){
         p.setGameMode(GameType.SURVIVAL);
@@ -143,11 +143,31 @@ final class WagerTest {
         var state=h.saveWithoutId(new CompoundTag());
         var game=state.getCompound("Match");
         game.putIntArray("History",list);
-        game.putInt("Pending",pending.isEmpty()?0:pos.find(pending));
+        int move=pending.isEmpty()?0:pos.find(pending);
+        var route=new ChessMotion(pos,move);
+        game.putInt("Pending",move);
         game.putInt("Age",age);
-        game.putBoolean("Struck",age>=ClockMatch.HIT && !pending.isEmpty());
+        game.putBoolean("Struck",route.hit>=0 && age>=route.hit);
         h.readAdditionalSaveData(state);
         expect(h.frame().board.fen().equals(pos.fen()),"restore "+pos.ply+" plies, pending "+pending);
+    }
+    private void forceNextPhase(ServerLevel w,ServerPlayer p){
+        int round=h.round();
+        do{
+            float hp=h.getHealth();
+            h.invulnerableTime=0;
+            h.hurt(w.damageSources().playerAttack(p),9000);
+            if(h.getHealth()>=hp)throw new AssertionError("no progress during scripted hit");
+            if(h.guise()==4 && hp-h.getHealth()>20.001f)throw new AssertionError("uncapped scripted hit");
+        }while(h.guise()==4 && h.isAlive() && h.round()==round && !h.playing());
+    }
+    private void forceInterlude(){
+        float target=h.getMaxHealth()*.5f;
+        while(h.getHealth()>target){
+            float hp=h.getHealth();
+            h.setHealth(h.guise()==4?Math.max(target,hp-20):target);
+            if(h.getHealth()>=hp)throw new AssertionError("no progress entering interlude");
+        }
     }
     private void checkTroops(ServerLevel w,ServerPlayer p,int... values){
         var men=army(w);
@@ -296,13 +316,14 @@ final class WagerTest {
     };
     private static final String SAVED="e2e4 d7d5 e4d5 d8d5 b1c3 d5d8";
     private int prior;
+    private ChessMotion study;
     private void members(ServerLevel world,ServerPlayer p){
         expect(count(world)==30,"30 independent actors on restored table");
         expect(h.playing() && h.round()==2 && h.frame().board.ply==6 && h.frame().prizes.length==2,
                 "second game, recorded ply, and both spoils restored");
         expect(h.getHealth()==400 && h.getMaxHealth()==800,"scaled halfway point 400 / 800");
         expect(army(world).size()==4,"four first-game units kept through interlude");
-        expect(CourtRoll.get(world).count(p.getUUID(),CourtPiece.QUEEN)==2,"persistent roster unchanged");
+        expect(CourtRoll.get(world).count(p.getUUID(),CourtPiece.QUEEN)==limit,"persistent roster unchanged");
     }
     private boolean etude(ServerLevel w,ServerPlayer p,int tick){
         if(tick>1170)throw new AssertionError("study timed out at "+tick);
@@ -310,7 +331,7 @@ final class WagerTest {
             if(tick==60){
                 h=w.getEntitiesOfClass(Horologist.class,p.getBoundingBox().inflate(40)).get(0);
                 stage=BlockPos.containing(h.center());
-                home=h.center();boss=h.getUUID();limit=2;
+                home=h.center();boss=h.getUUID();limit=CourtPiece.QUEEN.limit;
                 members(w,p);
                 expect(p.getUUID().equals(h.playerId()),"owner can resume saved game");
                 expect(army(w).stream().allMatch(c->c.getTarget()==null && c.getOwnerId()!=null),"persisted troops stay neutral during match");
@@ -321,9 +342,9 @@ final class WagerTest {
                 expect(h.playing(),"stale first-round flip ignored after reconnect");
                 position("f2f3 e7e5 g2g4","d8h4",0);
             }
-            if(tick==94)expect(h.frame().result==BLACK_MATE,"black checkmate after restored game");
-            if(tick==140){
-                checkTroops(w,p,1,-1,-1,5);
+            if(tick==110)expect(h.frame().result==BLACK_MATE,"black checkmate after restored game");
+            if(tick==156){
+                checkTroops(w,p,1,-1,-1,5,-KING);
                 expect(!p.hasEffect(GoetyEffects.SOUL_HUNGER.get()) && !p.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),"no flip penalty for a checkmate");
                 var keep=army(w).get(0);
                 CompoundTag late=keep.saveWithoutId(new CompoundTag());
@@ -334,7 +355,7 @@ final class WagerTest {
                 orphan.load(late);
                 expect(w.addFreshEntity(orphan),"former soldier chunk load");
             }
-            if(tick==146)expect(army(w).isEmpty(),"late-loaded former soldier dies");
+            if(tick==160)expect(army(w).isEmpty(),"late-loaded former soldier dies");
             if(tick==161){
                 look(p,home.add(0,0,3.8),home);
                 summon(w,p);
@@ -347,7 +368,7 @@ final class WagerTest {
             }
             if(tick==170){
                 summon(w,p);
-                position("e2e4 d7d5","e4d5",12);
+                position("e2e4 d7d5","e4d5",20);
                 h.decide(p,1,2,-1);
                 checkTroops(w,p,1);
                 expect(p.hasEffect(GoetyEffects.SOUL_HUNGER.get()),"overturn after contact keeps exactly one piece");
@@ -359,7 +380,7 @@ final class WagerTest {
                 position(SAVED,"",0);
             }
             if(tick==185) h.decide(p,1,6,move(6,21,0));
-            if(tick==197){
+            if(tick==204){
                 expect(h.frame().board.turn<0 && h.frame().move==0,"black AI has the move");
                 h.decide(p,1,6,-1);
                 checkTroops(w,p,1,-1);
@@ -367,7 +388,7 @@ final class WagerTest {
                 for(var s:army(w)) s.setNoAi(true);
                 look(p,home.add(0,0,42),home);
             }
-            if(tick==198){
+            if(tick==205){
                 w.setBlockAndUpdate(stage.offset(0,-1,42),Blocks.IRON_BLOCK.defaultBlockState());
                 look(p,home.add(0,0,42),home);
             }
@@ -384,13 +405,14 @@ final class WagerTest {
             h.setHealth(h.getMaxHealth());
             h.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(24);
         }
-        if(tick>=106 && tick<106+STUDIES.length*40){
-            int index=(tick-106)/40,t=(tick-106)%40;
+        if(tick>=106 && tick<106+STUDIES.length*48){
+            int index=(tick-106)/48,t=(tick-106)%48;
             action=30+index;
             if(t==0){
                 String u=STUDIES[index];
                 int cut=u.lastIndexOf(' ');
                 position(u.substring(0,cut),u.substring(cut+1),0);
+                study=h.frame().route;
                 prior=h.frame().prizes.length;
                 if(index<6){
                     expect(Math.abs(h.frame().board.at(h.frame().from))==index+1,"strike model "+(index+1));
@@ -399,27 +421,26 @@ final class WagerTest {
             }
             if(index<6){
                 if(t==5) expect(h.frame().prizes.length==prior && h.frame().board.at(h.frame().victim)!=0,"no premature break");
-                if(t==12) expect(h.frame().prizes.length==prior+1 && h.frame().move!=0,"one credited shatter before relocation");
-                if(t==28) expect(h.frame().move==0 && h.frame().prizes.length==prior+1,"single landing");
-            }else if(index==6 && t==13){
+                if(t==study.hit+2) expect(h.frame().prizes.length==prior+1 && h.frame().move!=0,"one credited shatter before relocation");
+                if(t==study.land+1) expect(h.frame().move==0 && h.frame().prizes.length==prior+1,"single landing");
+            }else if(index==6 && t==study.land+1){
                 expect(h.frame().board.at(index("g1"))==KING && h.frame().board.at(index("f1"))==ROOK,"king and rook land together");
-            }else if(index==7 && t==13){
+            }else if(index==7 && t==study.land+1){
                 expect(h.frame().result==REPEAT && h.frame().prizes.length==4,"draw by threefold repetition");
             }
         }
-        if(tick==425){
+        if(tick==495){
             expect(gui,"chess GUI available");
             expect(h.frame().result==REPEAT,"draw announced before deployment");
         }
-        if(tick==445){
+        if(tick==515){
             checkTroops(w,p,1,-1,-1,5);
             expect(!p.hasEffect(GoetyEffects.SOUL_HUNGER.get()) && !p.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),"no penalty after draw");
-            h.invulnerableTime=0;
-            h.hurt(w.damageSources().playerAttack(p),9000);
+            forceNextPhase(w,p);
             expect(h.round()==2 && h.playing() && h.getHealth()==400,"scaled boss cannot skip halfway game");
             position(SAVED,"",0);
         }
-        if(tick==465){
+        if(tick==535){
             members(w,p);
             log("HALT with active second game");
             return true;
@@ -458,7 +479,7 @@ final class WagerTest {
             for(int team:new int[]{1,-1})expect(original.stream().anyMatch(c->c.livery()==team &&
                     (!c.isAlive() || c.getHealth()<c.getMaxHealth())),"combat damage taken by side "+team);
             photo=false;
-            if(h.round()==1) h.setHealth(h.getMaxHealth()*.5f);
+            if(h.round()==1) forceInterlude();
             expect(h.isAlive() && h.playing() && h.round()==2,"interlude in a live battle");
         }
         if(tick==195){
@@ -480,11 +501,8 @@ final class WagerTest {
         if(tick==257)look(p,home.add(11.5,2.4,-5.5),home.add(0,1.5,0));
         if(tick==300)look(p,home.add(-7,1.4,8),home.add(0,1.8,-1));
         if(tick==340){
-            expect(CourtRoll.get(w).count(p.getUUID(),CourtPiece.QUEEN)==2,"permanent roster after two waves");
-            if(h.isAlive()){
-                h.invulnerableTime=0;
-                h.hurt(w.damageSources().playerAttack(p),9000);
-            }
+            expect(CourtRoll.get(w).count(p.getUUID(),CourtPiece.QUEEN)==limit,"permanent roster after two waves");
+            if(h.isAlive())forceNextPhase(w,p);
             expect(!h.isAlive() && army(w).isEmpty() && count(w)==0,"cleanup after two mixed waves");
         }
         if(tick==376){
@@ -675,7 +693,7 @@ final class WagerTest {
                     // Otherwise the second seating can put the tripod through
                     // the south wall and a scripted dodge inside its bricks.
                     look(p,home.add(0,0,4.2),home);
-                    h.setHealth(1);
+                    forceInterlude();
                     expect(h.getHealth()==200 && h.playing() && h.round()==2,"round two reached from combat");
                     next();
                 }else{
@@ -687,8 +705,7 @@ final class WagerTest {
             return false;
         }
         if(clock==4){
-            h.invulnerableTime=0;
-            h.hurt(w.damageSources().playerAttack(p),9000);
+            forceNextPhase(w,p);
             expect(!h.isAlive() && count(w)==0,"host defeat and board cleanup");
         }
         if(clock>=37){
@@ -734,14 +751,17 @@ final class WagerTest {
                     p.getAbilities().flying=true; p.onUpdateAbilities();
                     look(p,home.add(4.5,6.45,10.5),home.add(0,1.3,-1));
                 }
-                if(clock==20)position("e2e4 d7d5","e4d5",0);
-                if(clock==31){
+                if(clock==20){
+                    position("e2e4 d7d5","e4d5",0);
+                    study=h.frame().route;
+                }
+                if(clock>=20 && clock==22+study.hit){
                     expect(h.frame().prizes.length==1 && count(w)==32,"credit on hit while models split");
                     resetClock(w,p);
                     expect(h.frame().prizes.length==1,"save during shatter does not duplicate trophy");
                 }
-                if(clock==51)expect(count(w)==31,"slide ends with one fewer actor");
-                if(clock==55){
+                if(clock>=20 && clock==21+study.land)expect(count(w)==31,"move ends with one fewer actor");
+                if(clock==61){
                     look(p,home.add(.4,.6,-1.2),h.position().add(0,2.1,0));
                 }
                 if(clock==85){
@@ -792,8 +812,7 @@ final class WagerTest {
                     expect(original.stream().anyMatch(s->s.livery()<0 && s.getTarget()!=null),"enemy reinforcements engage");
                 }
                 if(clock==7){
-                    h.invulnerableTime=0;
-                    h.hurt(w.damageSources().playerAttack(p),9000);
+                    forceNextPhase(w,p);
                     expect(h.isAlive() && h.round()==2 && h.playing() && h.getHealth()==200 && count(w)==32,
                             "overkill clamped exactly at half health, renewed board");
                     expect(h.frame().prizes.length==0 && h.frame().board.ply==0,"fresh score book");
@@ -830,7 +849,7 @@ final class WagerTest {
             }
             case 14->{
                 if(h.playing())break;
-                checkTroops(w,p,1,-1,4,1);
+                checkTroops(w,p,1,-1,4,1,KING);
                 expect(original.stream().allMatch(c->c.isAlive() && !c.isRemoved()),"survivors carried over");
                 for(var c:army(w)){c.setNoAi(true); c.setPos(home.add(10+army(w).indexOf(c)*1.5,0,10));}
                 damage=p.getHealth();
@@ -876,10 +895,9 @@ final class WagerTest {
             }
             case 16->{
                 if(clock==3){
-                    h.invulnerableTime=0;
-                    h.hurt(w.damageSources().playerAttack(p),9000);
+                    forceNextPhase(w,p);
                     expect(!h.isAlive() && army(w).isEmpty() && count(w)==0,"boss defeat kills surviving temporary soldiers immediately");
-                    expect(CourtRoll.get(w).count(p.getUUID(),CourtPiece.QUEEN)==2,"permanent roster survives defeat");
+                    expect(CourtRoll.get(w).count(p.getUUID(),CourtPiece.QUEEN)==limit,"permanent roster survives defeat");
                 }
                 if(clock==30){
                     var drops=w.getEntitiesOfClass(ItemEntity.class,new AABB(stage).inflate(20),

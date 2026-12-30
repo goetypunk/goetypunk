@@ -2,7 +2,7 @@
   "parent": "sinistergears:workshop/tin_heart",
   "display": {
     "icon": {
-      "item": "sinistergears:duel_clock"
+      "item": "sinistergears:ivory_seal"
     },
     "title": {
       "translate": "adv.sinistergears.duel_clock"
@@ -17,16 +17,7 @@
   },
   "criteria": {
     "get": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "sinistergears:duel_clock"
-            ]
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

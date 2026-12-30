@@ -37,6 +37,8 @@ public final class Horologist extends Monster {
     private static final EntityDataAccessor<Integer> GUISE=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<BlockPos> ORIGIN=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<Integer> HALL=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Optional<UUID>> BAR_KEY=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Boolean> ASLEEP=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.BOOLEAN);
     private final ServerBossEvent bar=new ServerBossEvent(getDisplayName(),BossEvent.BossBarColor.YELLOW,BossEvent.BossBarOverlay.NOTCHED_10);
     private UUID challenger;
     private Vec3 home;
@@ -59,7 +61,7 @@ public final class Horologist extends Monster {
     }
     public float procession(float partial){return entrance(partial)-Procession.opening(round());}
     public float muster(float partial){return route==null?Float.POSITIVE_INFINITY:procession(partial)-route.duration();}
-    private boolean loading, finished, rebuild;
+    private boolean loading, finished, rebuild, entombed, rekindled;
     private long matchSeed;
     private int rateLimit;
     private final TableMan[] actors=new TableMan[64];
@@ -80,6 +82,7 @@ public final class Horologist extends Monster {
     public Horologist(EntityType<? extends Horologist> type,Level world){
         super(type,world);
         refreshDimensions();
+        if(!world.isClientSide)entityData.set(BAR_KEY,Optional.of(bar.getId()));
         xpReward=240;
         setPersistenceRequired();
         setMaxUpStep(1.05f);
@@ -92,6 +95,8 @@ public final class Horologist extends Monster {
         entityData.define(STRIKE,new CompoundTag());
         entityData.define(GUISE,4);
         entityData.define(HALL,-1);
+        entityData.define(ASLEEP,false);
+        entityData.define(BAR_KEY,Optional.empty());
         entityData.define(ORIGIN,BlockPos.ZERO);
     }
     // A trial clock chooses one persistent opponent, even if a different clock
@@ -109,6 +114,8 @@ public final class Horologist extends Monster {
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key){
         super.onSyncedDataUpdated(key);
         if(GUISE.equals(key)) refreshDimensions();
+        if(BAR_KEY.equals(key) && level().isClientSide)
+            entityData.get(BAR_KEY).ifPresent(id->CrownBar.track(id,this));
         if(TABLE.equals(key) && level().isClientSide){
             var t=entityData.get(TABLE);
             route=t.contains("Route")?Procession.load(t.getCompound("Route"),0):null;
@@ -150,7 +157,7 @@ public final class Horologist extends Monster {
     @Override public boolean removeWhenFarAway(double d){return false;}
     @Override public boolean isPushable(){return false;}
     @Override public boolean canBeAffected(MobEffectInstance effect){
-        return !playing() && effect.getEffect()!=MobEffects.POISON && effect.getEffect()!=MobEffects.MOVEMENT_SLOWDOWN
+        return !sleeping() && !playing() && effect.getEffect()!=MobEffects.POISON && effect.getEffect()!=MobEffects.MOVEMENT_SLOWDOWN
                 && effect.getEffect()!=MobEffects.LEVITATION && super.canBeAffected(effect);
     }
     @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
@@ -184,6 +191,21 @@ public final class Horologist extends Monster {
         var t=entityData.get(TABLE);
         return t.isEmpty()?position():new Vec3(t.getDouble("X"),t.getDouble("Y"),t.getDouble("Z"));
     }
+    public boolean sleeping(){return entityData.get(ASLEEP);}
+    void slumber(SunkenCourt room){
+        guise(4);
+        hall(room.south());
+        home=room.origin();
+        syncHall();
+        entombed=true;
+        entityData.set(ASLEEP,true);
+        bar.setVisible(false);
+        setNoGravity(true);
+        setDeltaMovement(Vec3.ZERO);
+    }
+    @Override protected boolean shouldDespawnInPeaceful(){return !sleeping() && super.shouldDespawnInPeaceful();}
+    @Override public boolean canBeSeenAsEnemy(){return !sleeping() && super.canBeSeenAsEnemy();}
+    @Override public boolean isAttackable(){return !sleeping() && super.isAttackable();}
     public boolean grand(){ return entityData.get(HALL)>=0; }
     void hall(Direction south){entityData.set(HALL,south==null?-1:south.get2DDataValue());}
     Direction south(){return grand()?Direction.from2DDataValue(entityData.get(HALL)):Direction.SOUTH;}
@@ -221,7 +243,7 @@ public final class Horologist extends Monster {
     }
     // Preflight the entire walk. Never excavate, step out over a void, or
     // reserve a spot inside the bulkhead of a hand-built playing field.
-    private boolean passage(Vec3 a,Vec3 b){
+    boolean passage(Vec3 a,Vec3 b){
         if(Math.abs(a.y-b.y)>.05)return false;
         int n=Math.max(1,(int)Math.ceil(a.distanceTo(b)*1.6));
         for(int i=1;i<=n;i++){
@@ -318,13 +340,21 @@ public final class Horologist extends Monster {
         setYRot(yaw);
         yHeadRot=yBodyRot=yaw;
     }
+    void rekindle(ServerPlayer player,Vec3 center){
+        rekindled=true;
+        challenge(player,center);
+    }
     public void challenge(ServerPlayer player,Vec3 center){
         if(round!=0 || !isAlive()) return;
         home=center;
         if(grand()) syncHall();
+        entityData.set(ASLEEP,false);
+        bar.setVisible(true);
         challenger=player.getUUID();
         ArenaBook.get((ServerLevel)level()).open(getUUID(),challenger,home);
         startGame(1);
+        var visit=player.getServer().getAdvancements().getAdvancement(SinisterGears.id("workshop/duel_clock"));
+        if(visit!=null)player.getAdvancements().award(visit,"get");
     }
     private void startGame(int number){
         round=number;
@@ -469,6 +499,10 @@ public final class Horologist extends Monster {
         if(owner==null || game==null) return;
         stopSearch();
         int white=0,black=0;
+        if(outcome==Chess.WHITE_MATE || outcome==Chess.BLACK_MATE){
+            recruits.add(outcome==Chess.WHITE_MATE?Chess.KING:-Chess.KING);
+            owner.displayClientMessage(Gambit.line(outcome==Chess.WHITE_MATE?"white_crown":"black_crown"),false);
+        }
         for(int reward:game.spoils(level().getGameTime())){
             recruits.add(reward);
             if(reward>0) white++; else black++;
@@ -482,8 +516,13 @@ public final class Horologist extends Monster {
         setNoGravity(false);
         face(owner.position());
         if(outcome==Chess.FLIP){
-            owner.addEffect(new MobEffectInstance(GoetyEffects.SOUL_HUNGER.get(),600,0),this);
-            owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,1200,0),this);
+            int penalty=round==2?1:0;
+            owner.addEffect(new MobEffectInstance(GoetyEffects.SOUL_HUNGER.get(),600,penalty),this);
+            owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,1200,penalty),this);
+            if(round==2){
+                owner.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,1200,1),this);
+                owner.displayClientMessage(Gambit.line("afraid").withStyle(net.minecraft.ChatFormatting.RED),true);
+            }
             playSound(SoundEvents.ANVIL_LAND,1.4f,.58f);
         }else playSound(SoundEvents.BELL_RESONATE,1.65f,outcome==Chess.WHITE_MATE?1.32f:.7f);
         wait=outcome==Chess.WHITE_MATE?120:outcome==Chess.BLACK_MATE?15:outcome==Chess.FLIP?30:60;
@@ -538,9 +577,10 @@ public final class Horologist extends Monster {
     }
 
     private boolean dark(Entity other){
-        return other==this || other instanceof CourtServant c && c.inBattle(getUUID()) && c.livery()<0;
+        return other==this || other instanceof CourtServant c && !c.crowned() && c.inBattle(getUUID()) && c.livery()<0;
     }
     private boolean light(Entity other){
+        if(other instanceof CourtServant c && c.crowned())return false;
         return other.getUUID().equals(challenger)
                 || other instanceof IOwned servant && challenger!=null && challenger.equals(servant.getOwnerId())
                 || other instanceof OwnableEntity pet && challenger!=null && challenger.equals(pet.getOwnerUUID());
@@ -550,7 +590,7 @@ public final class Horologist extends Monster {
                 && (unit.livery()>0?dark(target):light(target));
     }
     LivingEntity foeFor(CourtServant unit){
-        if(game!=null || finished) return null;
+        if(game!=null || finished || unit.piece()==CourtPiece.KING) return null;
         LivingEntity best=unit.livery()>0?this:player();
         double distance=best==null?Double.MAX_VALUE:unit.distanceToSqr(best);
         for(var e:level().getEntitiesOfClass(LivingEntity.class,unit.getBoundingBox().inflate(28),
@@ -568,7 +608,9 @@ public final class Horologist extends Monster {
     @Override public void setHealth(float value){
         // Clamp the post-armour result, not the incoming amount. Even a fatal blow
         // or a mod changing health directly must pass through the second dial.
+        if(!loading && !finished && level() instanceof ServerLevel && home!=null && sleeping() && value<getHealth())return;
         if(!loading && !finished && round>0 && level() instanceof ServerLevel){
+            if(guise()==4 && value<getHealth()-20f)value=getHealth()-20f;
             if(game!=null && value<getHealth()) return;
             if(round==1 && game==null && value<=getMaxHealth()*.5f){
                 super.setHealth(getMaxHealth()*.5f);
@@ -598,7 +640,12 @@ public final class Horologist extends Monster {
                 cast(current);
                 player.displayClientMessage(Gambit.line("needle"),true);
             }
-            if(current.form==1 && current.kind==Verdict.BELL && age>current.hit)face(player.position());
+            if(current.stepping()){
+                Verdict next=current.advance(this,age);
+                if(next!=current)cast(current=next);
+                setYRot(current.yaw);
+                yHeadRot=yBodyRot=current.yaw;
+            }else if(current.form==1 && current.kind==Verdict.BELL && age>current.hit)face(player.position());
             else face(current.aim);
             current.tick(this,world);
             if(attack!=current || finished || !isAlive()) return;
@@ -683,6 +730,7 @@ public final class Horologist extends Monster {
         sequence++;
         var strike=new Verdict(which,round==2,now,position(),target.position(),getYRot(),guise());
         if(guise()>=3 && which==Verdict.BELL && grand())strike=strike.board(court());
+        if(strike.form==4)strike=strike.planAdvance(this);
         cast(strike);
         if(strike.form==4){
             // Both reigns telegraph attacks through the arena and mechanical sounds alone.
@@ -698,14 +746,28 @@ public final class Horologist extends Monster {
         if(!(level() instanceof ServerLevel world) || !isAlive() || finished) return;
         bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
         if(round==0){
-            // /summon and structure spawns wait for an actual challenger.
+            if(sleeping()){
+                setDeltaMovement(Vec3.ZERO);
+                if(tickCount%5!=0 || world.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL)return;
+                // Do not wake through a tomb wall, the ceiling or the floor.
+                var guest=world.players().stream().filter(e->e.isAlive() && !e.isSpectator() && !(e instanceof FakePlayer)
+                        && distanceToSqr(e)<=12*12 && Math.abs(e.getY()-home.y)<5 && hasLineOfSight(e)
+                        && !ArenaBook.get(world).busy(e.getUUID()))
+                        .min(Comparator.comparingDouble(e->distanceToSqr(e))).orElse(null);
+                if(guest!=null){
+                    reserved=chooseSeat(home,guest,true);
+                    challenge(guest,home);
+                }
+                return;
+            }
+            // /summon waits for an actual challenger.
             ServerPlayer p=world.players().stream().filter(e->e.isAlive() && !e.isSpectator() && !(e instanceof FakePlayer)
                     && distanceToSqr(e)<256 && !ArenaBook.get(world).busy(e.getUUID()))
                     .min(Comparator.comparingDouble(e->distanceToSqr(e))).orElse(null);
             if(p!=null) challenge(p,position().add(0,0,6.85));
             return;
         }
-        if(!ArenaBook.get(world).live(getUUID())){abandon();return;}
+        if(!ArenaBook.get(world).live(getUUID())){resetChallenge();return;}
         if(rebuild){
             if(game!=null){sync();makeTable();}
             rebuild=false;
@@ -732,6 +794,26 @@ public final class Horologist extends Monster {
         bar.removeAllPlayers();
         if(level() instanceof ServerLevel world) ArenaBook.get(world).close(getUUID());
     }
+    void resetChallenge(){
+        if(!finished && level() instanceof ServerLevel w){
+            if(entombed && grand()){
+                var room=court();
+                var rest=stand(w,this,room.world(0,0,-12.5));
+                if(rest==null)rest=stand(w,this,position());
+                if(rest!=null){
+                    var king=Gambit.BOSS.get().create(w);
+                    if(king!=null){
+                        king.slumber(room);
+                        king.moveTo(rest.x,rest.y,rest.z,Procession.yaw(rest,home),0);
+                        king.yHeadRot=king.yBodyRot=king.getYRot();
+                        if(w.addFreshEntity(king)){abandon();return;}
+                    }
+                }
+            }
+            if(entombed || rekindled)EmptyCrown.leave(w,this);
+        }
+        abandon();
+    }
     void abandon(){
         finish();
         discard();
@@ -740,6 +822,8 @@ public final class Horologist extends Monster {
         super.die(source);
         if(isDeadOrDying() && !level().isClientSide){
             cast(null);
+            if(!finished && guise()==4 && round>0 && level() instanceof ServerLevel world)
+                EmptyCrown.leave(world,this);
             finish();
         }
     }
@@ -778,8 +862,14 @@ public final class Horologist extends Monster {
         super.addAdditionalSaveData(t);
         t.putInt("ClockCourt",guise());
         t.putInt("LastRoyal",previousRoyal);
+        if(entombed)t.putBoolean("Entombed",true);
+        if(rekindled)t.putBoolean("Rekindled",true);
         if(route!=null)t.put("Procession",route.pack(level().getGameTime()));
         if(grand())t.putInt("HallSide",entityData.get(HALL));
+        if(sleeping()){
+            t.putBoolean("Slumber",true);
+            t.putLong("RestingHall",BlockPos.containing(home).asLong());
+        }
         if(challenger==null) return;
         t.putUUID("Duelist",challenger);
         t.putInt("Round",round);
@@ -798,8 +888,14 @@ public final class Horologist extends Monster {
         try{super.readAdditionalSaveData(t);} finally{loading=false;}
         guise(t.contains("ClockCourt")?t.getInt("ClockCourt"):4);
         previousRoyal=t.getInt("LastRoyal");
+        entombed=t.getBoolean("Entombed");
+        rekindled=t.getBoolean("Rekindled");
         hall(t.contains("HallSide")?Direction.from2DDataValue(t.getInt("HallSide")):null);
-        if(!t.hasUUID("Duelist")) return;
+        if(!t.hasUUID("Duelist")){
+            if(grand() && t.getBoolean("Slumber"))slumber(new SunkenCourt(
+                    Vec3.atLowerCornerOf(BlockPos.of(t.getLong("RestingHall"))),south()));
+            return;
+        }
         challenger=t.getUUID("Duelist");
         home=new Vec3(t.getDouble("BoardX"),t.getDouble("BoardY"),t.getDouble("BoardZ"));
         if(grand())syncHall();
@@ -809,7 +905,7 @@ public final class Horologist extends Monster {
         wait=t.getInt("Rest");
         sequence=t.getInt("Cycle");
         recruits.clear();
-        for(int v:t.getIntArray("Reserve")) if(Math.abs(v)>0 && Math.abs(v)<=5) recruits.add(v);
+        for(int v:t.getIntArray("Reserve")) if(v!=0 && v>=-Chess.KING && v<=Chess.KING) recruits.add(v);
         if(t.contains("Match")){
             game=ClockMatch.load(t.getCompound("Match"),level().getGameTime());
             if(t.contains("Procession"))route=Procession.load(t.getCompound("Procession"),level().getGameTime());

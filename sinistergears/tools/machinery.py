@@ -449,6 +449,8 @@ def blockbench(name, obj):
         angle = part.get('rotation', {}).get('angle', 0)
         group = ('Spindle' if label in ('Runic flywheel', 'Prism', 'Keystone') else
                  'Supports' if label[-1].isdigit() else 'Case')
+        if name.startswith('soul_engine') and '/' in label:
+            group=label.split('/',1)[0]
         record = {'uuid': uid(label), 'name': label, 'type': 'cube', 'box_uv': False,
                   'autouv': 0, 'origin': [8, 8, 8], 'from': part['from'], 'to': part['to'],
                   'rotation': [0, angle, 0], 'faces': {}}

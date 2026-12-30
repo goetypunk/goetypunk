@@ -192,7 +192,7 @@ def court(path):
         text(d,x,118,s,83,'#f8deb3','title',19)
     text(d,w/2,211,'SINISTER GEARS     /     THE CLOCKWORK COURT',22,GOLD,'serif',7)
     text(d,420,87,'MINECRAFT   1.20.1',19,GOLD,'roman',5)
-    text(d,w-420,87,'FORGE   /   1.2.1',19,GOLD,'roman',5)
+    text(d,w-420,87,'FORGE   /   1.4.1',19,GOLD,'roman',5)
     # Anchor every silhouette at the feet. The armour and headgear retain their relative proportions.
     order=[0,1,2,4,5,3]
     xs=[225,580,992,1362,1730,2160]

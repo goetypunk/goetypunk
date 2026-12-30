@@ -72,6 +72,9 @@ public final class Verdict {
     public final float yaw;
     private final Cadence rhythm;
     private final List<List<Zone>> waves;
+    // Both distances are fixed at cast. A new obstacle can only shorten
+    // the second one. Retaining the first keeps completed footsteps intact.
+    private final double stride,limit;
     Verdict(int kind,boolean late,long at,Vec3 source,Vec3 aim,float yaw){
         this(kind,late,at,source,aim,yaw,0);
     }
@@ -79,12 +82,18 @@ public final class Verdict {
         this(kind,late,at,source,aim,yaw,form,null,null);
     }
     private Verdict(int kind,boolean late,long at,Vec3 source,Vec3 aim,float yaw,int form,Vec3 trace,SunkenCourt court){
+        this(kind,late,at,source,aim,yaw,form,trace,court,0,0);
+    }
+    private Verdict(int kind,boolean late,long at,Vec3 source,Vec3 aim,float yaw,int form,Vec3 trace,SunkenCourt court,
+                    double step,double stop){
         this.court=court;
         this.kind=Mth.clamp(kind,1,form==4?SWEEP:BELL);this.late=late;this.at=at;this.source=source;this.aim=aim;this.yaw=yaw;
         this.form=form;this.traced=trace!=null;this.trace=traced?trace:aim;
         rhythm=form==4?(late?MADNESS:REIGN)[this.kind-1]:legacyCadence();
         hit=contact(0);
         again=pulses()>1?contact(1):-1;
+        stride=combo() && Double.isFinite(step)?Mth.clamp(step,0,.54):0;
+        limit=Double.isFinite(stop)?Mth.clamp(stop,0,stride*pulses()):0;
         var plan=new ArrayList<List<Zone>>(pulses());
         for(int i=0;i<pulses();i++)plan.add(form==4?decree(i):make(i!=0));
         waves=List.copyOf(plan);
@@ -108,6 +117,52 @@ public final class Verdict {
     }
     Verdict board(SunkenCourt grid){
         return new Verdict(kind,late,at,source,aim,yaw,form,null,grid);
+    }
+    private boolean combo(){return form==4 && late && (kind==SCYTHE || kind==SWEEP);}
+    boolean stepping(){return stride>0;}
+    private Verdict steps(double step,double stop){
+        return new Verdict(kind,late,at,source,aim,yaw,form,null,court,step,stop);
+    }
+    Verdict planAdvance(Horologist h){
+        if(!combo())return this;
+        // Leave room for the original target and the king's chassis. For
+        // shorter approaches distribute the available floor over all cuts.
+        double gap=Math.hypot(source.x-aim.x,source.z-aim.z)-h.getBbWidth()*.5-.3;
+        double length=Math.min(pulses()*.54,gap);
+        for(;length>=.15;length-=.125){
+            if(h.passage(source,shift(source,angle(),length))){
+                h.setDeltaMovement(h.getDeltaMovement().multiply(0,1,0));
+                return steps(length/pulses(),length);
+            }
+        }
+        return this;
+    }
+    // The leading tripod starts two ticks before the chassis, then bites
+    // into the stone two ticks before impact. One tick of compression
+    // remains before the blade hits. No further tracking during the cut.
+    double distanceAt(double age){
+        if(!stepping())return 0;
+        double d=0;
+        for(int i=0;i<pulses();i++){
+            double f=Mth.clamp((age-contact(i)+9)/8,0,1);
+            d+=stride*f*f*(3-2*f);
+        }
+        return Math.min(limit,d);
+    }
+    Vec3 originAt(double age){
+        return stepping()?shift(source,angle(),distanceAt(age)):source;
+    }
+    Verdict advance(Horologist h,int age){
+        if(!stepping() || age<1 || age>lastHit())return this;
+        double previous=distanceAt(age-1),now=distanceAt(age);
+        if(now<=previous)return this;
+        Vec3 dest=originAt(age);
+        // Recheck each short segment. A block placed during the wind-up
+        // or a broken floor ends the advance and resyncs outstanding marks.
+        if(h.position().distanceToSqr(dest)>.25 || !h.passage(h.position(),dest))
+            return steps(stride,previous);
+        h.setPos(dest);
+        return this;
     }
     public int age(long now){return (int)(now-at);}
     public int pulses(){return rhythm.beats.size();}
@@ -219,15 +274,16 @@ public final class Verdict {
     private List<Zone> decree(int beat){
         var out=new ArrayList<Zone>();
         double a=angle(),left=a-Math.PI/2;
+        Vec3 stance=originAt(contact(beat));
         switch(kind){
             case SCYTHE -> {
                 if(late && beat<2){
                     // Two opposing cuts leave the rear open. The third drives
                     // a fissure straight through the former overlap.
-                    out.add(new Zone(source,a+(beat==0?.33:-.33),Math.toRadians(150),0,6.5,0));
+                    out.add(new Zone(stance,a+(beat==0?.33:-.33),Math.toRadians(150),0,6.5,0));
                 }else{
                     double reach=late?9.2:7.6;
-                    out.add(lane(shift(source,a,reach/2),a,reach/2,1.55));
+                    out.add(lane(shift(stance,a,reach/2),a,reach/2,1.55));
                 }
             }
             case LANES -> {
@@ -278,8 +334,8 @@ public final class Verdict {
                 if(court!=null && !court.inside(aim) && beat==0)out.add(ring(aim,0,2.6));
             }
             case SWEEP -> {
-                if(!late)out.add(new Zone(source,a,Math.toRadians(200),0,7.4,0));
-                else out.add(beat==0?ring(source,0,5.7):ring(source,5.7,10.5));
+                if(!late)out.add(new Zone(stance,a,Math.toRadians(200),0,7.4,0));
+                else out.add(beat==0?ring(stance,0,5.7):ring(stance,5.7,10.5));
             }
         }
         return List.copyOf(out);
@@ -375,6 +431,8 @@ public final class Verdict {
     }
     private void royalEffects(Horologist caster,ServerLevel world,int beat,int left){
         boolean finalHit=beat==pulses()-1;
+        if(left==2 && stepping() && distanceAt(contact(beat))>distanceAt(contact(beat)-9))
+            Ceremony.footfall(caster,world,beat);
         if(left==7)caster.playSound(late?SoundEvents.CHAIN_BREAK:SoundEvents.CHAIN_PLACE,1.26f,late?1.31f+beat*.17f:.75f);
         if(left==3 && (kind==SCYTHE || kind==SWEEP))
             caster.playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.58f,late?.88f+beat*.11f:.53f);
@@ -406,7 +464,7 @@ public final class Verdict {
                         v.x,v.y+.01,v.z,left==0?3:1,.09,left==0?.23:.04,.09,left==0?.07:.02);
             }
             if(left==0 && kind==SCYTHE && finalHit){
-                Vec3 tip=shift(source,angle(),4);
+                Vec3 tip=shift(originAt(contact(beat)),angle(),4);
                 world.sendParticles(ParticleTypes.POOF,tip.x,tip.y+.18,tip.z,22,.58,.11,.63,.089);
             }
             if(left==0 && kind==FORK && area.inner==0)
@@ -498,6 +556,10 @@ public final class Verdict {
         t.putDouble("A",aim.x);t.putDouble("B",aim.y);t.putDouble("C",aim.z);
         t.putFloat("Yaw",yaw);
         t.putInt("Court",form);
+        if(stepping()){
+            t.putDouble("Stride",stride);
+            t.putDouble("Stop",limit);
+        }
         if(court!=null){
             t.putDouble("BoardX",court.origin().x);t.putDouble("BoardY",court.origin().y);t.putDouble("BoardZ",court.origin().z);
             t.putInt("Facing",court.south().get2DDataValue());
@@ -513,6 +575,6 @@ public final class Verdict {
                 new Vec3(t.getDouble("A"),t.getDouble("B"),t.getDouble("C")),t.getFloat("Yaw"),t.getInt("Court"),
                 t.contains("ThreadX")?new Vec3(t.getDouble("ThreadX"),t.getDouble("ThreadY"),t.getDouble("ThreadZ")):null,
                 t.contains("Facing")?new SunkenCourt(new Vec3(t.getDouble("BoardX"),t.getDouble("BoardY"),t.getDouble("BoardZ")),
-                        Direction.from2DDataValue(t.getInt("Facing"))):null);
+                        Direction.from2DDataValue(t.getInt("Facing"))):null,t.getDouble("Stride"),t.getDouble("Stop"));
     }
 }

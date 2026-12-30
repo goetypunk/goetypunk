@@ -203,7 +203,7 @@ def frame(base,t):
 @lru_cache(None)
 def soldier_pose(defense,t,points):
     pose=keypose(names[0],'guard' if defense else 'cut',t)
-    if points<3:pose['hidden']=[part for part,need in [('guard3',3),('guard2',2),('shield',1)] if points<need]
+    pose['studs']=points
     az,el,scale=(-12,7,5.63) if defense else (59,5,4.24)
     sprite,origin=render(names[0],az,el,pose=pose,S=scale*2,ao=True,with_origin=True)
     size=tuple(round(n/2) for n in sprite.size)

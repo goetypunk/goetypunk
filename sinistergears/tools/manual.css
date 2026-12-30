@@ -60,6 +60,20 @@ p{color:var(--dust)}
 #sequence label{font-size:14px}
 #sequence label span:nth-child(2){font-size:12px;color:var(--dust);font-variant-numeric:tabular-nums}
 #sequence #frame{accent-color:var(--gold);display:block}
+#gaitTiming{padding:9px 0 0;--at:0%}
+.strideTop,.strideButtons,.hoofLine{display:flex;align-items:center;gap:8px;font-size:12px}
+.strideTop{justify-content:space-between;color:var(--gold);flex-wrap:wrap}
+#speedRead,.strideButtons small{margin-left:auto;color:var(--dust);font-size:12px}
+#groundTracks{display:grid;gap:1px;margin:9px 0}
+.hoofLine{color:var(--dust);line-height:1.55}
+.hoofLine>i{flex:auto;position:relative;background:#0f1217;height:10px;overflow:visible}
+.hoofLine>i>b{height:100%;background:#745137;position:absolute;top:0}
+.hoofLine>i::after{content:'';position:absolute;left:var(--at);width:2px;top:-5px;height:20px;background:#fff2d6}
+.hoofLine.down{color:var(--aqua)}
+.hoofLine.down>i>b{background:var(--aqua)}
+.strideButtons{flex-wrap:wrap;gap:6px}
+.strideButtons>*{padding:3px 8px;min-height:32px}
+.strideButtons small{min-height:0;padding:0}
 #guard button,#royalMask button{padding:5px 13px;font-size:13px}
 #royalMask span{font-size:13px;color:var(--gold)}
 #rivets{color:var(--aqua);font-size:14px;letter-spacing:1px}
@@ -187,3 +201,11 @@ footer{color:#aba79f;font-size:13px;padding:36px 0}
 @media(max-width:480px){nav a:first-child{display:none}.mast{gap:8px}.fix{font-size:13px}.fix button{padding-inline:10px}.record{padding:18px}.sheets{padding:18px 12px}.diagram .tile{width:27px;height:27px}.turns{gap:4px}.turns button{padding-inline:8px}}
 @media(pointer:coarse){button:not(.tile){min-height:44px}.labels button{min-height:36px}}
 @media print{body{background:white;color:black}.folio,.workbench,.foundry,.sheets,aside,button,p,dt,dd,li{color:black;background:white}nav,.stage,.blueprint,.hpblock,.primary,.switch{display:none}.workbench,.folio{display:block}.sheets,.steps,.foundry{break-inside:avoid}}
+
+@media screen and (max-width:740px) and (min-height:585px){
+  .folio:has(#gaitTiming:not([hidden])) .stage{position:sticky;align-self:start;top:0;z-index:3;height:clamp(280px,43vh,404px)}
+  .folio:has(#gaitTiming:not([hidden])) #sequence{order:-1}
+  .folio:has(#gaitTiming:not([hidden])) .record{justify-content:flex-start}
+  .folio:has(#gaitTiming:not([hidden])) #spin{bottom:4px}
+  .folio:has(#gaitTiming:not([hidden])) #figure{height:94%}
+}

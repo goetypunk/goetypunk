@@ -85,10 +85,17 @@ public class CourtServant extends Summoned {
     public int livery(){return entityData.get(LIVERY);}
     public boolean inBattle(UUID id){return arena!=null && arena.equals(id);}
     public boolean hired(){return arena!=null || livery()!=0;}
+    // A legal capture never awards a king. Only checkmate recruits one.
+    public boolean crowned(){return kind==KING && hired();}
+    @Override public boolean isAttackable(){return !crowned() && super.isAttackable();}
+    @Override public boolean isPickable(){return !crowned() && super.isPickable();}
+    @Override public boolean canBeSeenAsEnemy(){return !crowned() && super.canBeSeenAsEnemy();}
+    @Override public boolean isPushable(){return !crowned() && !driving() && super.isPushable();}
     void muster(Horologist host,LivingEntity captain){
         arena=host.getUUID();
         allegiance=captain.getUUID();
         entityData.set(LIVERY,arena.equals(allegiance)?-1:1);
+        if(crowned())setInvulnerable(true);
         setTrueOwner(captain);
         setPersistenceRequired();
     }
@@ -97,6 +104,11 @@ public class CourtServant extends Summoned {
         stopRiding();
         ejectPassengers();
         setTarget(null);
+        if(crowned()){
+            if(level() instanceof ServerLevel w)w.sendParticles(ParticleTypes.END_ROD,getX(),getY(.55),getZ(),30,.44,.74,.44,.035);
+            discard();
+            return;
+        }
         setHealth(0);
         die(damageSources().genericKill());
     }
@@ -136,7 +148,7 @@ public class CourtServant extends Summoned {
     public boolean isUnmasked() { return hasMask() && entityData.get(UNMASKED); }
     public int shieldPoints() { return kind == SOLDIER ? entityData.get(SHIELD) : 0; }
     @Override public boolean canBeAffected(MobEffectInstance effect) {
-        return effect.getEffect()!=MobEffects.POISON && super.canBeAffected(effect);
+        return !crowned() && effect.getEffect()!=MobEffects.POISON && super.canBeAffected(effect);
     }
     @Override protected float getDamageAfterMagicAbsorb(DamageSource source,float amount) {
         // Halve what would actually reach the machine after armour and decrees.
@@ -145,6 +157,7 @@ public class CourtServant extends Summoned {
         return source.is(DamageTypeTags.IS_FIRE) ? taken*.5f : taken;
     }
     @Override public boolean hurt(DamageSource source,float amount) {
+        if(crowned()) return false;
         if (arena!=null && level() instanceof ServerLevel w && (!ArenaBook.get(w).live(arena)
                 || !(w.getEntity(arena) instanceof Horologist h) || h.playing())) return false;
         if (retreat==null) return super.hurt(source,amount);
@@ -278,7 +291,7 @@ public class CourtServant extends Summoned {
     // Let the swept ram handle contacts. Vanilla body pushing would otherwise nudge
     // allies and add a second, unscaled impulse before the next AI tick.
     private boolean driving() { return kind==CHARIOT && action()==CHARGE && actionAge(0)<CHARGE_TICKS; }
-    @Override public boolean isPushable() { return !driving() && super.isPushable(); }
+
     @Override protected void pushEntities() { if (!driving()) super.pushEntities(); }
     @Override public boolean doHurtTarget(Entity enemy) {
         if (kind == KING || kind == BISHOP || (kind == CHARIOT && !impact)) return false;
@@ -383,6 +396,7 @@ public class CourtServant extends Summoned {
         }
         super.readAdditionalSaveData(tag);
         if(allegiance!=null) setOwnerId(allegiance);
+        if(crowned())setInvulnerable(true);
         // LivingEntity loads saved effects directly, bypassing canBeAffected.
         if (!level().isClientSide) removeEffect(MobEffects.POISON);
         decreeClock = Mth.clamp(tag.getInt("DecreeClock"),0,199);

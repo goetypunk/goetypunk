@@ -58,7 +58,7 @@ public final class ArenaBook extends SavedData {
         for(var unit:retired) unit.retire();
     }
     private void cancel(UUID id){
-        if(world.getEntity(id) instanceof Horologist h) h.abandon();
+        if(world.getEntity(id) instanceof Horologist h) h.resetChallenge();
         close(id);
     }
     void forfeit(UUID player){

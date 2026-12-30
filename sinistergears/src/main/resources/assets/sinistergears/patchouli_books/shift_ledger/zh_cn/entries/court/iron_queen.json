@@ -8,7 +8,7 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:iron_queen",
       "scale": 0.65,
-      "text": "生命 260  护甲 24$(br)远射 20，横扫 40。限 2。"
+      "text": "生命 260  护甲 24$(br)远射 20，横扫 40。限 3。"
     },
     {
       "type": "patchouli:spotlight",

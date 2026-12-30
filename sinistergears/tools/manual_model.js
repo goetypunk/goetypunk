@@ -51,6 +51,7 @@ function courtViewer(canvas,poster){
   let index=1,damage=0,az=41,el=9,drag=null,valid=false,stamp=0,action=0,frame=0;
   let fit=null,move='leap',tick=0,studs=3,scrubbing=false,bare=false;
   const scrub=byId('frame');
+  const plinth=canvas.parentElement.querySelector('.plinth');
   const channels={rx:0,ry:1,rz:2,x:3,y:4,z:5};
   function evaluate(clip,t){
     if(!clip||t<0||(!clip.hold&&t>=clip.times.at(-1)))return {};
@@ -66,7 +67,43 @@ function courtViewer(canvas,poster){
   }
   const main=['cut','leap','cast','charge','sweep','decree'];
   const names={cut:'挥砍',guard:'举盾',leap:'跳劈',cast:'翻书施法',charge:'冲撞',decree:'王令',imprison:'禁锢',release:'解锁',ready:'换握',sweep:'斜斩',idle:'待机',death:'散架'};
-  const choices=[['cut','guard'],['leap','cut'],['cast'],['charge'],['ready','sweep','cast','imprison','release'],['decree']];
+  const steps={walk:'四拍常步',trot:'对角快步',canter:'三拍跑步',gallop:'四拍疾驰'};
+  Object.assign(names,steps);
+  const choices=[['cut','guard'],['leap','cut',...Object.keys(steps)],['cast'],['charge'],['ready','sweep','cast','imprison','release'],['decree']];
+  const timing=byId('gaitTiming'),lanes=byId('groundTracks'),tempo=byId('gaitSpeed');
+  const feet=['左后','左前','右后','右前'];
+  let rate=Number(tempo.value),track='';
+  function footfall(clip){
+    const n=clip.contact.length-1,progress=tick/clip.times.at(-1);
+    if(track!==move){
+      track=move;
+      byId('speedRead').textContent=clip.speed.toFixed(1)+' 格 / 秒';
+      byId('beatOrder').textContent={
+        walk:'左后 → 左前 → 右后 → 右前',trot:'左后＋右前 → 右后＋左前',
+        canter:'左后 → 右后＋左前 → 右前',gallop:'左后 → 右后 → 左前 → 右前'
+      }[move];
+      lanes.replaceChildren();
+      feet.forEach((name,leg)=>{
+        const row=document.createElement('div'),strip=document.createElement('i');
+        row.className='hoofLine';row.append(name,strip);
+        for(let i=0;i<n;){
+          if(!clip.contact[i][leg]){i++;continue}
+          let a=i++;
+          while(i<n&&clip.contact[i][leg])i++;
+          const support=document.createElement('b');
+          support.style.left=a/n*100+'%';support.style.width=(i-a)/n*100+'%';
+          strip.append(support);
+        }
+        lanes.append(row);
+      });
+    }
+    timing.style.setProperty('--at',progress*100+'%');
+    const contact=clip.contact[Math.min(n,Math.floor(progress*n))];
+    [...lanes.children].forEach((line,i)=>line.classList.toggle('down',!!contact[i]));
+    const stance=feet.filter((_,i)=>contact[i]).join('、');
+    byId('frameLabel').textContent=stance?stance+' 着地':'四蹄腾空';
+    byId('gaitToggle').textContent=action?'暂停':'继续';
+  }
   const distance=byId('distance');
   const range=()=>Number(distance.value)-2.875;
   const charge={times:[0,8,10,14,24,28,32,36],joints:{
@@ -74,7 +111,7 @@ function courtViewer(canvas,poster){
     'ram.z':[0,3,3,-4,-4,2.55,1.3,0],'body.z':[0,2,2,-3,-12,-15,-15,-15]
   },hold:true};
   for(const key of ['wheelR0','wheelR1','wheelL0','wheelL1'])charge.joints[key+'.rx']=[0,0,0,-94,-301,-360,-360,-360];
-  function clipFor(name){return name==='charge'?charge:COURT[index].rig.clips?.[name]}
+  function clipFor(name){return name==='charge'?charge:COURT[index].gaits?.[name]??COURT[index].rig.clips?.[name]}
   function titles(key){return key==='cast'&&index===4?'远射':key==='cut'&&index===0?'劈砍':names[key]}
   function buttons(){
     const row=byId('moves');
@@ -99,7 +136,9 @@ function courtViewer(canvas,poster){
     byId('moveName').textContent=title;
     const hint={idle:'齿轮止动',death:'机件脱落',imprison:'禁锢 5 秒',release:'胸门开启',decree:'赐福 15 秒',guard:'格挡 1 次',
       charge:'贯穿 28',ready:'左手托剑，右手换握',sweep:'扇形 40',cast:index===4?'远射 20':'晚祷之矢 13',cut:index===0?'近战 9':'斜斩 20'};
-    byId('frameLabel').textContent=tick<=0?'点选动作或拖动逐帧查看':leap?'前进 '+reach.toFixed(2)+' 格　跃高 '+(20*u*(1-u)).toFixed(2)+' 格':
+    timing.hidden=!steps[move];
+    if(!timing.hidden)footfall(clipFor(move));
+    else byId('frameLabel').textContent=tick<=0?'点选动作或拖动逐帧查看':leap?'前进 '+reach.toFixed(2)+' 格　跃高 '+(20*u*(1-u)).toFixed(2)+' 格':
         (tick/20).toFixed(2)+' 秒　'+hint[move];
     byId('action').setAttribute('aria-pressed',String(move===main[index]));
     byId('slash').setAttribute('aria-pressed',String(index===1&&move==='cut'));
@@ -117,7 +156,8 @@ function courtViewer(canvas,poster){
       if(bare&&(n==='masque'||n==='relic'))continue;
       if(!(bare&&n==='underface')&&(node.damage>damage||(node.until??2)<damage))continue;
       if(node.parent&&!mats[node.parent])continue;
-      if(index===0&&((n==='shield'&&studs===0)||(n==='guard2'&&studs<2)||(n==='guard3'&&studs<3)))continue;
+    if(index===0&&((n==='shield'&&studs===0)||(n==='guard2'&&studs<2)||(n==='guard3'&&studs<3)
+        ||(n==='split1'&&studs!==1)||(n==='split2'&&studs>2)))continue;
       const parent=mats[node.parent]||{p:[0,0,0],m:base};
       const off=node.pivot.slice(),r=node.rotation.slice();
       const left=n.endsWith('L')?1:-1;
@@ -180,6 +220,13 @@ function courtViewer(canvas,poster){
     const temp={cx:(minX+maxX)/2,cy:(minY+maxY)/2,s:Math.min(1.63*ratio/(maxX-minX),1.46/(maxY-minY))};
     if(!fit||(!action&&!scrubbing))fit=temp;
     let {cx,cy,s}=fit;
+    if(clip?.contact){
+      plinth.style.top=(48-50*cy*s)+'%';
+      plinth.style.left=(50-50*cx*s/ratio)+'%';
+      plinth.style.transform='translate(-50%,-50%)';
+      plinth.style.width=Math.max(32,Math.min(96,4600*s/ratio))+'%';
+      plinth.style.height=(3+Math.abs(sin(el*rad))*13)+'%';
+    }else if(plinth.style.top)plinth.removeAttribute('style');
     if(pct&&!clip){s=Math.min(s,temp.s*1.12);cx+=attack*(temp.cx-cx)*.4;cy+=attack*(temp.cy-cy)*.4}
     const verts=new Float32Array(pieces.length*48);
     let at=0;
@@ -198,7 +245,8 @@ function courtViewer(canvas,poster){
     const w=Math.max(2,Math.round(canvas.clientWidth*ratio)),h=Math.max(2,Math.round(canvas.clientHeight*ratio));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;fit=null}
     const clip=clipFor(move);
-    const pct=action?(performance.now()-action)/(clip?clip.times.at(-1)*88:1540):0;
+    let pct=action?(performance.now()-action)/(clip?clip.times.at(-1)*(clip.contact?50/rate:88):1540):0;
+    if(clip?.contact)pct%=1;
     if(clip&&action)tick=clip.times.at(-1)*pct;
     if(pct>=1){
       action=0;
@@ -246,10 +294,22 @@ function courtViewer(canvas,poster){
   byId('right').onclick=()=>{az+=30;fit=null;request()};
   byId('straight').onclick=()=>{az=el=0;fit=null;request()};
   function play(name){
+    if(steps[name]&&!steps[move]){az=-77;el=4}
+    if(!steps[name]&&steps[move]){az=poses[index];el=9}
     move=name;tick=0;fit=null;scrubbing=false;
     scrub.max=clipFor(name).times.at(-1);
     action=performance.now();request();
   }
+  byId('gaitSide').onclick=()=>{az=-83;el=3;fit=null;request()};
+  byId('gaitToggle').onclick=()=>{
+    action=action?0:performance.now()-tick*50/rate;
+    scrubbing=!action;label();request();
+  };
+  tempo.onchange=()=>{
+    rate=Number(tempo.value);
+    if(action&&steps[move])action=performance.now()-tick*50/rate;
+    request();
+  };
   byId('action').onclick=()=>play(main[index]);
   distance.oninput=()=>{fit=null;label();request()};
   byId('slash').onclick=()=>play('cut');
@@ -258,6 +318,6 @@ function courtViewer(canvas,poster){
     scrubbing=true;action=0;tick=Number(e.target.value);label();request();
   };
   new ResizeObserver(request).observe(canvas);
-  return {set,stage:d=>{if(d!==damage)set(index,d,true)},mask:off=>{bare=off;fit=null;request()},
+  return {set,play,stage:d=>{if(d!==damage)set(index,d,true)},mask:off=>{bare=off;fit=null;request()},
           guard:k=>{if(studs!==k){studs=k;fit=null;request()}}};
 }

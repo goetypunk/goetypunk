@@ -1,13 +1,13 @@
 {
-  "name": "双响棋钟 · 逆刻先王",
+  "name": "落日铸庭 · 逆刻先王",
   "category": "sinistergears:gambit",
-  "icon": "sinistergears:duel_clock",
+  "icon": "sinistergears:jet_seal",
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:crafting",
-      "recipe": "sinistergears:duel_clock",
-      "text": "双响棋钟能唤醒$(l:sinistergears:gambit/foundry)沉日铸庭$()。持钟右击白方的铁皮心脏。平地也能开局，建议留出 15×15 格，净高九格。"
+      "type": "patchouli:text",
+      "title": "无声的邀约",
+      "text": "落日铸庭埋在地底。$(l:sinistergears:gambit/divination)预言仪式$()会在地图上留下南门的位置。凿开两层青玻璃，沿内廊走到棋盘前。$(br2)王的六只脚都钉在北面的棋砖上。走近十二格，便听得见它们一根一根拔出铁钉。"
     },
     {
       "type": "patchouli:image",
@@ -19,13 +19,13 @@
     },
     {
       "type": "patchouli:text",
-      "text": "非和平难度下，每场挑战消耗一只棋钟。执钟人对弈，同伴可在场边观看。$(br2)离开棋庭中心四十格超过约十二秒、阵亡或跨维度，挑战都会终止。掉线有两分钟重连余量。$(br2)$(l:sinistergears:gambit/divination)用预言仪式寻找地下铸庭$()",
-      "title": "执钟人"
+      "text": "非和平难度下，唤醒先王的人执白。同行者可在场边观战。$(br2)离开棋庭中心四十格超过约十二秒、阵亡或跨维度，挑战都会终止。掉线有两分钟重连余量。$(br2)先王死后，铁皮心脏可令$(l:sinistergears:gambit/requiem)空冠$()重燃。",
+      "title": "入席"
     },
     {
       "type": "patchouli:text",
       "title": "第二声钟",
-      "text": "先王基础生命 400，护甲 15，执黑。第一局在开战时，第二局在半血时。哪怕一剑足以致命，王躯的裂口也会在半血处止住。$(br2)$(l:sinistergears:gambit/table)执棋与掀桌$()$(br)$(l:sinistergears:gambit/requiem)两代王朝与战利品$()"
+      "text": "王躯有四百点生命，护甲十五。单次至多损失二十点。第一盘开在醒来时。血流到一半，剑锋便再也压不下去。王又摆好了棋子。$(br2)$(l:sinistergears:gambit/table)执棋与掀桌$()$(br)$(l:sinistergears:gambit/requiem)两代王朝与战利品$()"
     }
   ]
 }

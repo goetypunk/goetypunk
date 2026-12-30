@@ -40,11 +40,12 @@ public final class Gambit {
                     .fireImmune().clientTrackingRange(12).updateInterval(1).build(SinisterGears.id(ID).toString()));
     public static final RegistryObject<Item> CLOCK=SinisterGears.ITEMS.register("duel_clock",ClockItem::new);
     public static final RegistryObject<Item> WATCH=SinisterGears.ITEMS.register("borrowed_second",BorrowedSecond::new);
+    public static final RegistryObject<Item> SIGNET=SinisterGears.ITEMS.register("regent_signet",RegentSignet::new);
     static final List<RegistryObject<EntityType<TableMan>>> TOKENS=new ArrayList<>();
     static final String[] NAMES={"pawn","knight","bishop","rook","queen","king"};
     static final CourtPiece[] COURT={CourtPiece.SOLDIER,CourtPiece.KNIGHT,CourtPiece.BISHOP,
             CourtPiece.CHARIOT,CourtPiece.QUEEN,CourtPiece.KING};
-    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(SinisterGears.id("wager"),()->"buried1","buried1"::equals,"buried1"::equals);
+    static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(SinisterGears.id("wager"),()->"sepulchre1","sepulchre1"::equals,"sepulchre1"::equals);
     static {
         for(int i=1;i<=6;i++){
             int role=i;
@@ -79,7 +80,7 @@ public final class Gambit {
                 .add(Attributes.ATTACK_DAMAGE,16).add(Attributes.KNOCKBACK_RESISTANCE,.96)
                 .add(Attributes.MOVEMENT_SPEED,.255).add(Attributes.FOLLOW_RANGE,48).build());
     }
-    static Component line(String key,Object... values){
+    static net.minecraft.network.chat.MutableComponent line(String key,Object... values){
         return Component.translatable("gambit.sinistergears."+key,values);
     }
     private static final class ClockItem extends Item {
@@ -124,6 +125,12 @@ public final class Gambit {
             p.displayClientMessage(line(reason),true);
             return InteractionResult.FAIL;
         }
+    }
+    @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void target(net.minecraftforge.event.entity.living.LivingChangeTargetEvent event){
+        var target=event.getNewTarget();
+        if(target instanceof CourtServant c && c.crowned() || target instanceof Horologist h && h.sleeping())
+            event.setNewTarget(null);
     }
     @SubscribeEvent public static void truce(LivingAttackEvent event){
         if(event.getEntity().level() instanceof ServerLevel world){

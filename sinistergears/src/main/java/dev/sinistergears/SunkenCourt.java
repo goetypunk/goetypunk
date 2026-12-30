@@ -6,9 +6,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -25,7 +29,7 @@ public record SunkenCourt(Vec3 origin, Direction south) {
     public static final int PITCH=5;
     public static final int SPAN=8*PITCH;
     public static final String HALL="sunken_court", FLOOR="foundry_board";
-    public static final Vec3i SIZE=new Vec3i(72,50,80);
+    public static final Vec3i SIZE=new Vec3i(104,50,80);
     public Vec3 world(double x,double y,double z){
         var east=south.getCounterClockWise();
         return origin.add(x*east.getStepX()+z*south.getStepX(),y,x*east.getStepZ()+z*south.getStepZ());
@@ -100,6 +104,41 @@ public record SunkenCourt(Vec3 origin, Direction south) {
         return null;
     }
 
+    /**
+     * Only generated courts and the operator's complete hall have occupants
+     * and grave goods. A player copying the schematic gets empty chests.
+     * Each chunk reproduces the same whole-house layout, then handles only
+     * its own positions. Never query an adjacent chunk or reroll on load.
+     */
+    void inter(WorldGenLevel level,BoundingBox bounds){
+        Vec3 resting=world(0,0,-12.5);
+        if(bounds.isInside(BlockPos.containing(resting))){
+            var boss=Gambit.BOSS.get().create(level.getLevel());
+            if(boss!=null){
+                boss.slumber(this);
+                boss.moveTo(resting.x,resting.y,resting.z,south.toYRot(),0);
+                boss.yHeadRot=boss.yBodyRot=boss.getYRot();
+                level.addFreshEntity(boss);
+            }
+        }
+        var draw=RandomSource.create(level.getSeed() ^ BlockPos.containing(origin).asLong() ^ 0xDDE14B1215ABL);
+        for(int side:new int[]{-1,1}){
+            for(int z:new int[]{-22,0,22}){
+                BlockPos chest=BlockPos.containing(world(side*48.5,0,z+.5));
+                if(bounds.isInside(chest) && level.getBlockEntity(chest) instanceof RandomizableContainerBlockEntity box){
+                    String table=z<0?"crown_vault":z==0?"silent_chapel":"watch_ossuary";
+                    box.setLootTable(SinisterGears.id("chests/"+table),level.getRandom().nextLong());
+                }
+                BlockPos sentinel=BlockPos.containing(world(side*43.5,0,z+.5+(draw.nextBoolean()?2:-2)));
+                if(bounds.isInside(sentinel))RuinSentry.place(level,sentinel);
+            }
+            for(int door:new int[]{-16,15}){
+                BlockPos sentinel=BlockPos.containing(world(side*27.5,0,door+.5));
+                if(draw.nextBoolean() && bounds.isInside(sentinel))RuinSentry.place(level,sentinel);
+            }
+        }
+    }
+
     /** Operator convenience for test worlds. Blueprint placement is always
      * available without a command. No chunk is overwritten by ringing a clock. */
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
@@ -145,6 +184,7 @@ public record SunkenCourt(Vec3 origin, Direction south) {
         var base=start.offset(size.getX()/2,floorOnly?1:6,size.getZ()/2);
         var hall=new SunkenCourt(Vec3.atLowerCornerOf(base),Direction.SOUTH);
         if(!hall.ready(w)){p.sendSystemMessage(Gambit.line("chipped"));return 0;}
+        if(!floorOnly)hall.inter(w,BoundingBox.fromCorners(start,end));
         Vec3 point=hall.world(0,0,24);
         p.teleportTo(w,point.x,point.y,point.z,180,22);
         p.setDeltaMovement(Vec3.ZERO);

@@ -2,19 +2,19 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>铁皮王庭 · 诡厄动力 1.2.1</title>
+<title>铁皮王庭 · 诡厄动力 1.5.0</title>
 <style>/*COURT_CSS*/</style>
 </head>
 <body>
 <header><div class="page mast">
 <div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M26 2 48 14v24L26 50 4 38V14ZM12 17l7 6 7-11 7 11 7-6-3 15-11 9-11-9Z"/><path fill="var(--aqua)" d="m26 20 6 7-6 7-6-7z"/></svg><span>诡厄动力<small>SINISTER GEARS</small></span></div>
 <nav aria-label="手册章节"><a href="#court">机兵图鉴</a><a href="#assembly">搭建图纸</a><a href="#factory">生产流程</a></nav>
-<span class="ver">MC 1.20.1&nbsp;&nbsp; / &nbsp;&nbsp;v1.2.1</span>
+<span class="ver">MC 1.20.1&nbsp;&nbsp; / &nbsp;&nbsp;v1.5.0</span>
 </div></header>
 <main class="page" id="court">
 <div class="heading"><span class="kicker">THE CLOCKWORK COURT</span><h1>铁皮王庭</h1><p>六具钢铁之躯，一颗跳动的心脏。</p></div>
 <div class="roster" id="roster" role="group" aria-label="选择机兵"></div>
-<section class="folio" aria-label="机兵档案">
+<section id="gaits" class="folio" aria-label="机兵档案">
 <div class="stage">
 <svg id="astrolabe" viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="250" cy="250" r="209"/><circle cx="250" cy="250" r="198" stroke-width="4" stroke-dasharray="1 9.365"/><circle cx="250" cy="250" r="173"/><circle cx="250" cy="250" r="162" stroke-dasharray="2 6"/><path d="M250 5 422 250 250 495 78 250ZM5 250 250 78 495 250 250 422Z"/><path d="M250 30V470M30 250H470" stroke-dasharray="8,6"/><g id="ticks"></g></g></svg>
 <div class="plinth"></div>
@@ -28,10 +28,23 @@
 <h2 id="name"></h2>
 <p id="bio"></p>
 <dl class="stats" id="stats"></dl>
+<p class="resist">六种机兵都免疫中毒，受到的火焰伤害减半。</p>
 <div id="sequence" hidden>
 <div id="moves" aria-label="机兵动作"></div>
 <label for="frame"><span id="moveName">动作</span><span id="frameLabel"></span></label>
 <input type="range" min="0" max="32" step=".1" value="0" id="frame" aria-label="拖动逐帧查看动作">
+<div id="gaitTiming" hidden>
+  <div class="strideTop"><span id="beatOrder"></span><span id="speedRead"></span></div>
+  <div id="groundTracks" aria-label="四蹄支撑时段，亮条表示着地"></div>
+  <div class="strideButtons">
+    <button id="gaitToggle" type="button">暂停</button>
+    <button id="gaitSide" type="button">侧视</button>
+    <select id="gaitSpeed" aria-label="步态回放速度">
+      <option value="1">原速</option><option value=".5" selected>半速</option><option value=".25">四分之一速</option>
+    </select>
+    <small>亮条表示着地</small>
+  </div>
+</div>
 <div id="distanceBox" hidden><label for="distance"><span>初次接敌距离</span><span id="gap"></span></label>
 <input type="range" id="distance" min="5" max="12.875" step=".125" value="12.875"></div>
 </div>
@@ -116,6 +129,11 @@
 <h3>开工前</h3>
 <p>用书、齿轮和骨粉合成帕秋莉《夜班簿》。右击翻开第一章「开炉」，可查工艺、法术与所有图纸。工作台中央放安山机壳，上下各一块黄铜板，左右各一块诅咒金属锭，得到两个咒纹机壳。</p>
 <div id="route"></div>
+<h3>魂焰引擎 · 让灵魂推动车床</h3>
+<p>工作台上排中间放传动轴，中排用两枚缚魂齿轮夹住灵魂灯笼，下排用两张丧钟薄板夹住咒纹机壳。引擎侧贴有存魂的缄魂匣，顶部接竖轴。空手右击换挡，红石制动。</p>
+<div class="line"><b>Ⅰ</b><span>常速</span><i>32 RPM</i><i>2,048 SU</i><strong>每 5 秒消耗 1 SE</strong></div>
+<div class="line"><b>Ⅱ</b><span>增压</span><i>64 RPM</i><i>4,096 SU</i><strong>每 2.5 秒消耗 1 SE</strong></div>
+<p>车床可直接坐在引擎上。两层各贴一只缄魂匣，下匣供动力，上匣付加工费。单台引擎独用一块怨烬煤饼，常速运行 60 秒，增压运行 30 秒。</p>
 <h3>两条装配线</h3>
 <p>摄魂车床底部接入至少 16 RPM，缄魂匣贴在水平侧面。诅咒金属锭冲压成丧钟薄板，机械手把薄板装在齿轮上形成空腔齿轮，送入车床消耗 12 SE 得到缚魂齿轮。</p>
 <div class="line"><b>甲</b><span>精密构件</span><i>装缚魂齿轮</i><i>装红石粉</i><i>装丧钟薄板</i><i>冲压</i><strong>铁皮心脏</strong></div>

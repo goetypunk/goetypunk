@@ -2,15 +2,17 @@
 from pathlib import Path
 import json,sys,zipfile,hashlib
 root=Path(__file__).resolve().parents[1]
-jar=Path(sys.argv[1]) if len(sys.argv)>1 else root/'build/libs/sinistergears-1.20.1-1.8.1.jar'
+jar=Path(sys.argv[1]) if len(sys.argv)>1 else root/'build/libs/sinistergears-1.20.1-1.9.0.jar'
 res=root/'src/main/resources'
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 a=res/'assets/sinistergears'
 with zipfile.ZipFile(jar) as j:
     names=j.namelist()
+    assert not any(n.endswith("recipes/duel_clock.json") for n in names)
+    assert not any(b"sinistergears:duel_clock" in j.read(n) for n in names if "/patchouli_books/" in n and n.endswith(".json"))
     assert len(set(names))==len(names) and not any('sgtest/' in n for n in names)
-    assert 'version="1.8.1"' in j.read('META-INF/mods.toml').decode('utf8')
-    for role in ('Horologist','RegentRig','Verdict','Ceremony','ClockScreen','FoundryCamera','SunkenCourt','BuriedCourt','MusterTiming','MusterForge','Procession'):
+    assert 'version="1.9.0"' in j.read('META-INF/mods.toml').decode('utf8')
+    for role in ('Horologist','RegentRig','Verdict','Ceremony','ClockScreen','FoundryCamera','SunkenCourt','BuriedCourt','MusterTiming','MusterForge','Procession','EmptyCrown','RegentSignet','ChessMotion','CrownBar'):
         assert 'dev/sinistergears/'+role+'.class' in names
     for p in res.rglob('*'):
         if p.is_file():assert j.read(p.relative_to(res).as_posix())==p.read_bytes(),p
@@ -19,6 +21,9 @@ for language in ('zh_cn','en_us'):
     lang=read(a/'lang'/(language+'.json'))
     for i in range(1,6):
         for suffix in ('','b'):assert lang['gambit.sinistergears.decree'+str(i)+suffix].strip()
+    for key in ('afraid','late_cost1','late_cost2','white_crown','black_crown'):
+        assert lang['gambit.sinistergears.'+key]
+    if language=='zh_cn':assert lang['gambit.sinistergears.afraid']=='怕了？'
     folder=a/'patchouli_books/shift_ledger'/language/'entries/gambit'
     for k in ('chime','requiem','foundry','divination'):
         for page in read(folder/(k+'.json'))['pages']:

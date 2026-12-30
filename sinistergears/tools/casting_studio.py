@@ -9,7 +9,8 @@ import math
 import uuid
 from functools import lru_cache
 from pathlib import Path
-from procession import march
+from procession import march,advance
+from king_strikes import contacts
 
 TOOLS=Path(__file__).resolve().parent
 PROJECT=TOOLS.parent
@@ -45,6 +46,7 @@ def clip(pose,anim,t):
 def data():
     rig=json.loads((ASSETS/'rigs'/(RIG+'.json')).read_text('utf8'))
     rig['clips']['march']=march(rig)
+    rig['clips']['march2']=march(rig,True)
     return rig
 
 def pose(late,act,t):
@@ -63,15 +65,17 @@ def pose(late,act,t):
     reverse=(t/32>.52) if act=='shift' else late
     s=wheel(clock/14,.7)*(-1 if reverse else 1)
     for key,d in [('orrery',30),('watch',-45),('hiddenSun',-30),('bearingR',45),('bearingL',-45)]:r(key,2,s*d)
-    r('oracle',4,-.91*math.sin(t*.082))
-    r('aureole',2,math.degrees(.028*math.sin(t*.053)))
-    r('carriage',4,-.64*math.sin(t*.067))
+    life=ease((t-15)/30) if act=='intro' else 1
+    r('oracle',4,-life*.91*math.sin(t*.082))
+    r('aureole',2,math.degrees(life*.028*math.sin(t*.053)))
+    r('carriage',4,-life*.64*math.sin(t*.067))
     for n,k in enumerate('RL'):
-        r('flap'+k,0,math.degrees(math.sin(t*.094+n*2)*.049))
-        r('pennon'+k+'1',2,math.degrees(math.sin(t*.085+n*1.1)*.045))
+        r('flap'+k,0,math.degrees(life*math.sin(t*.094+n*2)*.049))
+        r('pennon'+k+'1',2,math.degrees(life*math.sin(t*.085+n*1.1)*.045))
     if act=='court':r('ancestor' if late else 'visage',0,math.degrees(.108))
     if act=='shift':clip(out,bank['change'],t/32)
-    elif act!='idle':clip(out,bank[act],t)
+    elif act!='idle':clip(out,bank['march2' if act=='march' and late else act],t)
+    if act in ('rage1','rage5'):advance(out,t,contacts[1][int(act[-1])-1])
     return out
 
 def sequences(late):

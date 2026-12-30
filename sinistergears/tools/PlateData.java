@@ -47,15 +47,34 @@ public final class PlateData {
         return n;
     }
     public static void main(String[] args)throws Exception{
-        var all=new JsonArray();
+        boolean motion=args.length>1 && args[1].equals("--motion");
+        var all=motion?JSON.fromJson(Files.readString(Path.of(args[0])),JsonArray.class):new JsonArray();
         var rng=new Random(1);
         int diagrams=0,probes=0,beats=0;
         for(int phase=0;phase<=1;phase++){
-            var spells=new JsonArray();
+            var spells=motion?all.get(phase).getAsJsonArray():new JsonArray();
             for(int kind=1;kind<=5;kind++){
-                double distance=switch(kind){case 2->9.0;case 4->6.25;default->3.8;};
+                boolean walking=phase==1 && (kind==Verdict.SCYTHE || kind==Verdict.SWEEP);
+                if(motion && !walking)continue;
+                double distance=walking?4.2:switch(kind){case 2->9.0;case 4->6.25;default->3.8;};
                 Vec3 aim=new Vec3(0,0,distance);
                 var v=new Verdict(kind,phase==1,120,Vec3.ZERO,aim,0,4);
+                if(walking){
+                    // Simulate an unobstructed floor, then save at a partial
+                    // stride with a wall closing after the first cut.
+                    var tag=v.save();
+                    tag.putDouble("Stride",.54);
+                    tag.putDouble("Stop",.54*v.pulses());
+                    v=Verdict.load(tag);
+                    tag.putDouble("Stop",.69);
+                    var blocked=Verdict.load(tag);
+                    test(v.stepping() && v.wave(0).equals(blocked.wave(0)),"completed mark retained");
+                    test(Math.abs(blocked.distanceAt(v.lastHit())-.69)<1e-6,"new obstacle");
+                    for(int i=0;i<v.pulses();i++){
+                        test(Math.abs(v.originAt(v.contact(i)).z-.54*(i+1))<1e-6,"advance");
+                        test(v.wave(i).get(0).at().z>blocked.wave(i).get(0).at().z || i==0,"clipped wave");
+                    }
+                }
                 if(kind==4){
                     for(int i=0;i<v.pulses();i++)test(v.wave(i).size()==9,"portable field");
                     v=v.board(new SunkenCourt(new Vec3(-2.5,0,3.75),Direction.SOUTH));
@@ -75,6 +94,15 @@ public final class PlateData {
                 spell.addProperty("end",v.duration());
                 spell.addProperty("target",distance);
                 spell.addProperty("grand",kind==4);
+                if(walking){
+                    var travel=new JsonArray();
+                    for(int t=0;t<=v.duration();t++){
+                        double d=v.distanceAt(t);
+                        test(d==restored.distanceAt(t) && d>=v.distanceAt(t-1),"continuous save");
+                        travel.add(d);
+                    }
+                    spell.add("travel",travel);
+                }
                 var timeline=new JsonArray();
                 for(int i=0;i<v.pulses();i++){
                     test(v.contact(i)==HITS[phase][kind-1][i] && v.damageAt(i)==DAMAGE[phase][kind-1][i],"pulse values");
@@ -100,11 +128,12 @@ public final class PlateData {
                     beats++;
                 }
                 spell.add("beats",timeline);
-                spells.add(spell);diagrams++;
+                if(motion)spells.set(kind-1,spell);else spells.add(spell);
+                diagrams++;
             }
-            all.add(spells);
+            if(!motion)all.add(spells);
         }
-        int grid=checkGrid();
+        int grid=motion?0:checkGrid();
         Files.writeString(Path.of(args[0]),JSON.toJson(all));
         System.out.println("PASS "+diagrams+" attacks, "+beats+" pulses, "+probes+
                 " sampled pairs, NBT restoration and "+grid+" board pairs across four orientations");

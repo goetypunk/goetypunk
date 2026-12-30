@@ -63,7 +63,7 @@ def crown_sheet():
             text(d,x,top+521,NAMES[k]+'  ·  '+detail,26,[IVORY,OXIDE,AQUA][n],'title',4)
     d.line((84,1280,w-84,1280),'#5f493e',2)
     text(d,w/2,1320,'主手空着右击摘下面具   /   再次右击戴回   /   面具破损随生命值变化',22,IVORY,'cn',2)
-    text(d,w/2,1364,'SINISTER GEARS    /    1.2.1',13,GOLD,'serif',4)
+    text(d,w/2,1364,'SINISTER GEARS    /    1.4.1',13,GOLD,'serif',4)
     return im
 
 def unit(im,k,az,el,x,y,S,clip,t,wear=0,motion=None):

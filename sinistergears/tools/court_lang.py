@@ -6,7 +6,7 @@ pairs={}
 def add(k,zh,en):
     pairs[k]=(zh,en)
 add('book.sinistergears.name','夜班簿','Shift Ledger')
-add('book.sinistergears.subtitle','诡厄动力 · 1.2.1','Sinister Gears · 1.2.1')
+add('book.sinistergears.subtitle','诡厄动力 · 1.5.0','Sinister Gears · 1.5.0')
 add('book.sinistergears.landing',
     '若你在掌灯后接班，先听车床。$(br2)一声是齿轮，第二声是铁皮心脏。第三声若从背后传来，记得把冉冉冒烟的经书交还主教。$(br2)从「开炉」起步，或翻开右页查找图纸。',
     'Take the late shift. Listen. The first click is a cog, the second is a Tin Heart. At the third, give the Bishop back his smoking book.$(br2)Start at First shift or browse the plans on the right.')
@@ -47,10 +47,10 @@ for key,zh,en,z,e in [
 for k,zh,en in [
     ('cursed_soldier','近战 9 点，盾挡三次。数量不限。','9 melee damage. Blocks three hits. No limit.'),
     ('ominous_knight','5 格外起跳，范围纵劈 25，挥砍 20。可骑乘，限六名。','Leap from 5 blocks for 25 area damage. Slash 20. Rideable. Limit 6.'),
-    ('profane_bishop','晚祷之矢造成 13 点远程伤害。每人最多六名。','13 ranged damage per bolt. Limit 6.'),
-    ('soul_chariot','冲过目标约 2 格。沿途非友方生物各受 28 点，正撞抛高，擦撞向外甩。限六辆。','Hits each non-ally for 28. Direct hits lift, glancing hits fling outward. Runs 2 blocks past the mark. Limit 6.'),
-    ('iron_queen','远射 20，横扫 40。胸腔可禁锢非首领 5 秒。每人最多两名。','Bolt 20, sweep 40. Can imprison non-boss foes for 5s. Limit 2.'),
-    ('false_king','遇敌撤退，每 10 秒为 200 格内同主的其他机兵赐福。每人最多两名。','Flees danger. Blesses this master’s other courtiers within 200 blocks every 10s. Limit 2.')]:
+    ('profane_bishop','边施法边横移，受逼近时后撤。晚祷之矢 13 点，限六名。','Sidesteps to cast, backs away up close. Bolts deal 13. Limit 6.'),
+    ('soul_chariot','冲过目标约 4 格，可越一格沟坎。沿途非友方各受 28 点并被击飞。限六辆。','Charges 4 blocks past the mark, crossing a 1-block gap or step. Hits non-allies for 28 and flings them. Limit 6.'),
+    ('iron_queen','边射击边逼近，远射 20，斜斩 40。可禁锢非首领 5 秒。限三名。','Advances while firing. Bolt 20, sweep 40. Can imprison non-boss foes for 5s. Limit 3.'),
+    ('false_king','遇敌撤退，每 10 秒为 200 格内同主的其他机兵赐福。每人最多三名。','Flees danger. Blesses this master’s other courtiers within 200 blocks every 10s. Limit 3.')]:
     pre='sinistergears.ponder.'+k+'.'
     title=pairs['entity.sinistergears.'+k]
     add(pre+'header','铁皮心脏 · '+title[0],'Tin Heart · '+title[1])

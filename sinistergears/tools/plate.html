@@ -172,7 +172,7 @@ footer small{color:var(--gold);font:13px Georgia;letter-spacing:.14em}
   <button id="detail" aria-pressed="false" title="跟随面部"><svg viewBox="0 0 24 24"><path d="M5 4l7-2 7 2v10l-7 8-7-8zM8 9l2 1m6-1-2 1m-2 1v6"/></svg>面部</button>
   <button id="sword" aria-pressed="false" title="跟随剑柄和刃尖"><svg viewBox="0 0 24 24"><path d="M7 14L18 3l3-.2-.3 3.3L10 17m-5-5 7 7m-4-3-5 5m-1-1 2 2"/></svg>跟剑</button>
   <button id="back" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9a10 10 0 0 1 18 2 9 9 0 0 1-13 9M3 4v5h5"/></svg>背面</button>
-  <button id="trail" aria-pressed="false" title="叠加剑尖最近 6 刻的轨迹">刃迹</button>
+  <button id="trail" aria-pressed="true" title="叠加剑尖最近 6 刻的轨迹">刃迹</button>
  </div>
  <div class="tools">
   <button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 16C-4 12 3 6 13 6c12 0 12 10 1 11m3-4-4 4 4 4"/></svg>转台</button>
@@ -201,7 +201,7 @@ footer small{color:var(--gold);font:13px Georgia;letter-spacing:.14em}
  </div>
 </section>
 <section class="armory" aria-label="攻击与走位">
- <div class="nameplate"><small id="ordinal"></small><span>基础生命 400　/　护甲 15</span></div>
+ <div class="nameplate"><small id="ordinal"></small><span>生命 400　/　护甲 15　/　单次限伤 20</span></div>
  <p id="verse"></p>
  <div class="section"><span>五式</span><small>选择招式播放　·　右侧为每击伤害</small></div>
  <div class="moves" role="group" aria-label="攻击动作">
@@ -226,12 +226,12 @@ footer small{color:var(--gold);font:13px Georgia;letter-spacing:.14em}
 <details>
  <summary>双响棋钟　<small>召唤、棋局与操作</small></summary>
  <div class="notes">
- <article><h3>沉日铸庭</h3><p>非和平难度下，手持双响棋钟，右击白方走道中间的一颗铁皮心脏。按 V 在俯视与棋谱间切换。也可在普通空地敲钟。建议预留至少九格净空。</p></article>
- <article><h3>两局对弈</h3><p>开战前、实际最大生命的一半时各一盘，你执白先行。双方每吃一子可获得一名临时机兵。掀桌会保留已吃子，同时让你承受 30 秒灵魂饥饿和 60 秒缓慢Ⅰ。</p></article>
+ <article><h3>落日铸庭</h3><p>非和平难度下，靠近黑方半场沉睡的先王即可将他唤醒。按 V 在俯视与棋谱间切换。击败先王后，持铁皮心脏右击他留下的遗物，可重开挑战。</p></article>
+ <article><h3>两局对弈</h3><p>开战前与半血时各一盘，你执白先行。每吃一子，己方获得一名临时机兵。将杀方另得一位无敌、不会被锁定的虚伪国王。掀桌保留已吃子。首局承受灵魂饥饿Ⅰ 30 秒和缓慢Ⅰ 60 秒。次局承受灵魂饥饿Ⅱ 30 秒，缓慢Ⅱ和虚弱Ⅱ各 60 秒。</p></article>
  <article><h3>逐刻看剑</h3><p>「跟剑」让镜头跟着剑柄和刃尖移动。「刃迹」描出剑尖最近六刻的轨迹。两者同时打开时，金色箭头指示剑刃的实际朝向。暂停后可用逗号和句号逐刻查看。预警图沿用实战判定，按固定目标计算，忽略地形、击退与护甲。</p></article>
  </div>
 </details>
-<footer><span>H 切换阶段　·　1–5 选招　·　空格暂停　·　点击命中时间定格</span><small>1.6.0　/　FORGE 1.20.1</small></footer>
+<footer><span>H 切换阶段　·　1–5 选招　·　空格暂停　·　点击命中时间定格</span><small>FORGE_MOD_VERSION　/　FORGE 1.20.1</small></footer>
 </main>
 <script id="data" type="application/json">RIG_DATA</script>
 <script id="shapes" type="application/json">ZONE_DATA</script>

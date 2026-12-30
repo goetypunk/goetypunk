@@ -19,7 +19,8 @@ final class RegentRig {
         {"","strike1","strike2","strike3","strike4","strike5"},
         {"","rage1","rage2","rage3","rage4","rage5"}
     };
-    private final ModelPart body,carriage,face,back,armillary,pinion,hidden,rook,halo;
+    private final ModelPart body,keel,carriage,face,back,armillary,pinion,hidden,rook,halo;
+    private final float keelRest;
     private final ModelPart[] locks=new ModelPart[2],rags=new ModelPart[2],rails=new ModelPart[2];
     private final Foot[] feet=new Foot[6];
     private final CourtMotion motion;
@@ -31,7 +32,8 @@ final class RegentRig {
         parts=root.getAllParts().toList();
         motion=new CourtMotion(root,CourtRenderer.data(ID));
         body=root.getChild("body");
-        var keel=body.getChild("keel");
+        keel=body.getChild("keel");
+        keelRest=keel.y;
         var vertebra=keel;
         for(int i=0;i<8;i++)vertebra=vertebra.getChild("column"+i);
         carriage=vertebra.getChild("carriage");
@@ -128,7 +130,7 @@ final class RegentRig {
         for(int i=0;i<13;i++){
             double age=Math.max(0,Math.min(path.length-1.0001,(time-i*.235)*2));
             Vec3 p=path[(int)age].lerp(path[(int)age+1],age-(int)age);
-            Vec3 world=v.source.add(across.scale(p.x)).add(0,p.y,0).subtract(forward.scale(p.z));
+            Vec3 world=v.originAt(age*.5).add(across.scale(p.x)).add(0,p.y,0).subtract(forward.scale(p.z));
             if(prev!=null){
                 float alpha=1-i/13f;
                 int color=((int)(alpha*214)<<24)|(v.late?0xff4431:0x6fdcff);
@@ -136,6 +138,31 @@ final class RegentRig {
                 HorologistRenderer.beam(pen,ms,prev,world,.042*alpha,((int)(alpha*255)<<24)|0xfff0b1);
             }
             prev=world;
+        }
+    }
+
+    // Tripod A is R0/L1/R2. Lock a shoe in world space until it lifts
+    // again, translating only the chassis underneath it. During recovery
+    // the trailing three catch up without dragging the planted three.
+    private void closeIn(Verdict v,float t){
+        float compression=keel.y-keelRest;
+        double root=v.distanceAt(t);
+        for(int side=0;side<2;side++){
+            float lift=0;
+            double shoe=0;
+            for(int i=side;i<=v.pulses();i+=2){
+                boolean recover=i==v.pulses();
+                float begin=recover?v.lastHit()+4:v.contact(i)-11;
+                if(t<=begin)break;
+                float u=Mth.clamp((t-begin)/(recover?8:9),0,1);
+                double goal=v.distanceAt(recover?v.lastHit():v.contact(i));
+                if(i+1<v.pulses())goal+=.24*(v.distanceAt(v.contact(i+1))-goal);
+                float scale=(float)Math.min(1,Math.abs(goal-shoe)/.42);
+                shoe=Mth.lerp(ease(u),shoe,goal);
+                lift=u>=1?0:(recover?6.2f:10.1f)*scale*Mth.sin(Mth.PI*u);
+            }
+            for(int i=side;i<feet.length;i+=2)
+                feet[i].place(lift+compression,(float)((root-shoe)*32));
         }
     }
 
@@ -198,21 +225,28 @@ final class RegentRig {
             motion.play("fall",h.deathTime+partial);
             return body;
         }
+        if(h.sleeping()){
+            // Folded tablets, bowed head, telescoped spine, arrested
+            // escapement. Frame zero also starts the awakening sequence.
+            motion.play("intro",0);
+            return body;
+        }
         float entrance=h.entrance(partial);
         boolean arriving=h.round()==1 && entrance<84;
         if(arriving)motion.play("intro",entrance);
         float clock=arriving?Math.max(0,entrance-35):age;
+        float life=arriving?ease((entrance-15)/30):1;
         float tooth=ratchet(clock/14,.7f)*(phase>.52f?-1:1);
         armillary.zRot+=tooth*Mth.PI/6;
         pinion.zRot-=tooth*Mth.PI/4;
         hidden.zRot-=tooth*Mth.PI/6;
-        rook.y-=.91f*Mth.sin(age*.082f);
-        halo.zRot+=.028f*Mth.sin(age*.053f);
-        carriage.y-=.64f*Mth.sin(age*.067f);
+        rook.y-=life*.91f*Mth.sin(age*.082f);
+        halo.zRot+=life*.028f*Mth.sin(age*.053f);
+        carriage.y-=life*.64f*Mth.sin(age*.067f);
         for(int i=0;i<2;i++){
             locks[i].zRot+=tooth*(i==0?.785398f:-.785398f);
-            rags[i].xRot+=Mth.sin(age*.094f+i*2)*.049f;
-            rails[i].zRot+=Mth.sin(age*.085f+i*1.1f)*.045f;
+            rags[i].xRot+=life*Mth.sin(age*.094f+i*2)*.049f;
+            rails[i].zRot+=life*Mth.sin(age*.085f+i*1.1f)*.045f;
         }
         if(arriving)return body;
         if(game!=null){
@@ -228,6 +262,7 @@ final class RegentRig {
         }else if(v!=null){
             float t=v.age(time)+partial;
             motion.play(STRIKES[v.late?1:0][v.kind],t);
+            if(v.stepping())closeIn(v,t);
         }else{
             ModelPart eyes=phase>.52f?back:face;
             eyes.yRot+=Mth.clamp(yaw*Mth.DEG_TO_RAD,-.27f,.27f);
@@ -242,8 +277,15 @@ final class RegentRig {
                     float lift=a<.56f?0:Mth.sin(Mth.PI*u);
                     feet[i].place(8.7f*lift*f,13.4f*travel*f);
                 }
-                carriage.zRot+=.043f*Mth.sin(stride*1.018f)*f;
-                carriage.y-=1.23f*Math.abs(Mth.sin(stride*1.018f))*f;
+                float sway=Mth.sin(stride*1.018f),counter=Mth.cos(stride*1.018f);
+                carriage.zRot+=.043f*sway*f;
+                carriage.y-=1.23f*Math.abs(sway)*f;
+                carriage.xRot+=f*(phase>.5f?.084f:.046f);
+                carriage.yRot-=.071f*counter*f;
+                eyes.yRot+=.056f*counter*f;
+                carriage.getChild("upperR").xRot-=f*(.081f+.073f*sway);
+                carriage.getChild("upperL").xRot+=f*(.084f*sway-.047f);
+                for(int i=0;i<2;i++)rags[i].xRot+=f*(.129f+.062f*Mth.sin(stride*1.018f+i));
             }
         }
         return body;

@@ -29,6 +29,11 @@ public final class SinisterGears {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
+    public static final RegistryObject<EmptyCrown> CROWN = BLOCKS.register("empty_crown",
+            () -> new EmptyCrown(metal().strength(4,1200).noOcclusion().noLootTable().lightLevel(s -> 11)));
+    public static final RegistryObject<BlockEntityType<EmptyCrown.Memory>> CROWN_BE = TILES.register("empty_crown",
+            () -> BlockEntityType.Builder.of(EmptyCrown.Memory::new, CROWN.get()).build(null));
+
     public static final RegistryObject<Block> CASING = BLOCKS.register("hexed_casing", () -> new Block(metal()));
     public static final RegistryObject<Block> IVORY = BLOCKS.register("ivory_seal", () -> new Block(metal().lightLevel(s -> 13)));
     public static final RegistryObject<Block> JET = BLOCKS.register("jet_seal", () -> new Block(metal().lightLevel(s -> 12)));
@@ -84,7 +89,7 @@ public final class SinisterGears {
     public SinisterGears() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         WorksDecor.register();
-        for (var block : BLOCKS.getEntries())
+        for (var block : BLOCKS.getEntries()) if(!block.getId().equals(CROWN.getId()))
             ITEMS.register(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));
         FocusItems.register();
         ServantEgg.register();

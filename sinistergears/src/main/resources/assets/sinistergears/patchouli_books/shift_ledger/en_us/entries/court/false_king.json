@@ -8,7 +8,7 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:false_king",
       "scale": 0.74,
-      "text": "60 HP   Armor 10$(br)No attack. Limit 2."
+      "text": "60 HP   Armor 10$(br)No attack. Limit 3."
     },
     {
       "type": "patchouli:spotlight",
