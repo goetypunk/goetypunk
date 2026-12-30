@@ -1,4 +1,8 @@
-# 诡厄动力 1.8.0 · 沉日铸庭与地表工业遗迹
+# 诡厄动力 1.8.1 · 沉日铸庭与地表工业遗迹
+
+## 1.8.1 · 先王出招时不再显示文字提示
+
+两阶段的招式名、躲避说明和连段提示均已关闭。地面预警、战斗音效和棋局消息保持原样。
 
 ## 1.8.0 · 铁锈与夜钟
 
@@ -50,7 +54,7 @@
 
 适用于 Minecraft Java 1.20.1、Forge 和 Java 17。实机环境使用 Forge 47.4.20、机械动力 6.0.8、诡厄巫法 2.5.61.1、Curios 5.14.1、Patchouli 85 及相应前置。
 
-模组本体为 `sinistergears-1.20.1-1.8.0.jar`。将这一份 JAR 放入实例的 mods 文件夹。同一实例只保留一份 sinistergears，先前正式版和试装版请分开存放。客户端和服务端应使用同一版本。先结束旧版已开启的战斗，升级存档前请留副本。
+模组本体为 `sinistergears-1.20.1-1.8.1.jar`。将这一份 JAR 放入实例的 mods 文件夹。同一实例只保留一份 sinistergears，先前正式版和试装版请分开存放。客户端和服务端应使用同一版本。先结束旧版已开启的战斗，升级存档前请留副本。
 
 ## 进入沉日铸庭
 
@@ -112,7 +116,7 @@
 
 Gradle 解析 Create 6.0.8-289、Flywheel 1.0.5、Ponder 1.0.91、Registrate MC1.20-1.3.3。可在 `libs` 放入 `Registrate-MC1.20-1.3.3.jar`。首次构建需要访问 Gradle、Forge 和相关 Maven 仓库。
 
-在本项目根目录运行 `gradlew.bat build`。发布文件位于 `build/libs/sinistergears-1.20.1-1.8.0.jar`。运行 `python tools/check_counterking.py` 可检查成品、两种语言、夜班簿、贴图和模型。Python 脚本建议使用 3.12，检查成品只需要标准库。
+在本项目根目录运行 `gradlew.bat build`。发布文件位于 `build/libs/sinistergears-1.20.1-1.8.1.jar`。运行 `python tools/check_counterking.py` 可检查成品、两种语言、夜班簿、贴图和模型。Python 脚本建议使用 3.12，检查成品只需要标准库。
 
 `gradlew.bat -Psgtests probeJar` 另行生成测试模组。它只用于独立的自动化测试实例，会创建测试世界、布景、移动角色、保存截图并自动退出。实际游戏只需要正常的模组 JAR。测试程序源代码在 `src/probe`，主模组不引用它。
 

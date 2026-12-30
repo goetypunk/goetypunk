@@ -2,14 +2,14 @@
 from pathlib import Path
 import json,sys,zipfile,hashlib
 root=Path(__file__).resolve().parents[1]
-jar=Path(sys.argv[1]) if len(sys.argv)>1 else root/'build/libs/sinistergears-1.20.1-1.8.0.jar'
+jar=Path(sys.argv[1]) if len(sys.argv)>1 else root/'build/libs/sinistergears-1.20.1-1.8.1.jar'
 res=root/'src/main/resources'
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 a=res/'assets/sinistergears'
 with zipfile.ZipFile(jar) as j:
     names=j.namelist()
     assert len(set(names))==len(names) and not any('sgtest/' in n for n in names)
-    assert 'version="1.8.0"' in j.read('META-INF/mods.toml').decode('utf8')
+    assert 'version="1.8.1"' in j.read('META-INF/mods.toml').decode('utf8')
     for role in ('Horologist','RegentRig','Verdict','Ceremony','ClockScreen','FoundryCamera','SunkenCourt','BuriedCourt','MusterTiming','MusterForge','Procession'):
         assert 'dev/sinistergears/'+role+'.class' in names
     for p in res.rglob('*'):

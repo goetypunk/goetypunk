@@ -138,7 +138,7 @@
   "court.sinistergears.inspect": "%s · 生命 %s/%s · 使用%s维修",
   "court.sinistergears.shield": " · 盾牌 %s/%s",
   "book.sinistergears.name": "夜班簿",
-  "book.sinistergears.subtitle": "诡厄动力 · 1.8.0",
+  "book.sinistergears.subtitle": "诡厄动力 · 1.8.1",
   "book.sinistergears.landing": "钟楼里的舌头早已锈断。每到午夜，地下仍有两声钟响。$(br2)第一声，空厂里所有的铁面孔都朝向同一扇门。第二声，门上的铜把手从里面缓缓转动。$(br2)$(l)开炉$()收录工坊器械。机兵的图纸在$(l)铁皮王庭$()，通往地底的路在$(l)双响棋庭$()。",
   "item.sinistergears.cursed_soldier_spawn_egg": "诅咒机兵刷怪蛋",
   "item.sinistergears.ominous_knight_spawn_egg": "不祥黑骑刷怪蛋",

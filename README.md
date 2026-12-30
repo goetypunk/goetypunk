@@ -2,9 +2,11 @@
 
 **Minecraft Java 1.20.1　·　Forge 47.4.20　·　Java 17**
 
-## 诡厄动力独立版 1.8.0 · 铁锈与夜钟
+## 诡厄动力独立版 1.8.1 · 铁锈与夜钟
 
-[模组下载](https://github.com/goetypunk/goetypunk/releases/download/sinistergears-v1.8.0/sinistergears-1.20.1-1.8.0.jar)　·　[发布说明与完整包](https://github.com/goetypunk/goetypunk/releases/tag/sinistergears-v1.8.0)　·　[安装与玩法](sinistergears/从这里开始.md)　·　[夜班簿选读](sinistergears/夜班簿-试读.md)
+[模组下载](https://github.com/goetypunk/goetypunk/releases/download/sinistergears-v1.8.1/sinistergears-1.20.1-1.8.1.jar)　·　[发布说明与完整包](https://github.com/goetypunk/goetypunk/releases/tag/sinistergears-v1.8.1)　·　[安装与玩法](sinistergears/从这里开始.md)　·　[夜班簿选读](sinistergears/夜班簿-试读.md)
+
+1.8.1 移除了先王两个阶段的全部出招文字，保留地面预警、音效和棋局消息。
 
 废弃抽水站、锅炉厂和断梭纺机塔中散落着机兵蓝图。用预言仪式寻找地下的沉日铸庭，敲响双响棋钟，挑战逆刻先王。
 

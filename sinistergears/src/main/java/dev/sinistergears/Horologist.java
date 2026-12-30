@@ -592,8 +592,6 @@ public final class Horologist extends Monster {
             int age=current.age(now);
             if(current.form==3 && current.late && current.kind==Verdict.BELL && age==current.hit)
                 player.displayClientMessage(Gambit.line("invert"),true);
-            if(current.form==4 && current.late && current.kind==Verdict.BELL && age==current.hit)
-                player.displayClientMessage(Gambit.line("bishop"),true);
             if(current.form==2 && current.late && age==current.hit && !current.traced){
                 // Record the second position before applying the first hit's impulse.
                 current=current.thread(player.position());
@@ -686,10 +684,14 @@ public final class Horologist extends Monster {
         var strike=new Verdict(which,round==2,now,position(),target.position(),getYRot(),guise());
         if(guise()>=3 && which==Verdict.BELL && grand())strike=strike.board(court());
         cast(strike);
-        if(guise()==4)playSound(which==Verdict.BELL?SoundEvents.BELL_RESONATE:SoundEvents.IRON_GOLEM_REPAIR,1.56f,round==2?.61f:.87f);
-        else if(guise()==3)playSound(which==Verdict.BELL?SoundEvents.BEACON_POWER_SELECT:SoundEvents.SCULK_CLICKING,1.72f,round==2?.69f:.86f);
+        if(strike.form==4){
+            // Both reigns telegraph attacks through the arena and mechanical sounds alone.
+            playSound(which==Verdict.BELL?SoundEvents.BELL_RESONATE:SoundEvents.IRON_GOLEM_REPAIR,1.56f,round==2?.61f:.87f);
+            return;
+        }
+        if(strike.form==3)playSound(which==Verdict.BELL?SoundEvents.BEACON_POWER_SELECT:SoundEvents.SCULK_CLICKING,1.72f,round==2?.69f:.86f);
         else playSound(which==Verdict.BELL?SoundEvents.BELL_BLOCK:SoundEvents.IRON_GOLEM_REPAIR,1.6f,round==2?.85f:.63f);
-        player.displayClientMessage(Gambit.line((guise()==1?"bastion":guise()==2?"strings":guise()==3?"spiral":guise()==4?"decree":"warning")+which+(round==2?"b":"")),true);
+        player.displayClientMessage(Gambit.line((strike.form==1?"bastion":strike.form==2?"strings":strike.form==3?"spiral":"warning")+which+(round==2?"b":"")),true);
     }
     @Override public void tick(){
         super.tick();
