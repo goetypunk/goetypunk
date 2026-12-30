@@ -1,7 +1,7 @@
 {
   "name": "虚伪国王",
   "category": "sinistergears:court",
-  "icon": "minecraft:gold_block",
+  "icon": "sinistergears:false_king_blueprint",
   "sortnum": 6,
   "pages": [
     {
@@ -9,6 +9,11 @@
       "entity": "sinistergears:false_king",
       "scale": 0.74,
       "text": "生命 60  护甲 10$(br)无攻击。限 2。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:false_king_blueprint",
+      "text": "断梭纺机塔的物资桶里，偶尔能找到虚伪国王蓝图。$(br2)右击阅读，解锁结构图和唤醒方法。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -76,39 +81,42 @@
         }
       },
       "enable_visualize": false,
-      "text": "含心脏共 87 块。思索第 6 幕。"
+      "text": "含心脏共 87 块。思索第 6 幕。",
+      "advancement": "sinistergears:blueprints/false_king"
     },
     {
       "type": "patchouli:text",
       "text": "宽 7 × 高 9 × 深 2$(br2)1 × 铁皮心脏$(br)13 × 咒纹机壳$(br)10 × 小齿轮$(br)12 × 黄铜块$(br)5 × 铁块$(br)5 × 切制铜块$(br)15 × 金块",
-      "title": "备料清单"
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/false_king"
     },
     {
       "type": "patchouli:text",
-      "text": "3 × 紫水晶块$(br)16 × 诅咒金属块$(br)5 × 黑暗金属块$(br)1 × 钻石块$(br)1 × 下界合金块$(br2)面向正面，心脏在第一排，左起第 4 列，地面往上数第 5 层。$(br2)另备一颗活力核心，右击心脏。",
-      "title": "定位与唤醒"
+      "text": "3 × 紫水晶块$(br)16 × 诅咒金属块$(br)5 × 黑暗金属块$(br)1 × 钻石块$(br)1 × 下界合金块$(br2)从正面看，心脏在第一排，左起第 4 列，从地面数第 5 层。$(br2)手持一颗活力核心右击心脏。",
+      "title": "定位与唤醒",
+      "advancement": "sinistergears:blueprints/false_king"
     },
     {
       "type": "patchouli:text",
-      "text": "每 10 秒抽取一次赐福，范围 200 格。同一主人在范围内的其他机兵获得相同效果，持续 15 秒。施令者自己除外。$(br2)力量 III、抗性提升 II、生命回复 III 三选一。",
+      "text": "国王每 10 秒随机颁下一道赐福。200 格内同一主人麾下的其他机兵得到相同效果，持续 15 秒。施令的国王自己除外。$(br2)力量 III、抗性提升 II、生命回复 III，每次只取一种。",
       "title": "战斗方式"
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:dark_ingot",
-      "text": "主人持此锭右击，每锭回复 15 点生命。灵魂能量无法修补。$(br2)重伤时笑面会露出一只镜眼。$(br2)主手空着，右击摘戴面具。"
+      "text": "主人手持黑暗金属锭右击国王，每锭回复 15 点生命。灵魂能量无法修补。$(br2)重伤时，笑面下露出一只镜眼。$(br2)主手空着，右击可摘戴面具。"
     },
     {
       "type": "patchouli:image",
       "images": [
         "sinistergears:textures/gui/ledger/king.png"
       ],
-      "text": "王令不会因撤退中断。",
+      "text": "撤退时王令照发。摘下的金面具还在笑。",
       "border": false
     },
     {
       "type": "patchouli:text",
-      "text": "国王不攻击。见到 8 格内的敌人会撤到 12 格外。受伤远离伤害源，着火寻找浅水，窒息时尝试挤出。$(br2)出口至少留 2 格宽、4 格高。",
+      "text": "国王从不出手。看见 8 格内的敌人，他会设法退到 12 格外。受伤时他会远离伤害源，着火就找浅水，窒息时尝试挤出。$(br2)给国王留的出口至少要有 2 格宽、4 格高。",
       "title": "国王的退路"
     }
   ]

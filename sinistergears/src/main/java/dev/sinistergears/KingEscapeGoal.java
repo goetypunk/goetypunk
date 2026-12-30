@@ -64,7 +64,7 @@ final class KingEscapeGoal extends Goal {
                 || state.is(Blocks.WITHER_ROSE) || state.is(Blocks.POWDER_SNOW);
     }
 
-    private static Vec3 hazard(CourtServant king,AABB box) {
+    static Vec3 hazard(CourtServant king,AABB box) {
         BlockPos lo=BlockPos.containing(box.minX,box.minY-.025,box.minZ);
         BlockPos hi=BlockPos.containing(box.maxX,box.maxY,box.maxZ);
         if (!king.level().hasChunksAt(lo,hi) || !king.level().getWorldBorder().isWithinBounds(box)) return box.getCenter();

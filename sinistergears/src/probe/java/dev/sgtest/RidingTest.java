@@ -44,6 +44,11 @@ final class RidingTest {
     void input(MovementInputUpdateEvent event) {
         if (frame<234 || frame>=385 || !(event.getEntity().getVehicle() instanceof KnightServant)) return;
         var input=event.getInput();
+        // The steering regression assumes a rider looking straight south.
+        // Set the simulated rider's input, leaving the mount's actual yaw free.
+        event.getEntity().setYRot(0);
+        event.getEntity().setXRot(0);
+        input.leftImpulse=0;
         int t=++localInputs;
         input.jumping=t>=35 && t<46;
         input.forwardImpulse=t>=46 && t<70 ? 1f : t>=85 && t<=95 ? -1f : 0f;
@@ -333,7 +338,7 @@ final class RidingTest {
             check(knight.getControllingPassenger()==player && knight.action()==CourtServant.CUT && damage==20,"mounted damage "+damage);
             hit=true;
             check(Math.abs(((KnightServant)knight).mountedAim())>.9 && Math.abs(knight.getYRot())<1,
-                    "rider steering changed or no upper body turn");
+                    "rider steering yaw "+knight.getYRot()+" aim "+((KnightServant)knight).mountedAim());
             log("GUARD PASS mounted sword dealt "+damage+" HP without chasing or steering");
         }
         Vec3 v=knight.position().subtract(start);
@@ -642,9 +647,9 @@ final class RidingTest {
             Vec3 delta=leader.position().subtract(fixed);
             log("RUNTHROUGH "+delta+" HP "+other.getHealth()+"/"+primary.getHealth()+"/"+rear.getHealth());
             check(other.getHealth()==172 && primary.isDeadOrDying() && rear.getHealth()==172,"charge lost an enemy");
-            check(Math.abs(delta.z-10)<.19 && Math.abs(delta.x)<.45 && passive.getHealth()==172 &&
+            check(Math.abs(delta.z-12)<.19 && Math.abs(delta.x)<.45 && passive.getHealth()==172 &&
                     outside.getHealth()==200 && friend.shieldPoints()==3,"charge route or faction error");
-            log("RUNTHROUGH PASS 28 per non-ally including livestock, first mark killed, 2-block overrun, ally safe");
+            log("RUNTHROUGH PASS 28 per non-ally including livestock, first mark killed, 4-block overrun, ally safe");
             ran=true;
         }
         if (t==652) {
@@ -702,8 +707,8 @@ final class RidingTest {
                 check(other.getHealth()==172 && primary.getHealth()==172 && rear.getHealth()==172
                         && passive.getHealth()==172 && outside.getHealth()==200,"automatic charge contacts");
                 Vec3 beyond=delta.subtract(0,0,8);
-                check(Math.abs(beyond.horizontalDistance()-2)<.18 && beyond.dot(Vec3.directionFromRotation(0,leader.getYRot()))>1.8,"automatic overrun "+beyond);
-                log("COLUMN PASS acquired a husk, three hostiles and a cow hit once, passed the live target by 2 blocks");
+                check(Math.abs(beyond.horizontalDistance()-4)<.18 && beyond.dot(Vec3.directionFromRotation(0,leader.getYRot()))>3.8,"automatic overrun "+beyond);
+                log("COLUMN PASS acquired a husk, three hostiles and a cow hit once, passed the live target by 4 blocks");
             }
             if (crossed && t-columnStart>=34) resetCast();
         }
@@ -722,11 +727,11 @@ final class RidingTest {
 
     private void prepareChargeLane() {
         // Clear the retreat wall and repair the drop. Bright ticks on the copper strips
-        // span 0, 2, 4, 6, 8 and 10 blocks along a flat lane with the observer on its east.
+        // span 0 through 12 blocks along a flat lane with the observer on its east.
         for(int dy=0;dy<4;dy++)for(int z=-1;z<=1;z++)
             world.setBlockAndUpdate(stage.offset(-3,dy,z),Blocks.AIR.defaultBlockState());
         for(int x=-6;x<=6;x++)for(int z=-4;z<=16;z++) {
-            var floor=Math.abs(x)==2 ? (z>=0 && z<=10 && z%2==0?Blocks.SHROOMLIGHT:Blocks.CUT_COPPER)
+            var floor=Math.abs(x)==2 ? (z>=0 && z<=12 && z%2==0?Blocks.SHROOMLIGHT:Blocks.CUT_COPPER)
                     : Math.abs(x)<2?Blocks.POLISHED_BASALT:Blocks.POLISHED_BLACKSTONE;
             world.setBlockAndUpdate(stage.offset(x,-1,z),floor.defaultBlockState());
         }
@@ -1038,6 +1043,26 @@ final class RidingTest {
         }
     }
 
+    boolean checkAim(ServerLevel level,ServerPlayer master,int t) {
+        if(t==0){
+            world=level;player=master;
+            player.setGameMode(GameType.CREATIVE);
+            player.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+            stage=player.blockPosition().atY(242).south(45);
+            buildArena();
+            camera(.3,0,6,0,3);
+        }
+        if(t<18)return false;
+        frame=234+t-18;
+        if(t==18)mount();
+        controls(frame);
+        if(hit){
+            System.out.println("SG PIN PASS seat yaw "+knight.getYRot()+" shoulder "+((KnightServant)knight).mountedAim());
+            return true;
+        }
+        check(t<51,"no mounted cut");
+        return false;
+    }
     void step(ServerLevel level,ServerPlayer master,int t) {
         frame=t;
         if (t==0) {

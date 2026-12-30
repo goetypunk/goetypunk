@@ -2,6 +2,7 @@ package dev.sinistergears;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -32,9 +33,10 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
     private final ResourceLocation[] skins;
 
     @SubscribeEvent public static void registerModel(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        for (var role : CourtPiece.values()) event.registerLayerDefinition(layer(role), () -> bake(role));
+        for (var role : CourtPiece.values()) event.registerLayerDefinition(layer(role), () -> bake(role.id));
     }
     @SubscribeEvent public static void registerRenderer(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(RuinSentry.TYPE.get(),ctx -> new CourtRenderer(ctx,SOLDIER));
         for (var role : CourtPiece.values()) event.registerEntityRenderer(role.type.get(),ctx -> new CourtRenderer(ctx,role));
     }
     private CourtRenderer(EntityRendererProvider.Context ctx,CourtPiece role) {
@@ -45,20 +47,26 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 SinisterGears.id("textures/entity/"+role.id+"_fractured.png")};
         addLayer(new Eyes(this,role));
     }
-    @Override public ResourceLocation getTextureLocation(CourtServant unit) { return skins[unit.damageStage()]; }
+    private static final String[] WEAR={"","_cracked","_fractured"};
+    static ResourceLocation colors(CourtPiece role,int team,String suffix){
+        return SinisterGears.id("textures/entity/"+(team==0?"":team>0?"ivory/":"onyx/")+role.id+suffix+".png");
+    }
+    @Override public ResourceLocation getTextureLocation(CourtServant unit) {
+        return unit.livery()==0?skins[unit.damageStage()]:colors(unit.piece(),unit.livery(),WEAR[unit.damageStage()]);
+    }
 
     @Override protected float getFlipDegrees(CourtServant unit) { return 0; }
 
     private static float f(JsonArray a,int i) { return a.get(i).getAsFloat(); }
-    private static JsonObject data(CourtPiece kind) {
-        String path = "/assets/sinistergears/rigs/"+kind.id+".json";
+    static JsonObject data(String id) {
+        String path = "/assets/sinistergears/rigs/"+id+".json";
         try (var stream = SinisterGears.class.getResourceAsStream(path);
              var reader = new InputStreamReader(Objects.requireNonNull(stream,path),StandardCharsets.UTF_8)) {
             return GsonHelper.parse(reader);
         } catch (IOException e) { throw new UncheckedIOException(e); }
     }
-    private static LayerDefinition bake(CourtPiece kind) {
-            var data = data(kind);
+    static LayerDefinition bake(String id) {
+            var data = data(id);
             var mesh = new MeshDefinition();
             var parts = new HashMap<String,PartDefinition>();
             for (var el : data.getAsJsonArray("parts")) {
@@ -89,7 +97,8 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
         }
         @Override public void render(PoseStack ms,MultiBufferSource buffers,int light,CourtServant entity,float a,float b,
                                      float t,float age,float yaw,float pitch) {
-            if (!entity.isInvisible()) getParentModel().renderToBuffer(ms,buffers.getBuffer(type),LightTexture.FULL_BRIGHT,
+            if (!entity.isInvisible()) getParentModel().renderToBuffer(ms,buffers.getBuffer(entity.livery()==0?type:
+                    RenderType.eyes(colors(entity.piece(),entity.livery(),"_glow"))),LightTexture.FULL_BRIGHT,
                     OverlayTexture.NO_OVERLAY,.78f,.81f,.81f,1);
         }
     }
@@ -99,9 +108,14 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
         private final CourtMotion motion;
         private final List<ModelPart> parts;
         private final ModelPart[] wheels;
+        private final LegRig[] legs;
+        private final ModelPart[] sprocket;
+        private boolean saddleView;
+        private float viewPitch,viewYaw,cutTime,cutAim,hoofBeat;
+        private double eyeX,eyeY,eyeZ;
 
         Rig(ModelPart root,CourtPiece kind) {
-            motion = new CourtMotion(root,data(kind));
+            motion = new CourtMotion(root,data(kind.id));
             parts = root.getAllParts().toList();
             body = root.getChild("body");
             mount = body.hasChild("mount") ? body.getChild("mount") : body;
@@ -112,20 +126,56 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             shield = kind==SOLDIER ? armL.getChild("forearmL").getChild("fistL").getChild("shield") : null;
             clock = chest.hasChild("clock") ? chest.getChild("clock") : null;
             robe = body.hasChild("robe") ? body.getChild("robe") : null;
+            legs = kind==KNIGHT ? new LegRig[]{new LegRig(mount,"L",true),new LegRig(mount,"L",false),
+                    new LegRig(mount,"R",true),new LegRig(mount,"R",false)} : null;
+            sprocket=kind==KNIGHT ? new ModelPart[16] : null;
+            if (sprocket!=null) {
+                for (int i=0;i<16;i++) {
+                    String flank=i<8 ? "flankL" : "flankR";
+                    sprocket[i]=mount.getChild(flank).getChild(flank+"t"+i%8);
+                }
+            }
             wheels = body.hasChild("wheelR0") ? new ModelPart[]{body.getChild("wheelR0"),body.getChild("wheelR1"),
                     body.getChild("wheelL0"),body.getChild("wheelL1")} : new ModelPart[0];
         }
         private float pulse(float age,float length) {
             return Mth.sin(Mth.PI*Mth.clamp(age/length,0,1));
         }
-        private void gait(String side,float wave) {
-            var front = mount.getChild("fore"+side);
-            var back = mount.getChild("hind"+side);
-            front.xRot += wave*.67f;
-            back.xRot -= wave*.60f;
-            front.getChild("knee"+side).xRot += Math.max(-wave,0)*.73f;
-            back.getChild("hock"+side).xRot -= Math.max(wave,0)*.59f;
-            mount.getChild("flank"+side).zRot += wave*.4f;
+        private static final class LegRig {
+            private final ModelPart upper,shin,foot;
+            LegRig(ModelPart mount,String side,boolean hind) {
+                upper=mount.getChild((hind?"hind":"fore")+side);
+                shin=upper.getChild((hind?"hock":"knee")+side);
+                foot=shin.getChild((hind?"rearShoe":"shoe")+side);
+            }
+            void use(KnightGait.Leg step) {
+                upper.y=(float)step.hipY;
+                upper.z=(float)step.hipZ;
+                upper.setRotation((float)step.thigh,0,(float)step.side);
+                shin.xRot=(float)step.joint;
+                foot.setRotation((float)step.shoe,(float)step.shoeYaw,(float)step.shoeRoll);
+            }
+        }
+        private void ground(KnightGait g,float partial,boolean ridden,float saddleDrop) {
+            g.sample(partial,ridden,saddleDrop);
+            for (ModelPart tooth:sprocket) tooth.zRot+=(float)g.gear;
+            if (!g.active) return;
+            for (int i=0;i<legs.length;i++) legs[i].use(g.legs[i]);
+            if (!ridden) {
+                mount.y+=(float)g.drop;
+                mount.xRot+=(float)g.pitch;
+                chest.xRot+=(float)g.lean;
+                head.xRot+=(float)g.nod;
+            }
+            var tail=mount.getChild("tail");
+            var mid=tail.getChild("tailMid");
+            var tip=mid.getChild("tailTip");
+            tail.xRot+=(float)g.tail;
+            mid.xRot+=(float)g.tailMid;
+            tip.xRot+=(float)g.tailTip;
+            tail.zRot+=(float)g.tailSide;
+            mid.zRot+=(float)g.midSide;
+            tip.zRot+=(float)g.tipSide;
         }
         private void queenPose(QueenServant queen,float t,float grip) {
             if (t<0 || t>=queen.swordDuration() || grip<QueenServant.GUARD_TICKS) {
@@ -149,6 +199,7 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
         }
         @Override public void setupAnim(CourtServant unit,float stride,float strength,float age,float yaw,float pitch) {
             for (var p : parts) p.resetPose();
+            saddleView=false;
             int damage = unit.damageStage();
             motion.damage(damage);
             CourtPiece k = unit.piece();
@@ -164,6 +215,8 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 shield.visible = unit.shieldPoints()>0;
                 shield.getChild("guard2").visible = unit.shieldPoints()>=2;
                 shield.getChild("guard3").visible = unit.shieldPoints()>=3;
+                shield.getChild("split2").visible = unit.shieldPoints()<=2;
+                shield.getChild("split1").visible = unit.shieldPoints()==1;
             }
             float partial = age-unit.tickCount;
             float t = unit.actionAge(partial);
@@ -180,7 +233,8 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 case DECREE -> 36;
                 case IMPRISON -> 105;
                 case RELEASE -> 18;
-                case BRACE, CHARGE -> 26;
+                case BRACE -> 26;
+                case CHARGE -> CourtServant.CHARGE_TICKS;
                 default -> 24;
             };
             float grip=unit instanceof QueenServant queen?queen.swordGuard(partial):0;
@@ -193,7 +247,7 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 clock.zRot += age*.06f;
                 for (var wheel : wheels) wheel.xRot -= stride*.44f;
                 float brace = action==BRACE ? Mth.clamp(t/9,0,1) : 0;
-                float charge = action==CHARGE && t<25 ? 1 : 0;
+                float charge = action==CHARGE && t<CourtServant.CHARGE_TICKS ? 1 : 0;
                 float crash = action==IMPACT ? pulse(t,9) : 0;
                 chest.xRot += .055f*brace-.05f*charge+.09f*crash;
                 chest.y += brace*.72f+Mth.sin(stride*3)*strength*.38f;
@@ -212,15 +266,31 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
             head.yRot += Mth.clamp(yaw*Mth.DEG_TO_RAD,-.72f,.72f)*(leaping?.17f:.65f);
             head.xRot += Mth.clamp(pitch*Mth.DEG_TO_RAD,-.48f,.48f)*(leaping?.12f:.56f);
             if (k == KNIGHT) {
-                // A centaur's helm sits in front of the passenger's eyes.
-                // In first person retain the pauldrons and sword below the sight line.
                 var mc = Minecraft.getInstance();
                 boolean ridden = unit.isVehicle();
-                boolean ownView = ridden && mc.player!=null && mc.player.getVehicle()==unit
+                saddleView = ridden && mc.player!=null && mc.player.getVehicle()==unit
                         && mc.getCameraEntity()==mc.player && mc.options.getCameraType().isFirstPerson();
-                head.visible = !ownView;
-                chest.skipDraw = ownView;
-                chest.getChild("cape").visible = !ownView;
+                if (saddleView) {
+                    // This rig is shared by all knights. Only change the rider's
+                    // pass, and reconstruct the camera origin in model space.
+                    var camera=mc.gameRenderer.getMainCamera();
+                    var eye=camera.getPosition().subtract(unit.getPosition(partial));
+                    float bodyYaw=Mth.rotLerp(partial,unit.yBodyRotO,unit.yBodyRot);
+                    float sn=Mth.sin(bodyYaw*Mth.DEG_TO_RAD),cs=Mth.cos(bodyYaw*Mth.DEG_TO_RAD);
+                    eyeX=eye.x*cs+eye.z*sn;
+                    eyeY=-eye.y;
+                    eyeZ=eye.x*sn-eye.z*cs;
+                    viewYaw=Mth.wrapDegrees(camera.getYRot()-bodyYaw);
+                    viewPitch=camera.getXRot();
+                    cutTime=action==CUT && t>=0 && t<17 ? t : 0;
+                    cutAim=unit instanceof KnightServant knight ? knight.mountedAim() : 0;
+                    hoofBeat=swing;
+                    var fore=armR.getChild("forearmR");
+                    fore.setPos(0,0,0);
+                    fore.setRotation(0,0,0);
+                    fore.getChild("fistR").setRotation(0,0,0);
+                    return;
+                }
                 if (ridden && !unit.onGround()) {
                     for (String side : List.of("L","R")) {
                         var leg = mount.getChild("fore"+side);
@@ -228,12 +298,17 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                         leg.getChild("knee"+side).xRot += .96f;
                         mount.getChild("hind"+side).xRot += .34f;
                     }
-                } else {
-                    gait("L",swing);
-                    gait("R",-swing);
+                    var tail=mount.getChild("tail");
+                    var strands=tail.getChild("tailMid");
+                    tail.zRot += swing*.075f;
+                    tail.xRot += locomotion*.18f;
+                    strands.zRot += Mth.sin(stride*pace-.62f)*locomotion*.105f;
+                    strands.getChild("tailTip").zRot += Mth.sin(stride*pace-1.22f)*locomotion*.13f;
+                } else if (!leaping && unit instanceof KnightServant knight && knight.gait!=null) {
+                    ground(knight.gait,partial,ridden,-Math.abs(swing)*.47f);
+                    if (!ridden) swing=knight.gait.active ? (float)knight.gait.brace : 0;
                 }
-                mount.y -= Math.abs(swing)*.47f;
-                mount.getChild("tail").zRot += swing*.09f;
+                if (ridden) mount.y -= Math.abs(swing)*.47f;
                 if (ridden) chest.getChild("cape").xRot = .04f;
                 else chest.getChild("cape").xRot += locomotion*.29f;
                 chest.xRot += locomotion*.06f;
@@ -269,11 +344,54 @@ public final class CourtRenderer extends MobRenderer<CourtServant,CourtRenderer.
                 if (action==DECREE) motion.play("decree",t);
             }
         }
+        /** Render the real gauntlet, wrist and blade below the rider's line of
+         * sight. The backswing, tick-three contact and recovery match guardRider.
+         * This pass never hides the player's own item or affects other viewers. */
+        private void riderArm(PoseStack ms,VertexConsumer out,int light,int overlay,float r,float g,float b,float a) {
+            var mc=Minecraft.getInstance();
+            if (mc.player==null || mc.player.isScoping()) return;
+            float tangent=(float)Math.tan(mc.options.fov().get()*Mth.DEG_TO_RAD*.5f);
+            float aspect=(float)mc.getWindow().getWidth()/Math.max(mc.getWindow().getHeight(),1);
+            float lift=cycle(cutTime,1.42f,1.62f,2.68f);
+            float pass=cycle(cutTime,3.15f,3.32f,9.4f);
+            // Pitch the point down before sweeping across the target. On the
+            // return keep it low until the wrist has cleared the reticle.
+            float sweep=cycle(cutTime-1.76f,1.4f,1.56f,7.64f);
+            float follow=cycle(cutTime-2.85f,2.4f,3.4f,10.6f);
+            float low=follow*(1+.8f*(1-follow));
+            float x=.315f+.155f*lift-.139f*sweep-.292f*follow+.09f*cutAim*sweep;
+            float y=.564f-.143f*lift-.06f*pass+.024f*hoofBeat;
+            float reach=.68f+.072f*pass;
+            ms.translate(2*eyeX,2*eyeY,2*eyeZ);
+            ms.mulPose(Axis.YP.rotationDegrees(viewYaw));
+            ms.mulPose(Axis.XP.rotationDegrees(viewPitch));
+            ms.translate(-2*reach*tangent*aspect*x,2*reach*tangent*y,-2*reach);
+            float scale=tangent*.634f;
+            ms.scale(scale,scale,scale);
+            var fore=armR.getChild("forearmR");
+            var fist=fore.getChild("fistR");
+            // Pivot both pieces at the wrist. The elbow always remains on
+            // the lower right, even as the leading edge sweeps to the left.
+            ms.pushPose();
+            ms.mulPose(Axis.YP.rotationDegrees(-34-28*pass-22*follow));
+            ms.mulPose(Axis.XP.rotationDegrees(-127-9*lift));
+            ms.translate(0,-fist.y/16,0);
+            fist.visible=false;
+            fore.render(ms,out,light,overlay,r,g,b,a);
+            fist.visible=true;
+            ms.popPose();
+            ms.mulPose(Axis.YP.rotationDegrees(26+15*lift-34*sweep-57*follow+13*cutAim*sweep));
+            ms.mulPose(Axis.XP.rotationDegrees(52-33*lift+31*pass+38*low+2*hoofBeat));
+            ms.mulPose(Axis.YP.rotationDegrees(-24-54*pass-64*follow));
+            ms.translate(0,-fist.y/16,0);
+            fist.render(ms,out,light,overlay,r,g,b,a);
+        }
         @Override public void renderToBuffer(PoseStack ms,VertexConsumer out,int light,int overlay,float r,float g,float b,float a) {
             ms.pushPose();
             ms.translate(0,1.5,0);
             ms.scale(.5f,.5f,.5f);
-            body.render(ms,out,light,overlay,r,g,b,a);
+            if (saddleView) riderArm(ms,out,light,overlay,r,g,b,a);
+            else body.render(ms,out,light,overlay,r,g,b,a);
             ms.popPose();
         }
     }

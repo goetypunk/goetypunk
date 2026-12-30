@@ -1,0 +1,33 @@
+{
+  "name": "Abandoned works",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:cursed_soldier_blueprint",
+  "sortnum": -1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Abandoned works",
+      "text": "Three types of surface works appear in the Overworld. Each has one garrison. Initial health varies continuously from 1/3 to 2/3 of 44. Each defeated sentry drops 1 to 3 cursed ingots and has a 35% chance of dropping a Cursed Soldier Blueprint."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Broken pump",
+      "text": "Two sentries guard the leaning walking beam. Find the supply barrel in the pump house to recover the Ominous Knight drawing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Boiler yard",
+      "text": "Four sentries guard the broken smokestacks. Climb the stairs to find the barrel. Each contains the Profane Bishop plan and has a 25% chance of an Iron Queen plan."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Loom tower",
+      "text": "Six guards hold the floor and gallery. Take both ladders to the barrel behind the wheel. The Soul Chariot plan is guaranteed. The Iron Queen and False King drawings roll separately at 45% and 35%."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Filing a drawing",
+      "text": "Use a plan to learn it permanently in this world. Only first readings consume a sheet. Pass spare copies to friends. A Soulbound Deployer uses its owner’s knowledge. A locked design spends neither materials nor core."
+    }
+  ]
+}

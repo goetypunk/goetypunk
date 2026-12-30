@@ -11,16 +11,16 @@
     {
       "type": "patchouli:spotlight",
       "item": "goety:animation_core",
-      "text": "用活力仪式取得第一颗核心，把它留在生产线上。母模也是核心，能唤醒机兵。请单独存放，避免误用。"
+      "text": "活力仪式制得的第一颗活力核心留作生产线的母模。它也能唤醒机兵，需与成品分开存放。那晚库门落了锁，里头也响了一声。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:incomplete_core",
-      "text": "空法术聚晶先经过手持母模的普通机械手。母模保留，聚晶变为待铆合的活力核心。"
+      "text": "只给第一台普通机械手放一颗母模。空法术聚晶从掌下经过，变成待铆合的活力核心。母模仍在手里。"
     },
     {
       "type": "patchouli:text",
-      "text": "接下来依次装缚魂齿轮和黄铜板，最后冲压一次。每轮得到一颗新的活力核心。只在第一台手里放一颗母模。$(br2)$(l:sinistergears:assembly/duplex)灵魂灯笼下收核心。$()",
+      "text": "第二台机械手装缚魂齿轮，第三台装黄铜板。末端冲压一次，每轮出一颗新的活力核心。$(br2)$(l:sinistergears:assembly/duplex)灵魂灯笼下收核心。$()",
       "title": "一轮一颗"
     }
   ]

@@ -1,0 +1,1991 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sinistergears:block/engine_brass",
+    "gear": "sinistergears:block/engine_brass",
+    "fire": "sinistergears:block/engine_window",
+    "metal": "sinistergears:block/foundry_hardware"
+  },
+  "elements": [
+    {
+      "name": "Flywheel/Hub",
+      "from": [
+        5.86,
+        11.78,
+        5.86
+      ],
+      "to": [
+        10.14,
+        14.2,
+        10.14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Collar",
+      "from": [
+        5.42,
+        13.66,
+        5.42
+      ],
+      "to": [
+        10.58,
+        14.48,
+        10.58
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Spoke 1",
+      "from": [
+        7.2,
+        12.05,
+        1.93
+      ],
+      "to": [
+        8.8,
+        13.25,
+        6.16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Spoke 2",
+      "from": [
+        9.84,
+        12.05,
+        7.2
+      ],
+      "to": [
+        14.07,
+        13.25,
+        8.8
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Spoke 3",
+      "from": [
+        7.199999999999999,
+        12.05,
+        9.84
+      ],
+      "to": [
+        8.8,
+        13.25,
+        14.07
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Spoke 4",
+      "from": [
+        1.9299999999999997,
+        12.05,
+        7.199999999999999
+      ],
+      "to": [
+        6.16,
+        13.25,
+        8.8
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Oblique spoke 1",
+      "from": [
+        7.45,
+        12.08,
+        1.93
+      ],
+      "to": [
+        8.55,
+        13.2,
+        6.22
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Oblique spoke 2",
+      "from": [
+        9.780000000000001,
+        12.08,
+        7.45
+      ],
+      "to": [
+        14.07,
+        13.2,
+        8.55
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Oblique spoke 3",
+      "from": [
+        7.449999999999999,
+        12.08,
+        9.780000000000001
+      ],
+      "to": [
+        8.55,
+        13.2,
+        14.07
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Oblique spoke 4",
+      "from": [
+        1.9299999999999997,
+        12.08,
+        7.449999999999999
+      ],
+      "to": [
+        6.219999999999999,
+        13.2,
+        8.55
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Rim 1",
+      "from": [
+        5.42,
+        11.82,
+        1.68
+      ],
+      "to": [
+        10.58,
+        13.43,
+        2.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Rim 2",
+      "from": [
+        13.08,
+        11.82,
+        5.42
+      ],
+      "to": [
+        14.32,
+        13.43,
+        10.58
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Rim 3",
+      "from": [
+        5.42,
+        11.82,
+        13.08
+      ],
+      "to": [
+        10.58,
+        13.43,
+        14.32
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Rim 4",
+      "from": [
+        1.6799999999999997,
+        11.82,
+        5.42
+      ],
+      "to": [
+        2.92,
+        13.43,
+        10.58
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Oblique rim 1",
+      "from": [
+        5.42,
+        11.84,
+        1.68
+      ],
+      "to": [
+        10.58,
+        13.41,
+        2.92
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Oblique rim 2",
+      "from": [
+        13.08,
+        11.84,
+        5.42
+      ],
+      "to": [
+        14.32,
+        13.41,
+        10.58
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Oblique rim 3",
+      "from": [
+        5.42,
+        11.84,
+        13.08
+      ],
+      "to": [
+        10.58,
+        13.41,
+        14.32
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Oblique rim 4",
+      "from": [
+        1.6799999999999997,
+        11.84,
+        5.42
+      ],
+      "to": [
+        2.92,
+        13.41,
+        10.58
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Enamel tooth 1",
+      "from": [
+        7,
+        11.75,
+        1.06
+      ],
+      "to": [
+        9,
+        13.64,
+        2.65
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Enamel tooth 2",
+      "from": [
+        13.35,
+        11.75,
+        7
+      ],
+      "to": [
+        14.94,
+        13.64,
+        9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Enamel tooth 3",
+      "from": [
+        7,
+        11.75,
+        13.35
+      ],
+      "to": [
+        9,
+        13.64,
+        14.94
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Enamel tooth 4",
+      "from": [
+        1.0600000000000005,
+        11.75,
+        7
+      ],
+      "to": [
+        2.6500000000000004,
+        13.64,
+        9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Flywheel/Tooth 1",
+      "from": [
+        7.1,
+        11.79,
+        1.15
+      ],
+      "to": [
+        8.9,
+        13.52,
+        2.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Tooth 2",
+      "from": [
+        13.3,
+        11.79,
+        7.1
+      ],
+      "to": [
+        14.85,
+        13.52,
+        8.9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Tooth 3",
+      "from": [
+        7.1,
+        11.79,
+        13.3
+      ],
+      "to": [
+        8.9,
+        13.52,
+        14.85
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Tooth 4",
+      "from": [
+        1.1500000000000004,
+        11.79,
+        7.1
+      ],
+      "to": [
+        2.6999999999999993,
+        13.52,
+        8.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "name": "Flywheel/Shaft",
+      "from": [
+        6,
+        14.48,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

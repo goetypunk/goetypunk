@@ -1,0 +1,31 @@
+{
+  "name": "沉日铸庭 · 大棋盘",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:ivory_seal",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/foundry_board.png"
+      ],
+      "text": "从白方望去，右下角是白格。小点标出棋砖，红点标出两颗铁皮心脏。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "title": "棋床",
+      "text": "铸庭的地面铺成 50×50 格，四周各留五格走道。中央 40×40 格分成八行八列，每格 5×5，黑白交错，上方留五格净空。$(br2)白格中央嵌昼印棋砖，黑格中央嵌夜印棋砖。其余材料可自选，上表面须坚实。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:ivory_seal",
+      "recipe2": "sinistergears:jet_seal"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "双心开庭",
+      "text": "两色棋砖各 32 枚。白方外沿往里数第三排，第 25、26 列各嵌一颗铁皮心脏，与地面齐平。黑方走道中间留给先王。$(br2)用双响棋钟右击任一颗心。俯瞰时点选棋子与落点。V 切换棋谱，Tab 切换棋符。Esc 暂离，默认按 G 返回。"
+    }
+  ]
+}

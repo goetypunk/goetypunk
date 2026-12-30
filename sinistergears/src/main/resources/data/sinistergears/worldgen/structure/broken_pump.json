@@ -1,0 +1,9 @@
+{
+  "type": "sinistergears:derelict_works",
+  "template": "sinistergears:broken_pump",
+  "max_relief": 4,
+  "biomes": "#minecraft:is_overworld",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

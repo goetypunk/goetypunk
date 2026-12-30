@@ -3,13 +3,13 @@ loaderVersion="[47,)"
 license="MIT"
 [[mods]]
 modId="sinistergears"
-version="1.2.1"
-displayName="诡厄动力 | Sinister Gears"
+version="1.8.0"
+displayName="诡厄动力 · 逆刻先王 | Sinister Gears · The Counterking"
 logoFile="sinistergears.png"
 authors="Sinister Gears Workshop"
 description='''
-Build the six clockwork courtiers around a beating Tin Heart. Automate your foundry with a Soulbound Deployer, a brass corvid and three wand foci.
-给诅咒注入器接上转轴，用铁皮心脏唤醒六种机兵，让缠魂机械手和铜羽报丧鸦接管工坊的夜班。
+Face the Counterking on a life-sized chessboard. Awaken a clockwork court, automate the Soul Lathe and turn souls into shaft power.
+在沉日铸庭与逆刻先王对弈。双响棋钟第二次敲响时，背后的金面将取代白骨王朝。用铁皮心脏唤醒六种机兵，用魂焰引擎驱动工坊。
 '''
 [[dependencies.sinistergears]]
 modId="forge"

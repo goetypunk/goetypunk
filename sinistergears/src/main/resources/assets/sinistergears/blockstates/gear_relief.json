@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sinistergears:block/gear_relief",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "sinistergears:block/gear_relief",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sinistergears:block/gear_relief",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sinistergears:block/gear_relief",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Soulfire Engine",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_engine",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:soul_engine",
+      "text": "Set a soul lantern between two Soulbound Cogs. Leave space above the flywheel and beside the engine."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:reliquary",
+      "text": "Set a Reliquary beside the engine. Feed it a Wraith Briquette and fit a vertical shaft on top. The flame will catch.$(br2)One briquette gives 12 SE. A single engine runs for 60 s in low gear or 30 s in high gear."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Right-click with an empty hand to shift. Both gears turn the shaft the same number of times per SE.$(br2)$(l)Low$() · 32 RPM$(br)2,048 SU$(br)1 SE every 5 s$(br2)$(l)High$() · 64 RPM$(br)4,096 SU$(br)1 SE every 2.5 s",
+      "title": "Shifting gears"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:lever",
+      "text": "Even an idle shaft burns souls. Brake with redstone or disconnect the shaft.$(br2)The engine draws 1 SE at a time. It keeps unused charge while braked, disconnected or overstressed. An empty box stops it once the last charge burns out."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Twin reservoirs",
+      "multiblock": {
+        "pattern": [
+          [
+            "  ",
+            "LR",
+            "  "
+          ],
+          [
+            "  ",
+            "0R",
+            "  "
+          ]
+        ],
+        "mapping": {
+          "L": "sinistergears:soul_lathe",
+          "R": "sinistergears:reliquary",
+          "0": "sinistergears:soul_engine"
+        }
+      },
+      "enable_visualize": false,
+      "text": "Lathe on top. The upper box pays for recipes, the lower one for power."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:goggles",
+      "text": "Charge both boxes and feed iron to the Lathe. At 32 RPM the Lathe uses 128 SU, leaving 1,920 SU.$(br2)Goggles show the gear and any cause of a stall. Hold W over the engine to watch the Ponder scene."
+    }
+  ]
+}

@@ -2,6 +2,16 @@
 
 **Minecraft Java 1.20.1　·　Forge 47.4.20　·　Java 17**
 
+## 诡厄动力独立版 1.8.0 · 铁锈与夜钟
+
+[模组下载](https://github.com/goetypunk/goetypunk/releases/download/sinistergears-v1.8.0/sinistergears-1.20.1-1.8.0.jar)　·　[发布说明与完整包](https://github.com/goetypunk/goetypunk/releases/tag/sinistergears-v1.8.0)　·　[安装与玩法](sinistergears/从这里开始.md)　·　[夜班簿选读](sinistergears/夜班簿-试读.md)
+
+废弃抽水站、锅炉厂和断梭纺机塔中散落着机兵蓝图。用预言仪式寻找地下的沉日铸庭，敲响双响棋钟，挑战逆刻先王。
+
+本次只更新独立模组。下方整合包 0.1.3 仍内置诡厄动力 1.2.1。升级旧世界前请备份存档，新版生存模式需要阅读对应蓝图才能唤醒机兵。
+
+## 诡厄朋克 0.1.3
+
 [下载诡厄朋克 0.1.3 和诡厄动力 1.2.1](https://github.com/goetypunk/goetypunk/releases/tag/v0.1.3)　·　[更新记录](goetypunk/CHANGELOG.md)　·　[夜班工坊指南](sinistergears/夜班工坊指南.md)　·　[分层图纸](sinistergears/王庭结构图纸.md)
 
 ![铁皮王庭六种机兵](sinistergears/gallery/铁皮王庭.png)

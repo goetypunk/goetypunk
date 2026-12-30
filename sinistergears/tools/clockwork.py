@@ -56,7 +56,8 @@ def sword_cycle(keys,extra=None,hold=False):
     return ret
 
 def doors(frames):
-    return {'gateL.ry':[(t,-v) for t,v in frames],'gateR.ry':frames}
+    return {tier+side+'.ry':[(t,sign*v) for t,v in frames]
+            for tier in ('gate','cuirass') for side,sign in [('L',-1),('R',1)]}
 
 def flowing(times, keys):
     """Monotone Hermite spans. Tangents vanish only at a change of direction."""
@@ -108,8 +109,8 @@ def greatsword_cut():
     # Grip xyz in shoulder space, in author pixels.
     grip=flowing(times,[(0,*READY_GRIP),(3,-2.4,34.2,16.4),(6,-3.4,39.4,20.1),
         (8.5,-3.6,41.4,20.4),(10,-3.7,39.2,20.1),(11.5,-3.5,35.6,18.7),
-        (13,-2.8,30.3,16.35),(14.5,-3.6,30.4,14.7),(17,-4,30.7,14.6),
-        (20,-3.7,31.2,15.4),(24,.2,32.9,18.75),(28,*READY_GRIP)])
+        (13,-2.8,30.3,17.46),(14.5,-3.6,30.4,17.46),(17,-4,30.7,17.24),
+        (20,-3.7,31.2,17.52),(24,.2,32.9,18.75),(28,*READY_GRIP)])
     # Elevation, azimuth and roll about the long axis. Roll presents the narrow
     # edge to the descending cut without flipping a wrist through the grip.
     aim=flowing(times,[(0,*READY_AIM),(3,47,19,-22),(6,42,18,-23),
@@ -120,14 +121,14 @@ def greatsword_cut():
     # and vertical weight shift, forward displacement (in model texels).
     core=flowing(times,[(0,0,0,0,0,0,0,0),(4,24,12,-2,-1,-1.3,1,.4),
         (7.5,44,21,-4,-3,-2.2,-1.4,-.9),(9,42,24,-4.5,-3.6,-2.4,-1.7,-1),
-        (10.5,31,23,-2.5,-2,-1.8,-1,.3),(12,4,19,3,1,-.4,1.3,2.4),
-        (13,-19,8,6.3,3,1.1,2.8,3.8),(14.5,-42,-13,9,4.6,2.6,3.8,4.3),
-        (17,-55,-26,8,4,3.2,3,3.4),(20,-46,-22,5,2.2,2,2.1,2),
+        (10.5,31,23,-2.5,-2,-1.8,-1,.3),(12,4,19,3,1,-.4,1.3,1.7),
+        (13,-19,8,6.3,3,1.1,2.8,1.9),(14.5,-42,-13,9,4.6,2.6,3.8,1.3),
+        (17,-55,-26,8,4,3.2,3,.8),(20,-46,-22,5,2.2,2,2.1,.7),
         (24,-14,-8,1,0,.4,.7,.5),(28,0,0,0,0,0,0,0)])
-    # Front foot advances while the rear foot pivots under load. Keep the
-    # planted boots fixed in world space while the gate and skirt follow the hips.
-    step=flowing(times,[(0,0,0),(7,0,0),(9,2,2.2),(11.75,7.8,0),
-        (19,7.8,0),(22,4.7,1.6),(25,0,0),(28,0,0)])
+    # Short pivot steps keep both steel toes behind the lower doors. The
+    # rear foot turns under load while the front tread plants before impact.
+    step=flowing(times,[(0,0,0),(7,0,0),(9,1,1.45),(11.75,2.5,0),
+        (19,2.5,0),(22,1.4,1.2),(25,0,0),(28,0,0)])
     swivel=flowing(times,[(0,*READY_ELBOW),(4,-12,41),(8,-25,62),(11,-14,79),
         (13,-25,48),(15,-42,32),(18,-38,34),(23,-27,43),(25,-3,45),(28,*READY_ELBOW)])
     states=[]
@@ -141,8 +142,9 @@ def greatsword_cut():
         # Keep the mask on the opponent. A small residual turn leads the blade.
         body['head'].append([-lean*.72,-.88*(hips+twist),-tilt*.82,0,0,0])
         for side,s in [('R',-1),('L',1)]:
-            p=rot([0,-hips,0])@[s*5.971,0,-forward if s>0 else 0]
-            body['leg'+side].append([0,-hips*.74,0,p[0]-s*5.971,-lift if s>0 else 0,p[2]])
+            p=rot([0,-hips*.12,0])@[s*5.971,0,-forward if s>0 else 0]
+            body['leg'+side].append([0,-hips*.2,0,p[0]-s*5.971,-lift if s>0 else 0,
+                                     p[2]+abs(hips)*.04+forward*.87])
     cut=sword_frames(times,states,True)
     cut['joints'].update(bake(times,body)['joints'])
     # Already eased on the authoring curves. Re-easing each IK sample would
@@ -192,7 +194,10 @@ def waiting(role):
             'armL.rx':(-11,-17,-6),'shield.rx':(9,12,4),'head.ry':(0,-14,-14),
             'armR.rx':(-4,-4,-1),'forearmR.rx':(-3,-8,-3),'fistR.rx':(4,6,2)},
         'ominous_knight':{
-            'foreL.rx':(-10,-23,-9),'kneeL.rx':(17,45,19),'foreL.y':(-.5,-2,0),
+            # Counter-rotate the pastern while testing the ground. Keep the
+            # steel toe clear even between the last held pose and rest.
+            'foreL.rx':(-10,-23,-9),'kneeL.rx':(17,45,19),'foreL.y':(-.7,-2.05,-.8),
+            'shoeL.rx':(-3,-7,-5),
             'head.rx':(5,9,4),'head.ry':(0,7,7),'tail.rz':(-4,-8,2),
             'forearmR.rx':(-4,-10,-3),'armL.rx':(-3,-5,-5)},
         'profane_bishop':{
@@ -244,6 +249,7 @@ def collapse(parts):
             'hind'+side:(1,9,24*s,22,66,34,-74*s),
             'flank'+side:(0,12,25*s,7,82,21*s,116*s),
             'gate'+side:(0,12,29*s,-14,18,35*s,-88*s),
+            'cuirass'+side:(1,11,26*s,8,-51,32*s,-68*s),
             'wheel'+side+'0':(1,10,26*s,-20,172,26*s,-67*s),
             'wheel'+side+'1':(2,11,27*s,19,-142,32*s,-77*s)})
     bind={None:(np.zeros(3),np.eye(3))}

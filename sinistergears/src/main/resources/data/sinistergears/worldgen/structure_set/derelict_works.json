@@ -1,0 +1,32 @@
+{
+  "structures": [
+    {
+      "structure": "sinistergears:broken_pump",
+      "weight": 4
+    },
+    {
+      "structure": "sinistergears:boiler_yard",
+      "weight": 3
+    },
+    {
+      "structure": "sinistergears:loom_tower",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1701630179,
+    "spacing": 34,
+    "separation": 12,
+    "spread_type": "triangular",
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}

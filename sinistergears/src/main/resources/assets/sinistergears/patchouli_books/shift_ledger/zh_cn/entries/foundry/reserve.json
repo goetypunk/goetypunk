@@ -7,22 +7,22 @@
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:reliquary",
-      "text": "容量 1000 SE。投入灵魂吸收器接受的燃料，每 5 刻尝试吸收一份。余量装不下整份时会等候。"
+      "text": "缄魂匣容量 1000 SE，燃料与灵魂吸收器通用。每 5 刻尝试吸收一份。剩余容量不足，整份燃料留在槽里。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:wraith_briquette",
-      "text": "动力搅拌器中放腐肉两份、骨粉、木炭、青金石各一份。无需加热。每块可在匣或灵魂吸收器中换 12 SE。"
+      "text": "动力搅拌器里放两份腐肉，骨粉、木炭、青金石各一份。无需加热。每块怨烬煤饼投进缄魂匣或灵魂吸收器都值 12 SE。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "minecraft:soul_sand",
-      "text": "灵魂沙一份值 25 SE。图腾有魂时右击存入，用空图腾右击取出。拆下缄魂匣时，余量保留在方块物品内。"
+      "text": "一份灵魂沙值 25 SE。手持有魂的图腾右击存魂，持空图腾右击取魂。拆下缄魂匣，余量仍保存在方块物品里。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "minecraft:comparator",
-      "text": "比较器从匣子读取储量，从车床读取出料槽。两种读数都是 0 到 15。让比较器控制进料，别把红石接回正在工作的车床。"
+      "text": "比较器可读取缄魂匣的储量或车床的出料槽，读数均为 0 到 15。用它控制进料，红石线别接回运转的车床。空库房里，算盘珠正一颗颗往上走。"
     }
   ]
 }

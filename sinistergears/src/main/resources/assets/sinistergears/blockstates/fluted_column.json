@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "sinistergears:block/fluted_column"
+    },
+    "axis=z": {
+      "model": "sinistergears:block/fluted_column",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "sinistergears:block/fluted_column",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

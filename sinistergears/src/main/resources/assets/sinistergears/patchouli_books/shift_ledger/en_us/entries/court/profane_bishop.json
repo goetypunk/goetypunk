@@ -1,7 +1,7 @@
 {
   "name": "Profane Bishop",
   "category": "sinistergears:court",
-  "icon": "minecraft:book",
+  "icon": "sinistergears:profane_bishop_blueprint",
   "sortnum": 3,
   "pages": [
     {
@@ -9,6 +9,11 @@
       "entity": "sinistergears:profane_bishop",
       "scale": 0.84,
       "text": "76 HP   Armor 11$(br)Bolt 13. Limit 6."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:profane_bishop_blueprint",
+      "text": "Upstairs in a boiler yard. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -57,21 +62,24 @@
         }
       },
       "enable_visualize": false,
-      "text": "22 blocks. Ponder scene 3."
+      "text": "22 blocks. Ponder scene 3.",
+      "advancement": "sinistergears:blueprints/profane_bishop"
     },
     {
       "type": "patchouli:text",
       "text": "7 wide, 7 high, 1 deep$(br2)1 × Tin Heart$(br)4 × Hexed Casing$(br)2 × Cogwheel$(br)5 × Block of Brass$(br)1 × Block of Iron$(br)1 × Cut Copper$(br)3 × Block of Gold",
-      "title": "Materials"
+      "title": "Materials",
+      "advancement": "sinistergears:blueprints/profane_bishop"
     },
     {
       "type": "patchouli:text",
       "text": "1 × Amethyst Block$(br)2 × Iron Bars$(br)2 × Cursed Metal Block$(br2)Face the front. Heart in the first row, 5 from the left and 3 from the ground.$(br2)Use one Animation Core on the heart.",
-      "title": "Heart position"
+      "title": "Heart position",
+      "advancement": "sinistergears:blueprints/profane_bishop"
     },
     {
       "type": "patchouli:text",
-      "text": "The Bishop opens the missal and lifts his crozier. A Vesper Bolt deals 13 base damage. Firing range is 24 blocks.$(br2)Leave a clear line of sight behind the front rank.",
+      "text": "The Bishop opens his missal and lifts his crozier. A Vesper Bolt deals 13 at up to 24 blocks.$(br2)He sidesteps while casting, dodges incoming shots and backs away at close range. Leave room on both sides.",
       "title": "In battle"
     },
     {

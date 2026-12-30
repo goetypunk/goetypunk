@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sinistergears:block/pressure_dial",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "sinistergears:block/pressure_dial",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sinistergears:block/pressure_dial",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sinistergears:block/pressure_dial",
+      "y": 270
+    }
+  }
+}

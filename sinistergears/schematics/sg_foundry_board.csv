@@ -1,0 +1,17 @@
+block,count
+create:brass_block,42
+create:industrial_iron_block,120
+create:railway_casing,180
+create:weathered_iron_block,120
+goety:chiseled_ominous_stone_bricks,28
+goety:crypt_bricks,60
+goety:crypt_stone_polished,646
+goety:crypt_tiles,308
+goety:marble,646
+goety:ominous_stone_tiles,88
+minecraft:black_stained_glass,32
+minecraft:smooth_quartz,128
+sinistergears:hexed_casing,36
+sinistergears:ivory_seal,32
+sinistergears:jet_seal,32
+sinistergears:tin_heart,2

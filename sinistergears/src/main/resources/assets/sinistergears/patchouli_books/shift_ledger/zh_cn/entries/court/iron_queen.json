@@ -1,7 +1,7 @@
 {
   "name": "铁面皇后",
   "category": "sinistergears:court",
-  "icon": "minecraft:iron_bars",
+  "icon": "sinistergears:iron_queen_blueprint",
   "sortnum": 5,
   "pages": [
     {
@@ -9,6 +9,11 @@
       "entity": "sinistergears:iron_queen",
       "scale": 0.65,
       "text": "生命 260  护甲 24$(br)远射 20，横扫 40。限 2。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:iron_queen_blueprint",
+      "text": "废弃锅炉厂和断梭纺机塔的物资桶里，都有机会找到铁面皇后蓝图。$(br2)右击阅读，解锁结构图和唤醒方法。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -75,39 +80,42 @@
         }
       },
       "enable_visualize": false,
-      "text": "含心脏共 59 块。思索第 5 幕。"
+      "text": "含心脏共 59 块。思索第 5 幕。",
+      "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
       "type": "patchouli:text",
       "text": "宽 7 × 高 9 × 深 2$(br2)1 × 铁皮心脏$(br)9 × 咒纹机壳$(br)7 × 小齿轮$(br)4 × 黄铜块$(br)8 × 铁块$(br)4 × 切制铜块$(br)1 × 金块",
-      "title": "备料清单"
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
       "type": "patchouli:text",
-      "text": "2 × 紫水晶块$(br)9 × 铁栏杆$(br)10 × 诅咒金属块$(br)4 × 黑暗金属块$(br2)面向正面，心脏在第一排，左起第 4 列，地面往上数第 6 层。$(br2)另备一颗活力核心，右击心脏。",
-      "title": "定位与唤醒"
+      "text": "2 × 紫水晶块$(br)9 × 铁栏杆$(br)10 × 诅咒金属块$(br)4 × 黑暗金属块$(br2)从正面看，心脏在第一排，左起第 4 列，从地面数第 6 层。$(br2)手持一颗活力核心右击心脏。",
+      "title": "定位与唤醒",
+      "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
       "type": "patchouli:text",
-      "text": "静立时垂剑，移动或接敌时换为正握。远射 20，6 格内逼近，3 格内斜斩前方 150 度，每个敌人各受 40 点伤害。$(br2)高低差过大、剑路受阻或挥空时，皇后会寻找射角。",
+      "text": "皇后静立时垂剑，接敌时换成正握。她边远射边逼近，每发 20 点。相距 6 格内力求近战，3 格内向前斜斩 150 度，剑下的敌人各受 40 点伤害。$(br2)高低差、剑路受阻或挥空都会让她另寻角度远射。",
       "title": "战斗方式"
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:dark_ingot",
-      "text": "主人持此锭右击，每锭回复 65 点生命。灵魂能量无法修补。$(br2)重伤时银面会从眉角裂向下颌。$(br2)主手空着，右击摘戴面具。"
+      "text": "主人手持黑暗金属锭右击皇后，每锭回复 65 点生命。灵魂能量无法修补。$(br2)重伤时，银面从眉角裂向下颌。$(br2)主手空着，右击可摘戴面具。"
     },
     {
       "type": "patchouli:image",
       "images": [
         "sinistergears:textures/gui/ledger/vault.png"
       ],
-      "text": "开胸，合拢，封锁。",
+      "text": "胸甲内壁刻着一行小字，越往下越浅。",
       "border": false
     },
     {
       "type": "patchouli:text",
-      "text": "孤立敌人靠近到 1.75 格，或在剑击后幸存，再次近身时可被收入胸腔。首领免疫。$(br2)持续 5 秒，每秒伤害 10。期间双方不能移动或行动。分开后冷却 10 秒。",
+      "text": "孤身的敌人靠近到 1.75 格，皇后便可能将它锁进胸腔。挨过一剑仍活着的敌人，下次近身也可能被锁住。首领免疫。$(br2)禁锢持续 5 秒，每秒造成 10 点伤害。双方都不能移动或行动。分开时进入 10 秒冷却。",
       "title": "胸腔禁锢"
     }
   ]

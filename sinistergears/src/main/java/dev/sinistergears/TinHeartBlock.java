@@ -65,8 +65,14 @@ public final class TinHeartBlock extends BaseEntityBlock {
         UUID owner = HauntedDeployer.ownerOf(actor);
         if (owner == null || (actor instanceof FakePlayer && !core)) return InteractionResult.PASS;
         if (!core && !ledger) {
-            if (actor.isShiftKeyDown() || guide(state) == null) state = state.cycle(GUIDE);
-            else state = state.setValue(FACE,state.getValue(FACE).getClockWise());
+            if (actor.isShiftKeyDown() || guide(state)==null || !CourtBlueprint.permitted(actor,guide(state))){
+                do { state=state.cycle(GUIDE); }
+                while(guide(state)!=null && !CourtBlueprint.permitted(actor,guide(state)));
+                if(guide(state)==null && world.getBlockState(pos).getValue(GUIDE)==0){
+                    tell(actor,"no_plans");
+                    return InteractionResult.CONSUME;
+                }
+            }else state = state.setValue(FACE,state.getValue(FACE).getClockWise());
             world.setBlock(pos,state,Block.UPDATE_ALL);
             world.playSound(null,pos,SoundEvents.SPYGLASS_USE,SoundSource.BLOCKS,.5f,1.3f);
             if (guide(state) == null) {
@@ -80,6 +86,10 @@ public final class TinHeartBlock extends BaseEntityBlock {
         }
         var fit = CourtFormation.find(world,pos,state.getValue(FACE),guide(state));
         var plan = fit.plan();
+        if(!CourtBlueprint.permitted(actor,plan.piece)){
+            tell(actor,"unread",CourtBlueprint.of(plan.piece).getDescription());
+            return InteractionResult.CONSUME;
+        }
         if (!fit.complete()) {
             var cell = fit.missing();
             var delta = cell.at(pos,fit.front()).subtract(pos);

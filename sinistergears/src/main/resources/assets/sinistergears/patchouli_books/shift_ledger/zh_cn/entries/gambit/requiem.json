@@ -1,0 +1,54 @@
+{
+  "name": "两代王朝",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:borrowed_second",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking.png"
+      ],
+      "border": false,
+      "text": "白骨王朝$(br)剑还高悬在冠顶，蓝光已经量好了棺木的长短。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "剑与王座",
+      "text": "蓝光标出落剑处。垂剑裁决劈向正前方，横移可避。朝圣钟摆横扫前方大半圈，侧面有路通往王背。$(br2)御座震庭的两次冲击分落内外圈。内圈一震，立刻贴近王座。金阶敕令的三道长廊之间也留有空隙。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "左掌的黑车",
+      "text": "王车封疆亮起，斜走即可避开王印所在的行与列。$(br2)半血时，黑车里升起一名主教。倒悬敕杀沿两条斜线落下，黑车恰隔一秒封锁行列。两次杀招都经过王印。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking_inverted.png"
+      ],
+      "border": false,
+      "text": "倒悬王朝$(br)金面转到了正面。那张脸在王的背上活埋了几百年。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "金面的三拍",
+      "text": "弑君连斩从左右两侧交替挥来，绕背或拉开。第三刀落地是还击的空隙。碎冠乱射由左至右扫过三轮，横穿亮线。$(br2)百足暴动左右换脚，以六足齐踏收尾。断头轮舞扫过内圈时，外圈剑风尚未抵达，趁隙向里冲。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:borrowed_second",
+      "text": "王躯散落在棋面上。残骸里可拾取借秒怀表与缚魂齿轮。阵亡的临时援军不掉落装备。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "站在安全方格，右击怀表留下记号。五秒内重按可回到原处，最远二十四格。回溯成功才计入二十五秒冷却。$(br2)落点堵塞、有液体或失去支撑，表针都不会倒转。",
+      "title": "借来的五秒"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "指针下的血",
+      "text": "怀表记得脚步，却忘了伤口。回溯无法补回生命，也带不走诅咒。$(br2)内圈外沿适合留记号。剑风卷向外侧时回拨怀表，落点恰在剑锋扫过的地方。"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "魂焰引擎",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_engine",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:soul_engine",
+      "text": "灵魂灯笼装在两枚缚魂齿轮之间。飞轮朝上，侧面给缄魂匣留位。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:reliquary",
+      "text": "缄魂匣贴在引擎任一水平侧面，匣内放怨烬煤饼。引擎顶部接上竖直传动轴，魂火便会点燃。$(br2)一块煤饼值 12 SE。单供一台引擎，常速可转 60 秒，增压可转 30 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "空手右击引擎换挡。每消耗 1 SE，两挡都能让传动轴转过相同的圈数。$(br2)$(l)常速$()　32 RPM$(br)提供 2,048 SU$(br)每 5 秒消耗 1 SE$(br2)$(l)增压$()　64 RPM$(br)提供 4,096 SU$(br)每 2.5 秒消耗 1 SE",
+      "title": "换挡"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:lever",
+      "text": "只要连着传动轴，空转也耗魂。红石信号可制动，断开顶轴也能停机。$(br2)引擎一次取 1 SE。制动、断轴或过载时，余焰留在引擎里。匣中无魂，余焰烧尽才停机。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "双匣试车",
+      "multiblock": {
+        "pattern": [
+          [
+            "  ",
+            "LR",
+            "  "
+          ],
+          [
+            "  ",
+            "0R",
+            "  "
+          ]
+        ],
+        "mapping": {
+          "L": "sinistergears:soul_lathe",
+          "R": "sinistergears:reliquary",
+          "0": "sinistergears:soul_engine"
+        }
+      },
+      "enable_visualize": false,
+      "text": "车床直接装在引擎上。上匣付加工费，下匣供动力。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:goggles",
+      "text": "双匣都有存魂即可用铁锭试车。常速下车床占 128 SU，余下 1,920 SU。$(br2)戴工程师护目镜查转速和停机原因。长按 W 查看引擎的思索演示。引擎房的高窗上，雾里浮出一排小手印。"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "Soul Chariot",
   "category": "sinistergears:court",
-  "icon": "create:cogwheel",
+  "icon": "sinistergears:soul_chariot_blueprint",
   "sortnum": 4,
   "pages": [
     {
@@ -9,6 +9,11 @@
       "entity": "sinistergears:soul_chariot",
       "scale": 0.68,
       "text": "180 HP   Armor 20$(br)Ram 28. Limit 6."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:soul_chariot_blueprint",
+      "text": "Upper gallery of a derelict loom tower. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -61,21 +66,24 @@
         }
       },
       "enable_visualize": false,
-      "text": "44 blocks. Ponder scene 4."
+      "text": "44 blocks. Ponder scene 4.",
+      "advancement": "sinistergears:blueprints/soul_chariot"
     },
     {
       "type": "patchouli:text",
       "text": "7 wide, 4 high, 3 deep$(br2)1 × Tin Heart$(br)3 × Hexed Casing$(br)10 × Cogwheel$(br)4 × Block of Brass$(br)9 × Block of Iron$(br)6 × Cut Copper$(br)1 × Block of Gold",
-      "title": "Materials"
+      "title": "Materials",
+      "advancement": "sinistergears:blueprints/soul_chariot"
     },
     {
       "type": "patchouli:text",
       "text": "1 × Amethyst Block$(br)3 × Iron Bars$(br)5 × Cursed Metal Block$(br)1 × Dark Alloy Block$(br2)Face the front. Heart in the first row, 4 from the left and 3 from the ground.$(br2)Use one Animation Core on the heart.",
-      "title": "Heart position"
+      "title": "Heart position",
+      "advancement": "sinistergears:blueprints/soul_chariot"
     },
     {
       "type": "patchouli:text",
-      "text": "Charges 2 blocks past the mark. Hits each non-ally once for 28, including villagers and livestock.$(br2)Head-on hits lift. Glancing hits throw outward along the run. Knockback resistance reduces both. Walls and drops stop the charge.",
+      "text": "Charge 4 blocks past the mark. Cross a 1-block gap or step. Walls and wide pits stop the run.$(br2)Hit each non-ally once for 28, including villagers and livestock. Launch up on centre hits and out on grazes. Knockback resistance helps.",
       "title": "In battle"
     },
     {

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BXB",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_nugget"
+    },
+    "B": {
+      "item": "sinistergears:riveted_plate"
+    },
+    "X": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "result": {
+    "item": "sinistergears:fluted_column",
+    "count": 4
+  }
+}

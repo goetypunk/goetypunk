@@ -1,0 +1,31 @@
+{
+  "name": "The Sunken Foundry",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:ivory_seal",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/foundry_board.png"
+      ],
+      "text": "White looks up. White on the right. Dots mark seals, red marks both hearts.",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lay the board",
+      "text": "Lay a 50 × 50 floor. Leave a five-block border. Divide the middle 40 × 40 into 8 × 8 squares of 5 × 5. Leave five clear blocks above.$(br2)Set one ivory seal in each white centre, jet in each black centre. Use a firm floor."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:ivory_seal",
+      "recipe2": "sinistergears:jet_seal"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Twin hearts",
+      "text": "Use 32 seals of each kind. From the white edge, set two Tin Hearts flush in row 3, columns 25 and 26. Clear the opposite rim.$(br2)Ring either heart. Click a piece and a square. V switches views. Tab shows symbols. Esc leaves, G returns."
+    }
+  ]
+}

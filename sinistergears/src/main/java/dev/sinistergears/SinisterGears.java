@@ -30,8 +30,11 @@ public final class SinisterGears {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
     public static final RegistryObject<Block> CASING = BLOCKS.register("hexed_casing", () -> new Block(metal()));
+    public static final RegistryObject<Block> IVORY = BLOCKS.register("ivory_seal", () -> new Block(metal().lightLevel(s -> 13)));
+    public static final RegistryObject<Block> JET = BLOCKS.register("jet_seal", () -> new Block(metal().lightLevel(s -> 12)));
     public static final RegistryObject<LatheBlock> LATHE = BLOCKS.register("soul_lathe", () -> new LatheBlock(machine(9)));
     public static final RegistryObject<ReliquaryBlock> RELIQUARY = BLOCKS.register("reliquary", () -> new ReliquaryBlock(machine(12)));
+    public static final RegistryObject<SoulEngineBlock> ENGINE = BLOCKS.register("soul_engine", () -> new SoulEngineBlock(machine(11)));
     public static final RegistryObject<TinHeartBlock> HEART = BLOCKS.register("tin_heart",
             () -> new TinHeartBlock(metal().noOcclusion().lightLevel(s -> 9)));
     public static final RegistryObject<HauntedDeployer> HAND = BLOCKS.register("soulbound_deployer",
@@ -47,6 +50,8 @@ public final class SinisterGears {
             () -> BlockEntityType.Builder.of(LatheEntity::new, LATHE.get()).build(null));
     public static final RegistryObject<BlockEntityType<ReliquaryEntity>> RELIQUARY_BE = TILES.register("reliquary",
             () -> BlockEntityType.Builder.of(ReliquaryEntity::new, RELIQUARY.get()).build(null));
+    public static final RegistryObject<BlockEntityType<SoulEngineEntity>> ENGINE_BE = TILES.register("soul_engine",
+            () -> BlockEntityType.Builder.of(SoulEngineEntity::new, ENGINE.get()).build(null));
     public static final RegistryObject<EntityType<CorvidEntity>> CORVID = ENTITIES.register("brass_corvid",
             () -> EntityType.Builder.of(CorvidEntity::new, MobCategory.CREATURE).sized(.68f, .82f)
                     .clientTrackingRange(8).updateInterval(2).build(id("brass_corvid").toString()));
@@ -78,10 +83,16 @@ public final class SinisterGears {
 
     public SinisterGears() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        WorksDecor.register();
         for (var block : BLOCKS.getEntries())
             ITEMS.register(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));
         FocusItems.register();
         ServantEgg.register();
+        CourtBlueprint.register();
+        RuinSentry.install();
+        Gambit.register();
+        BuriedCourt.register(bus);
+        DerelictWorks.register(bus);
         TABS.register("workshop", () -> CreativeModeTab.builder().title(Component.translatable("tab.sinistergears"))
                 .icon(() -> new ItemStack(COG.get())).displayItems((params, output) -> {
                     for (var entry : ITEMS.getEntries()) if (entry != PART && entry != CORE && entry != HEART_BLANK) output.accept(entry.get());
@@ -94,10 +105,12 @@ public final class SinisterGears {
         bus.addListener(this::attributes);
         bus.addListener(ServantEgg::tab);
         bus.addListener(HauntedDeployer::setup);
+        bus.addListener(SoulEngineEntity::setup);
     }
     private void attributes(EntityAttributeCreationEvent e) {
         e.put(CORVID.get(), CorvidEntity.attributes().build());
         CourtPiece.registerAttributes(e);
+        Gambit.attributes(e);
     }
 }
 

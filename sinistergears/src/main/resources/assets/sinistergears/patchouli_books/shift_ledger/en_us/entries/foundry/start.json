@@ -21,7 +21,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Follow the teal links between entries. Hold W over a Lathe, Reliquary, Heart or Deployer to open Ponder.$(br2)$(l:sinistergears:assembly/duplex)Twin belts and printing$()$(br)$(l:sinistergears:magic/corvid_focus)Corvid delivery station$()$(br)$(l:sinistergears:service/repair)Metal and cracks$()$(br)$(l:sinistergears:service/help)Fault finding$()",
+      "text": "Follow the teal links between entries. Hold W over a Lathe, Reliquary, Heart or Deployer to open Ponder.$(br2)$(l:sinistergears:foundry/engine)Power from souls$()$(br)$(l:sinistergears:assembly/duplex)Twin belts and printing$()$(br)$(l:sinistergears:magic/corvid_focus)Corvid delivery station$()$(br)$(l:sinistergears:service/repair)Metal and cracks$()$(br)$(l:sinistergears:service/help)Fault finding$()",
       "title": "Shortcuts"
     }
   ]

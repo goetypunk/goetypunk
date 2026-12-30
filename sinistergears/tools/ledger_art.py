@@ -26,7 +26,11 @@ def finish(k):
         for y in (8,191):
             d.polygon([(x-6,y),(x,y-6),(x+6,y),(x,y+6)],fill=gold,outline=ink)
             d.rectangle((x-1,y-1,x+1,y+1),fill=cyan)
-    im.save(root/(k+'.png'))
+    # PageImage draws the first 200 by 200 texels of a 256-square sheet.
+    # A 200-square file makes it crop the last 22% on both axes.
+    sheet=Image.new('RGBA',(256,256))
+    sheet.paste(im,(0,0))
+    sheet.save(root/(k+'.png'))
 def model(i,xy,box,az,el,damage,clip=None,time=0,face=False):
     a=render(names[i],az,el,S=5,damage=damage,pose=keypose(names[i],clip,time) if clip else {})
     if face:
@@ -95,7 +99,36 @@ def altar():
     g.rounded_rectangle((92,30,112,50),3,'#fbeab3','#366766',2)
     sheet.save(root/'altar.png')
 
+def gallop():
+    # Actual four contact tracks for a right-leading stride. The gold
+    # cursor points at the exact phase rendered above the tracks.
+    from gaits import SPEEDS,legs,pose,samples
+    v=SPEEDS['gallop']
+    frames=samples([(v,0,1,False,False)],160)[0]
+    tick=99
+    panel()
+    d.ellipse((25,18,173,143),outline='#63423a')
+    d.ellipse((25,134,173,141),fill='#100e19')
+    d.line((15,138,184,138),'#956748')
+    for x in range(20,185,10):d.line((x,138,x-3,141),gold)
+    figure=render(names[1],-80,3,pose=pose(frames[tick],v),S=5,ao=True)
+    figure.thumbnail((165,124),Image.Resampling.LANCZOS)
+    im.alpha_composite(figure,((200-figure.width)//2,139-figure.height))
+    for j,k in enumerate([0,2,1,3]):
+        y=146+10*j
+        d.rectangle((15,y,24,y+6),'#392b2c',gold)
+        d.line((17,y+2,22,y+2),pale)
+        d.point((19,y+4),cyan)
+        for i,row in enumerate(legs(frames)):
+            color=cyan if row[k,0]<1.e-7 else '#46373e'
+            d.line((28+i,y,28+i,y+6),color)
+    x=28+tick
+    d.line((x,143,x,186),pale,2)
+    d.polygon([(x-4,143),(x+4,143),(x,147)],fill=gold)
+    finish('gallop')
+
 if __name__=='__main__':
+    gallop()
     altar()
     lines(True)
     lines(False)

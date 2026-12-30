@@ -181,6 +181,6 @@ public final class HauntedDeployer extends DeployerBlock {
     }
     @SubscribeEvent public static void onJoin(EntityJoinLevelEvent event) {
         if (event.getEntity() instanceof CourtServant vassal && event.getLevel() instanceof ServerLevel world
-                && !CourtRoll.get(world).accepts(vassal.getOwnerId(),vassal.piece(),vassal.getUUID())) event.setCanceled(true);
+                && !vassal.hired() && !CourtRoll.get(world).accepts(vassal.getOwnerId(),vassal.piece(),vassal.getUUID())) event.setCanceled(true);
     }
 }

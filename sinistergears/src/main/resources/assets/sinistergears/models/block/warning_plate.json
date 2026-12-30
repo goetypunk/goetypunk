@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "sinistergears:block/warning_plate",
+    "end": "sinistergears:block/riveted_plate"
+  }
+}

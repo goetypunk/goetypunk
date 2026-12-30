@@ -47,9 +47,13 @@ public final class KnightServant extends CourtServant implements PlayerRideableJ
     private UUID marked;
     private float charge;
     private boolean openingSpent;
+    // Per-entity ground phase. A shared renderer must not advance another
+    // knight's steps, and no animation state is sent to or saved by the server.
+    final KnightGait gait;
 
     public KnightServant(EntityType<? extends CourtServant> type,Level world) {
         super(type,world,KNIGHT);
+        gait=world.isClientSide ? new KnightGait() : null;
     }
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
@@ -63,7 +67,7 @@ public final class KnightServant extends CourtServant implements PlayerRideableJ
                 && player.isAlive() && !player.isSpectator() && player.getUUID().equals(getOwnerId());
     }
     @Override public boolean canBeRidden(LivingEntity passenger) {
-        return owner(passenger) && isAlive() && !isVehicle() && !isPassenger() && flight == 0;
+        return !hired() && owner(passenger) && isAlive() && !isVehicle() && !isPassenger() && flight == 0;
     }
     @Override protected boolean canAddPassenger(Entity passenger) {
         return passenger instanceof Player player && canBeRidden(player) && super.canAddPassenger(passenger);
@@ -82,12 +86,14 @@ public final class KnightServant extends CourtServant implements PlayerRideableJ
     @Override public LivingEntity getControllingPassenger() {
         return getFirstPassenger() instanceof Player rider && owner(rider) ? rider : null;
     }
-    @Override public double getPassengersRidingOffset() { return 1.285; }
+    // The longer barrel shifts the saddle aft. The higher withers and the
+    // rider move together, so steering and take-off still use the same feet.
+    @Override public double getPassengersRidingOffset() { return 1.388+2.6/32; }
     @Override protected void positionRider(Entity passenger,Entity.MoveFunction move) {
         if (!hasPassenger(passenger)) return;
         // The centaur's trunk is ahead of the rider. The recessed rear deck is 7 px aft.
         float angle = yBodyRot * Mth.DEG_TO_RAD;
-        double back = .44;
+        double back = .54;
         move.accept(passenger,getX()+Mth.sin(angle)*back,getY()+getPassengersRidingOffset()+passenger.getMyRidingOffset(),
                 getZ()-Mth.cos(angle)*back);
         if (passenger instanceof LivingEntity living) living.yBodyRot = yBodyRot;
@@ -149,8 +155,15 @@ public final class KnightServant extends CourtServant implements PlayerRideableJ
             goalSelector.disableControlFlag(Goal.Flag.LOOK);
         }
     }
+    @Override protected void haltForChess(){if(flight>0) abortLeap();}
     @Override public void tick() {
         super.tick();
+        if(waitingForChess()) return;
+        if (gait!=null) {
+            double turn=Mth.wrapDegrees(yBodyRot-yBodyRotO)*Mth.DEG_TO_RAD;
+            gait.tick(getX()-xo,getZ()-zo,yBodyRot*Mth.DEG_TO_RAD,turn,
+                    isAlive() && onGround() && !(action()==LEAP && actionAge(0)<32));
+        }
         if (!isVehicle()) charge = 0;
         if (!(level() instanceof ServerLevel) || !isAlive()) return;
         if (isVehicle()) {

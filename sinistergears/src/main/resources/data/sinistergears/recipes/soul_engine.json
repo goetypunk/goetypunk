@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "GLG",
+    "MHM"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "G": {
+      "item": "sinistergears:soul_cog"
+    },
+    "L": {
+      "item": "minecraft:soul_lantern"
+    },
+    "M": {
+      "item": "sinistergears:mourning_sheet"
+    },
+    "H": {
+      "item": "sinistergears:hexed_casing"
+    }
+  },
+  "result": {
+    "item": "sinistergears:soul_engine"
+  }
+}

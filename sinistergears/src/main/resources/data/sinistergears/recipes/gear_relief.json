@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "BXB",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_nugget"
+    },
+    "B": {
+      "item": "sinistergears:riveted_plate"
+    },
+    "X": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "item": "sinistergears:gear_relief",
+    "count": 2
+  }
+}

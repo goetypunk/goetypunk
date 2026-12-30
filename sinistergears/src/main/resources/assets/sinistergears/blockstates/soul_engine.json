@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "sinistergears:block/soul_engine"
+    },
+    "lit=true": {
+      "model": "sinistergears:block/soul_engine_lit"
+    }
+  }
+}

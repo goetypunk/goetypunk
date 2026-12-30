@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "create:schematicannon",
-      "text": "蓝图桌选择 sg_07_duplex_foundry。预留宽 7、深 3、高 5 格，给蓝图加农炮准备火药和下一页的建材。"
+      "text": "蓝图桌上选 sg_07_duplex_foundry。场地留宽 7、深 3、高 5 格。蓝图加农炮要用火药，建材列在下页。"
     },
     {
       "type": "patchouli:text",
@@ -19,12 +19,12 @@
       "images": [
         "sinistergears:textures/gui/ledger/hearts.png"
       ],
-      "text": "普通灯笼这条线。",
+      "text": "普通灯笼照着铁皮心脏线。",
       "border": false
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)低处进料桶$()$(br)精密构件$(br2)$(bold)顶部三只木桶$()$(br)从进料端起依次装入缚魂齿轮、红石粉和丧钟薄板。$(br2)在普通灯笼下收铁皮心脏。",
+      "text": "$(bold)低处进料桶$()$(br)装精密构件。$(br2)$(bold)顶部三只木桶$()$(br)靠进料端的装缚魂齿轮，中间装红石粉，靠灯笼的装丧钟薄板。$(br2)普通灯笼下收铁皮心脏。",
       "title": "铁皮心脏线"
     },
     {
@@ -32,12 +32,12 @@
       "images": [
         "sinistergears:textures/gui/ledger/cores.png"
       ],
-      "text": "灵魂灯笼这条线。",
+      "text": "灵魂灯笼下是活力核心线。那夜工坊空着，两盏灯照出三道人影。",
       "border": false
     },
     {
       "type": "patchouli:text",
-      "text": "低处放空法术聚晶。顶部依次放一颗母模、缚魂齿轮和黄铜板。$(br2)给进料端传动杆接入动力，确认两条带子都向灯笼转动。在灵魂灯笼下收活力核心。",
+      "text": "低处进料桶装空法术聚晶。顶部靠进料端的桶放一颗母模，中间放缚魂齿轮，靠灯笼的放黄铜板。$(br2)动力接在进料端的传动杆上。两条带子都要朝灯笼转。灵魂灯笼下收活力核心。",
       "title": "活力核心线"
     }
   ]

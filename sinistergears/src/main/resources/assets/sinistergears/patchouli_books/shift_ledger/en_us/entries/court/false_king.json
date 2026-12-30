@@ -1,7 +1,7 @@
 {
   "name": "False King",
   "category": "sinistergears:court",
-  "icon": "minecraft:gold_block",
+  "icon": "sinistergears:false_king_blueprint",
   "sortnum": 6,
   "pages": [
     {
@@ -9,6 +9,11 @@
       "entity": "sinistergears:false_king",
       "scale": 0.74,
       "text": "60 HP   Armor 10$(br)No attack. Limit 2."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:false_king_blueprint",
+      "text": "Occasionally in a loom tower. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -76,17 +81,20 @@
         }
       },
       "enable_visualize": false,
-      "text": "87 blocks. Ponder scene 6."
+      "text": "87 blocks. Ponder scene 6.",
+      "advancement": "sinistergears:blueprints/false_king"
     },
     {
       "type": "patchouli:text",
       "text": "7 wide, 9 high, 2 deep$(br2)1 × Tin Heart$(br)13 × Hexed Casing$(br)10 × Cogwheel$(br)12 × Block of Brass$(br)5 × Block of Iron$(br)5 × Cut Copper$(br)15 × Block of Gold",
-      "title": "Materials"
+      "title": "Materials",
+      "advancement": "sinistergears:blueprints/false_king"
     },
     {
       "type": "patchouli:text",
       "text": "3 × Amethyst Block$(br)16 × Cursed Metal Block$(br)5 × Dark Alloy Block$(br)1 × Diamond Block$(br)1 × Netherite Block$(br2)Face the front. Heart in the first row, 4 from the left and 5 from the ground.$(br2)Use one Animation Core on the heart.",
-      "title": "Heart position"
+      "title": "Heart position",
+      "advancement": "sinistergears:blueprints/false_king"
     },
     {
       "type": "patchouli:text",

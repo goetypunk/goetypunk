@@ -11,8 +11,8 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Cracks appear at two thirds HP. Below or at one third, plates and masks split. Repairs above each threshold restore the surface.$(br2)Soul Energy cannot heal the Court. The King’s Regeneration works.",
-      "title": "Two thresholds"
+      "text": "All six resist poison completely and take half fire damage. The King’s Regeneration works. Soul Energy cannot mend them.$(br2)Cracks appear at two thirds HP. Plates and masks split at one third. Repair to reverse the wear.",
+      "title": "Defence and wear"
     },
     {
       "type": "patchouli:image",

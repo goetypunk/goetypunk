@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "sinistergears:block/flanged_pipe"
+    },
+    "axis=z": {
+      "model": "sinistergears:block/flanged_pipe",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "sinistergears:block/flanged_pipe",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

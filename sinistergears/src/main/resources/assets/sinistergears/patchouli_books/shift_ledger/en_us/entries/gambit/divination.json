@@ -1,0 +1,29 @@
+{
+  "name": "Finding the Sunken Court",
+  "category": "sinistergears:gambit",
+  "icon": "minecraft:filled_map",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:crystal_ball",
+      "title": "Divination",
+      "text": "Use a crystal ball, a skeleton skull and 16 lit candles. Power the Dark Altar with a Cursed Cage below it. See $(l:sinistergears:gambit/foundry)the full board$() for both seal recipes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A map in two inks",
+      "text": "Set five pedestals around a Dark Altar in the Overworld. Offer an Ivory Board Seal, a Jet Board Seal, a clock, an amethyst shard and ectoplasm. Activate with an empty map. The ritual uses 10 SE and yields a Sunken Court Explorer Map."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Beneath the marker",
+      "text": "The marker lies over the south gate, often beneath plains, forests or taigas. Dig stairs to Y = -21 two blocks south of it and face north. Follow the copper and cyan lights to the two layers of cyan glass. Break through and follow the gallery north."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A seat for the king",
+      "text": "Ring the Clock of Two Gambits on either Tin Heart in the white aisle. At the start and again at half health, the king walks to the black seat. Pawns rise first. Kings and queens lock last. Click to skip the scene. Overturning still exacts its usual price."
+    }
+  ]
+}

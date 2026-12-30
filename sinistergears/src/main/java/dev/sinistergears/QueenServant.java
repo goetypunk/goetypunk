@@ -160,9 +160,11 @@ public final class QueenServant extends CourtServant {
         if (aim!=null) {
             if (cooldown==0) {
                 fire(aim);
-                pursuing=missed=null;
+                missed=null;
             }
-            return true;
+            // Advance during the cast as well as between shots. Stop at sword
+            // distance below a ledge so that we can keep a clear firing angle.
+            return victim.position().subtract(position()).horizontalDistanceSqr()<=SWEEP_RADIUS*SWEEP_RADIUS;
         }
         if (melee && cooldown==0) strike(victim);
         return melee;
@@ -331,6 +333,10 @@ public final class QueenServant extends CourtServant {
         }
         entry=anchor=null;
     }
+    @Override protected void haltForChess(){
+        if(holding()) release();
+        swinging=false; sweepTarget=null;
+    }
     @Override public void tick() {
         if (!level().isClientSide && resume!=null) {
             if (getFirstPassenger() instanceof LivingEntity found && found.getUUID().equals(resume) && !immune(found)) {
@@ -349,6 +355,7 @@ public final class QueenServant extends CourtServant {
         }
         boolean locked=captive!=null;
         super.tick();
+        if(waitingForChess()) return;
         if (level().isClientSide) updateGuard();
         if (!(level() instanceof ServerLevel world)) return;
         if (lockDelay>0) lockDelay--;

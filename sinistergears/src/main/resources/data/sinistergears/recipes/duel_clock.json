@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CEC",
+    "ITQ",
+    "BSB"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "E": {
+      "item": "sinistergears:dusk_escapement"
+    },
+    "I": {
+      "item": "goety:dark_ingot"
+    },
+    "T": {
+      "item": "sinistergears:tin_heart"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "S": {
+      "item": "sinistergears:soul_cog"
+    }
+  },
+  "result": {
+    "item": "sinistergears:duel_clock"
+  }
+}

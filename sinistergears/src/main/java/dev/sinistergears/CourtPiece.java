@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 /** All statistics are base values, before Goety equipment, difficulty or effects. */
 public enum CourtPiece {
     SOLDIER("cursed_soldier", 44, 8, 0.26, 9, 0, 0, .82f, 2.08f, 2.15, .20),
-    KNIGHT("ominous_knight", 100, 16, 0.42, 20, 0, 6, 1.45f, 3.375f, 3.15, .50),
+    KNIGHT("ominous_knight", 100, 16, 0.42, 20, 0, 6, 1.45f, 3.45625f, 3.15, .50),
     BISHOP("profane_bishop", 76, 11, 0.24, 0, 13, 6, .96f, 2.78f, 0, .30),
     CHARIOT("soul_chariot", 180, 20, 0.36, 28, 0, 6, 2.56f, 2.46f, 0, .90),
     QUEEN("iron_queen", 260, 24, 0.28, 40, 20, 2, 1.20f, 3.84f, 3.0, .95),
@@ -76,5 +76,6 @@ public enum CourtPiece {
 
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         for (var piece : values()) event.put(piece.type.get(), piece.attributes());
+        event.put(RuinSentry.TYPE.get(), SOLDIER.attributes());
     }
 }

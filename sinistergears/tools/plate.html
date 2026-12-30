@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>诡厄动力 · 逆刻先王</title>
+<style>
+:root{color-scheme:dark;--accent:#8dd9ff;--shade:23,70,115;--paper:#f8eaca;--gold:#e5b573;--rust:#8a6546;--sub:#bcb9b3;--song:"STZhongsong","Songti SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",sans-serif;--mono:Consolas,"Courier New",monospace;--rule:#63503b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:15px/1.58 var(--sans);background-color:#0a0c12;background-image:radial-gradient(ellipse at 29% 14%,rgba(var(--shade),.19),transparent 58%)}
+button,input,canvas,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{color:inherit;background:transparent;border:1px solid transparent;font:inherit;cursor:pointer;min-height:35px;padding:4px 12px}
+button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{background-color:#ffffff0b;border-color:#efcf9977;color:white}
+button[aria-pressed=true]:not(:disabled){color:var(--accent);border-color:rgba(var(--shade),1);background:rgba(var(--shade),.28)}
+button:focus-visible,canvas:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button svg{pointer-events:none}
+main{width:min(1640px,100%);margin:0 auto;padding:0 clamp(16px,3.4vw,60px)}
+header,.mark,.phases,.toolbar,.spacer,.motion,.transport,footer,.index,.nameplate,.section,.keys,.timeline,.beater,.status,.legend,.tools{display:flex;align-items:center}
+header,footer,.toolbar,.transport,.section,.status,.nameplate{justify-content:space-between}
+header{gap:20px;padding:18px 0;border-bottom:1px solid var(--rule);position:relative}
+.mark{gap:16px}
+.mark img{width:63px;height:63px;image-rendering:pixelated}
+.mark h1{font:700 clamp(31px,3vw,48px)/1.16 var(--song);letter-spacing:.13em;margin:0;color:#ffefcc}
+.eyebrow,.nameplate small,.index,.section small{color:var(--gold);font:13px/1.4 Georgia,var(--song);letter-spacing:.17em}
+.eyebrow{display:block;margin:0 0 2px 2px}
+.eyebrow span{letter-spacing:.22em;padding-inline-start:8px;margin-left:4px;border-left:1px solid var(--rule)}
+.phases{gap:7px}
+.phases button{display:grid;grid-template-columns:37px auto;grid-template-rows:auto auto;align-items:center;min-width:166px;gap:2px 14px;padding:10px 20px 10px 16px;border:1px solid #554839;text-align:left;background:#12151d}
+.phases button[aria-pressed=true]{border-color:var(--accent);background:linear-gradient(100deg,rgba(var(--shade),.75),rgba(var(--shade),.16))}
+.phases button i{grid-row:1/3;grid-column:1;font:21px Georgia;display:grid;place-items:center;position:relative;height:35px}
+.phases button i:before{content:'';position:absolute;inset:5px 6px;border:1px solid currentColor;transform:rotate(45deg);opacity:.58}
+.phases button strong{font:700 19px/1.2 var(--song);letter-spacing:.06em}
+.phases button span{font-size:12px;line-height:1.3;color:#ccc4b9;letter-spacing:1px}
+.bench{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(402px,1fr);margin:20px 0 18px;gap:clamp(20px,2.4vw,42px)}
+.stageBox{display:flex;flex-direction:column;background:#0b0e16;border:1px solid #60503e;position:relative;min-width:0}
+.stageBox:after,.stageBox:before{content:'';position:absolute;border:solid var(--gold);width:18px;height:18px;pointer-events:none;z-index:4}
+.stageBox:before{border-width:2px 0 0 2px;top:-2px;left:-2px}
+.stageBox:after{border-width:0 2px 2px 0;bottom:-2px;right:-2px}
+.toolbar{min-height:48px;position:relative;border-bottom:1px solid #423932;padding:5px 11px;gap:6px;flex-wrap:wrap}
+.tools{flex-wrap:wrap}
+.tools button,.transport button,.legend button{display:inline-flex;justify-content:center;align-items:center;gap:5px;padding:4px 9px;font-size:14px;color:#dccebb}
+.tools button svg{color:var(--gold);width:17px}
+.tools button[aria-pressed=true] svg{color:var(--accent)}
+#stage{min-height:clamp(410px,56vh,720px);position:relative;flex:1;background:linear-gradient(0deg,#070911,#10131c 34%,#0a0d14);overflow:hidden;isolation:isolate}
+canvas{display:block}
+#stage canvas,#still{position:absolute;inset:0;width:100%;height:100%}
+#still{object-fit:contain;inset:4%;height:92%;width:92%}
+[hidden]{display:none!important}
+#glass,#plan{touch-action:none;cursor:grab}
+#glass:active,#plan:active{cursor:grabbing}
+#path{pointer-events:none}
+#tip,#angle{position:absolute;bottom:11px;pointer-events:none;font-size:12px;color:#cbc7bd;line-height:1.2;text-shadow:0 1px 5px #000}
+#tip{left:16px}
+#angle{right:16px;font-family:var(--mono)}
+.now{position:absolute;top:15px;left:19px;pointer-events:none}
+.closeup .now,.closeup #angle,.closeup #tip{background:#0b0e18de;box-shadow:0 0 0 5px #0b0e18de}.now span{display:block;text-shadow:0 2px 4px #000}
+#chapter{font-size:12px;color:var(--accent);letter-spacing:.16em}
+#gesture{font:700 20px/1.7 var(--song);letter-spacing:.12em}
+.console{border-top:1px solid var(--rule);padding:8px 13px 14px;background:#11141c}
+.transport{gap:6px}
+.transport button{padding:5px;color:var(--paper);min-width:30px}
+#playing{background:var(--accent);color:#08121c;min-width:33px;height:33px;min-height:33px}
+#playing svg{fill:currentColor;stroke:none;width:15px}
+#again{margin-right:3px}
+#slow{font:15px var(--mono);letter-spacing:-.03em;color:var(--accent);min-width:48px}
+.timeline{position:relative;flex:1;min-width:50px;height:36px;margin:0 7px}
+input[type=range]{appearance:none;-webkit-appearance:none;margin:0;width:100%;min-width:30px;cursor:ew-resize;background:transparent;height:28px;outline-offset:1px}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--accent) var(--progress,0%),#5a5550 var(--progress,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;background:var(--paper);width:11px;height:11px;transform:rotate(45deg);margin-top:-4px;box-shadow:0 0 0 1px #0c0e18}
+input[type=range]::-moz-range-track{height:3px;background:#5a5550}
+input[type=range]::-moz-range-progress{height:3px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border:none;border-radius:0;transform:rotate(45deg);background:var(--paper)}
+#ticks{position:absolute;inset:0 5px;pointer-events:none}
+#ticks i{position:absolute;top:25px;height:4px;width:1px;background:#9c8c7399}
+#ticks i.hit{width:6px;top:5px;transform:translateX(-3px);height:6px;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 100%)}
+#time{font:14px var(--mono);white-space:nowrap;letter-spacing:-.03em;color:#e3dbca;margin-left:5px;min-width:80px;text-align:right}
+.motion{display:grid;grid-template-columns:repeat(6,1fr);margin-top:7px;gap:5px}
+.motion button{border:1px solid #49433f;min-width:0;padding:5px 2px;font-size:14px}
+.motion button[aria-pressed=true]{border-color:var(--accent)}
+.motion button:first-child{color:var(--gold)}
+.armory{min-width:0}
+h2,h3,p{margin:0}
+h2{font:700 clamp(24px,2.1vw,33px)/1.35 var(--song);letter-spacing:.1em;color:var(--paper)}
+.nameplate small{font-size:13px;color:var(--accent)}
+.nameplate span{font-size:13px;color:var(--sub)}
+#verse{font:17px/1.62 var(--song);letter-spacing:.05em;color:#e4ccaa;margin-top:8px}
+.section{gap:10px;margin:20px 0 9px}
+.section:after{content:'';order:1;height:1px;flex-grow:1;background:var(--rule)}
+.section span{color:var(--gold);font-size:14px;letter-spacing:.16em;white-space:nowrap}
+.section span:before{content:'◇';padding-right:7px}
+.section small{order:2;font:12px var(--sans);color:var(--sub);letter-spacing:.03em}
+.moves{display:grid;gap:5px}
+.moves button{padding:7px 13px;min-height:48px;border:1px solid #3c3936;display:grid;grid-template-columns:24px minmax(78px,1fr) 1.15fr min-content;gap:10px;align-items:center;text-align:left;background:#11141c;position:relative}
+.moves button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 3px 0 var(--accent);background:linear-gradient(90deg,rgba(var(--shade),.65),rgba(var(--shade),.15))}
+.moves button i{font:16px Georgia;color:var(--gold);text-align:center}
+.moves strong{font:700 18px var(--song);letter-spacing:.055em}
+.moves small{font:13px var(--sans);color:#bcb8b5}
+.moves em{display:flex;align-items:center;justify-content:flex-end;gap:4px;font:16px var(--mono);white-space:nowrap;color:var(--gold)}
+.moves em span{font-size:12px;color:#bb9573}
+.moves button[aria-pressed=true] em{color:var(--accent)}
+.maps{display:grid;grid-template-columns:minmax(154px,46%) minmax(0,1fr);gap:18px;align-items:start}
+#plan{width:100%;height:auto;aspect-ratio:1}
+aside p{font-size:14px;line-height:1.8}
+#evade{color:#d9d4c8;min-height:3.5em;margin-top:7px}
+#signal{font:700 19px var(--song);color:var(--accent);letter-spacing:.05em}
+.beater{gap:5px;flex-wrap:wrap;margin:10px 0}
+.beater button{font:13px var(--mono);border:1px solid #645341;color:#f4d296;padding:5px 6px;min-height:30px}
+.beater button.current{border-color:var(--accent);color:var(--accent);background:rgba(var(--shade),.25)}
+.legend{font-size:13px;gap:13px;color:#c5c1b6;flex-wrap:wrap;line-height:1.1}
+.legend b{color:#73e8ce}
+.legend i{color:var(--gold);font-style:normal}
+.legend button{font-size:13px;padding:1px;color:var(--gold);min-height:25px}
+.status{margin-top:13px;padding:9px 14px;border:1px solid #463c33;gap:9px;background:#11161f;min-height:43px;color:var(--sub);font-size:14px}
+#risk{color:#7fe9cb;white-space:nowrap}
+#risk.warn{color:#ffa98a}
+details{border-block:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;color:var(--gold);font-size:15px}
+summary small{color:#c6c1bb;font-size:13px;padding-left:9px}
+summary::marker{font-size:12px}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px;margin:16px 0 5px;color:#c7c0b9;font-size:14px}
+.notes h3{margin-bottom:5px;color:var(--paper);font:700 18px var(--song)}
+footer{gap:14px;color:#b8b2a7;flex-wrap:wrap;padding:13px 0 21px;font-size:13px}
+footer small{color:var(--gold);font:13px Georgia;letter-spacing:.14em}
+@media(min-width:1180px) and (max-height:900px){
+ header{padding:12px 0}.bench{margin:14px 0}#stage{min-height:clamp(382px,53vh,490px)}
+ .section{margin:14px 0 7px}.moves button{min-height:40px;padding-block:6px}.status{margin-top:10px}
+ .maps{grid-template-columns:clamp(171px,23vh,220px) 1fr}
+}
+@media(max-width:1120px){
+ main{padding-inline:19px}.bench{gap:17px;grid-template-columns:minmax(0,1.35fr) minmax(364px,1fr)}
+ .toolbar{padding-inline:9px}.tools button{padding-inline:7px}.moves button{gap:7px;padding-inline:9px}.maps{gap:13px}
+ .moves small{font-size:12px}.moves strong{font-size:17px}.motion button{font-size:13px}.nameplate small{font-size:11px}
+}
+@media(max-width:886px){
+ main{max-width:760px}.bench{grid-template-columns:1fr;gap:24px}.phases button{min-width:0;padding:8px;grid-template-columns:30px auto;gap:0 7px}.phases button strong{font-size:17px}.phases button i:before{inset:6px 4px}.mark{gap:9px}.mark img{width:51px;height:51px}
+ #stage{min-height:clamp(388px,54vh,600px)}header{gap:8px}.eyebrow{font-size:12px}
+ .armory{padding-inline:3px}.moves button{padding-inline:16px;gap:16px}.moves strong{font-size:18px}.moves small{font-size:14px}
+ .maps{grid-template-columns:40% minmax(0,1fr);gap:22px}#evade{font-size:16px}
+}
+@media(max-width:640px){
+ main{padding-inline:13px}.bench{margin:12px 0 15px;gap:20px}header{flex-wrap:wrap;padding:12px 0;gap:11px}.mark{margin-inline:auto}
+ .phases{width:100%}.phases button{flex:1;grid-template-rows:auto;min-height:42px;padding:6px 9px;justify-content:center;grid-template-columns:28px auto}.phases button span{display:none}.phases button i{height:26px;font-size:16px}.phases button i:before{inset:3px 4px}.phases button strong{font-size:16px}
+ .toolbar{min-height:40px;padding:2px 6px}.tools button{font-size:13px;padding:4px 7px}.tools svg{display:none}.tools #reset svg{display:block}.tools #reset span{display:none}
+ #stage{min-height:0;aspect-ratio:.96;max-height:60vh}.now{left:12px;top:9px}#chapter{font-size:10px}#gesture{font-size:15px}#tip,#angle{font-size:11px;bottom:7px}
+ #time{min-width:0;font-size:12px;margin:0}#tip{left:11px}#angle{right:11px}
+ .console{padding:6px 7px 9px}.transport{gap:2px}.transport button{padding:3px;min-width:26px}#slow{font-size:13px;min-width:43px}.timeline{margin-inline:2px 7px}.motion{gap:3px}.motion button{font-size:13px;padding-inline:0}
+ .moves button{gap:7px;padding-inline:8px;min-height:46px}.moves small{font-size:12px}.moves strong{font-size:16px}.moves em{font-size:15px;gap:3px}
+ .section small{font-size:11px}.maps{gap:12px;grid-template-columns:minmax(128px,45%) 1fr}#evade{font-size:14px;line-height:1.65}
+ .beater{gap:4px;margin:7px 0}.beater button{padding:4px;font-size:12px}.legend{gap:7px;font-size:12px}#signal{font-size:17px}.status{font-size:13px;padding:8px}
+ .notes{grid-template-columns:1fr;gap:14px}.nameplate small{font-size:10px}.nameplate span{font-size:12px}#verse{font-size:16px}
+}
+@media(max-width:378px){.moves button{gap:6px;grid-template-columns:18px auto min-content}.moves small{display:none}.nameplate small,.armory .section small{letter-spacing:0}.tools button{padding-inline:5px}.phases button{padding-inline:4px}.maps{grid-template-columns:43% 1fr}.legend button{font-size:12px}.status{gap:4px;font-size:12px}#angle{display:none}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .18s,border-color .18s,color .18s}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mark"><img src="KING_SEAL" alt=""><div><span class="eyebrow">诡厄动力 <span>THE COUNTERKING</span></span><h1>逆刻先王</h1></div></div>
+ <div class="phases" role="group" aria-label="切换战斗阶段">
+ <button data-form="0" aria-pressed="true"><i>I</i><strong>白骨王朝</strong><span>常态　·　执黑车</span></button>
+ <button data-form="1" aria-pressed="false"><i>II</i><strong>倒悬王朝</strong><span>半血　·　执主教</span></button>
+ </div>
+</header>
+<div class="bench">
+<section class="stageBox" aria-label="先王三维动作">
+ <div class="toolbar">
+ <div class="tools" role="group" aria-label="镜头">
+  <button id="detail" aria-pressed="false" title="跟随面部"><svg viewBox="0 0 24 24"><path d="M5 4l7-2 7 2v10l-7 8-7-8zM8 9l2 1m6-1-2 1m-2 1v6"/></svg>面部</button>
+  <button id="sword" aria-pressed="false" title="跟随剑柄和刃尖"><svg viewBox="0 0 24 24"><path d="M7 14L18 3l3-.2-.3 3.3L10 17m-5-5 7 7m-4-3-5 5m-1-1 2 2"/></svg>跟剑</button>
+  <button id="back" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9a10 10 0 0 1 18 2 9 9 0 0 1-13 9M3 4v5h5"/></svg>背面</button>
+  <button id="trail" aria-pressed="false" title="叠加剑尖最近 6 刻的轨迹">刃迹</button>
+ </div>
+ <div class="tools">
+  <button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 16C-4 12 3 6 13 6c12 0 12 10 1 11m3-4-4 4 4 4"/></svg>转台</button>
+  <button id="reset" title="镜头复位" aria-label="镜头复位"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1V8M12 16V23M1 12H8M16 12H23"/></svg><span>复位</span></button>
+ </div>
+ </div>
+ <div id="stage">
+  <canvas id="scenery" aria-hidden="true"></canvas>
+  <img id="still" hidden alt="逆刻先王静态模型">
+  <canvas id="glass" aria-label="拖动或用方向键旋转，滚轮或正负号缩放，双击复位" tabindex="0"></canvas>
+  <canvas id="path" aria-hidden="true"></canvas>
+  <div class="now"><span id="chapter"></span><span id="gesture"></span></div>
+  <span id="tip">拖动旋转　·　滚轮缩放</span><span id="angle"></span>
+ </div>
+ <div class="console">
+ <div class="transport">
+  <button id="playing" aria-label="暂停"></button>
+  <button id="again" aria-label="重播" title="重播"><svg viewBox="0 0 24 24"><path d="M4.6 7A9 9 0 1 1 4 15M4 2V8H10"/></svg></button>
+  <label class="timeline"><input id="scrub" aria-label="逐刻查看动作" type="range" min="0" max="120" step=".1" value="0"><span id="ticks"></span></label>
+  <span id="time">0.00 / 6.00</span><button id="slow" aria-label="切换播放速度">1.0×</button>
+ </div>
+ <div class="motion" role="group" aria-label="专项动作">
+  <button data-motion="intro">登场</button><button data-motion="idle">待机</button><button data-motion="march">行走</button>
+  <button data-motion="court">行棋</button><button data-motion="shift">倒悬</button><button data-motion="fall">阵亡</button>
+ </div>
+ </div>
+</section>
+<section class="armory" aria-label="攻击与走位">
+ <div class="nameplate"><small id="ordinal"></small><span>基础生命 400　/　护甲 15</span></div>
+ <p id="verse"></p>
+ <div class="section"><span>五式</span><small>选择招式播放　·　右侧为每击伤害</small></div>
+ <div class="moves" role="group" aria-label="攻击动作">
+  <button data-act="0"><i>I</i><strong></strong><small></small><em></em></button>
+  <button data-act="1"><i>II</i><strong></strong><small></small><em></em></button>
+  <button data-act="2"><i>III</i><strong></strong><small></small><em></em></button>
+  <button data-act="3"><i>IV</i><strong></strong><small></small><em></em></button>
+  <button data-act="4"><i>V</i><strong></strong><small></small><em></em></button>
+ </div>
+ <div class="section"><span>走位</span><small id="scale"></small></div>
+ <div class="maps">
+  <canvas id="plan" width="640" height="640" aria-label="俯视预警图，点击或用方向键移动青点" tabindex="0"></canvas>
+  <aside>
+   <h3 id="signal"></h3><p id="evade"></p>
+   <div class="beater" role="group" aria-label="点选时间跳转至命中瞬间"></div>
+   <div class="legend"><span><i>◆</i> 先王</span><span><b>●</b> 你</span><button id="return">重置走位</button></div>
+  </aside>
+ </div>
+ <div class="status"><span id="judgement"></span><span id="risk"></span></div>
+</section>
+</div>
+<details>
+ <summary>双响棋钟　<small>召唤、棋局与操作</small></summary>
+ <div class="notes">
+ <article><h3>沉日铸庭</h3><p>非和平难度下，手持双响棋钟，右击白方走道中间的一颗铁皮心脏。按 V 在俯视与棋谱间切换。也可在普通空地敲钟。建议预留至少九格净空。</p></article>
+ <article><h3>两局对弈</h3><p>开战前、实际最大生命的一半时各一盘，你执白先行。双方每吃一子可获得一名临时机兵。掀桌会保留已吃子，同时让你承受 30 秒灵魂饥饿和 60 秒缓慢Ⅰ。</p></article>
+ <article><h3>逐刻看剑</h3><p>「跟剑」让镜头跟着剑柄和刃尖移动。「刃迹」描出剑尖最近六刻的轨迹。两者同时打开时，金色箭头指示剑刃的实际朝向。暂停后可用逗号和句号逐刻查看。预警图沿用实战判定，按固定目标计算，忽略地形、击退与护甲。</p></article>
+ </div>
+</details>
+<footer><span>H 切换阶段　·　1–5 选招　·　空格暂停　·　点击命中时间定格</span><small>1.6.0　/　FORGE 1.20.1</small></footer>
+</main>
+<script id="data" type="application/json">RIG_DATA</script>
+<script id="shapes" type="application/json">ZONE_DATA</script>
+<script>
+VIEWER_LOGIC
+</script>
+</body></html>

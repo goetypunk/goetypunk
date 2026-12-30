@@ -36,10 +36,24 @@ public class Probe {
     private volatile boolean albumDone;
     boolean boot, created;
     private final boolean reload=Boolean.getBoolean("sg.restoreTest");
+    private final EngineTest engine=Boolean.getBoolean("sg.engineOnly")?new EngineTest():null;
+    private final FieldTest field=Boolean.getBoolean("sg.field")?new FieldTest():null;
+    private final FoundryTest hall=Boolean.getBoolean("sg.vault")?new FoundryTest():null;
+    private final WagerTest wager=Boolean.getBoolean("sg.wager")?new WagerTest():null;
+    private final GaitTest gait=Boolean.getBoolean("sg.gait")?new GaitTest():null;
     private final boolean rideOnly=Boolean.getBoolean("sg.rideOnly");
     private final RidingTest riding=new RidingTest();
     @SubscribeEvent public void rideInput(net.minecraftforge.client.event.MovementInputUpdateEvent event) {
-        riding.input(event);
+        if (gait!=null) gait.input(event,ticks);
+        else riding.input(event);
+    }
+    @SubscribeEvent public void gaitFrame(TickEvent.RenderTickEvent event) {
+        if (hall!=null) hall.camera(Minecraft.getInstance(),event.phase==TickEvent.Phase.START);
+        if (wager!=null) wager.camera(Minecraft.getInstance(),event.phase==TickEvent.Phase.START);
+        if (gait!=null && !stop) gait.frame(event,ticks);
+    }
+    @SubscribeEvent public void gaitMesh(net.minecraftforge.client.event.RenderLivingEvent.Post<?,?> event) {
+        if (gait!=null && !stop) gait.mesh(event,ticks);
     }
     volatile boolean stop;
     volatile boolean capture;
@@ -62,7 +76,7 @@ public class Probe {
         check(old!=null && old.getContents().entries.keySet().stream().noneMatch(n->n.getPath().startsWith("clockwork_court/")),
             "stale court chapters in the Black Book");
         check(title.getBookItem().is(SinisterGears.BOOK.get()),"wrong custom book item");
-        check(book.categories.size()==5 && book.entries.size()==(pack?24:23),"compiled chapters "+book.categories.size()+" entries "+book.entries.size());
+        check(book.categories.size()==6 && book.entries.size()==28+(pack?1:0),"compiled chapters "+book.categories.size()+" entries "+book.entries.size());
         for(var id:book.entries.keySet().stream().sorted(Comparator.comparing(ResourceLocation::toString)).toList()) {
             var pages=book.entries.get(id).getPages();
             check(!pages.isEmpty() && pages.size()%2==0,"missing page in "+id);
@@ -73,7 +87,7 @@ public class Probe {
             }
             for(int page=0;page<pages.size();page+=2)spreads.add(new Spread(id,page));
         }
-        check(spreads.size()==(pack?52:51),"compiled spreads "+spreads.size());
+        check(spreads.size()==69+(pack?1:0),"compiled spreads "+spreads.size());
         System.out.println("SG LEDGER PASS "+book.categories.size()+" categories "+book.entries.size()+" entries "+spreads.size()*2+" pages");
     }
     private void bookPage(Minecraft mc,int time) {
@@ -101,7 +115,7 @@ public class Probe {
             boot=true;
             if(reload){
                 created=true;
-                mc.createWorldOpenFlows().loadLevel(mc.screen,"CourtRestore");
+                mc.createWorldOpenFlows().loadLevel(mc.screen,engine==null?"CourtRestore":"EngineRestore");
             }else CreateWorldScreen.openFresh(mc,mc.screen);
         }
         if(mc.screen instanceof CreateWorldScreen scr && !created && elapsed>12) {
@@ -114,13 +128,45 @@ public class Probe {
             method.setAccessible(true);
             method.invoke(scr);
         }
+        if(hall!=null){
+            if(mc.level!=null && mc.player!=null && ticks>=30){
+                try{hall.client(mc,ticks);}
+                catch(Throwable e){e.printStackTrace();errors.add("client "+e);System.out.println("SG HALL FAILED "+errors);stop=true;}
+            }
+            return;
+        }
+        if(wager!=null) {
+            if(mc.level!=null && mc.player!=null && ticks>=30){
+                try{wager.client(mc,ticks);}
+                catch(Throwable e){e.printStackTrace();errors.add("client "+e);System.out.println("SG WAGER FAILED "+errors);stop=true;}
+            }
+            return;
+        }
+        if(gait!=null) {
+            if(mc.level!=null && mc.player!=null && ticks>=30) gait.client(mc,ticks);
+            return;
+        }
+        if(field!=null) {
+            if(mc.level!=null && mc.player!=null && ticks>=30) {
+                try { field.client(mc,ticks); }
+                catch(Throwable e) { e.printStackTrace();errors.add("client "+e);stop=true; }
+            }
+            return;
+        }
+        if(engine!=null) {
+            if(mc.level!=null && mc.player!=null && ticks>=30 && !reload) {
+                try { engine.client(mc,ticks); }
+                catch(Throwable e) { e.printStackTrace();errors.add("client "+e);stop=true; }
+            }
+            return;
+        }
         if (!rideOnly && mc.level!=null && mc.player!=null && ticks>=325) {
             tutorial++;
             try {
                 if(tutorial==1){
                     checkLedger(mc);
                     EggTest.client(mc);
-                    for(String id:List.of("soul_lathe","reliquary","tin_heart","soulbound_deployer")) {
+                    for(String id:List.of("soul_lathe","reliquary","soul_engine","tin_heart","soulbound_deployer")) {
                         var scenes=net.createmod.ponder.foundation.PonderIndex.getSceneAccess().compile(SinisterGears.id(id));
                         check(scenes.size()==(id.equals("tin_heart")?6:1),"missing scenes "+id);
                         for(var scene:scenes) {
@@ -198,6 +244,81 @@ public class Probe {
         ServerPlayer player=world.players().get(0);
         try {
             ticks++;
+            if(Boolean.getBoolean("sg.pin")){
+                try {
+                    if(ticks==18){
+                        var recipes=world.getRecipeManager().getRecipeIds().filter(i -> i.getNamespace().equals("sinistergears")).toList();
+                        check(recipes.size()==21 && recipes.contains(SinisterGears.id("ivory_seal")) &&
+                                recipes.contains(SinisterGears.id("jet_seal")),"new recipes "+recipes.size());
+                        System.out.println("SG PIN PASS recipes "+recipes.size());
+                    }
+                    if(ticks>=20 && riding.checkAim(world,player,ticks-20)){System.out.println("SG PIN END "+errors);stop=true;}
+                }catch(Throwable failed){failed.printStackTrace();System.out.println("SG PIN FAILED "+failed);stop=true;}
+                return;
+            }
+            if(hall!=null){
+                try{
+                    if(hall.step(world,player,ticks)){System.out.println("SG HALL END "+errors);stop=true;}
+                }catch(Throwable ex){
+                    errors.add(ticks+":"+ex);
+                    ex.printStackTrace();
+                    System.out.println("SG HALL FAILED "+errors);stop=true;
+                }
+                return;
+            }
+            if(wager!=null){
+                try{
+                    if(wager.step(world,player,ticks)){System.out.println("SG WAGER END "+errors);stop=true;}
+                }catch(Throwable ex){
+                    errors.add(ticks+":"+ex);
+                    ex.printStackTrace();
+                    System.out.println("SG WAGER FAILED "+errors);
+                    stop=true;
+                }
+                return;
+            }
+            if (gait!=null) {
+                try {
+                    if(gait.step(world,player,ticks)) {
+                        System.out.println("SG GAIT END "+errors);
+                        stop=true;
+                    }
+                } catch(Throwable ex) {
+                    errors.add(ticks+":"+ex);
+                    ex.printStackTrace();
+                    System.out.println("SG GAIT FAILED "+errors);
+                    stop=true;
+                }
+                return;
+            }
+            if (field!=null) {
+                try {
+                    if(field.step(world,player,ticks)) {
+                        System.out.println("SG FIELD END "+errors);
+                        stop=true;
+                    }
+                } catch(Throwable ex) {
+                    errors.add(ticks+":"+ex);
+                    ex.printStackTrace();
+                    System.out.println("SG FIELD FAILED "+errors);
+                    stop=true;
+                }
+                return;
+            }
+            if(engine!=null) {
+                try {
+                    if(engine.step(world,player,ticks,reload)) {
+                        System.out.println("SG ENGINE END "+errors);
+                        stop=true;
+                    }
+                } catch(Throwable ex) {
+                    errors.add(ticks+":"+ex);
+                    ex.printStackTrace();
+                    System.out.println("SG ENGINE FAILED "+errors);
+                    stop=true;
+                }
+                return;
+            }
             int rideTime=ticks-(rideOnly?20:1350);
             if (rideTime>0 && rideOnly && Boolean.getBoolean("sg.crownOnly")) rideTime+=RidingTest.CROWN-1;
             else if (rideTime>0 && Boolean.getBoolean("sg.royalOnly")) rideTime+=569;
@@ -236,7 +357,8 @@ public class Probe {
                 System.out.println("SG AT "+base);
                 var recipes=world.getRecipeManager().getRecipeIds().filter(i -> i.getNamespace().equals("sinistergears")).toList();
                 System.out.println("SG recipes "+recipes.size()+" "+recipes);
-                check(recipes.size()==17,"recipe count "+recipes.size());
+                check(recipes.size()==21 && recipes.contains(SinisterGears.id("ivory_seal")) &&
+                        recipes.contains(SinisterGears.id("jet_seal")),"recipe count "+recipes.size());
                 if(Boolean.getBoolean("sg.packTest")) {
                     for(String machine:List.of("soul_lathe","reliquary","soulbound_deployer")){
                         var result=world.getRecipeManager().byKey(SinisterGears.id(machine)).orElseThrow();

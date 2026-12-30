@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sinistergears:item/soul_chariot_blueprint"
+  }
+}

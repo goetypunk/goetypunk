@@ -1,0 +1,54 @@
+{
+  "name": "The two reigns",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:borrowed_second",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking.png"
+      ],
+      "border": false,
+      "text": "The Ivory Reign$(br)Blue light marks the ground before the blade falls."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Blade and throne",
+      "text": "Sidestep the straight Verdict. Circle behind the Pendulum. Tremor hits close, then far. Move in after the first pulse. Stand in the gaps between the three lit Aisles."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Read the left hand",
+      "text": "The rook hits its rank and file. Leave the seal diagonally.$(br2)At half health the bishop rises from the rook. The Inverted Edict hits both diagonals first. One second later the rook strikes. The seal is hit twice."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking_inverted.png"
+      ],
+      "border": false,
+      "text": "The Inverted Reign$(br)The smiths buried a second king upon the back of the first."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Three beats",
+      "text": "Regicide cuts twice, then cleaves down. Wait for the third blow. Cross the three fans of Shattered Crown.$(br2)Stampede changes feet before a final stomp. For the Waltz, move out first and rush back in to avoid the outer ring."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:borrowed_second",
+      "text": "The king drops a Borrowed Second and soul-bound gears. Temporary armies drop no equipment."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the watch while standing on a safe square. Use it again within five seconds to return from up to 24 blocks away. A return starts a 25 s cooldown.$(br2)The square must remain clear, dry and supported.",
+      "title": "Borrow five seconds"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A note in the margin",
+      "text": "The watch remembers a place, not lost health or curses. Mark the inside edge of the inner ring. Once the first sweep passes, wind back to the space the blade has left."
+    }
+  ]
+}

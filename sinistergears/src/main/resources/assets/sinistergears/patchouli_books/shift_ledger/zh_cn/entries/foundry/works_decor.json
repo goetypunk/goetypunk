@@ -1,0 +1,38 @@
+{
+  "name": "废厂装饰",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:pressure_dial",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "旧厂的五金",
+      "text": "废旧工业设施里的装饰方块可用镐回收，也能在工作台制作。法兰束管和束槽铁柱沿放置面转向。压力表和齿轮浮雕朝向放置者。表盘和管道只作装饰，两种笼灯都能照明。$(br2)走廊尽头是堵实墙。灯下却有一道半开的门影。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:riveted_plate",
+      "recipe2": "sinistergears:verdigris_plate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:soot_vent",
+      "recipe2": "sinistergears:warning_plate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:flanged_pipe",
+      "recipe2": "sinistergears:fluted_column"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:pressure_dial",
+      "recipe2": "sinistergears:gear_relief"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:ember_lamp",
+      "recipe2": "sinistergears:vigil_lamp"
+    }
+  ]
+}

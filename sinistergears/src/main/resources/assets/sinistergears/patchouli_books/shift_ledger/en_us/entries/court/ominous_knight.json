@@ -1,7 +1,7 @@
 {
   "name": "Ominous Knight",
   "category": "sinistergears:court",
-  "icon": "minecraft:iron_sword",
+  "icon": "sinistergears:ominous_knight_blueprint",
   "sortnum": 2,
   "pages": [
     {
@@ -9,6 +9,11 @@
       "entity": "sinistergears:ominous_knight",
       "scale": 0.72,
       "text": "100 HP   Armor 16$(br)Dive 25, slash 20. Limit 6."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:ominous_knight_blueprint",
+      "text": "Inside a broken pump house. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -69,17 +74,20 @@
         }
       },
       "enable_visualize": false,
-      "text": "24 blocks. Ponder scene 2."
+      "text": "24 blocks. Ponder scene 2.",
+      "advancement": "sinistergears:blueprints/ominous_knight"
     },
     {
       "type": "patchouli:text",
       "text": "5 wide, 6 high, 3 deep$(br2)1 × Tin Heart$(br)2 × Hexed Casing$(br)5 × Cogwheel$(br)6 × Block of Iron$(br)4 × Cut Copper$(br)1 × Block of Gold$(br)1 × Amethyst Block",
-      "title": "Materials"
+      "title": "Materials",
+      "advancement": "sinistergears:blueprints/ominous_knight"
     },
     {
       "type": "patchouli:text",
       "text": "2 × Iron Bars$(br)2 × Cursed Metal Block$(br2)Face the front. Heart in the first row, 3 from the left and 4 from the ground.$(br2)Use one Animation Core on the heart.",
-      "title": "Heart position"
+      "title": "Heart position",
+      "advancement": "sinistergears:blueprints/ominous_knight"
     },
     {
       "type": "patchouli:text",
@@ -103,6 +111,19 @@
       "type": "patchouli:text",
       "text": "Slash for 20 up close or under low ceilings. Reset after 2 seconds out of combat.$(br2)Mount empty-handed. No saddle. Steer, hold jump and release. Sneak to dismount. The rider controls jumps.",
       "title": "Riding"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/gallop.png"
+      ],
+      "text": "Left hind, right hind, left fore, right fore. Teal shows contact.",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Walk in four beats. Trot in diagonal pairs.$(br2)At a right-lead canter the left hind lands first, then the diagonal pair, then the right fore. At a gallop the pair splits. All four leave the ground before the next stride.",
+      "title": "Hoofbeats"
     }
   ]
 }

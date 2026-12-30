@@ -212,7 +212,7 @@ def reveal(r,king):
 
     head_fit(r,king)
 
-SHOULDER_X=9.02
+SHOULDER_X=9.56
 SHOULDER_Y=41.05
 GRIP=(0.,32.,16.)
 UPPER,LOWER=11.5,14.
@@ -243,7 +243,9 @@ def armature(state):
         if s<0 and lift:
             # The right gauntlet clears the leather. Keep the left hand on
             # the pommel while the sword rotates up past the open fingers.
-            palm+=lift*(basis@[-5.7,-2.62,2.1])
+            # Draw sideways first. Sliding down the handle while turning the
+            # right palm would sweep its fingertips through the supporting hand.
+            palm+=lift*(basis@[-7.62,(-1.86+.68*change)*lift,4.42])
         if s==1 and loose:
             free=np.array([15.8,-28.3,-11.9])
             palm+=loose[0]*(free-palm)+basis@[0,4.4*loose[0]*(1-loose[0]),0]
@@ -271,8 +273,46 @@ def armature(state):
         pose['fist'+side]=(palm*axis,hand if change else np.array([rx,ry,rz])*held)
     return pose
 
+def articulated_doors(r):
+    """Split the long iron doors at the waist. The upper pintles belong
+    to the shoulder frame, so the breastplate can follow a two-hand cut."""
+    for side,s in [('R',-1),('L',1)]:
+        skirt='gate'+side
+        # The lower plates stay on the skirt, the short upper ones rotate
+        # about the same hinge axis when the cabinet opens to take a captive.
+        upper=r.joint('cuirass'+side,'chest',(s*5.96,32.4,5.25),(0,-s*4,0))
+        stock=r.nodes[skirt]['boxes']
+        r.nodes[skirt]['boxes']=[]
+        for i,((mat,dims,orn),(x,y,z)) in enumerate(stock):
+            w,h,d=np.array(dims)/2
+            if i<3:
+                # Break the panel, hinge pin and meeting stile along one seam.
+                base,top=y-h/2,y+h/2
+                low=max(.5,round((23.3-base)*2)/2)
+                high=max(.5,round((top-23.55)*2)/2)
+                r.box(skirt,mat,x,base+low/2,z,w,low,d,orn)
+                if i==0:x-=s*.29;w-=.5
+                if i==1:x-=s*.74;w=1.
+                r.box(upper,mat,x,top-high/2,z+.32,w,high,d,orn)
+            elif y>=23.25:
+                if abs(x)>6:x-=s*.95;w=min(1.,w)
+                if z>8.6:z-=.74;d=1.
+                r.box(upper,mat,x,y,z+.32,w,h,d,orn)
+            else:r.box(skirt,mat,x,y,z,w,h,d,orn)
+        # The overlapping waist lamella covers the sliding joint and
+        # prevents the large chest setting from surfacing through a door.
+        r.box(upper,'plate',s*3.48,24.8,6.32,6,2.5,2)
+        r.box(upper,'worn',s*3.48,23.71,6.43,6,.5,2.5)
+        r.box(skirt,'blue',s*3.92,22.94,5.39,7,1.5,2.5)
+    for name,bone in r.nodes.items():
+        if name.startswith('chestSeal'):
+            x,y,z=bone['org']
+            bone['org']=(x,y,z-1.6)
+            bone['boxes']=[(key,(u,v,w-1.6)) for key,(u,v,w) in bone['boxes']]
+
 def sword(r):
     b=r.box
+    articulated_doors(r)
     pose=armature([*GRIP,0,0,0])
     # Bronze ribs and the soul rail on the inside of the split cuirass.
     for s in (-1,1):
@@ -303,14 +343,16 @@ def sword(r):
         b(cape,'steel',x,41.68,3.46,1.5,1.5,.5)
         a,x,y,z=joint('arm'+side)
         b(a,'pitch',x,y-5.8,z,3.5,11.5,3.5,'flutes')
-        b(a,'plate',x,y-3.7,z,5,7,5)
-        b(a,'worn',x,y-6.81,z,5.5,1,5.5)
+        b(a,'plate',x,y-4.42,z,4.5,5.5,4.5)
+        b(a,'worn',x,y-6.81,z,5,1,5)
         b(a,'steel',x+s*1.5,y-8.5,z,1.5,3.5,2.5)
         b(a,'blue',x,y-10.9,z,4.5,3.5,4.5)
         b(a,'steel',x+s*2.16,y-10.84,z,1,2.5,2.5)
         b(a,'bronze',x+s*2.7,y-10.84,z,.5,1.5,1.5)
         a,x,y,z=joint('forearm'+side)
-        b(a,'pitch',x,y-6.2,z,2.5,12.5,2.5,'flutes')
+        # A reduced wrist journal occupies the last three pixels, leaving
+        # the off hand space to pull the pommel across the body.
+        b(a,'pitch',x,y-5.22,z,2.5,10.5,2.5,'flutes')
         b(a,'bronze',x,y-2.5,z,4,1.5,4)
         b(a,'blue',x,y-5.5,z,5,6,5)
         b(a,'worn',x,y-3,z,5.5,1,5.5)

@@ -23,13 +23,51 @@ import net.minecraftforge.fml.common.Mod;
 public final class ClientEvents {
     private static final ResourceLocation CRYSTAL = SinisterGears.id("block/lathe_crystal");
     private static final ResourceLocation OFF = SinisterGears.id("block/lathe_crystal_off");
+    private static final ResourceLocation WHEEL = SinisterGears.id("block/engine_flywheel");
+    private static final ResourceLocation WHEEL_LIT = SinisterGears.id("block/engine_flywheel_lit");
+    private static final ResourceLocation PISTONS = SinisterGears.id("block/engine_pistons");
 
     @SubscribeEvent public static void models(ModelEvent.RegisterAdditional e) {
         e.register(CRYSTAL);
         e.register(OFF);
+        e.register(WHEEL);
+        e.register(WHEEL_LIT);
+        e.register(PISTONS);
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(SinisterGears.LATHE_BE.get(), ctx -> new Rotor());
+        e.registerBlockEntityRenderer(SinisterGears.ENGINE_BE.get(), ctx -> new EngineRenderer());
+    }
+
+    private static final class EngineRenderer implements BlockEntityRenderer<SoulEngineEntity> {
+        private void part(ResourceLocation model,SoulEngineEntity be,PoseStack ms,
+                          MultiBufferSource buffers,int light,int overlay) {
+            var client=Minecraft.getInstance();
+            client.getBlockRenderer().getModelRenderer().renderModel(ms.last(),
+                    buffers.getBuffer(RenderType.solid()),be.getBlockState(),
+                    client.getModelManager().getModel(model),1,1,1,light,overlay);
+        }
+        @Override public void render(SoulEngineEntity be,float t,PoseStack ms,MultiBufferSource buffers,int light,int overlay) {
+            float angle=KineticBlockEntityRenderer.getAngleForBe(be,be.getBlockPos(),Direction.Axis.Y);
+            boolean lit=be.getBlockState().getValue(BlockStateProperties.LIT);
+            ms.pushPose();
+            ms.translate(.5,0,.5);
+            ms.mulPose(Axis.YP.rotation(angle));
+            ms.translate(-.5,0,-.5);
+            part(lit ? WHEEL_LIT : WHEEL,be,ms,buffers,light,overlay);
+            ms.popPose();
+            // The opposed piston pairs share the actual shaft angle, including
+            // when the engine is driven externally or a Ponder scene is paused.
+            double lift=Math.cos(angle)*.85/16.;
+            for (int pair=0;pair<2;pair++) {
+                ms.pushPose();
+                ms.translate(.5,pair==0?lift:-lift,.5);
+                if (pair==1) ms.mulPose(Axis.YP.rotationDegrees(90));
+                ms.translate(-.5,0,-.5);
+                part(PISTONS,be,ms,buffers,light,overlay);
+                ms.popPose();
+            }
+        }
     }
 
     private static final class Rotor implements BlockEntityRenderer<LatheEntity> {

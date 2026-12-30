@@ -32,6 +32,7 @@ public final class ThinkingScenes implements PonderPlugin {
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> scenes) {
         scenes.addStoryBoard(SinisterGears.id("soul_lathe"), "soul_lathe", ThinkingScenes::lathe);
         scenes.addStoryBoard(SinisterGears.id("reliquary"), "reliquary", ThinkingScenes::reliquary);
+        scenes.addStoryBoard(SinisterGears.id("soul_engine"), "soul_engine", ThinkingScenes::engine);
         for (var piece : CourtPiece.values()) {
             scenes.addStoryBoard(SinisterGears.id("tin_heart"),piece.id,(s,u) -> court(s,u,piece));
         }
@@ -133,6 +134,60 @@ public final class ThinkingScenes implements PonderPlugin {
         s.overlay().showText(68).text("Wrench the palm to punch. Kills collect soul energy for the master.")
                 .pointAt(u.vector().centerOf(hand)).attachKeyFrame();
         s.idle(74);
+        s.markAsFinished();
+    }
+
+    private static void engine(SceneBuilder builder, SceneBuildingUtil u) {
+        CreateSceneBuilder s = new CreateSceneBuilder(builder);
+        BlockPos motor = new BlockPos(2, 1, 2);
+        BlockPos tank = motor.east();
+        BlockPos brake = motor.west();
+        var drive = u.select().fromTo(motor, motor.above(2));
+        s.title("soul_engine", "Powering a workshop with souls");
+        s.configureBasePlate(0, 0, 5);
+        s.scaleSceneView(1.17f);
+        s.showBasePlate();
+        s.idle(8);
+        s.world().showSection(u.select().position(motor), Direction.DOWN);
+        s.idle(10);
+        s.world().showSection(u.select().position(tank), Direction.WEST);
+        s.idle(12);
+        s.overlay().showControls(u.vector().topOf(tank), Pointing.DOWN, 38).rightClick()
+                .withItem(new ItemStack(SinisterGears.FUEL.get()));
+        s.overlay().showOutlineWithText(u.select().position(tank), 74)
+                .text("Place a Reliquary beside the engine. One Wraith Briquette supplies 12 SE.")
+                .pointAt(u.vector().centerOf(tank)).attachKeyFrame();
+        s.idle(16);
+        s.world().cycleBlockProperty(tank, BlockStateProperties.LIT);
+        s.effects().indicateSuccess(tank);
+        s.idle(64);
+        s.world().showSection(u.select().position(motor.above()), Direction.DOWN);
+        s.idle(8);
+        s.world().showSection(u.select().position(motor.above(2)), Direction.DOWN);
+        s.world().cycleBlockProperty(motor, BlockStateProperties.LIT);
+        s.world().setKineticSpeed(drive, 32);
+        s.effects().rotationSpeedIndicator(motor.above(2));
+        s.overlay().showText(84).text("Fit a vertical shaft on top. Low gear supplies 2,048 SU at 32 RPM for 5 seconds per SE.")
+                .pointAt(u.vector().centerOf(motor.above())).colored(PonderPalette.OUTPUT).attachKeyFrame();
+        s.idle(92);
+        s.overlay().showControls(u.vector().blockSurface(motor, Direction.NORTH), Pointing.DOWN, 34).rightClick();
+        s.idle(12);
+        s.world().setKineticSpeed(drive, 64);
+        s.effects().rotationSpeedIndicator(motor.above(2));
+        s.effects().emitParticles(u.vector().centerOf(motor).add(0, .1, -.46),
+                s.effects().simpleParticleEmitter(ParticleTypes.SOUL_FIRE_FLAME, new Vec3(0, .046, 0)), .38f, 35);
+        s.overlay().showText(88).text("Right-click empty-handed to shift. High gear supplies 4,096 SU at 64 RPM for 2.5 seconds per SE.")
+                .pointAt(u.vector().centerOf(motor)).colored(PonderPalette.OUTPUT).attachKeyFrame();
+        s.idle(96);
+        s.world().showSection(u.select().position(brake), Direction.DOWN);
+        s.idle(14);
+        s.world().cycleBlockProperty(brake, BlockStateProperties.POWERED);
+        s.effects().indicateRedstone(brake);
+        s.world().setKineticSpeed(drive, 0);
+        s.world().cycleBlockProperty(motor, BlockStateProperties.LIT);
+        s.overlay().showText(74).text("Apply redstone to stop the engine. It keeps its remaining charge until the next shift.")
+                .pointAt(u.vector().centerOf(brake)).attachKeyFrame();
+        s.idle(82);
         s.markAsFinished();
     }
 

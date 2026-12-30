@@ -1,0 +1,31 @@
+{
+  "name": "双响棋钟 · 逆刻先王",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:duel_clock",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:duel_clock",
+      "text": "双响棋钟能唤醒$(l:sinistergears:gambit/foundry)沉日铸庭$()。持钟右击白方的铁皮心脏。平地也能开局，建议留出 15×15 格，净高九格。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking.png"
+      ],
+      "border": false,
+      "text": "六足撑起王躯。王冠合拢时，里面传出一声叹息。$(br)点按可跳过演出，亦可掀桌。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "非和平难度下，每场挑战消耗一只棋钟。执钟人对弈，同伴可在场边观看。$(br2)离开棋庭中心四十格超过约十二秒、阵亡或跨维度，挑战都会终止。掉线有两分钟重连余量。$(br2)$(l:sinistergears:gambit/divination)用预言仪式寻找地下铸庭$()",
+      "title": "执钟人"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "第二声钟",
+      "text": "先王基础生命 400，护甲 15，执黑。第一局在开战时，第二局在半血时。哪怕一剑足以致命，王躯的裂口也会在半血处止住。$(br2)$(l:sinistergears:gambit/table)执棋与掀桌$()$(br)$(l:sinistergears:gambit/requiem)两代王朝与战利品$()"
+    }
+  ]
+}

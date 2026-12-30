@@ -31,6 +31,10 @@ def mesh(id,pose,view,damage=0):
     mats={}
     for part in data['parts']:
         n=part['name']
+        studs=pose.get('studs',3)
+        if n in ('split1','split2') and studs>int(n[-1]):continue
+        if n in ('guard2','guard3') and studs<int(n[-1]):continue
+        if n=='shield' and not studs:continue
         if pose.get('unmasked') and n in ('masque','relic','underface'):
             if n!='underface':continue
         elif part.get('damage',0)>damage or part.get('until',2)<damage:continue
@@ -57,7 +61,7 @@ def mesh(id,pose,view,damage=0):
                 if norm[2]>-.0001:continue
                 yield n,base+m@origin,m@s,m@t,norm,(tx,ty,tw,th)
 
-def render(id,az=-25,el=11,roll=0,pose=None,S=8,outline=False,ao=False,damage=0,with_origin=False):
+def render(id,az=-25,el=11,roll=0,pose=None,S=8,outline=False,ao=False,damage=0,with_origin=False,skin=None):
     tris=list(mesh(id,pose or {},rot((0,0,roll))@rot((el,0,0))@rot((0,az,0)),damage))
     vertices=np.array([p+e for n,p,u,v,*_ in tris for e in [0,u,v,u+v]])
     mn=vertices.min(0)
@@ -65,6 +69,7 @@ def render(id,az=-25,el=11,roll=0,pose=None,S=8,outline=False,ao=False,damage=0,
     data=np.zeros((H,W,4),np.uint8)
     depth=np.full((H,W),1e4)
     lit=np.zeros((H,W),bool)
+    if skin: id=skin
     tex=np.asarray(Image.open(SKINS/(id+['','_cracked','_fractured'][damage]+'.png')))
     glow=np.asarray(Image.open(SKINS/(id+'_glow.png')))
     for name,p,u,v,norm,(tx,ty,tw,th) in tris:

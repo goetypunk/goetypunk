@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "sinistergears:block/fluted_column",
+    "end": "sinistergears:block/fluted_column_end"
+  }
+}

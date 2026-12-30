@@ -38,6 +38,7 @@ public class CourtServant extends Summoned {
     public static final int CUT = 1, CAST = 2, BRACE = 3, CHARGE = 4, DECREE = 5, IMPACT = 6, LEAP = 7,
             IMPRISON = 8, RELEASE = 9;
     public static final int SHIELD_MAX = 3;
+    static final int CHARGE_TICKS = 30;
     protected static final double SWEEP_HEIGHT=1.65;
     private static final EntityDataAccessor<Long> ACTION = SynchedEntityData.defineId(CourtServant.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> SHIELD = SynchedEntityData.defineId(CourtServant.class,EntityDataSerializers.INT);
@@ -75,11 +76,77 @@ public class CourtServant extends Summoned {
         setMaxUpStep(kind == KNIGHT || kind == CHARIOT ? 1.1f : .65f);
     }
 
+    // Real combatants created by a wager are outside the persistent ownership ledger.
+    // The sign remains synchronised even when the owner is outside tracking range.
+    private static final EntityDataAccessor<Integer> LIVERY=SynchedEntityData.defineId(CourtServant.class,EntityDataSerializers.INT);
+    private UUID arena;
+    private UUID allegiance;
+    private boolean frozen;
+    public int livery(){return entityData.get(LIVERY);}
+    public boolean inBattle(UUID id){return arena!=null && arena.equals(id);}
+    public boolean hired(){return arena!=null || livery()!=0;}
+    void muster(Horologist host,LivingEntity captain){
+        arena=host.getUUID();
+        allegiance=captain.getUUID();
+        entityData.set(LIVERY,arena.equals(allegiance)?-1:1);
+        setTrueOwner(captain);
+        setPersistenceRequired();
+    }
+    void retire(){
+        if(!isAlive()) return;
+        stopRiding();
+        ejectPassengers();
+        setTarget(null);
+        setHealth(0);
+        die(damageSources().genericKill());
+    }
+    @Override protected void dropAllDeathLoot(DamageSource cause){
+        if(!hired()) super.dropAllDeathLoot(cause);
+    }
+    @Override public boolean canChangeDimensions(){return !hired() && super.canChangeDimensions();}
+    protected void haltForChess(){}
+    protected final boolean waitingForChess(){return frozen;}
+    private boolean pauseContract(ServerLevel world){
+        if(!ArenaBook.get(world).live(arena)){
+            retire();
+            return false;
+        }
+        Horologist h=world.getEntity(arena) instanceof Horologist found?found:null;
+        if(h==null || h.playing() || !h.contesting()){
+            if(!frozen){
+                frozen=true;
+                setTarget(null);
+                getNavigation().stop();
+                cutVictim=null;
+                for(var goal:goalSelector.getAvailableGoals()) if(goal.isRunning()) goal.stop();
+                haltForChess();
+                cue(0);
+                setDeltaMovement(Vec3.ZERO);
+            }
+            return true;
+        }
+        frozen=false;
+        if(!committed() && (getTarget()==null || !getTarget().isAlive() || tickCount%12==0))
+            setTarget(h.foeFor(this));
+        return false;
+    }
+
     public CourtPiece piece() { return kind; }
     private boolean hasMask() { return kind==KING || kind==QUEEN; }
     public boolean isUnmasked() { return hasMask() && entityData.get(UNMASKED); }
     public int shieldPoints() { return kind == SOLDIER ? entityData.get(SHIELD) : 0; }
+    @Override public boolean canBeAffected(MobEffectInstance effect) {
+        return effect.getEffect()!=MobEffects.POISON && super.canBeAffected(effect);
+    }
+    @Override protected float getDamageAfterMagicAbsorb(DamageSource source,float amount) {
+        // Halve what would actually reach the machine after armour and decrees.
+        // It can still catch fire, and the king still receives his escape alarm.
+        float taken=super.getDamageAfterMagicAbsorb(source,amount);
+        return source.is(DamageTypeTags.IS_FIRE) ? taken*.5f : taken;
+    }
     @Override public boolean hurt(DamageSource source,float amount) {
+        if (arena!=null && level() instanceof ServerLevel w && (!ArenaBook.get(w).live(arena)
+                || !(w.getEntity(arena) instanceof Horologist h) || h.playing())) return false;
         if (retreat==null) return super.hurt(source,amount);
         float hp=getHealth()+getAbsorptionAmount();
         boolean accepted=super.hurt(source,amount);
@@ -105,9 +172,12 @@ public class CourtServant extends Summoned {
         entityData.set(BLOCK_AT,world.getGameTime());
         Vec3 front = Vec3.directionFromRotation(0,yBodyRot);
         Vec3 center = position().add(front.scale(.47)).add(front.z*.39,.95,-front.x*.39);
-        world.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.DEEPSLATE_TILES.defaultBlockState()),
-                center.x,center.y,center.z,remaining == 0 ? 28 : 7,.17,.19,.17,.09);
-        world.sendParticles(ParticleTypes.ELECTRIC_SPARK,center.x,center.y,center.z,6,.12,.1,.12,.06);
+        int chips=remaining==2 ? 3 : remaining==1 ? 8 : 20;
+        world.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.NETHERITE_BLOCK.defaultBlockState()),
+                center.x,center.y,center.z,chips,.17,.19,.17,.09);
+        world.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,Blocks.IRON_BLOCK.defaultBlockState()),
+                center.x,center.y,center.z,chips/2,.13,.16,.13,.08);
+        world.sendParticles(ParticleTypes.ELECTRIC_SPARK,center.x,center.y,center.z,8-remaining*2,.12,.1,.12,.06);
         playSound(remaining == 0 ? SoundEvents.SHIELD_BREAK : SoundEvents.SHIELD_BLOCK, .92f, .8f+remaining*.11f);
     }
     public int damageStage() {
@@ -127,6 +197,7 @@ public class CourtServant extends Summoned {
         super.heal(amount);
     }
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand) {
+        if(hired()) return InteractionResult.PASS;
         ItemStack offered = player.getItemInHand(hand);
         // Keep Goety's crouch commands and off-hand items independent. A mask is a
         // visual state, never an item or a way to repair a cracked faceplate.
@@ -174,6 +245,7 @@ public class CourtServant extends Summoned {
     @Override public boolean canSpawnArmor() { return false; }
     @Override protected void defineSynchedData() {
         super.defineSynchedData();
+        entityData.define(LIVERY,0);
         entityData.define(ACTION, 0L);
         entityData.define(SHIELD, SHIELD_MAX);
         entityData.define(BLOCK_AT,-100L);
@@ -197,11 +269,15 @@ public class CourtServant extends Summoned {
         goalSelector.addGoal(2, new BattleGoal());
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
-    @Override public void setTarget(LivingEntity target) { super.setTarget(kind == KING ? null : target); }
+    @Override public void setTarget(LivingEntity target) {
+        if(target!=null && arena!=null && level() instanceof ServerLevel w
+                && (!(w.getEntity(arena) instanceof Horologist host) || !host.opposed(this,target))) target=null;
+        super.setTarget(kind==KING?null:target);
+    }
     @Override public boolean canAttack(LivingEntity target) { return kind != KING && super.canAttack(target); }
     // Let the swept ram handle contacts. Vanilla body pushing would otherwise nudge
     // allies and add a second, unscaled impulse before the next AI tick.
-    private boolean driving() { return kind==CHARIOT && action()==CHARGE && actionAge(0)<26; }
+    private boolean driving() { return kind==CHARIOT && action()==CHARGE && actionAge(0)<CHARGE_TICKS; }
     @Override public boolean isPushable() { return !driving() && super.isPushable(); }
     @Override protected void pushEntities() { if (!driving()) super.pushEntities(); }
     @Override public boolean doHurtTarget(Entity enemy) {
@@ -221,7 +297,17 @@ public class CourtServant extends Summoned {
     }
 
     @Override public void tick() {
+        if(arena!=null && isAlive() && level() instanceof ServerLevel w && pauseContract(w)) return;
         super.tick();
+        if (kind==BISHOP && isAggressive() && action()==CAST && actionAge(0)<32 && isAlive()) {
+            // Keep the open missal and crozier pointed at the target, even on a
+            // backward step. Leave movement yaw under the navigator's control.
+            if (!level().isClientSide && getTarget()!=null) {
+                var target=getTarget();
+                yHeadRot=(float)(Mth.atan2(getX()-target.getX(),target.getZ()-getZ())*Mth.RAD_TO_DEG);
+            }
+            yBodyRot=yHeadRot;
+        }
         if (level() instanceof ServerLevel world && isAlive()) {
             if (cooldown > 0) cooldown--;
             if (cutVictim != null && world.getGameTime() >= contactTime) {
@@ -255,7 +341,8 @@ public class CourtServant extends Summoned {
     }
 
     @Override public void setOwnerId(UUID owner) {
-        if (kind != null && isAddedToWorld() && level() instanceof ServerLevel world && !isRemoved()) {
+        if (allegiance!=null && !allegiance.equals(owner)) return;
+        if (arena==null && kind != null && isAddedToWorld() && level() instanceof ServerLevel world && !isRemoved()) {
             var roll = CourtRoll.get(world);
             if (!roll.accepts(owner,kind,getUUID())) return;
             roll.bind(getUUID(),owner,kind);
@@ -270,7 +357,7 @@ public class CourtServant extends Summoned {
     }
     @Override public void onAddedToWorld() {
         super.onAddedToWorld();
-        if (level() instanceof ServerLevel world) CourtRoll.get(world).bind(getUUID(),getOwnerId(),kind);
+        if (arena==null && level() instanceof ServerLevel world) CourtRoll.get(world).bind(getUUID(),getOwnerId(),kind);
     }
     @Override public void onRemovedFromWorld() {
         if (level() instanceof ServerLevel world && getRemovalReason() != null && getRemovalReason().shouldDestroy())
@@ -279,13 +366,25 @@ public class CourtServant extends Summoned {
     }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if(arena!=null){
+            tag.putUUID("Battle",arena);
+            tag.putUUID("Captain",allegiance);
+        }
         tag.putInt("DecreeClock",decreeClock);
         tag.putInt("CourtCooldown",cooldown);
         if (hasMask()) tag.putBoolean("MaskRemoved",isUnmasked());
         if (kind == SOLDIER) tag.putInt("ShieldPoints",shieldPoints());
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
+        if(tag.hasUUID("Battle") && tag.hasUUID("Captain")){
+            arena=tag.getUUID("Battle");
+            allegiance=tag.getUUID("Captain");
+            entityData.set(LIVERY,arena.equals(allegiance)?-1:1);
+        }
         super.readAdditionalSaveData(tag);
+        if(allegiance!=null) setOwnerId(allegiance);
+        // LivingEntity loads saved effects directly, bypassing canBeAffected.
+        if (!level().isClientSide) removeEffect(MobEffects.POISON);
         decreeClock = Mth.clamp(tag.getInt("DecreeClock"),0,199);
         cooldown = Mth.clamp(tag.getInt("CourtCooldown"),0,80);
         if (hasMask()) entityData.set(UNMASKED,tag.getBoolean("MaskRemoved"));
@@ -361,6 +460,7 @@ public class CourtServant extends Summoned {
 
     private final class BattleGoal extends Goal {
         private int pathDelay, windup, running;
+        private BishopFootwork footwork;
         private Vec3 heading = Vec3.ZERO, start = Vec3.ZERO;
         private final Set<UUID> struck = new HashSet<>();
 
@@ -373,6 +473,7 @@ public class CourtServant extends Summoned {
         @Override public void start() { pathDelay = 0; setAggressive(true); }
         @Override public void stop() {
             getNavigation().stop();
+            footwork=null;
             if (running > 0 || windup > 0) cooldown = Math.max(cooldown,18);
             if (running>0) {
                 setDeltaMovement(0,getDeltaMovement().y,0);
@@ -400,6 +501,7 @@ public class CourtServant extends Summoned {
                 return;
             }
             if (kind == KNIGHT && openingStrike(enemy,sight,distance)) return;
+            if (kind==BISHOP) BishopFootwork.reached(CourtServant.this,getNavigation().getPath());
             if (CourtServant.this instanceof QueenServant queen) {
                 if (!queen.engage(enemy,sight,distance)) approach(enemy);
                 else getNavigation().stop();
@@ -407,17 +509,25 @@ public class CourtServant extends Summoned {
             }
             double range = kind == BISHOP ? 24 : kind.reach;
             if (!sight || distance > range*range) {
+                if (footwork!=null) {
+                    footwork=null;
+                    pathDelay=0;
+                }
                 approach(enemy);
                 return;
             }
-            getNavigation().stop();
-            if (cooldown > 0) return;
-            if (kind == BISHOP) fire(leadShot(enemy));
-            else startCut(enemy);
+            if (kind == BISHOP) {
+                if (footwork==null) footwork=new BishopFootwork(CourtServant.this);
+                footwork.tick(enemy);
+                if (cooldown==0) fire(leadShot(enemy));
+            } else {
+                getNavigation().stop();
+                if (cooldown==0) startCut(enemy);
+            }
         }
         // A centred blow on level ground peaks just below three blocks to avoid
         // an extra point of ordinary falling damage on top of the ram's 28.
-        private static final double RAM_SPEED=.82, OVERRUN=2, LAUNCH_SPEED=1.07;
+        private static final double RAM_SPEED=.82, OVERRUN=4, LAUNCH_SPEED=1.07;
         private Vec3 previous=Vec3.ZERO;
         private double finish;
         @Override public boolean canContinueToUse() {
@@ -491,16 +601,13 @@ public class CourtServant extends Summoned {
                 }
             }
             double left=finish-covered;
-            if (left<=.04 || --running<=0 || horizontalCollision && covered>.01) {
+            if (left<=.04 || --running<=0 || horizontalCollision && covered>.01
+                    && position().subtract(previous).dot(heading)<.01) {
                 brake();
                 return;
             }
             Vec3 step=heading.scale(Math.min(RAM_SPEED,left));
-            Vec3 end=position().add(step);
-            var support=new AABB(end.x-.37,end.y-1.11,end.z-.37,end.x+.37,end.y+.01,end.z+.37);
-            if (!level().getWorldBorder().isWithinBounds(getBoundingBox().move(step))
-                    || !level().hasChunkAt(net.minecraft.core.BlockPos.containing(end))
-                    || !level().getBlockCollisions(CourtServant.this,support).iterator().hasNext()) {
+            if (!RamCourse.clear(CourtServant.this,heading,step)) {
                 brake();
                 return;
             }

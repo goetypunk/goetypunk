@@ -15,6 +15,16 @@ public final class CourtRoll extends SavedData {
     private final Map<Entry, Integer> counts = new HashMap<>();
     private final Map<UUID, Integer> deferredSouls = new HashMap<>();
 
+    private final Map<UUID,EnumSet<CourtPiece>> designs=new HashMap<>();
+    public boolean knows(UUID owner,CourtPiece kind){
+        var entries=designs.get(owner);
+        return entries!=null && entries.contains(kind);
+    }
+    boolean learn(UUID owner,CourtPiece kind){
+        if(!designs.computeIfAbsent(owner,k->EnumSet.noneOf(CourtPiece.class)).add(kind))return false;
+        setDirty();
+        return true;
+    }
     public static CourtRoll get(ServerLevel level) {
         return level.getServer().overworld().getDataStorage().computeIfAbsent(
                 CourtRoll::load, CourtRoll::new, "sinistergears_court");
@@ -66,6 +76,11 @@ public final class CourtRoll extends SavedData {
             CompoundTag entry = (CompoundTag)t;
             if (entry.hasUUID("Owner")) result.defer(entry.getUUID("Owner"), entry.getInt("Amount"));
         }
+        for(Tag t:root.getList("Designs",Tag.TAG_COMPOUND)){
+            var row=(CompoundTag)t;
+            if(row.hasUUID("Owner"))for(var kind:CourtPiece.values())
+                if(row.getBoolean(kind.id))result.learn(row.getUUID("Owner"),kind);
+        }
         result.setDirty(false);
         return result;
     }
@@ -87,6 +102,14 @@ public final class CourtRoll extends SavedData {
             souls.add(row);
         });
         root.put("Souls", souls);
+        ListTag sheets=new ListTag();
+        designs.forEach((owner,kinds)->{
+            var row=new CompoundTag();
+            row.putUUID("Owner",owner);
+            for(var kind:kinds)row.putBoolean(kind.id,true);
+            sheets.add(row);
+        });
+        root.put("Designs",sheets);
         return root;
     }
 }

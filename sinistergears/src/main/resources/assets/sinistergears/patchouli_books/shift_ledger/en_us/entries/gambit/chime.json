@@ -1,0 +1,31 @@
+{
+  "name": "The Counterking",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:duel_clock",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:duel_clock",
+      "text": "Ring on a white-side Tin Heart in the $(l:sinistergears:gambit/foundry)Foundry$(), or use open ground. Allow 15 × 15 × 9 blocks."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking.png"
+      ],
+      "border": false,
+      "text": "Six feet rise, twenty vanes lock. Click to skip the close-up or overturn immediately."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use one clock outside Peaceful. The summoner plays. Allies may watch. Stay within forty blocks of the center.$(br2)Leaving for about twelve seconds, dying or changing dimension ends the challenge. A disconnect allows two minutes to rejoin.$(br2)$(l:sinistergears:gambit/divination)Find a buried court$()",
+      "title": "The invitation"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two chimes",
+      "text": "400 base health and 15 armour. The king plays Black. At half health even a killing blow stops for the second game.$(br2)$(l:sinistergears:gambit/table)Chess and overturning$()$(br)$(l:sinistergears:gambit/requiem)Both reigns and loot$()"
+    }
+  ]
+}

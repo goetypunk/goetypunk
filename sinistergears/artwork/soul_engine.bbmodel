@@ -1,0 +1,7528 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "soul_engine_whole",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "uuid": "d5ff9c0f-107c-5b31-bfad-34854963eac4",
+      "name": "Frame/Footing",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1,
+        0.25,
+        1
+      ],
+      "to": [
+        15,
+        2.7,
+        15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e1a3cca8-24d4-53f5-bb6c-0dfaa63053b5",
+      "name": "Frame/Anchors 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        3.125,
+        4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "dc76d9df-d1a2-5af2-b6b4-9c12cf96497d",
+      "name": "Frame/Anchors 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3.125,
+        4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "bfe03c92-ec0c-56a0-96ee-3655df495edc",
+      "name": "Frame/Anchors 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        3.125,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "2cef245c-ff5e-5f0b-9445-5983a370853d",
+      "name": "Frame/Anchors 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        4,
+        3.125,
+        16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f4793832-84bc-5fa9-a80a-5699919e0440",
+      "name": "Frame/Lower rail",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.5,
+        2.7,
+        1.5
+      ],
+      "to": [
+        14.5,
+        3.45,
+        14.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e7e4d1ce-46f1-5123-a716-06f06fc9bc18",
+      "name": "Furnace/Soul windows",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        3,
+        3.45,
+        3
+      ],
+      "to": [
+        13,
+        10.05,
+        13
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "d22df3ca-085d-5f6e-bae0-903bdf052362",
+      "name": "Furnace/Window sill 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        4.5,
+        3.3,
+        1.8
+      ],
+      "to": [
+        11.5,
+        4,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "06f66799-9a49-5a88-bc1d-ebd5f196e3ae",
+      "name": "Furnace/Window sill 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13,
+        3.3,
+        4.5
+      ],
+      "to": [
+        14.2,
+        4,
+        11.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f28f097e-963c-57fb-b975-36c270ade924",
+      "name": "Furnace/Window sill 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        4.5,
+        3.3,
+        13
+      ],
+      "to": [
+        11.5,
+        4,
+        14.2
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "96fb183c-1a4b-580d-a852-8bc6ead88926",
+      "name": "Furnace/Window sill 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.8000000000000007,
+        3.3,
+        4.5
+      ],
+      "to": [
+        3,
+        4,
+        11.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "7413e11f-7b5e-557a-919b-fb63067e23ec",
+      "name": "Furnace/Grate left 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        4.25,
+        3.9,
+        2.23
+      ],
+      "to": [
+        5,
+        8.35,
+        3.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "719de462-b89f-5243-a9fa-140f95e4a0fb",
+      "name": "Furnace/Grate left 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.9,
+        3.9,
+        4.25
+      ],
+      "to": [
+        13.77,
+        8.35,
+        5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "cda213a7-9d36-5c84-b6b5-be2d34fa1320",
+      "name": "Furnace/Grate left 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        11,
+        3.9,
+        12.9
+      ],
+      "to": [
+        11.75,
+        8.35,
+        13.77
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "d5e0c817-1122-5340-a874-c3e39762fa87",
+      "name": "Furnace/Grate left 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        2.2300000000000004,
+        3.9,
+        11
+      ],
+      "to": [
+        3.0999999999999996,
+        8.35,
+        11.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "33ba6222-ebe0-5f76-80ae-75faef5392a1",
+      "name": "Furnace/Grate right 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        11,
+        3.9,
+        2.23
+      ],
+      "to": [
+        11.75,
+        8.35,
+        3.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "0bf52666-6519-5f84-96b3-23b01aa07eca",
+      "name": "Furnace/Grate right 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.9,
+        3.9,
+        11
+      ],
+      "to": [
+        13.77,
+        8.35,
+        11.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f02a8bed-76b8-50c4-a11c-98ce1150ee34",
+      "name": "Furnace/Grate right 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        4.25,
+        3.9,
+        12.9
+      ],
+      "to": [
+        5,
+        8.35,
+        13.77
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "7eddf7d0-96f9-52ac-97c9-f9f85db839f1",
+      "name": "Furnace/Grate right 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        2.2300000000000004,
+        3.9,
+        4.25
+      ],
+      "to": [
+        3.0999999999999996,
+        8.35,
+        5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "2fc79354-4b30-51c4-a3e9-362a6c829429",
+      "name": "Furnace/Arch left 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        4.75,
+        8.25,
+        2.06
+      ],
+      "to": [
+        6.25,
+        9.12,
+        3.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "1921f29c-6a20-5ae6-a1ce-124ea3779094",
+      "name": "Furnace/Arch left 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.85,
+        8.25,
+        4.75
+      ],
+      "to": [
+        13.94,
+        9.12,
+        6.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c89b170a-804d-5463-85a2-f1069e85b73d",
+      "name": "Furnace/Arch left 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        9.75,
+        8.25,
+        12.85
+      ],
+      "to": [
+        11.25,
+        9.12,
+        13.94
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "784b872b-809c-5e3d-8da5-0ede89106b98",
+      "name": "Furnace/Arch left 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        2.0600000000000005,
+        8.25,
+        9.75
+      ],
+      "to": [
+        3.1500000000000004,
+        9.12,
+        11.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "8925717d-d538-5d1f-8b7d-06a062c72ee2",
+      "name": "Furnace/Arch right 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        9.75,
+        8.25,
+        2.06
+      ],
+      "to": [
+        11.25,
+        9.12,
+        3.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "ed13310a-d333-5af9-bf4b-c61091bbba09",
+      "name": "Furnace/Arch right 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.85,
+        8.25,
+        9.75
+      ],
+      "to": [
+        13.94,
+        9.12,
+        11.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e0e7723f-624e-5738-8e4c-acaecee5bfa8",
+      "name": "Furnace/Arch right 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        4.75,
+        8.25,
+        12.85
+      ],
+      "to": [
+        6.25,
+        9.12,
+        13.94
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5271c8b6-1336-561b-a213-c06aa3f06cc1",
+      "name": "Furnace/Arch right 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        2.0600000000000005,
+        8.25,
+        4.75
+      ],
+      "to": [
+        3.1500000000000004,
+        9.12,
+        6.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "976b193a-c727-5476-824f-95f7574e259b",
+      "name": "Furnace/Arch stone 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.9,
+        9,
+        2.12
+      ],
+      "to": [
+        10.1,
+        10.1,
+        3.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5336b44e-eeaa-5dd7-b4f1-f093fcbb2088",
+      "name": "Furnace/Arch stone 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.9,
+        9,
+        5.9
+      ],
+      "to": [
+        13.879999999999999,
+        10.1,
+        10.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "1649ae5a-f6d0-529d-ad34-e08642246208",
+      "name": "Furnace/Arch stone 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.9,
+        9,
+        12.9
+      ],
+      "to": [
+        10.1,
+        10.1,
+        13.879999999999999
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f4507619-aa9c-504c-8349-3b0ecc917dde",
+      "name": "Furnace/Arch stone 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        2.120000000000001,
+        9,
+        5.9
+      ],
+      "to": [
+        3.0999999999999996,
+        10.1,
+        10.1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "d9c0758b-d883-5382-b0bd-829e39c12105",
+      "name": "Furnace/Lock 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.1,
+        8.63,
+        1.65
+      ],
+      "to": [
+        8.9,
+        10.3,
+        2.45
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "8ce4625b-f7be-5515-9fcf-8b9e55561b89",
+      "name": "Furnace/Lock 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13.55,
+        8.63,
+        7.1
+      ],
+      "to": [
+        14.35,
+        10.3,
+        8.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "33546474-52c0-50d9-8960-e12dffe2aebe",
+      "name": "Furnace/Lock 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.1,
+        8.63,
+        13.55
+      ],
+      "to": [
+        8.9,
+        10.3,
+        14.35
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "6206991a-f6e0-56c0-8008-fa14a3b0da0e",
+      "name": "Furnace/Lock 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.6500000000000004,
+        8.63,
+        7.1
+      ],
+      "to": [
+        2.4499999999999993,
+        10.3,
+        8.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "2fb83d2c-3908-50db-a81a-5dc383935de4",
+      "name": "Frame/Lower gland 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.44,
+        2.95,
+        0.44
+      ],
+      "to": [
+        3.56,
+        4.52,
+        3.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "d85bddd0-52a9-5f66-a01c-b5d56a23d326",
+      "name": "Frame/Lower gland 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.44,
+        2.95,
+        0.44
+      ],
+      "to": [
+        15.56,
+        4.52,
+        3.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "fcaee40d-da75-5a5f-bb9f-473343a5040c",
+      "name": "Frame/Lower gland 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.44,
+        2.95,
+        12.44
+      ],
+      "to": [
+        15.56,
+        4.52,
+        15.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5ab34248-7866-5266-a797-a63249a55028",
+      "name": "Frame/Lower gland 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.4399999999999995,
+        2.95,
+        12.44
+      ],
+      "to": [
+        3.5600000000000005,
+        4.52,
+        15.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "0fd42402-9939-5332-9436-28a1b9e3de0c",
+      "name": "Frame/Upper gland 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.44,
+        8.92,
+        0.44
+      ],
+      "to": [
+        3.56,
+        10.67,
+        3.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "2aa1503f-7999-58bf-a4e2-1a6bb28996aa",
+      "name": "Frame/Upper gland 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.44,
+        8.92,
+        0.44
+      ],
+      "to": [
+        15.56,
+        10.67,
+        3.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c4876b51-7e16-5284-a380-c11845e1b2bf",
+      "name": "Frame/Upper gland 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.44,
+        8.92,
+        12.44
+      ],
+      "to": [
+        15.56,
+        10.67,
+        15.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5eabacd6-2dff-5367-a057-e91b3ab18faa",
+      "name": "Frame/Upper gland 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.4399999999999995,
+        8.92,
+        12.44
+      ],
+      "to": [
+        3.5600000000000005,
+        10.67,
+        15.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "2f8c153f-325b-59bf-bf8a-a5f5163f89b7",
+      "name": "Frame/Bearing plate",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.5,
+        10.05,
+        0.5
+      ],
+      "to": [
+        15.5,
+        11.38,
+        15.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "62ded9d6-54fa-543c-b0d8-4a86b6b3dcf9",
+      "name": "Frame/Pin 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.95,
+        11.38,
+        0.95
+      ],
+      "to": [
+        3.05,
+        11.86,
+        3.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b735a375-ff7d-5039-9b64-6ad7c1cf2797",
+      "name": "Frame/Pin 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.95,
+        11.38,
+        0.95
+      ],
+      "to": [
+        15.05,
+        11.86,
+        3.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c77e4297-136e-5daf-a0db-302f52415244",
+      "name": "Frame/Pin 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.95,
+        11.38,
+        12.95
+      ],
+      "to": [
+        15.05,
+        11.86,
+        15.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "30038299-1e99-5445-ba13-84662a435651",
+      "name": "Frame/Pin 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.9499999999999993,
+        11.38,
+        12.95
+      ],
+      "to": [
+        3.0500000000000007,
+        11.86,
+        15.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b08f417e-0300-5874-88a9-a6b943a6eaea",
+      "name": "Frame/Axle seat",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.15,
+        11.38,
+        5.15
+      ],
+      "to": [
+        10.85,
+        11.83,
+        10.85
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5e5653ea-9801-5510-89ba-ca2a37a0d2c8",
+      "name": "Flywheel/Hub",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.86,
+        11.78,
+        5.86
+      ],
+      "to": [
+        10.14,
+        14.2,
+        10.14
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c5df7614-5cc3-57b2-83a4-9fd565117d92",
+      "name": "Flywheel/Collar",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.42,
+        13.66,
+        5.42
+      ],
+      "to": [
+        10.58,
+        14.48,
+        10.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "83366817-622c-54f0-8fd5-b0715770cdef",
+      "name": "Flywheel/Spoke 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.2,
+        12.05,
+        1.93
+      ],
+      "to": [
+        8.8,
+        13.25,
+        6.16
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "886a810f-7595-537d-924f-482e768b225b",
+      "name": "Flywheel/Spoke 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        9.84,
+        12.05,
+        7.2
+      ],
+      "to": [
+        14.07,
+        13.25,
+        8.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "d781c90b-3321-5529-a069-a2c76ac6a2dd",
+      "name": "Flywheel/Spoke 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.199999999999999,
+        12.05,
+        9.84
+      ],
+      "to": [
+        8.8,
+        13.25,
+        14.07
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "ed033fa5-4675-5481-8300-7bc461c023ed",
+      "name": "Flywheel/Spoke 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.9299999999999997,
+        12.05,
+        7.199999999999999
+      ],
+      "to": [
+        6.16,
+        13.25,
+        8.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "5cf9b955-f4d3-593e-a68f-c3688d18b3c7",
+      "name": "Flywheel/Oblique spoke 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.45,
+        12.08,
+        1.93
+      ],
+      "to": [
+        8.55,
+        13.2,
+        6.22
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "7db8e125-b00e-52dd-a8a1-93db05c87d7b",
+      "name": "Flywheel/Oblique spoke 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        9.780000000000001,
+        12.08,
+        7.45
+      ],
+      "to": [
+        14.07,
+        13.2,
+        8.55
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "ef40adbf-805e-5a40-9ce2-8f94ee475cac",
+      "name": "Flywheel/Oblique spoke 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.449999999999999,
+        12.08,
+        9.780000000000001
+      ],
+      "to": [
+        8.55,
+        13.2,
+        14.07
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b6e0c69d-db6a-51b0-a409-6580dff8de1f",
+      "name": "Flywheel/Oblique spoke 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.9299999999999997,
+        12.08,
+        7.449999999999999
+      ],
+      "to": [
+        6.219999999999999,
+        13.2,
+        8.55
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "3d6bfa3c-c05b-511a-83ae-c90c019c4db5",
+      "name": "Flywheel/Rim 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.42,
+        11.82,
+        1.68
+      ],
+      "to": [
+        10.58,
+        13.43,
+        2.92
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "ef94d4b0-635c-5c98-b306-6e408bed4044",
+      "name": "Flywheel/Rim 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13.08,
+        11.82,
+        5.42
+      ],
+      "to": [
+        14.32,
+        13.43,
+        10.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "936cc6e8-0eb4-5836-96bb-97759033b64c",
+      "name": "Flywheel/Rim 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.42,
+        11.82,
+        13.08
+      ],
+      "to": [
+        10.58,
+        13.43,
+        14.32
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c49d4252-17c6-5c04-a078-6ed86a3003a0",
+      "name": "Flywheel/Rim 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.6799999999999997,
+        11.82,
+        5.42
+      ],
+      "to": [
+        2.92,
+        13.43,
+        10.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "1a76a4ce-e178-5290-82c2-435a9bb13471",
+      "name": "Flywheel/Oblique rim 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.42,
+        11.84,
+        1.68
+      ],
+      "to": [
+        10.58,
+        13.41,
+        2.92
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "dceab9b7-0f48-50a8-9498-393dd66ffe5d",
+      "name": "Flywheel/Oblique rim 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13.08,
+        11.84,
+        5.42
+      ],
+      "to": [
+        14.32,
+        13.41,
+        10.58
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b8b56289-faef-5431-8e3a-bcea0678b69c",
+      "name": "Flywheel/Oblique rim 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        5.42,
+        11.84,
+        13.08
+      ],
+      "to": [
+        10.58,
+        13.41,
+        14.32
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "20a27eb8-a9d4-5226-9103-f4d6bd9c4808",
+      "name": "Flywheel/Oblique rim 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.6799999999999997,
+        11.84,
+        5.42
+      ],
+      "to": [
+        2.92,
+        13.41,
+        10.58
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b5c2dd2a-14d7-5c7f-9295-f1cb5575b4f9",
+      "name": "Flywheel/Enamel tooth 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7,
+        11.75,
+        1.06
+      ],
+      "to": [
+        9,
+        13.64,
+        2.65
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "57abb98f-5fa4-5d5c-941d-71e1d8abb0b9",
+      "name": "Flywheel/Enamel tooth 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13.35,
+        11.75,
+        7
+      ],
+      "to": [
+        14.94,
+        13.64,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b6e99a03-b7bd-55af-bc2c-f4be3c27ac93",
+      "name": "Flywheel/Enamel tooth 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7,
+        11.75,
+        13.35
+      ],
+      "to": [
+        9,
+        13.64,
+        14.94
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "14603e43-2f52-5d1d-971e-e14b00d468f9",
+      "name": "Flywheel/Enamel tooth 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.0600000000000005,
+        11.75,
+        7
+      ],
+      "to": [
+        2.6500000000000004,
+        13.64,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            12,
+            5,
+            16,
+            9
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "f5c7a723-ec17-535f-bb04-6a54c35d6862",
+      "name": "Flywheel/Tooth 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.1,
+        11.79,
+        1.15
+      ],
+      "to": [
+        8.9,
+        13.52,
+        2.7
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "dc35d8f3-2ca9-5c7f-9c73-e5c134cda1f3",
+      "name": "Flywheel/Tooth 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13.3,
+        11.79,
+        7.1
+      ],
+      "to": [
+        14.85,
+        13.52,
+        8.9
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b64bf20d-ad4f-5094-9099-3c2138d021da",
+      "name": "Flywheel/Tooth 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        7.1,
+        11.79,
+        13.3
+      ],
+      "to": [
+        8.9,
+        13.52,
+        14.85
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "fe905fd1-3872-59f5-9d91-3cb75f290349",
+      "name": "Flywheel/Tooth 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.1500000000000004,
+        11.79,
+        7.1
+      ],
+      "to": [
+        2.6999999999999993,
+        13.52,
+        8.9
+      ],
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "ff9c52c0-2420-5982-86be-e56567cb47af",
+      "name": "Flywheel/Shaft",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        6,
+        14.48,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "7b890652-742f-5f28-a1b3-469239e125e3",
+      "name": "Pistons A/Rod 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.3,
+        3.52,
+        1.3
+      ],
+      "to": [
+        2.7,
+        9.91,
+        2.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "495422c0-655f-5773-85fe-9278c2069be3",
+      "name": "Pistons A/Rod 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13.3,
+        3.52,
+        13.3
+      ],
+      "to": [
+        14.7,
+        9.91,
+        14.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "bf2ec688-fe14-52b0-bc98-1856b1d225bf",
+      "name": "Pistons A/Sleeve 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.82,
+        5.58,
+        0.82
+      ],
+      "to": [
+        3.18,
+        7.88,
+        3.18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "c97cced3-1995-5d8b-83bf-5bb3533d76ae",
+      "name": "Pistons A/Sleeve 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.82,
+        5.58,
+        12.82
+      ],
+      "to": [
+        15.18,
+        7.88,
+        15.18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "6ad1e6e6-2239-546d-bc82-6177c0f175e4",
+      "name": "Pistons A/Brace 1",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.63,
+        6.19,
+        0.63
+      ],
+      "to": [
+        3.37,
+        7.25,
+        3.37
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "1d7659b1-32c4-5cd8-8f03-d877fb906570",
+      "name": "Pistons A/Brace 3",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.629999999999999,
+        6.19,
+        12.629999999999999
+      ],
+      "to": [
+        15.37,
+        7.25,
+        15.37
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "470f0ee4-b274-5ef0-bd69-09d72b9c5aab",
+      "name": "Pistons B/Rod 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        13.3,
+        3.52,
+        1.3
+      ],
+      "to": [
+        14.7,
+        9.91,
+        2.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "b07f8ce2-9378-5a94-a1fe-8236b8250cc6",
+      "name": "Pistons B/Rod 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        1.3000000000000007,
+        3.52,
+        13.3
+      ],
+      "to": [
+        2.6999999999999993,
+        9.91,
+        14.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            8,
+            8,
+            14,
+            11
+          ]
+        },
+        "up": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "46dccf91-23e0-5310-ba1e-c2a775ffb6d5",
+      "name": "Pistons B/Sleeve 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.82,
+        5.58,
+        0.82
+      ],
+      "to": [
+        15.18,
+        7.88,
+        3.18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "e0d46dbf-f4c9-5020-a164-bf3247adb94e",
+      "name": "Pistons B/Sleeve 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.8200000000000003,
+        5.58,
+        12.82
+      ],
+      "to": [
+        3.1799999999999997,
+        7.88,
+        15.18
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 2,
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "3d5182fd-45dd-5977-81cc-8e662da7ee3f",
+      "name": "Pistons B/Brace 2",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        12.629999999999999,
+        6.19,
+        0.63
+      ],
+      "to": [
+        15.37,
+        7.25,
+        3.37
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "uuid": "6ddf85ea-e44e-5f88-9617-bce9f108ace8",
+      "name": "Pistons B/Brace 4",
+      "type": "cube",
+      "box_uv": false,
+      "autouv": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "from": [
+        0.6300000000000008,
+        6.19,
+        12.629999999999999
+      ],
+      "to": [
+        3.370000000000001,
+        7.25,
+        15.37
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": 2,
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": 2,
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": 1,
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "3ccf92f2-96ab-5fdc-9d9d-d68ab74c0686",
+      "name": "Frame",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "color": 1,
+      "children": [
+        "d5ff9c0f-107c-5b31-bfad-34854963eac4",
+        "e1a3cca8-24d4-53f5-bb6c-0dfaa63053b5",
+        "dc76d9df-d1a2-5af2-b6b4-9c12cf96497d",
+        "bfe03c92-ec0c-56a0-96ee-3655df495edc",
+        "2cef245c-ff5e-5f0b-9445-5983a370853d",
+        "f4793832-84bc-5fa9-a80a-5699919e0440",
+        "2fb83d2c-3908-50db-a81a-5dc383935de4",
+        "d85bddd0-52a9-5f66-a01c-b5d56a23d326",
+        "fcaee40d-da75-5a5f-bb9f-473343a5040c",
+        "5ab34248-7866-5266-a797-a63249a55028",
+        "0fd42402-9939-5332-9436-28a1b9e3de0c",
+        "2aa1503f-7999-58bf-a4e2-1a6bb28996aa",
+        "c4876b51-7e16-5284-a380-c11845e1b2bf",
+        "5eabacd6-2dff-5367-a057-e91b3ab18faa",
+        "2f8c153f-325b-59bf-bf8a-a5f5163f89b7",
+        "62ded9d6-54fa-543c-b0d8-4a86b6b3dcf9",
+        "b735a375-ff7d-5039-9b64-6ad7c1cf2797",
+        "c77e4297-136e-5daf-a0db-302f52415244",
+        "30038299-1e99-5445-ba13-84662a435651",
+        "b08f417e-0300-5874-88a9-a6b943a6eaea"
+      ],
+      "isOpen": false
+    },
+    {
+      "uuid": "03e499c8-2944-5394-a814-7f796227e4bf",
+      "name": "Furnace",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "color": 2,
+      "children": [
+        "e7e4d1ce-46f1-5123-a716-06f06fc9bc18",
+        "d22df3ca-085d-5f6e-bae0-903bdf052362",
+        "06f66799-9a49-5a88-bc1d-ebd5f196e3ae",
+        "f28f097e-963c-57fb-b975-36c270ade924",
+        "96fb183c-1a4b-580d-a852-8bc6ead88926",
+        "7413e11f-7b5e-557a-919b-fb63067e23ec",
+        "719de462-b89f-5243-a9fa-140f95e4a0fb",
+        "cda213a7-9d36-5c84-b6b5-be2d34fa1320",
+        "d5e0c817-1122-5340-a874-c3e39762fa87",
+        "33ba6222-ebe0-5f76-80ae-75faef5392a1",
+        "0bf52666-6519-5f84-96b3-23b01aa07eca",
+        "f02a8bed-76b8-50c4-a11c-98ce1150ee34",
+        "7eddf7d0-96f9-52ac-97c9-f9f85db839f1",
+        "2fc79354-4b30-51c4-a3e9-362a6c829429",
+        "1921f29c-6a20-5ae6-a1ce-124ea3779094",
+        "c89b170a-804d-5463-85a2-f1069e85b73d",
+        "784b872b-809c-5e3d-8da5-0ede89106b98",
+        "8925717d-d538-5d1f-8b7d-06a062c72ee2",
+        "ed13310a-d333-5af9-bf4b-c61091bbba09",
+        "e0e7723f-624e-5738-8e4c-acaecee5bfa8",
+        "5271c8b6-1336-561b-a213-c06aa3f06cc1",
+        "976b193a-c727-5476-824f-95f7574e259b",
+        "5336b44e-eeaa-5dd7-b4f1-f093fcbb2088",
+        "1649ae5a-f6d0-529d-ad34-e08642246208",
+        "f4507619-aa9c-504c-8349-3b0ecc917dde",
+        "d9c0758b-d883-5382-b0bd-829e39c12105",
+        "8ce4625b-f7be-5515-9fcf-8b9e55561b89",
+        "33546474-52c0-50d9-8960-e12dffe2aebe",
+        "6206991a-f6e0-56c0-8008-fa14a3b0da0e"
+      ],
+      "isOpen": false
+    },
+    {
+      "uuid": "e591bfa7-eb98-5af2-a3b2-0172f2a08080",
+      "name": "Flywheel",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "color": 3,
+      "children": [
+        "5e5653ea-9801-5510-89ba-ca2a37a0d2c8",
+        "c5df7614-5cc3-57b2-83a4-9fd565117d92",
+        "83366817-622c-54f0-8fd5-b0715770cdef",
+        "886a810f-7595-537d-924f-482e768b225b",
+        "d781c90b-3321-5529-a069-a2c76ac6a2dd",
+        "ed033fa5-4675-5481-8300-7bc461c023ed",
+        "5cf9b955-f4d3-593e-a68f-c3688d18b3c7",
+        "7db8e125-b00e-52dd-a8a1-93db05c87d7b",
+        "ef40adbf-805e-5a40-9ce2-8f94ee475cac",
+        "b6e0c69d-db6a-51b0-a409-6580dff8de1f",
+        "3d6bfa3c-c05b-511a-83ae-c90c019c4db5",
+        "ef94d4b0-635c-5c98-b306-6e408bed4044",
+        "936cc6e8-0eb4-5836-96bb-97759033b64c",
+        "c49d4252-17c6-5c04-a078-6ed86a3003a0",
+        "1a76a4ce-e178-5290-82c2-435a9bb13471",
+        "dceab9b7-0f48-50a8-9498-393dd66ffe5d",
+        "b8b56289-faef-5431-8e3a-bcea0678b69c",
+        "20a27eb8-a9d4-5226-9103-f4d6bd9c4808",
+        "b5c2dd2a-14d7-5c7f-9295-f1cb5575b4f9",
+        "57abb98f-5fa4-5d5c-941d-71e1d8abb0b9",
+        "b6e99a03-b7bd-55af-bc2c-f4be3c27ac93",
+        "14603e43-2f52-5d1d-971e-e14b00d468f9",
+        "f5c7a723-ec17-535f-bb04-6a54c35d6862",
+        "dc35d8f3-2ca9-5c7f-9c73-e5c134cda1f3",
+        "b64bf20d-ad4f-5094-9099-3c2138d021da",
+        "fe905fd1-3872-59f5-9d91-3cb75f290349",
+        "ff9c52c0-2420-5982-86be-e56567cb47af"
+      ],
+      "isOpen": false
+    },
+    {
+      "uuid": "90b07510-4552-5318-a445-eaad7e2e1cf9",
+      "name": "Pistons A",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "color": 4,
+      "children": [
+        "7b890652-742f-5f28-a1b3-469239e125e3",
+        "495422c0-655f-5773-85fe-9278c2069be3",
+        "bf2ec688-fe14-52b0-bc98-1856b1d225bf",
+        "c97cced3-1995-5d8b-83bf-5bb3533d76ae",
+        "6ad1e6e6-2239-546d-bc82-6177c0f175e4",
+        "1d7659b1-32c4-5cd8-8f03-d877fb906570"
+      ],
+      "isOpen": false
+    },
+    {
+      "uuid": "5de05d91-58da-59e7-8df2-fa092f3d943e",
+      "name": "Pistons B",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "color": 5,
+      "children": [
+        "470f0ee4-b274-5ef0-bd69-09d72b9c5aab",
+        "b07f8ce2-9378-5a94-a1fe-8236b8250cc6",
+        "46dccf91-23e0-5310-ba1e-c2a775ffb6d5",
+        "e0d46dbf-f4c9-5020-a164-bf3247adb94e",
+        "3d5182fd-45dd-5977-81cc-8e662da7ee3f",
+        "6ddf85ea-e44e-5f88-9617-bce9f108ace8"
+      ],
+      "isOpen": false
+    }
+  ],
+  "textures": [
+    {
+      "name": "engine_window.png",
+      "id": "fire",
+      "uuid": "15fc449d-e0f2-59ee-b858-2448b2ad70b2",
+      "folder": "block",
+      "namespace": "sinistergears",
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "frame_time": 1,
+      "particle": true,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABKElEQVR42m2SP2rCQRCF9wgBIWkkxM4UiiCmNpF4AkGQX2ltIRaCWKTKAZID2AYvYG3rAbxCbhG/5YNxNcJjmXnz5s/Obuq23xqP7WF/fPgY/G5H1WgGMHAhCSHYTHowACPBLl5ahHFqd3UDGLiQhBDA/B2XVkzDRsfAw32z+dQ3AQPXQghgOEHuYG3CdFcH3p8rXIzogwEwkgMo5UQKwnVITmCTc4Lq6esamBMJ7sCr55FMUO1IkUNI6Vf1A5nv4HLUXY0EXNeNBBTe0kliByZcjESAu7sHNx1heQQlEjVg1Qlc1xK8r2aV5L4cVODGHmXIcXs5ga9i2I7akCUfD5ffIX7efrcH8edKnu+4+d6u5p8Y+fOBqIchU/KcFsJI5TzlVP/n1DgBnVboqeNS1WgAAAAASUVORK5CYII="
+    },
+    {
+      "name": "foundry_hardware.png",
+      "id": "metal",
+      "uuid": "73807231-b885-5f85-9204-1868defd4986",
+      "folder": "block",
+      "namespace": "sinistergears",
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "frame_time": 1,
+      "particle": false,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABEElEQVR42o2SsUpDQRBF5xMCtiLkAwwB0VoUUlmGCGKX3kIiCBaaKh+RRmzF0q+wELTwFwSbdCnjWU4YBl8jXPbdnb2zzL374vt5/DY/fbw4lGy+boE8wTbrMTvaRw0go/6wbnOtp7HT24UBiDyJvBLWGB2fX46vAKTybkUeB4OT/t4AQP7Dg48zAKuVd7dhAqbRoli9UgEY3aw/fz6W7y8POWFr4ACGggT+RIyUhqf7Keq76wVra+DAHGgQcIoQGlDfTM4YnUt1EnpKW8IG1aAeRX3aNONLcZxpSkDozyvlDgaxQbVTtQalIu/OfHJ61e0ddKnpHFQ1HtJeWm2/BpHliA6gGtTH3qZU9924upVfch/9L0MPFJsAAAAASUVORK5CYII="
+    },
+    {
+      "name": "engine_brass.png",
+      "id": "gear",
+      "uuid": "59b6372b-31fc-5a89-8d2b-34d605cdaf4d",
+      "folder": "block",
+      "namespace": "sinistergears",
+      "visible": true,
+      "internal": true,
+      "saved": true,
+      "width": 16,
+      "height": 16,
+      "uv_width": 16,
+      "uv_height": 16,
+      "frame_time": 1,
+      "particle": false,
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABI0lEQVR42o2SMUrEUBCG3xEWbEXIAQwB0Too5ASBgHiGLcRiwUYrL2Bns/1ib512i4XdwisIHmDL+D2+ZYwRQRjCzD//ZP6ZeemsvFxen3+s2uF9wRf/7uL0aHaM4UxSkFNTVMVJSbB+vMIggZDAcAjFIUADSfe3T9b4V1FJv3HIqak7vP90IIScTBAjFPPHUUAobkGewaaR+KsAR2FZ0mRoElln3bmoH0MjKaeLyslim2FjXFpSPWseHwE9N+18+bz63L6wGRyF5AKbKkk2iTxA3UEd9jvYOCDgeYZxu7Co2bw+0Arnu0CPDl5es7uMiSWpPpg4MNo8ra0wCN70MMPkorErhfkKD4+vf+sZayw0Xo4HEYwh8+FgB1WGV4u3ZCsJX/wb6h3TuEZVAAAAAElFTkSuQmCC"
+    }
+  ]
+}

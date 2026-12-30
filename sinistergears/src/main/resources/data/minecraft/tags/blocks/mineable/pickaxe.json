@@ -5,6 +5,19 @@
     "sinistergears:soul_lathe",
     "sinistergears:reliquary",
     "sinistergears:tin_heart",
-    "sinistergears:soulbound_deployer"
+    "sinistergears:soulbound_deployer",
+    "sinistergears:soul_engine",
+    "sinistergears:jet_seal",
+    "sinistergears:ivory_seal",
+    "sinistergears:riveted_plate",
+    "sinistergears:verdigris_plate",
+    "sinistergears:soot_vent",
+    "sinistergears:warning_plate",
+    "sinistergears:flanged_pipe",
+    "sinistergears:fluted_column",
+    "sinistergears:pressure_dial",
+    "sinistergears:gear_relief",
+    "sinistergears:ember_lamp",
+    "sinistergears:vigil_lamp"
   ]
 }

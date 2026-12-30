@@ -1,7 +1,7 @@
 {
   "name": "Iron Queen",
   "category": "sinistergears:court",
-  "icon": "minecraft:iron_bars",
+  "icon": "sinistergears:iron_queen_blueprint",
   "sortnum": 5,
   "pages": [
     {
@@ -9,6 +9,11 @@
       "entity": "sinistergears:iron_queen",
       "scale": 0.65,
       "text": "260 HP   Armor 24$(br)Bolt 20, sweep 40. Limit 2."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:iron_queen_blueprint",
+      "text": "Occasionally in a boiler yard or loom tower. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -75,21 +80,24 @@
         }
       },
       "enable_visualize": false,
-      "text": "59 blocks. Ponder scene 5."
+      "text": "59 blocks. Ponder scene 5.",
+      "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
       "type": "patchouli:text",
       "text": "7 wide, 9 high, 2 deep$(br2)1 × Tin Heart$(br)9 × Hexed Casing$(br)7 × Cogwheel$(br)4 × Block of Brass$(br)8 × Block of Iron$(br)4 × Cut Copper$(br)1 × Block of Gold",
-      "title": "Materials"
+      "title": "Materials",
+      "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
       "type": "patchouli:text",
       "text": "2 × Amethyst Block$(br)9 × Iron Bars$(br)10 × Cursed Metal Block$(br)4 × Dark Alloy Block$(br2)Face the front. Heart in the first row, 4 from the left and 6 from the ground.$(br2)Use one Animation Core on the heart.",
-      "title": "Heart position"
+      "title": "Heart position",
+      "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
       "type": "patchouli:text",
-      "text": "Point down at rest. Take a forward grip on the move. Bolt for 20. Close in at 6 blocks. Within 3, cut a 150-degree arc for 40 per foe.$(br2)Seek a clear shot after a miss or on uneven or blocked ground.",
+      "text": "Blade down at rest. The Queen draws into a forward grip and advances while firing for 20. She favours melee within 6 blocks. At 3 she cuts a 150-degree arc for 40 per foe.$(br2)A missed or obstructed swing prompts a shot.",
       "title": "In battle"
     },
     {

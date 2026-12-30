@@ -1,0 +1,41 @@
+{
+  "name": "At the table",
+  "category": "sinistergears:gambit",
+  "icon": "minecraft:clock",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/ivory.png"
+      ],
+      "text": "Ivory and gold serve you. Onyx and scarlet serve your rival.",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Play White both times. Pick a piece, then a marked square. Green means move, red means capture. Right-click cancels. Tab switches symbols.$(br2)Esc looks away. Press G or use the boss to return. You can rebind the key.",
+      "title": "Your move"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Pawns advance and take diagonally. Knights jump in an L. Bishops go diagonally, rooks straight, queens both. Kings step one square.$(br2)Castle by moving the king two squares. En passant is immediate. Promote to queen, rook, bishop or knight.",
+      "title": "Six ranks"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "An attack breaks a piece before the attacker travels. Each capture grants its taker one ally.$(br2)Pawn, knight, bishop, rook and queen become Soldier, Knight, Bishop, Chariot and Queen. Checkmate ends the game. Kings are never taken.",
+      "title": "The levy"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Expect about 700, then 1500. Mate the black king for a six-second opening.$(br2)Stalemate, insufficient material, threefold repetition and fifty moves without a pawn move or capture draw automatically. Both sides keep their captures.",
+      "title": "Game over"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Overturn at any time, even during a reply. Broken pieces count. Only you suffer Soul Hunger for 30 s and Slowness I for 60 s.$(br2)Troops use no slots. Survivors wait through game two, fight again and die when the encounter ends.",
+      "title": "Overturn"
+    }
+  ]
+}

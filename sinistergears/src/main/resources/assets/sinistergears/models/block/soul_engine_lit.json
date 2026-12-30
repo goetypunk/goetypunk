@@ -1,0 +1,3417 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "sinistergears:block/engine_window_lit",
+    "fire": "sinistergears:block/engine_window_lit",
+    "metal": "sinistergears:block/foundry_hardware",
+    "gear": "sinistergears:block/engine_brass"
+  },
+  "elements": [
+    {
+      "name": "Frame/Footing",
+      "from": [
+        1,
+        0.25,
+        1
+      ],
+      "to": [
+        15,
+        2.7,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Anchors 1",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        4,
+        3.125,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Anchors 2",
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3.125,
+        4
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Anchors 3",
+      "from": [
+        12,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        3.125,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Anchors 4",
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        4,
+        3.125,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            8,
+            12,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Lower rail",
+      "from": [
+        1.5,
+        2.7,
+        1.5
+      ],
+      "to": [
+        14.5,
+        3.45,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Soul windows",
+      "from": [
+        3,
+        3.45,
+        3
+      ],
+      "to": [
+        13,
+        10.05,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            0,
+            12,
+            10
+          ],
+          "forge_data": {
+            "block_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Window sill 1",
+      "from": [
+        4.5,
+        3.3,
+        1.8
+      ],
+      "to": [
+        11.5,
+        4,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Window sill 2",
+      "from": [
+        13,
+        3.3,
+        4.5
+      ],
+      "to": [
+        14.2,
+        4,
+        11.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Window sill 3",
+      "from": [
+        4.5,
+        3.3,
+        13
+      ],
+      "to": [
+        11.5,
+        4,
+        14.2
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Window sill 4",
+      "from": [
+        1.8000000000000007,
+        3.3,
+        4.5
+      ],
+      "to": [
+        3,
+        4,
+        11.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate left 1",
+      "from": [
+        4.25,
+        3.9,
+        2.23
+      ],
+      "to": [
+        5,
+        8.35,
+        3.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate left 2",
+      "from": [
+        12.9,
+        3.9,
+        4.25
+      ],
+      "to": [
+        13.77,
+        8.35,
+        5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate left 3",
+      "from": [
+        11,
+        3.9,
+        12.9
+      ],
+      "to": [
+        11.75,
+        8.35,
+        13.77
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate left 4",
+      "from": [
+        2.2300000000000004,
+        3.9,
+        11
+      ],
+      "to": [
+        3.0999999999999996,
+        8.35,
+        11.75
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate right 1",
+      "from": [
+        11,
+        3.9,
+        2.23
+      ],
+      "to": [
+        11.75,
+        8.35,
+        3.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate right 2",
+      "from": [
+        12.9,
+        3.9,
+        11
+      ],
+      "to": [
+        13.77,
+        8.35,
+        11.75
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate right 3",
+      "from": [
+        4.25,
+        3.9,
+        12.9
+      ],
+      "to": [
+        5,
+        8.35,
+        13.77
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Grate right 4",
+      "from": [
+        2.2300000000000004,
+        3.9,
+        4.25
+      ],
+      "to": [
+        3.0999999999999996,
+        8.35,
+        5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch left 1",
+      "from": [
+        4.75,
+        8.25,
+        2.06
+      ],
+      "to": [
+        6.25,
+        9.12,
+        3.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch left 2",
+      "from": [
+        12.85,
+        8.25,
+        4.75
+      ],
+      "to": [
+        13.94,
+        9.12,
+        6.25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch left 3",
+      "from": [
+        9.75,
+        8.25,
+        12.85
+      ],
+      "to": [
+        11.25,
+        9.12,
+        13.94
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch left 4",
+      "from": [
+        2.0600000000000005,
+        8.25,
+        9.75
+      ],
+      "to": [
+        3.1500000000000004,
+        9.12,
+        11.25
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch right 1",
+      "from": [
+        9.75,
+        8.25,
+        2.06
+      ],
+      "to": [
+        11.25,
+        9.12,
+        3.15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch right 2",
+      "from": [
+        12.85,
+        8.25,
+        9.75
+      ],
+      "to": [
+        13.94,
+        9.12,
+        11.25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch right 3",
+      "from": [
+        4.75,
+        8.25,
+        12.85
+      ],
+      "to": [
+        6.25,
+        9.12,
+        13.94
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch right 4",
+      "from": [
+        2.0600000000000005,
+        8.25,
+        4.75
+      ],
+      "to": [
+        3.1500000000000004,
+        9.12,
+        6.25
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch stone 1",
+      "from": [
+        5.9,
+        9,
+        2.12
+      ],
+      "to": [
+        10.1,
+        10.1,
+        3.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch stone 2",
+      "from": [
+        12.9,
+        9,
+        5.9
+      ],
+      "to": [
+        13.879999999999999,
+        10.1,
+        10.1
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch stone 3",
+      "from": [
+        5.9,
+        9,
+        12.9
+      ],
+      "to": [
+        10.1,
+        10.1,
+        13.879999999999999
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Arch stone 4",
+      "from": [
+        2.120000000000001,
+        9,
+        5.9
+      ],
+      "to": [
+        3.0999999999999996,
+        10.1,
+        10.1
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Lock 1",
+      "from": [
+        7.1,
+        8.63,
+        1.65
+      ],
+      "to": [
+        8.9,
+        10.3,
+        2.45
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Lock 2",
+      "from": [
+        13.55,
+        8.63,
+        7.1
+      ],
+      "to": [
+        14.35,
+        10.3,
+        8.9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Lock 3",
+      "from": [
+        7.1,
+        8.63,
+        13.55
+      ],
+      "to": [
+        8.9,
+        10.3,
+        14.35
+      ],
+      "faces": {
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Furnace/Lock 4",
+      "from": [
+        1.6500000000000004,
+        8.63,
+        7.1
+      ],
+      "to": [
+        2.4499999999999993,
+        10.3,
+        8.9
+      ],
+      "faces": {
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Lower gland 1",
+      "from": [
+        0.44,
+        2.95,
+        0.44
+      ],
+      "to": [
+        3.56,
+        4.52,
+        3.56
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Lower gland 2",
+      "from": [
+        12.44,
+        2.95,
+        0.44
+      ],
+      "to": [
+        15.56,
+        4.52,
+        3.56
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Lower gland 3",
+      "from": [
+        12.44,
+        2.95,
+        12.44
+      ],
+      "to": [
+        15.56,
+        4.52,
+        15.56
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Lower gland 4",
+      "from": [
+        0.4399999999999995,
+        2.95,
+        12.44
+      ],
+      "to": [
+        3.5600000000000005,
+        4.52,
+        15.56
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Upper gland 1",
+      "from": [
+        0.44,
+        8.92,
+        0.44
+      ],
+      "to": [
+        3.56,
+        10.67,
+        3.56
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Upper gland 2",
+      "from": [
+        12.44,
+        8.92,
+        0.44
+      ],
+      "to": [
+        15.56,
+        10.67,
+        3.56
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Upper gland 3",
+      "from": [
+        12.44,
+        8.92,
+        12.44
+      ],
+      "to": [
+        15.56,
+        10.67,
+        15.56
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Upper gland 4",
+      "from": [
+        0.4399999999999995,
+        8.92,
+        12.44
+      ],
+      "to": [
+        3.5600000000000005,
+        10.67,
+        15.56
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Bearing plate",
+      "from": [
+        0.5,
+        10.05,
+        0.5
+      ],
+      "to": [
+        15.5,
+        11.38,
+        15.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "south": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#fire",
+          "uv": [
+            0,
+            10,
+            12,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Pin 1",
+      "from": [
+        0.95,
+        11.38,
+        0.95
+      ],
+      "to": [
+        3.05,
+        11.86,
+        3.05
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Pin 2",
+      "from": [
+        12.95,
+        11.38,
+        0.95
+      ],
+      "to": [
+        15.05,
+        11.86,
+        3.05
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Pin 3",
+      "from": [
+        12.95,
+        11.38,
+        12.95
+      ],
+      "to": [
+        15.05,
+        11.86,
+        15.05
+      ],
+      "faces": {
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Pin 4",
+      "from": [
+        0.9499999999999993,
+        11.38,
+        12.95
+      ],
+      "to": [
+        3.0500000000000007,
+        11.86,
+        15.05
+      ],
+      "faces": {
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#fire",
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            10,
+            10,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "Frame/Axle seat",
+      "from": [
+        5.15,
+        11.38,
+        5.15
+      ],
+      "to": [
+        10.85,
+        11.83,
+        10.85
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            8,
+            6,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            12,
+            7,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            7,
+            8,
+            16,
+            11
+          ]
+        }
+      },
+      "rotation": {
+        "axis": "y",
+        "angle": 45,
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ]
+}

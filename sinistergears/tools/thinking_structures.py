@@ -69,6 +69,15 @@ def structure(name, assembly, dim=5, high=4):
     print(name, len(blocks), "blocks")
 
 
+def engine(add):
+    add(2, 1, 2, "sinistergears:soul_engine", {"id": "sinistergears:soul_engine"}, lit="false")
+    add(3, 1, 2, "sinistergears:reliquary", {"id": "sinistergears:reliquary", "Souls": 12}, lit="false")
+    for y, part in [(2, "shaft"), (3, "cogwheel")]:
+        add(2, y, 2, "create:"+part, {"id": "create:simple_kinetic", "Speed": 0.},
+            axis="y", waterlogged="false")
+    add(1, 1, 2, "minecraft:lever", face="floor", facing="north", powered="false")
+
+
 def lathe(add):
     add(2, 1, 2, "create:creative_motor", {"id": "create:motor", "Speed": 32., "ScrollValue": 32},
         facing="up")
@@ -115,4 +124,5 @@ def courts():
 if __name__ == "__main__":
     structure("soul_lathe", lathe)
     structure("reliquary", reliquary)
+    structure("soul_engine", engine)
     courts()

@@ -131,8 +131,10 @@ class Rig:
             name=n['name']
             parent=groups.get(n['parent'],dict(origin=[0,0,0],children=tree))
             origin=[round(a+b*s,4) for a,b,s in zip(parent['origin'],n['pivot'],(-1,-1,1))]
+            # Shield wear follows guard charges, independently of the HP skin.
+            visible=name not in ('split1','split2')
             group=dict(name=name,origin=origin,rotation=[v*s for v,s in zip(n['rotation'],[-1,-1,1])],uuid=uid(name),
-                       export=True,visibility=True,isOpen=False,children=[])
+                       export=True,visibility=visible,isOpen=False,children=[])
             groups[name]=group
             parent['children'].append(group)
             for i,(x,y,z,w,h,d,u,v,expand) in enumerate(n['boxes']):
@@ -140,7 +142,7 @@ class Rig:
                 a=[round(origin[0]-x-w,4),round(origin[1]-y-h,4),round(origin[2]+z,4)]
                 id=uid(name+'.'+str(i))
                 group['children'].append(id)
-                arrays.append(dict(name=key[2] or key[0],type='cube',uuid=id,box_uv=True,autouv=0,origin=origin,uv_offset=[u,v],inflate=expand,
+                arrays.append(dict(name=key[2] or key[0],type='cube',uuid=id,box_uv=True,autouv=0,origin=origin,uv_offset=[u,v],inflate=expand,visibility=visible,
                     **{'from':a},to=[round(z+q,4) for z,q in zip(a,(w,h,d))],faces={face:dict(texture=0) for face in ['north','east','south','west','up','down']}))
         png='data:image/png;base64,'+base64.b64encode(raw).decode('ascii')
         return dict(meta=dict(format_version='4.10',model_format='modded_entity',box_uv=True),name=self.id+ending,
@@ -182,6 +184,7 @@ def paint(mat,w,h,orn,face):
                 shade+=(0,1,1,0,-1,-1,0)[(x+y//9)%7]-int(y>h*.87)
             if face=='top':shade+=1
             if face=='bottom':shade-=1
+            if orn=='fissure':shade=0
             dot(x,y,mat,shade)
     if orn in ('bolts','coat','church','bars','banner','gate','shield','cathedral','pad','scroll','vents') and min(w,h)>=5 and upright:
         trim='brass' if orn not in ('bolts','vents') else 'worn'
@@ -529,51 +532,129 @@ def soldier():
         b(rim,'worn',x+s*2.56,y-4.92,z+1,1.5,2,1.5)
         b(rim,'pitch',x+s*2.53,y+3.63,z+2.14,2,2,.5)
         b(rim,'soul',x+s*2.53,y+3.63,z+2.45,1,1,.5)
+    # As a pin shears, leave a jagged tongue of metal and a split down
+    # the face. The second impact forks the first split down to the toe.
+    torn=r.joint('split2',shield,(x,y,z))
+    for dx,dy,w,h in [(2.95,4.2,1,3.5),(3.36,5.14,1,1),(2.93,2.1,.5,1.5),
+                      (3,-2.62,1,2.5),(3.56,-3.15,.5,1.5)]:
+        b(torn,'worn',x+dx,y+dy,z+.98,w,h,1)
+    def fissure(node,line,depth):
+        for dx,dy,w,h in line:
+            b(node,'pitch',x+dx,y+dy,z+depth,w,h,.5,'fissure')
+    fissure(torn,[(2,1.65,1.5,.5),(1.36,1.16,.5,1),(.89,.7,1,.5),
+                 (.55,.14,.5,1),(.03,-.39,1,.5),(.47,-.82,.5,.5),
+                 (.97,-1.23,1,.5),(1.36,-1.87,.5,1)],2.03)
+    b(torn,'steel',x+1.94,y+1.19,z+2.06,1,.5,.5)
+    b(torn,'silver',x+1.06,y+.17,z+2.05,.5,.5,.5)
+    b(torn,'worn',x+.94,y+1.18,z+2.05,.5,.5,.5)
+    b(torn,'pewter',x+.09,y+.09,z+2.07,.5,.5,.5)
+    b(torn,'worn',x+.89,y-.78,z+2.05,.5,.5,.5)
+    b(torn,'steel',x+1.84,y-1.55,z+2.06,.5,.5,.5)
+    broken=r.joint('split1',shield,(x,y,z))
+    for dx,dy,w,h in [(-2.87,1.92,1,3),(-3.29,1.55,1,1.5),(-2.87,-1.4,.5,1.5),
+                      (-3.03,-3.23,1,2),(-3.64,-2.78,.5,1)]:
+        b(broken,'plate',x+dx,y+dy,z+1,w,h,1)
+    fissure(broken,[(-2.05,3,1,.5),(-1.72,2.32,.5,1),(-1.16,1.83,1,.5),
+                    (-.91,1.22,.5,1),(-1.37,.78,1,.5),(-1.66,.08,.5,1),
+                    (-1.02,-.35,1.5,.5),(-.38,-1.05,1,1),(-.85,-1.85,.5,1),
+                    (-1.57,-2.29,1.5,.5),(-.4,-2.55,.5,1),(.14,-3.26,1,1),
+                    (.45,-4.06,.5,1)],2.07)
+    fissure(broken,[(.42,-4.92,.5,1.5),(-.04,-5.43,1,.5),(-.43,-6.2,.5,1.5)],1.59)
+    b(broken,'silver',x-1.89,y+1.23,z+2.04,.5,.5,.5)
+    b(broken,'worn',x+.31,y-1.88,z+2.05,1,.5,.5)
+    b(broken,'steel',x-.61,y-3.52,z+2.08,.5,1,.5)
+    b(broken,'worn',x-1.19,y+2.34,z+2.08,.5,.5,.5)
+    b(broken,'steel',x-1.12,y+.17,z+2.09,.5,.5,.5)
+    b(broken,'silver',x-1.34,y-1.77,z+2.08,.5,.5,.5)
+    b(broken,'pewter',x-.45,y-2.98,z+2.1,.5,.5,.5)
+    b(broken,'steel',x+.94,y-3.58,z+2.08,.5,.5,.5)
     return r
 
 def knight():
     r=Rig(names[1]); b=r.box
     horse=r.joint('mount','body',(0,14,-1))
-    b(horse,'pitch',0,15,-1,10,8.5,21,'flutes')
-    b(horse,'plate',0,17,-1,11,7,21,'bolts')
-    b(horse,'blue',0,17.6,-7.55,12,8,10,'coat')
-    b(horse,'plate',0,16.5,6.4,12,9,9,'pad')
-    b(horse,'wine',0,20.5,-1.7,11,2,18,'scroll')
+    # A deep girth, articulated crupper and stepped peytral carry the
+    # rider's weight. Keep the centre of the saddle and both hand grips fixed.
+    b(horse,'pitch',0,14.55,-2.5,12,9,26,'flutes')
+    b(horse,'plate',0,17,-2.5,13,7.5,26,'bolts')
+    b(horse,'blue',0,17.3,-11.05,14.5,8.5,12,'coat')
+    b(horse,'plate',0,16.5,6.9,14,9.5,10,'pad')
+    b(horse,'wine',0,20.5,-3.15,12.5,2,21,'scroll')
+    b(horse,'blue',0,19.55,11.86,13,3,2)
+    b(horse,'worn',0,20.68,12.23,12,.5,2)
+    b(horse,'plate',0,16.63,12.11,11.5,3,2.5)
+    b(horse,'steel',0,17.86,12.54,10,.5,2)
+    b(horse,'blue',0,13.69,11.96,9,3,2)
+    b(horse,'worn',0,12.34,12.02,8,.5,2.5)
+    b(horse,'pitch',0,16.52,13.32,2.5,7.5,.5)
+    b(horse,'pewter',0,16.63,13.63,1,7,.5)
+    b(horse,'steel',0,18.75,13.74,2,1.5,.5)
     # The rear armour is the rider's seat. Keep the exhausts clear of the legs.
-    b(horse,'pitch',0,21.57,-6.75,9,1,8.5)
-    b(horse,'hide',0,22.07,-6.75,8,1,7.5)
-    b(horse,'worn',0,22.52,-10.78,8,2,1.5)
-    b(horse,'brass',0,17,.4,12,8,2,'flutes')
+    b(horse,'pitch',0,21.57,-8.35,9,1,10)
+    b(horse,'hide',0,22.07,-8.35,8,1,9)
+    b(horse,'worn',0,22.52,-13.21,8,2,1.5)
+    b(horse,'brass',0,16,.4,13.5,9.5,2,'flutes')
     for s,side in [(-1,'R'),(1,'L')]:
-        # Three overlapping chamfron plates along the fully barded flanks.
+        # Three overlapping lames, with a weight-bearing strap below each.
         for j in range(3):
-            p=r.joint('barding'+side+str(j),horse,(s*5.45,17.8,2.8-5.8*j),(0,-s*8,-s*11))
-            b(p,'blue',s*5.63,15.82,2.8-5.8*j,1.5,7,6.5,'pad')
-            b(p,'brass',s*5.63,12.48,2.8-5.8*j,1.5,1,6.5)
-        b(horse,'bronze',s*3.56,15,10.76,1,5,1,'flutes')
-        stack(r,horse,s*5.42,19,-10.72,6.5,2)
-        b(horse,'bronze',s*3.2,21.8,-4.3,2,2,6,'flutes')
-        gear(r,horse,'flank'+side,s*6.86,17,-6,3,'x')
-        for j,z in enumerate([6.7,-8.7]):
+            z=3.19-7.65*j
+            p=r.joint('barding'+side+str(j),horse,(s*6.79,18.5,z),(0,-s*8,-s*9))
+            b(p,'blue',s*6.94,15.31,z,1.5,8.5,8.5,'pad')
+            b(p,'worn',s*6.99,11.42,z,1.5,1,8.5)
+            b(p,'plate',s*7.62,14.8,z+3.46,.5,6,1)
+            b(p,'steel',s*7.84,16.94,z+3.46,.5,1,1)
+        cham=r.joint('peytral'+side,horse,(s*6.22,17.88,10.08),(0,-s*18,s*9))
+        b(cham,'blue',s*6.25,16.58,10.24,2.5,7.5,5.5)
+        b(cham,'worn',s*6.23,13.17,10.24,2.5,1,6)
+        b(cham,'steel',s*6.28,17.64,13.08,1.5,1.5,.5)
+        b(horse,'hide',s*4.74,19.91,-16.02,2,3,2.5)
+        b(horse,'worn',s*4.73,18.29,-16.8,2.5,1,1)
+        stack(r,horse,s*6.04,19,-15.1,6.5,2)
+        b(horse,'bronze',s*3.2,21.8,-5.7,2,2,6,'flutes')
+        gear(r,horse,'flank'+side,s*8.34,16.85,-10,3.5,'x')
+        for j,z in enumerate([7.65,-11.41]):
             back=j==1
-            x=s*3.65
-            leg=r.joint(('hind' if back else 'fore')+side,horse,(x,14,z),(-4 if back else 3,0,0))
-            b(leg,'pitch',x,10.6,z,3.5,9.5,3.5,'flutes')
-            b(leg,'plate',x,12.25,z,4.5,7.5,5,'bolts')
-            b(leg,'brass',x,9.1,z,4.5,1,5)
-            b(leg,'worn',x,7.5,z+.28,3.5,3,4,'bolts')
-            b(leg,'soul',x,7.4,z+2.45,1.5,1,.5)
-            shin=r.joint(('hock' if back else 'knee')+side,leg,(x,7.5,z),(8 if back else -6,0,0))
-            b(shin,'blue',x,5.5,z,3.5,6,3.5,'flutes')
-            b(shin,'steel',x,4.49,z+1.79,1,1.5,.5)
-            b(shin,'bronze',x,3.35,z,4,1.5,4.5)
-            b(shin,'pitch',x,1.54,z+.6,4.5,3,5,'bolts')
-            b(shin,'steel',x,.77,z+.65,4.5,1,5)
-    crest(r,horse,16,11,1)
-    tail=r.joint('tail',horse,(0,19,-12),(22,0,0))
-    b(tail,'bronze',0,17,-12.1,3,5,3,'bolts')
-    b(tail,'wine',0,12.1,-13,3.5,8,2.5,'flutes')
-    b(tail,'pitch',0,7.9,-13,2,4.5,2,'flutes')
+            x=s*4.38
+            leg=r.joint(('hind' if back else 'fore')+side,horse,(x,14,z),(12 if back else 3,0,0))
+            b(leg,'pitch',x,10.95,z,4,11,4.5,'flutes')
+            b(leg,'plate',x,12.60,z,5.5,8.5,6,'bolts')
+            b(leg,'pewter',x,9.1,z,5.5,1,6)
+            b(leg,'worn',x,7.5,z+.14,4,3,4,'bolts')
+            # A horse's hock points aft, opposite to the front carpal plate.
+            face=-1 if back else 1
+            b(leg,'blue',x,7.88,z+face*2.15,3.5,3,1.5)
+            b(leg,'steel',x,8.88,z+face*2.91,2.5,.5,.5)
+            # Axle caps and a short return piston on the outside of each knee.
+            b(leg,'pitch',x+s*2,7.5,z,1.5,3.5,3.5)
+            b(leg,'pewter',x+s*2.78,7.5,z,.5,2.5,2.5)
+            b(leg,'steel',x+s*3.06,7.5,z,.5,1,1)
+            shin=r.joint(('hock' if back else 'knee')+side,leg,(x,7.5,z),(-19 if back else -6,0,0))
+            b(shin,'blue',x,6.29,z,3,7,3,'flutes')
+            b(shin,'pitch',x+s*1.24,6.18,z-.96,1,5.5,1.5)
+            b(shin,'steel',x+s*1.76,6.33,z-.96,.5,4.5,1)
+            b(shin,'plate',x,6.38,z+1.39,2.5,4.5,1)
+            b(shin,'worn',x,5.81,z+2,1,3,.5)
+            b(shin,'pewter',x,3.42,z,3.5,1.5,4)
+            hoof=r.joint(('rearShoe' if back else 'shoe')+side,shin,(x,2.86,z),(7 if back else 3,0,0))
+            b(hoof,'pitch',x,1.74,z+.34,4,2.5,4.5,'bolts')
+            b(hoof,'plate',x,1.44,z+1.37,4.5,2,3.5)
+            b(hoof,'worn',x,.54,z+.71,4.5,1,5.5)
+            b(hoof,'steel',x,1.07,z+3.08,3.5,.5,.5)
+    # A sheathed tail root followed by a fan of dark cable bundles of
+    # unequal length. Two lighter sections lag behind the dock in motion.
+    tail=r.joint('tail',horse,(0,19,-16.28),(42,0,0))
+    b(tail,'plate',0,17.95,-16.4,4,3,3.5)
+    b(tail,'pewter',0,16.65,-16.4,4.5,1,4)
+    b(tail,'wine',0,15.25,-16.48,3.5,2.5,3,'flutes')
+    mid=r.joint('tailMid',tail,(0,14.4,-16.48),(-24,0,0))
+    b(mid,'pitch',0,11.42,-16.52,4,6.5,3,'flutes')
+    b(mid,'wine',0,11.5,-17.35,3.5,6,2.5,'flutes')
+    b(mid,'pewter',0,14,-16.8,4.5,.5,4)
+    tip=r.joint('tailTip',mid,(0,8.76,-16.7),(-14,0,0))
+    for k in (-2,-1,0,1,2):
+        length=[4.5,7,8,6,5][k+2]
+        b(tip,'pitch' if k%2==0 else 'wine',k*.89,9.25-length/2,-16.92-.28*(2-abs(k)),1,length,2,'flutes')
+        if abs(k)<2:b(tip,'wine',k*.9,8.6-length*.31,-18.48,.5,length-2,.5)
     rider=r.joint('chest',horse,(0,19,5.25),(4,0,0))
     b(rider,'plate',0,23,5.25,8,8,7,'bars')
     b(rider,'blue',0,28.25,5.25,11,8.5,8,'pad')
@@ -619,6 +700,21 @@ def knight():
     a,(x,y,z)=free_arm(r,rider,1,8.45,29.2,5.3,'knight')
     b(a,'brass',x,y,z+.45,5,1,2)
     b(a,'blue',x,y+1.15,z+1.3,4.5,5,1,'pad')
+    # Taper the helm around the neck socket. Scale the hinge positions with
+    # the plates, preserving the narrow eye slit and the raised central ridge.
+    helmet={head}
+    fit=(.866,.919,.89)
+    def helm_fit(p):
+        return tuple(round(a+(v-a)*q,4) for a,v,q in zip((0,33,5.6),p,fit))
+    for name,node in r.nodes.items():
+        if node['parent'] in helmet:helmet.add(name)
+        if name not in helmet:continue
+        node['org']=helm_fit(node['org'])
+        stock=node['boxes']
+        node['boxes']=[]
+        for (mat,dims,orn),pos in stock:
+            sizes=[max(1,round(n*f))/2 for n,f in zip(dims,fit)]
+            b(name,mat,*helm_fit(pos),*sizes,orn)
     # Lengthen the two load-bearing sections separately. Move seat, hips and rider
     # together, leaving each heel exactly on its original ground plane.
     for name,node in r.nodes.items():
@@ -626,8 +722,14 @@ def knight():
         upper=name in {'foreL','foreR','hindL','hindR'}
         lower=name in {'kneeL','kneeR','hockL','hockR'}
         x,y,z=node['org']
-        node['org']=(x,y+(1 if lower else 2),z)
-        node['boxes']=[(key,(x,y+(1 if upper else 0 if lower else 2),z)) for key,(x,y,z) in node['boxes']]
+        shoe=name.startswith(('shoe','rearShoe'))
+        # 18 rig units to the carpus or hock, then 14.22/14.68 to the
+        # fetlock. Keep the shoes level despite the different resting angles.
+        rear=name.startswith(('hind','hock','rearShoe'))
+        raise_at=4.95 if not (lower or shoe) else 2.45 if lower else (-.25 if rear else -.02)
+        node['org']=(x,y+raise_at,z)
+        offset=2.45 if upper else 0 if lower else raise_at
+        node['boxes']=[(key,(x,y+offset,z)) for key,(x,y,z) in node['boxes']]
     return r
 
 
@@ -874,10 +976,10 @@ def battle_wear(r):
     # Local delamination follows the relevant joint including the Queen's two doors.
     anchors=[
         [('armL',7,21,2.65),('chest',-3.68,19.5,3.55),('shield',6.5,12.8,4.36)],
-        [('mount',-3.1,19,10.96),('armL',8.55,31.3,8.85),('chest',3.65,30,9.3)],
+        [('mount',-3.1,20.3,13.4),('armL',8.55,32.6,8.85),('chest',3.65,31.3,9.3)],
         [('armR',-7.33,25.12,2.4),('chest',-4.36,23.1,4.04),('head',-2.37,38.53,3.7)],
         [('head',3.87,20.75,12.28),('ram',-5.3,12.5,16.02),('ram',6.5,11.86,16.05)],
-        [('gateL',4.4,32.4,6.91),('armR',-8.91,40.86,3.53),('gateR',-3.16,12.0,6.9)],
+        [('cuirassL',4.4,32.4,7.23),('armR',-9.56,37.45,2.65),('gateR',-3.16,12.0,6.9)],
         [('armR',-9.17,25.14,3.15),('armL',9.38,24.88,3.18),('chest',2.45,22.2,4.47)]
     ][names.index(r.id)]
     for i,(parent,x,y,z) in enumerate(anchors):

@@ -1,0 +1,20 @@
+{
+  "structures": [
+    {
+      "structure": "sinistergears:sunken_court",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "goety:random_spread",
+    "salt": 1895160427,
+    "spacing": 120,
+    "separation": 40,
+    "spread_type": "triangular",
+    "locate_offset": [8, 0, 14],
+    "super_exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "#goety:crypt_avoid"
+    }
+  }
+}

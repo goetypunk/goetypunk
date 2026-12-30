@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "sinistergears:block/flanged_pipe",
+    "end": "sinistergears:block/flanged_pipe_end"
+  }
+}

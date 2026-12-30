@@ -52,6 +52,15 @@ def swordplay(role):
             'hindL.rx':   [0, 32, 32,  36,  11,   6,  0, -9, -9, -3, -3,0],
             'hockR.rx':   [0,-13,-13, -38, -41, -21,  0, 10, 10,  2,  2,0],
             'hockL.rx':   [0, -8, -8, -31, -38, -19,  0, 12, 12,  4,  4,0],
+            # The fetlock cylinders take up the body's drop at contact. Keep
+            # the iron shoes on the floor while the saddle follows through.
+            'shoeR.y':    [0,  0,  0,   0,   0,   0,  0,-.63,-.38,-.04,-.04,0],
+            'shoeL.y':    [0,  0,  0,   0,   0,   0,  0,-.81,-.55,-.06,-.06,0],
+            'rearShoeR.y':[0,  0,  0,   0,   0,   0,  0,-1.16,-1.09,-.22,-.22,0],
+            'rearShoeL.y':[0,  0,  0,   0,   0,   0,  0,-1.14,-1.03,-.33,-.33,0],
+            'tail.rx':    [0,  8,  8,   4,   9,  12,  7, -9,-11,  3,  3,0],
+            'tailMid.rx': [0,  2,  2,  12,   7,   8, 13,  6,-10,  2,  2,0],
+            'tailTip.rx': [0, -4, -4,   5,  10,   4,  9, 11, -7, -4, -4,0],
             'cape.rx':    [0, 12, 12,  28,  39,  42, 24,  9,  4,  1,  1,0]
         }),
         # Rotate the whole arm into an inclined plane before accelerating from

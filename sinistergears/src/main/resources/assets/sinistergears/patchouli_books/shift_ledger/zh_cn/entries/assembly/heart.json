@@ -7,21 +7,21 @@
     {
       "type": "patchouli:spotlight",
       "item": "create:precision_mechanism",
-      "text": "铁皮心脏从精密构件起步。先让机械手装入缚魂齿轮，得到未完成的心脏。"
+      "text": "铁皮心脏的底子是精密构件。第一台机械手往上装一枚缚魂齿轮，便得到未完成的心脏。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:incomplete_heart",
-      "text": "第二台手装红石粉，第三台手装丧钟薄板。最后经过动力冲压机，一轮得到一颗会跳动的心脏。"
+      "text": "第二台机械手装红石粉，第三台装丧钟薄板。带子尽头的动力冲压机每轮压出一颗会跳动的心脏。第一颗心脏出厂那天，院里的枯井也应了一拍。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:tin_heart",
-      "text": "所有机兵共用这颗心。放下后空手右击转向，潜行空手右击切换六张蓝图。夜班簿可核对材料。"
+      "text": "六种机兵都用铁皮心脏。对放好的心脏空手右击可转向，潜行空手右击可切换六张蓝图中已学的图纸。用夜班簿核对材料。"
     },
     {
       "type": "patchouli:text",
-      "text": "心脏和活力核心分开生产。前者是结构中的方块，后者拿在手里，最后一步才使用。$(br2)$(l:sinistergears:assembly/cores)造出第一颗活力核心$()$(br)$(l:sinistergears:assembly/duplex)用蓝图炮搭建双线工坊$()$(br)$(l:sinistergears:court/plans)核对图纸与朝向$()",
+      "text": "铁皮心脏和活力核心分线生产。心脏是搭进结构里的方块。唤醒时，手持活力核心右击心脏。$(br2)$(l:sinistergears:assembly/cores)造出第一颗活力核心$()$(br)$(l:sinistergears:assembly/duplex)用蓝图炮搭建双线工坊$()$(br)$(l:sinistergears:court/plans)核对图纸与朝向$()",
       "title": "两件事"
     }
   ]

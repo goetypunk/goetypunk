@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sinistergears:block/gear_relief",
+    "side": "sinistergears:block/riveted_plate",
+    "top": "sinistergears:block/riveted_plate",
+    "particle": "sinistergears:block/riveted_plate"
+  }
+}
