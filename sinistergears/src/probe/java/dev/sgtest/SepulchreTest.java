@@ -48,6 +48,7 @@ final class SepulchreTest {
         System.out.println("SG CRYPT PASS "+desc);
     }
     void client(Minecraft mc){
+        if(Boolean.getBoolean("sg.salvage"))return;
         if(signet!=null){signet.client(mc);return;}
         if(watch!=null){watch.client(mc);return;}
         if(zoom!=null){zoom.client(mc);return;}
@@ -714,6 +715,7 @@ final class SepulchreTest {
         return false;
     }
     boolean step(ServerLevel w,ServerPlayer p,int tick){
+        if(Boolean.getBoolean("sg.salvage"))return FactoryLootTest.step(w,p,tick);
         if(signet!=null)return signet.step(w,p,tick);
         if(watch!=null)return watch.step(w,p,tick);
         if(zoom!=null)return zoom.step(w,p,tick);
@@ -954,7 +956,7 @@ final class SepulchreTest {
                 System.out.println("SG CRYPT aim "+p.onGround()+" "+unit.onGround()+" "+before+" "+dest+" "+p.getLookAngle());
                 var swap=Gambit.SIGNET.get().use(w,p,InteractionHand.MAIN_HAND);
                 System.out.println("SG CRYPT cast "+swap.getResult()+" "+p.position()+" "+unit.position());
-                check(p.distanceToSqr(dest)<.01 && unit.distanceToSqr(before)<.01 && p.getCooldowns().isOnCooldown(Gambit.SIGNET.get()),"signet exchanges two legal squares");
+                check(p.distanceToSqr(before)<.01 && unit.distanceToSqr(dest)<.01 && !p.getCooldowns().isOnCooldown(Gambit.SIGNET.get()) && !swap.getResult().consumesAction(),"mark alone cannot exchange two legal squares");
                 return true;
             }
         }

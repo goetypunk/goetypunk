@@ -1,4 +1,5 @@
 {
+  "court.sinistergears.find.cursed_soldier": "废厂物资桶，每桶有 10% 概率额外获得",
   "book.sinistergears.landing": "「开炉」和「装配线」介绍工坊里的机器。想做机兵，可以翻到「铁皮王庭」查蓝图和搭法。$(br2)落日铸庭的地图、棋规和先王的战利品都在「双响棋庭」。",
   "sinistergears.ponder.soul_lathe.text_1": "从底部接入传动杆。正转反转都行，转速至少要有 16 RPM。",
   "sinistergears.ponder.soul_lathe.text_2": "把缄魂匣放在车床旁，紧贴侧面。做这枚齿轮，匣里得有 12 SE。",
@@ -13,7 +14,7 @@
   "sinistergears.ponder.soulbound_deployer.text_2": "把机械手调到「使用」模式，接上动力，送入一颗活力核心。",
   "sinistergears.ponder.soulbound_deployer.text_3": "主人得读过这张蓝图。机械手唤醒的机兵也占主人的名额。",
   "sinistergears.ponder.soulbound_deployer.text_4": "用扳手右击手掌，切到「攻击」模式。击杀生物得到的灵魂能量会交给主人。",
-  "book.sinistergears.subtitle": "诡厄动力 1.11.5",
+  "book.sinistergears.subtitle": "诡厄动力 1.11.6",
   "block.sinistergears.hexed_casing.tip1": "安山机壳放中间，上下放黄铜板，左右放诅咒金属锭。",
   "block.sinistergears.soul_lathe.tip1": "底部接传动杆，侧面放缄魂匣。最低转速 16 RPM。",
   "block.sinistergears.soul_lathe.tip2": "转速每增加 1 RPM，多占用 4 SU。通入红石信号可暂停加工。",
@@ -61,8 +62,8 @@
   "adv.sinistergears.soul_engine.desc": "做一台魂焰引擎，给工坊提供动力",
   "adv.sinistergears.duel_clock": "执白先行",
   "adv.sinistergears.duel_clock.desc": "和逆刻先王下一盘国际象棋",
-  "adv.sinistergears.borrowed_second": "逆刻王印",
-  "adv.sinistergears.borrowed_second.desc": "取得逆刻先王掉落的王印",
+  "adv.sinistergears.borrowed_second": "先王刻印",
+  "adv.sinistergears.borrowed_second.desc": "取得逆刻先王掉落的先王刻印",
   "adv.sinistergears.read_design": "读过这张蓝图，就能在铁皮心脏上查看对应的搭法。",
   "block.sinistergears.tin_heart.tip1": "空手右击旋转投影，潜行时空手右击切换蓝图。",
   "block.sinistergears.tin_heart.tip2": "拿《夜班簿》右击检查材料，拿活力核心右击唤醒机兵。",
@@ -151,5 +152,12 @@
   "adv.sinistergears.defeat_counterking": "王座再空",
   "adv.sinistergears.defeat_counterking.desc": "击败逆刻先王",
   "key.sinistergears.board": "观棋或重返棋盘",
-  "entity.sinistergears.royal_order": "倒悬王令"
+  "entity.sinistergears.royal_order": "倒悬王令",
+  "item.sinistergears.regent_signet": "先王刻印",
+  "item.sinistergears.regent_focus": "王印聚晶",
+  "item.sinistergears.regent_focus.info": "向 24 格内瞄准的生物或方块施放二阶段王令。潜行时改为在脚下施放。主教封斜线，战车封十字。",
+  "item.sinistergears.castle_focus": "易位聚晶",
+  "item.sinistergears.castle_focus.info": "与瞄准的常驻机兵交换位置，双方短暂获得抗性提升。",
+  "item.sinistergears.guard_focus": "禁卫聚晶",
+  "item.sinistergears.guard_focus.info": "召来三名禁卫环绕护身。每名禁卫能挡一次近战或弹射物伤害。"
 }

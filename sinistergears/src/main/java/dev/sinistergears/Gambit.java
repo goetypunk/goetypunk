@@ -40,7 +40,9 @@ public final class Gambit {
                     .fireImmune().clientTrackingRange(12).updateInterval(1).build(SinisterGears.id(ID).toString()));
     public static final RegistryObject<Item> CLOCK=SinisterGears.ITEMS.register("duel_clock",ClockItem::new);
     public static final RegistryObject<Item> WATCH=SinisterGears.ITEMS.register("borrowed_second",BorrowedSecond::new);
-    public static final RegistryObject<Item> SIGNET=SinisterGears.ITEMS.register("regent_signet",RegentSignet::new);
+    // Keep the old registry id so existing signets become usable ingredients.
+    public static final RegistryObject<Item> SIGNET=SinisterGears.ITEMS.register("regent_signet",
+            ()->new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
     static final List<RegistryObject<EntityType<TableMan>>> TOKENS=new ArrayList<>();
     static final String[] NAMES={"pawn","knight","bishop","rook","queen","king"};
     static final CourtPiece[] COURT={CourtPiece.SOLDIER,CourtPiece.KNIGHT,CourtPiece.BISHOP,

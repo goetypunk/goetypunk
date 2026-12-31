@@ -40,6 +40,13 @@ public final class FocusItems {
     public static final RegistryObject<Item> POLARITY_FOCUS = SinisterGears.ITEMS.register(
             "polarity_focus", () -> new MagicFocus(new PolaritySpell()));
 
+    public static final RegistryObject<Item> REGENT_FOCUS = SinisterGears.ITEMS.register(
+            "regent_focus", () -> new MagicFocus(new RegentSpell.Edict()));
+    public static final RegistryObject<Item> CASTLE_FOCUS = SinisterGears.ITEMS.register(
+            "castle_focus", () -> new MagicFocus(new RegentSpell.Exchange()));
+    public static final RegistryObject<Item> GUARD_FOCUS = SinisterGears.ITEMS.register(
+            "guard_focus", () -> new MagicFocus(new RegentSpell.Guard()));
+
     /** Load the deferred entries before Forge fires the item registry event. */
     public static void register() {}
 

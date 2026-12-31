@@ -14,7 +14,7 @@ with zipfile.ZipFile(jar) as j:
     assert not any(b"sinistergears:duel_clock" in j.read(n) for n in names if "/patchouli_books/" in n and n.endswith(".json"))
     assert len(set(names))==len(names) and not any('sgtest/' in n for n in names)
     assert f'version="{version}"' in j.read('META-INF/mods.toml').decode('utf8')
-    for role in ('Horologist','RegentRig','Verdict','Ceremony','ClockScreen','FoundryCamera','SunkenCourt','BuriedCourt','MusterTiming','MusterForge','Procession','EmptyCrown','RegentSignet','ChessMotion','CrownBar','CrownDebris','CourtMilestones'):
+    for role in ('Horologist','RegentRig','Verdict','Ceremony','ClockScreen','FoundryCamera','SunkenCourt','BuriedCourt','MusterTiming','MusterForge','Procession','EmptyCrown','RegentSpell','RegentSpell$Edict','RegentSpell$Exchange','RegentSpell$Guard','RoyalGuard','RoyalGuardRenderer','ChessMotion','CrownBar','CrownDebris','CourtMilestones'):
         assert 'dev/sinistergears/'+role+'.class' in names
     for p in res.rglob('*'):
         if p.is_file():assert j.read(p.relative_to(res).as_posix())==p.read_bytes(),p

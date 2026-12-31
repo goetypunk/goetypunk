@@ -1,0 +1,18 @@
+{
+  "name": "Royal Signet Focus",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:regent_focus",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:regent_focus",
+      "text": "Necromancy. Base cost 40 SE, 1 second to cast, 25-second cooldown.$(br2)Aim at a creature’s feet or the top of a block within 24 blocks. Sneak to centre the edict at your own feet."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Inverted edict",
+      "text": "Both casts summon the two pieces from the king’s second phase. The centre stays fixed after casting.$(br2)The bishop strikes both diagonals for 20 damage. One second later the rook strikes the rank and file for 24. Targets in the centre can take both hits.$(br2)No board required. The 15-block square hits livestock but spares tamed pets, teammates and friends in your Grimoire of Goodwill."
+    }
+  ]
+}

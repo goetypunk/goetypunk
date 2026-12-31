@@ -1,0 +1,96 @@
+独立 Forge 1.20.1 测试世界 · 诡厄巫法 2.5.61.1
+
+先王刻印、三份工作台配方、王印瞄准和两波伤害
+SG CRYPT PASS existing mark id retained as an ingredient
+SG CRYPT PASS using the mark alone does nothing
+SG CRYPT PASS four-item shapeless crafting yields one regent_focus
+SG CRYPT PASS recipe requires the mark
+SG CRYPT PASS crafted Goety MagicFocus with goety:focuses tag
+SG CRYPT PASS regent_focus defaults 40 SE, 20 tick cast, 500 tick cooldown
+SG CRYPT PASS four-item shapeless crafting yields one castle_focus
+SG CRYPT PASS recipe requires the mark
+SG CRYPT PASS crafted Goety MagicFocus with goety:focuses tag
+SG CRYPT PASS castle_focus defaults 16 SE, 10 tick cast, 160 tick cooldown
+SG CRYPT PASS four-item shapeless crafting yields one guard_focus
+SG CRYPT PASS recipe requires the mark
+SG CRYPT PASS crafted Goety MagicFocus with goety:focuses tag
+SG CRYPT PASS guard_focus defaults 30 SE, 15 tick cast, 600 tick cooldown
+SG CRYPT PASS Goety dark wand resolves the crafted focus from the hotbar
+SG CRYPT PASS offhand soul totem supplies 160 SE
+SG CRYPT PASS staged center witness on plain stone
+SG CRYPT PASS staged rank witness on plain stone
+SG CRYPT PASS staged diagonal witness on plain stone
+SG SIGNET TOOLTIP item.sinistergears.regent_signet [先王刻印]
+SG CRYPT PASS localized item.sinistergears.regent_signet
+SG SIGNET TOOLTIP item.sinistergears.regent_focus [王印聚晶, §b原始消耗:§b 40, §d法术类型:§d §2死灵§2, 已保留, 当使用魔杖施法时:, 按住SHIFT以获取更多信息。]
+SG CRYPT PASS localized item.sinistergears.regent_focus
+SG SIGNET TOOLTIP item.sinistergears.castle_focus [易位聚晶, §b原始消耗:§b 16, §d法术类型:§d §b烈风§b, 当使用魔杖施法时:, 按住SHIFT以获取更多信息。]
+SG CRYPT PASS localized item.sinistergears.castle_focus
+SG SIGNET TOOLTIP item.sinistergears.guard_focus [禁卫聚晶, §b原始消耗:§b 30, §d法术类型:§d §7占卜§7, 当使用魔杖施法时:, 按住SHIFT以获取更多信息。]
+SG CRYPT PASS localized item.sinistergears.guard_focus
+SG CRYPT PHOTO edict-inventory.png
+SG SIGNET server wand charge 20
+SG CRYPT PASS standing cast on a creature 10 blocks away after 20 server use ticks, order (0.5, 231.0, 0.5)
+SG CRYPT PASS Goety cooldown for regent_focus is 500 ticks [{Item:3353,Time:499,TotalTime:500}]
+SG CRYPT PASS one 40 SE debit [40]
+SG CRYPT PASS dark wand refuses immediate recast during focus cooldown
+SG CRYPT PHOTO edict-bishop.png
+SG CRYPT PASS aimed order +23 center/diagonal/rank hp 100.0/100.0/100.0 markers 1
+SG CRYPT PASS aimed order +24 center/diagonal/rank hp 80.0/80.0/100.0 markers 1
+SG CRYPT PHOTO edict-rook.png
+SG CRYPT PASS aimed order +43 center/diagonal/rank hp 80.0/80.0/100.0 markers 1
+SG CRYPT PASS aimed order +44 center/diagonal/rank hp 56.0/80.0/76.0 markers 1
+SG CRYPT PASS aimed order +50 center/diagonal/rank hp 56.0/80.0/76.0 markers 0
+SG CRYPT PASS both waves share one debit and one cooldown
+SG CRYPT PASS ray probe at the same firing position
+SG CRYPT PASS open sky refuses an ordinary cast valid=false origin=none
+SG CRYPT PASS 26-block creature beyond wand reach valid=false origin=none
+SG CRYPT PASS creature just inside 24-block reach valid=true origin=(-23.0, 231.0, 10.5)
+SG CRYPT PASS upper surface centered on raised block valid=true origin=(6.5, 232.0, 10.5)
+SG CRYPT PASS half slab uses its actual surface height valid=true origin=(6.5, 231.5, 10.5)
+SG CRYPT PASS occluder top wins over creature behind it valid=true origin=(0.5, 233.0, 5.5)
+SG CRYPT PASS crouching shares the standing regent cooldown
+SG CRYPT PASS crouched cast accepts open sky
+SG CRYPT PASS crouching locks the order at the caster's feet
+SG CRYPT PASS crouched order +23 center/diagonal/rank hp 100.0/100.0/100.0 markers 1
+SG CRYPT PASS crouched order +24 center/diagonal/rank hp 80.0/80.0/100.0 markers 1
+SG CRYPT PASS crouched order +43 center/diagonal/rank hp 80.0/80.0/100.0 markers 1
+SG CRYPT PASS crouched order +44 center/diagonal/rank hp 56.0/80.0/76.0 markers 1
+SG CRYPT PASS crouched order +50 center/diagonal/rank hp 56.0/80.0/76.0 markers 0
+SG CRYPT END
+
+易位和禁卫单独试验。以下是调整王印落点之前同批试验中与这两种聚晶有关的摘录。
+SG CRYPT PASS staged an owned soldier
+SG CRYPT PASS castle_focus ready on the same wand with independent cooldown
+SG CRYPT PASS castle_focus base price 16 SE, Goety price here 10
+SG CRYPT PASS castle_focus debited 10 SE against quote 10 (events [40, 10])
+SG CRYPT PASS Goety cooldown for castle_focus is 160 ticks [{Item:3354,Time:160,TotalTime:160},{Item:3353,Time:421,TotalTime:500}]
+SG CRYPT PASS castle focus exchanged soldier and standing owner
+SG CRYPT PASS both endpoints gained Resistance III for 3 seconds
+SG CRYPT PASS guard_focus ready on the same wand with independent cooldown
+SG CRYPT PASS guard_focus base price 30 SE, Goety price here 45
+SG CRYPT PASS guard_focus debited 45 SE against quote 45 (events [40, 10, 45])
+SG CRYPT PASS Goety cooldown for guard_focus is 600 ticks [{Item:3354,Time:148,TotalTime:160},{Item:3353,Time:409,TotalTime:500},{Item:3355,Time:600,TotalTime:600}]
+SG CRYPT PASS guard focus produced a guard marker
+SG CRYPT PASS one charge per focus, 95 SE total
+SG CRYPT PASS neither alternate focus cast a damaging order
+SG CRYPT PASS staged daylight-safe melee attacker
+SG CRYPT PHOTO royal-guard.png
+SG CRYPT PASS live guard challenge 1
+SG CRYPT PASS royal guard hit 1 health 20.0 to 20.0
+SG CRYPT PASS live guard challenge 2
+SG CRYPT PASS royal guard hit 2 health 20.0 to 20.0
+SG CRYPT PASS live guard challenge 3
+SG CRYPT PASS royal guard hit 3 health 20.0 to 20.0
+SG CRYPT PASS live guard challenge 4
+SG CRYPT PASS royal guard hit 4 health 20.0 to 18.0
+SG CRYPT END
+
+新版空指与三处废厂的战利品实测
+SG CRYPT PASS standing survival caster looking at open sky
+SG CRYPT PASS empty aim through survival wand consumed no souls and gave no cooldown or order
+SG CRYPT PASS ruin_sentry soldier blueprints 0/4096, 1-3 cursed ingots each
+SG CRYPT PASS broken_pump soldier blueprints 395/4096, always one ominous_knight blueprint
+SG CRYPT PASS boiler_yard soldier blueprints 407/4096, always one profane_bishop blueprint
+SG CRYPT PASS loom_tower soldier blueprints 423/4096, always one soul_chariot blueprint
+SG CRYPT END

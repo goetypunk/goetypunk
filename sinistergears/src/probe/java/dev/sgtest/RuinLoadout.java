@@ -107,7 +107,7 @@ final class RuinLoadout {
                 }
                 check(guard.isDeadOrDying(),"player defeated guard "+guard.blockPosition().toShortString());
                 int ingots=count(metal)-before,books=count(scroll)-pages;
-                check(ingots>=1&&ingots<=3&&books>=0&&books<=1,"guard drops "+ingots+" cursed ingots, "+books+" soldier blueprints");
+                check(ingots>=1&&ingots<=3&&books==0,"guard drops "+ingots+" cursed ingots, "+books+" soldier blueprints");
             }
         }
         return age>28;

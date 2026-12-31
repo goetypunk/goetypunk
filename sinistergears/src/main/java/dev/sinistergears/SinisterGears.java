@@ -98,6 +98,7 @@ public final class SinisterGears {
         Gambit.register();
         CrownBolt.init();
         RoyalOrder.init();
+        RoyalGuard.init();
         RoyalSounds.SOUNDS.register(bus);
         BuriedCourt.register(bus);
         DerelictWorks.register(bus);

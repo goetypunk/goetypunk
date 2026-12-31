@@ -38,7 +38,7 @@
     {
       "type": "patchouli:text",
       "title": "先王的战利品",
-      "text": "每次击败逆刻先王，都能拿到一枚逆刻王印，还有铁面皇后和虚伪国王的制作蓝图各一张。两张蓝图只有先王会掉落。$(br2)临时援军没有掉落物。"
+      "text": "每次击败逆刻先王，都能拿到一枚先王刻印，还有铁面皇后和虚伪国王的制作蓝图各一张。两张蓝图只有先王会掉落。$(br2)临时援军没有掉落物。"
     },
     {
       "type": "patchouli:spotlight",
@@ -52,14 +52,14 @@
     },
     {
       "type": "patchouli:spotlight",
-      "title": "逆刻王印",
-      "text": "手持王印右击，先王的王令便会落在你的脚下。身边没有机兵，脚下没有棋盘，也照样能用。$(br2)王令落下后，你可以离开原位，引敌人走进亮起的格子。",
-      "item": "sinistergears:regent_signet"
+      "title": "先王刻印",
+      "item": "sinistergears:regent_signet",
+      "text": "先王刻印本身没有法力。配上空法术聚晶，添上不同的零件，就能做出三种聚晶中的一种。每做一枚都要用掉一枚刻印。"
     },
     {
       "type": "patchouli:text",
-      "title": "倒悬王令",
-      "text": "主教沿两条斜线打出 20 点伤害。一秒后，战车沿十字打出 24 点伤害。留在正中的敌人会挨两下。$(br2)王令覆盖 15 格见方，牲畜也会受伤。它会避开驯服的宠物、队友和你在亲善之书里登记的人。王印冷却 25 秒。"
+      "title": "刻印的用处",
+      "text": "$(l:sinistergears:magic/regent_focus)王印聚晶$()$(br)朝目标施放二阶段王令。潜行时落在自己脚下。$(br2)$(l:sinistergears:magic/castle_focus)易位聚晶$()$(br)与自己的机兵交换位置。$(br2)$(l:sinistergears:magic/guard_focus)禁卫聚晶$()$(br)三枚金色棋兵替你挡下攻击。"
     },
     {
       "type": "patchouli:spotlight",

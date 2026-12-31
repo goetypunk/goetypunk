@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sinistergears:regent_signet"
+    },
+    {
+      "item": "goety:empty_focus"
+    },
+    {
+      "item": "sinistergears:soul_cog"
+    },
+    {
+      "item": "create:precision_mechanism"
+    }
+  ],
+  "result": {
+    "item": "sinistergears:regent_focus"
+  }
+}

@@ -394,7 +394,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
             }
         }
     }
-    private static void crown(VertexConsumer out,PoseStack ms,Verdict v,int wave,float left){
+    private static void crown(VertexConsumer out,PoseStack ms,Verdict v,int wave,float left,boolean silhouette){
         boolean echo=v.late && wave==0;
         int shade=v.late?0xeeff5438:0xef76caff,shine=v.late?0xffffca65:0xffffedb1;
         double rotate=Math.atan2(v.aim.z-v.source.z,v.aim.x-v.source.x);
@@ -416,6 +416,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
                          p.add(.24*size*Math.cos(a),0,.24*size*Math.sin(a)),.045,shine);
                 }
             }
+            if(!silhouette)return;
             double a=rotate+Math.PI/2;
             Vec3 x=new Vec3(Math.cos(a),0,Math.sin(a));
             Vec3 top=o.add(0,2.8+.3*ease(left/25),0);
@@ -545,6 +546,9 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
         }
     }
     static void warning(Verdict v,float age,PoseStack ms,MultiBufferSource buffers){
+        warning(v,age,ms,buffers,true);
+    }
+    static void warning(Verdict v,float age,PoseStack ms,MultiBufferSource buffers,boolean silhouette){
         var pen=buffers.getBuffer(RenderType.entityTranslucent(FLAT));
         for(int wave=0;wave<v.pulses();wave++){
             boolean echo=wave!=0;
@@ -556,7 +560,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
                 continue;
             }
             if(left< -5) continue;
-            if(v.form==4)crown(pen,ms,v,wave,left);
+            if(v.form==4)crown(pen,ms,v,wave,left,silhouette);
             else trails(pen,ms,v,echo,left);
             int edge=left<=0?0xffffefb9:echo?0xffff4877:0xffffbd43;
             int tint=left<=0?0xbbffe2a6:echo?0x99d11450:0x84f05d22;

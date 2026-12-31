@@ -1,0 +1,18 @@
+{
+  "name": "王印聚晶",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:regent_focus",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:regent_focus",
+      "text": "死灵系，基础消耗 40 SE，施法 1 秒，冷却 25 秒。$(br2)普通施法时，王令落在准星所指的生物脚下或方块顶面，射程 24 格。潜行施法，王令落在自己脚下。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "倒悬王令",
+      "text": "两种施法都会唤出先王二阶段的两枚棋子。法术完成时定下落点，此后不再跟随目标。$(br2)主教沿两条斜线打出 20 点伤害。一秒后战车沿十字打出 24 点伤害。留在正中的敌人会挨两下。$(br2)不用棋盘，王令覆盖 15 格见方。牲畜也会受伤。它会避开驯服的宠物、队友和你的亲善之书里登记的人。"
+    }
+  ]
+}

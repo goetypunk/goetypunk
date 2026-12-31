@@ -456,6 +456,9 @@ public class CourtServant extends Summoned {
                      && getOwnerId()!=null && getOwnerId().equals(pet.getOwnerUUID())) return false;
         return unit.getUUID().equals(intended) || MobUtil.isOwnedTargetable(this,unit);
     }
+    final boolean busyForCastling() {
+        return committed() || driving() || cutVictim!=null || (action()==LEAP && actionAge(0)<24);
+    }
     protected boolean committed() { return false; }
     protected final void startCut(LivingEntity enemy) {
         if (cooldown > 0 || cutVictim != null) return;

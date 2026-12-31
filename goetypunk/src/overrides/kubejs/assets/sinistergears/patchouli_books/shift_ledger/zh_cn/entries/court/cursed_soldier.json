@@ -13,7 +13,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:cursed_soldier_blueprint",
-      "text": "废厂守卫有 35% 的概率掉落诅咒机兵蓝图。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+      "text": "废厂的每个物资桶都有 10% 的概率多出一张诅咒机兵蓝图。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
     },
     {
       "type": "patchouli:multiblock",

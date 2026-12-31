@@ -1,0 +1,18 @@
+{
+  "name": "Castling Focus",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:castle_focus",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:castle_focus",
+      "text": "Wind. Base cost 16 SE, half a second to cast, 8-second cooldown.$(br2)Aim at one of your permanent courtiers within 24 blocks to exchange positions."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Changing places",
+      "text": "Both of you gain Resistance III for 3 seconds. If enemies surround you, swap with a courtier outside the crowd.$(br2)Both need firm footing and room to stand. Mounted or charging courtiers and temporary chess reinforcements cannot swap."
+    }
+  ]
+}

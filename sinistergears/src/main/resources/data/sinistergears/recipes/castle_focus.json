@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sinistergears:regent_signet"
+    },
+    {
+      "item": "goety:empty_focus"
+    },
+    {
+      "item": "create:brass_hand"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ],
+  "result": {
+    "item": "sinistergears:castle_focus"
+  }
+}

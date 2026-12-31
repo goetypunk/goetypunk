@@ -1,4 +1,4 @@
-"""Generate the Counterking's socket, signet and royal drops. Python 3 + Pillow."""
+"""Generate the Counterking's socket, signet and royal drops. Python 3 + Pillow and Node.js."""
 from pathlib import Path
 from PIL import Image,ImageDraw
 import json
@@ -54,30 +54,11 @@ def crown():
     write(assets/'models/block/empty_crown.json',dict(textures=dict(iron='sinistergears:block/empty_crown',particle='sinistergears:block/empty_crown'),elements=parts))
     write(assets/'blockstates/empty_crown.json',{'variants':{'':{'model':'sinistergears:block/empty_crown'}}})
 def signet():
-    im=Image.new('RGBA',(32,32))
-    g=ImageDraw.Draw(im)
-    black='#181425'
-    def ring(x,y,r,colors):
-        for k,color in enumerate(colors):
-            d=r-k
-            g.polygon([(x-d,y-d//2),(x-d//2,y-d),(x+d//2,y-d),(x+d,y-d//2),
-                       (x+d,y+d//2),(x+d//2,y+d),(x-d//2,y+d),(x-d,y+d//2)],color)
-    ring(12,19,11,[black,'#915135','#ffc86e','#ae6032','#55304a',black,(0,0,0,0)])
-    for i in range(4):
-        g.line((3+i,15+i,6+i,12+i),'#ffe595')
-        g.line((13+i,28-i,16+i,25-i),'#ffd184')
-    ring(19,12,11,[black,'#794137','#d59649','#ffdd8d','#592938','#292439','#3b293e'])
-    for x,y in [(10,12),(28,12),(19,3),(19,21)]:
-        g.rectangle((x-1,y-1,x+1,y+1),black)
-        g.point((x,y),'#72e9dd')
-    g.polygon([(13,9),(16,12),(19,6),(22,12),(25,9),(23,16),(15,16)],'#df9140')
-    g.line([(13,9),(16,12),(19,6),(22,12),(25,9)],'#fff0a5')
-    g.line((15,18,23,18),'#ffdf95')
-    g.polygon([(16,13),(19,9),(22,13),(19,16)],'#971d43')
-    g.polygon([(18,13),(19,10),(20,13),(19,14)],'#ff6653')
-    g.point((19,11),'#fff3c9')
-    texture('item','regent_signet',im)
-    write(assets/'models/item/regent_signet.json',{'parent':'minecraft:item/generated','textures':{'layer0':'sinistergears:item/regent_signet'}})
+    import subprocess
+    subprocess.run(['node',str(Path(__file__).with_name('royal_icons.mjs'))],check=True)
+    for name in ('regent_signet','regent_focus','castle_focus','guard_focus'):
+        write(assets/('models/item/'+name+'.json'),{'parent':'minecraft:item/generated','textures':{'layer0':'sinistergears:item/'+name}})
+
 def drops():
     def pool(*names):
         return dict(rolls=1,entries=[dict(type='minecraft:item',name='sinistergears:'+n) for n in names])

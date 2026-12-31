@@ -15,15 +15,6 @@
           ]
         }
       ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        { "condition": "minecraft:random_chance", "chance": 0.35 }
-      ],
-      "entries": [
-        { "type": "minecraft:item", "name": "sinistergears:cursed_soldier_blueprint" }
-      ]
     }
   ]
 }

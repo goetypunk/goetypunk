@@ -38,7 +38,7 @@
     {
       "type": "patchouli:text",
       "title": "The spoils",
-      "text": "Each victory yields the Counterking’s Signet and two blueprints, one for the Iron Queen and one for the False King. Only the Counterking drops these plans. Temporary armies drop no equipment."
+      "text": "Each victory yields the Counterking’s Seal and two blueprints, one for the Iron Queen and one for the False King. Only the Counterking drops these plans. Temporary armies drop no equipment."
     },
     {
       "type": "patchouli:spotlight",
@@ -52,14 +52,14 @@
     },
     {
       "type": "patchouli:spotlight",
-      "title": "Royal exchange",
-      "text": "Use the signet to cast the fallen king’s edict at your feet. No board or servants are needed.$(br2)The centre stays where you cast it. Step away and draw enemies onto the lit squares.",
-      "item": "sinistergears:regent_signet"
+      "title": "Counterking’s Seal",
+      "item": "sinistergears:regent_signet",
+      "text": "The seal has no power on its own. Combine it with an Empty Focus and your choice of parts. Each focus consumes one seal."
     },
     {
       "type": "patchouli:text",
-      "title": "The inverted edict",
-      "text": "The bishop strikes both diagonals for 20 damage. One second later the rook strikes the rank and file for 24. Enemies in the centre can take both hits.$(br2)The 15-block square hits livestock. It spares tamed pets, teammates and players in your Grimoire of Goodwill. Cooldown is 25 seconds."
+      "title": "Using the seal",
+      "text": "$(l:sinistergears:magic/regent_focus)Royal Signet Focus$()$(br)Aim the two strikes or sneak to cast at your feet.$(br2)$(l:sinistergears:magic/castle_focus)Castling Focus$()$(br)Swap with a courtier.$(br2)$(l:sinistergears:magic/guard_focus)Royal Guard Focus$()$(br)Three pawns shield you."
     },
     {
       "type": "patchouli:spotlight",

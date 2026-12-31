@@ -3,6 +3,9 @@
   "values": [
     "sinistergears:corvid_focus",
     "sinistergears:flywheel_focus",
-    "sinistergears:polarity_focus"
+    "sinistergears:polarity_focus",
+    "sinistergears:regent_focus",
+    "sinistergears:castle_focus",
+    "sinistergears:guard_focus"
   ]
 }

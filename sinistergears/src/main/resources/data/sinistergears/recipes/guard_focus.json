@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sinistergears:regent_signet"
+    },
+    {
+      "item": "goety:empty_focus"
+    },
+    {
+      "item": "create:brass_sheet"
+    },
+    {
+      "item": "sinistergears:tin_heart"
+    }
+  ],
+  "result": {
+    "item": "sinistergears:guard_focus"
+  }
+}

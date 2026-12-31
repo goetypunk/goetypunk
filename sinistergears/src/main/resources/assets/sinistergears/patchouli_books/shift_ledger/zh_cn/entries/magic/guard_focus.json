@@ -1,0 +1,18 @@
+{
+  "name": "禁卫聚晶",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:guard_focus",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:guard_focus",
+      "text": "占卜系，基础消耗 30 SE，施法 0.75 秒，冷却 30 秒。$(br2)三枚金色棋兵会在身边守护 12 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "御前禁卫",
+      "text": "每挡下一次近战或弹射物伤害，就有一枚棋兵碎裂。盾牌已经挡住的攻击不消耗棋兵。$(br2)禁卫只替你挡下生物的攻击。摔落、岩浆、爆炸和窒息仍然会伤到你。"
+    }
+  ]
+}

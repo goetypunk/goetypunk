@@ -62,8 +62,8 @@ def check_ledger():
     overrides = assets / prefix
     pages.update({p.relative_to(overrides).as_posix(): read(p) for p in overrides.rglob('*.json')})
     counts = Counter(n.split('/')[0] for n in pages)
-    assert counts['categories'] == 6 and counts['entries'] == 32
-    assert sum(len(v.get('pages', [])) for v in pages.values()) == 161
+    assert counts['categories'] == 6 and counts['entries'] == 35
+    assert sum(len(v.get('pages', [])) for v in pages.values()) == 167
     blob = json.dumps(pages, ensure_ascii=False)
     for link in re.findall(r'\$\(l:sinistergears:([^)]+)\)', blob):
         assert f'entries/{link}.json' in pages, link

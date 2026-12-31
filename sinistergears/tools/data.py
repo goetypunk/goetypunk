@@ -35,6 +35,9 @@ shape('reliquary','hexed_casing',' B /LSL/ H ',dict(B='m:glass_bottle',L='m:lapi
 shapeless('corvid_focus','dusk_escapement','g:empty_focus dusk_escapement m:feather g:animation_core')
 shapeless('flywheel_focus','soul_cog','g:empty_focus soul_cog c:propeller mourning_sheet')
 shapeless('polarity_focus','soul_cog','g:empty_focus soul_cog c:electron_tube m:redstone')
+shapeless('regent_focus','regent_signet','regent_signet g:empty_focus soul_cog c:precision_mechanism')
+shapeless('castle_focus','regent_signet','regent_signet g:empty_focus c:brass_hand m:blaze_rod')
+shapeless('guard_focus','regent_signet','regent_signet g:empty_focus c:brass_sheet tin_heart')
 create('mourning_sheet','pressing','g:cursed_ingot')
 create('hollow_cog','deploying','c:cogwheel mourning_sheet')
 create('wraith_briquette','mixing','m:rotten_flesh m:rotten_flesh m:bone_meal m:charcoal m:lapis_lazuli')
@@ -65,7 +68,7 @@ for s in blocks:
     write(data/'loot_tables/blocks'/(s+'.json'),dict(type='minecraft:block',pools=[dict(rolls=1,entries=[entry],conditions=[dict(condition='minecraft:survives_explosion')])]))
 for tag in ['mineable/pickaxe','needs_stone_tool']:
     write(root/'data/minecraft/tags/blocks'/(tag+'.json'),dict(replace=False,values=list(map(name,blocks))))
-focus=['corvid_focus','flywheel_focus','polarity_focus']
+focus=['corvid_focus','flywheel_focus','polarity_focus','regent_focus','castle_focus','guard_focus']
 write(root/'data/goety/tags/items/focuses.json',dict(replace=False,values=list(map(name,focus))))
 formation_ids=json.loads((data/'court/formations.json').read_text('utf8'))['patterns']
 write(root/'data/goety/tags/entity_types/no_heal_servants.json',

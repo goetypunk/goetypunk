@@ -1,266 +1,480 @@
 package dev.sgtest;
 
+import com.Polarice3.Goety.api.items.magic.ITotem;
+import com.Polarice3.Goety.api.items.magic.IWand;
+import com.Polarice3.Goety.common.events.spell.ChangeSoulEnergyEvent;
+import com.Polarice3.Goety.common.items.ModItems;
+import com.Polarice3.Goety.common.items.magic.MagicFocus;
+import com.Polarice3.Goety.utils.FocusReservation;
 import com.Polarice3.Goety.utils.SEHelper;
-import com.mojang.authlib.GameProfile;
 import dev.sinistergears.FocusItems;
 import dev.sinistergears.Gambit;
+import dev.sinistergears.RoyalOrder;
+import dev.sinistergears.RoyalGuard;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.PacketFlow;
-import net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket;
-import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import static dev.sgtest.SepulchreTest.check;
 
-/** An empty stone floor with no court, summons or boss. Expected hits come from
- * the public item contract, independently of Verdict and its targeting code. */
+/** The standing order uses a real client and survival wand. The crouch
+ * geometry and the two other focus completions run separately on the server. */
 final class SignetTest {
     private static final InteractionHand HAND=InteractionHand.MAIN_HAND;
     private static final Vec3 ORIGIN=new Vec3(.5,231,.5);
-    private record Hit(long age,float amount){}
-    private record Witness(String name,LivingEntity mob,int pattern,List<Hit> hits){}
-    private final List<Witness> witnesses=new ArrayList<>();
-    private final List<ServerPlayer> guests=new ArrayList<>();
-    private boolean originalPvp;
-    private volatile boolean tooltips;
+    private static final Vec3 VANTAGE=ORIGIN.add(0,0,10);
+    private static final AABB ROOM=new AABB(ORIGIN,ORIGIN).inflate(32);
+    private static final int BANK=160, COST=40, DURATION=20, COOLDOWN=500;
+    private final List<Integer> losses=new ArrayList<>();
+    private final List<Integer> expectedCharges=new ArrayList<>(List.of(COST));
     private volatile Throwable failure;
-    private volatile long cast=-1;
-    private final AtomicInteger saved=new AtomicInteger();
-    private int captured;
+    private volatile boolean equipped,started,cast,saved;
+    private int frames,useTicks;
+    private long impactStart;
+    private Mob center,target,diagonal,attacker;
+    private dev.sinistergears.CourtServant unit;
+    private volatile int mode;
+    private int mcTicks;
+    private long mark;
+    private RoyalOrder order;
 
-    void client(Minecraft mc){
-        if(tooltips || failure!=null || mc.level==null || mc.player==null || mc.player.tickCount<15)return;
-        try{
-            for(var item:List.of(Gambit.SIGNET.get(),FocusItems.CORVID_FOCUS.get(),FocusItems.FLYWHEEL_FOCUS.get(),
-                    FocusItems.POLARITY_FOCUS.get())){
-                var lines=new ItemStack(item).getTooltipLines(mc.player,TooltipFlag.NORMAL);
-                var text=lines.stream().map(line->line.getString()).toList();
-                System.out.println("SG SIGNET TOOLTIP "+item.getDescriptionId()+" "+text);
-                check(!text.isEmpty() && text.stream().noneMatch(s->s.contains(".sinistergears.")),
-                        "localized tooltip "+item.getDescriptionId()+" lines="+text.size());
-            }
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,TickEvent.RenderTickEvent.class,e->{
-                if(e.phase==TickEvent.Phase.END)capture(mc);
-            });
-            tooltips=true;
-        }catch(Throwable problem){failure=problem;}
+    private static Item item(String id){
+        var result=ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
+        if(result==null)throw new AssertionError("unregistered ingredient "+id);
+        return result;
     }
 
-    private void capture(Minecraft mc){
-        if(cast<0 || mc.level==null || mc.player==null || mc.screen!=null)return;
-        mc.options.hideGui=true;
-        long age=mc.level.getGameTime()-cast;
-        int bit=age>=26 && age<=33?1:age>=46 && age<=53?2:0;
-        if(bit==0 || (captured&bit)!=0)return;
-        captured|=bit;
-        String file=bit==1?"signet-diagonal.png":"signet-cross.png";
-        Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),message->{
-            if(new java.io.File(mc.gameDirectory,"screenshots/"+file).isFile()){
-                saved.getAndUpdate(flags->flags|bit);
-                System.out.println("SG CRYPT PHOTO "+file+" age "+age);
-            }else System.out.println("SG SIGNET screenshot failed "+message.getString());
-        });
+    private static ItemStack craft(ServerLevel w,ServerPlayer p,String id,String first,String second,
+                                   int cost,int duration,int cooldown){
+        var focus=item("sinistergears:"+id);
+        var grid=new TransientCraftingContainer(new CraftingMenu(0,p.getInventory()),3,3);
+        grid.setItem(0,new ItemStack(item(first)));
+        grid.setItem(2,p.getMainHandItem().copy());
+        grid.setItem(6,new ItemStack(item("goety:empty_focus")));
+        grid.setItem(8,new ItemStack(item(second)));
+        var recipe=w.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,grid,w).orElseThrow();
+        var result=recipe.assemble(grid,w.registryAccess());
+        check(recipe instanceof ShapelessRecipe && recipe.getIngredients().size()==4 && result.getCount()==1
+                && result.is(focus),"four-item shapeless crafting yields one "+id);
+        grid.setItem(2,ItemStack.EMPTY);
+        check(!recipe.matches(grid,w),"recipe requires the mark");
+        check(focus instanceof MagicFocus && result.is(TagKey.create(Registries.ITEM,new ResourceLocation("goety","focuses"))),
+                "crafted Goety MagicFocus with goety:focuses tag");
+        var spell=((MagicFocus)focus).getSpell();
+        check(spell.defaultSoulCost()==cost && spell.defaultCastDuration()==duration
+                && spell.defaultSpellCooldown()==cooldown,id+" defaults "+cost+" SE, "+duration+" tick cast, "+cooldown+" tick cooldown");
+        return result;
     }
 
-    private Mob place(ServerLevel w,EntityType<? extends Mob> type,String name,double x,double z,int pattern){
-        var mob=type.create(w);
+    private static Mob witness(ServerLevel w,int x,int z){
+        var mob=EntityType.CREEPER.create(w);
         mob.moveTo(ORIGIN.add(x,0,z));
         mob.setNoAi(true);
-        mob.setPersistenceRequired();
         mob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
         mob.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         mob.setHealth(100);
-        if(!w.addFreshEntity(mob))throw new AssertionError("spawn "+name);
-        witnesses.add(new Witness(name,mob,pattern,new ArrayList<>()));
+        check(w.addFreshEntity(mob),"staged "+(x==0?"center":z==0?"rank":"diagonal")+" witness on plain stone");
         return mob;
     }
 
-    private static boolean use(ServerPlayer p){
-        return p.gameMode.useItem(p,p.serverLevel(),p.getItemInHand(HAND),HAND).consumesAction();
-    }
-
-    private void join(ServerLevel w,ServerPlayer host,String name,double x){
-        var guest=new ServerPlayer(w.getServer(),w,new GameProfile(UUID.randomUUID(),name));
-        new ServerGamePacketListenerImpl(w.getServer(),new Connection(PacketFlow.SERVERBOUND),guest);
-        guest.setPos(ORIGIN.add(x,0,0));
-        host.connection.send(ClientboundPlayerInfoUpdatePacket.createPlayerInitializing(List.of(guest)));
-        w.addNewPlayer(guest);
-        guests.add(guest);
-        guest.setGameMode(GameType.SURVIVAL);
-        guest.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
-        guest.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
-        guest.setHealth(100);
-    }
-
-    private void leave(ServerLevel w,ServerPlayer host){
-        if(guests.isEmpty())return;
-        if(guests.size()>1 && SEHelper.isAlly(host,guests.get(1)))SEHelper.removeAllyEntity(host,guests.get(1));
-        for(var guest:guests)
-            if(w.players().contains(guest))w.removePlayerImmediately(guest,Entity.RemovalReason.DISCARDED);
-        host.connection.send(new ClientboundPlayerInfoRemovePacket(guests.stream().map(Entity::getUUID).toList()));
-        w.getServer().setPvpAllowed(originalPvp);
-        guests.clear();
-    }
-
-    private void begin(ServerLevel w,ServerPlayer p){
-        // No victim in the cast ray and no external target supplied.
-        p.setYRot(0);p.setXRot(-68);
-        check(p.pick(32,1,false).getType()==HitResult.Type.MISS && p.position().distanceToSqr(ORIGIN)<.001
-                && use(p),"empty-sky cast at the player's feet without a court or servants");
-        cast=w.getGameTime();
-        var item=Gambit.SIGNET.get();
-        var clock=p.getCooldowns();
-        check(clock.isOnCooldown(item) && clock.getCooldownPercent(item,499)>0
-                && clock.getCooldownPercent(item,500)==0 && !use(p),"25-second cooldown prevents recast");
-        p.move(MoverType.SELF,new Vec3(1,0,0));
-        check(p.getX()>ORIGIN.x+.9,"caster can walk away before the first beat");
-        // Keep the survival player far from the origin with a view of both patterns.
-        p.getAbilities().mayfly=true;
-        p.getAbilities().flying=true;
-        p.onUpdateAbilities();
-        p.teleportTo(w,ORIGIN.x,ORIGIN.y+13,ORIGIN.z+11,180,51);
-        place(w,EntityType.CREEPER,"center",0,0,3);
-        place(w,EntityType.CREEPER,"diagonal NE",6,-6,1);
-        place(w,EntityType.CREEPER,"diagonal NW",-3,-3,1);
-        place(w,EntityType.CREEPER,"diagonal SW",-6,6,1);
-        place(w,EntityType.CREEPER,"diagonal SE",3,3,1);
-        place(w,EntityType.CREEPER,"row outer edge",7.35,0,2);
-        place(w,EntityType.CREEPER,"column",0,-6,2);
-        place(w,EntityType.CREEPER,"between lines",6,-3,0);
-        place(w,EntityType.CREEPER,"outside 15-block footprint",-7.7,0,0);
-        place(w,EntityType.COW,"cow in file",0,3,2);
-        place(w,EntityType.PIG,"pig on diagonal",3,-3,1);
-        var pet=(net.minecraft.world.entity.animal.Cat)place(w,EntityType.CAT,"owned cat in file",0,6,0);
-        pet.tame(p);
-        pet.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
-        pet.setHealth(100);
-        var cow=place(w,EntityType.COW,"teammate cow in rank",-6,0,0);
-        var ally=place(w,EntityType.CREEPER,"allied hostile",-3,3,0);
-        var board=w.getScoreboard();
-        var team=board.addPlayerTeam("royal_witness");
-        board.addPlayerToTeam(p.getScoreboardName(),team);
-        board.addPlayerToTeam(ally.getScoreboardName(),team);
-        board.addPlayerToTeam(cow.getScoreboardName(),team);
-        check(p.isAlliedTo(ally),"scoreboard ally placed in a diagonal tile");
-        var teammate=guests.get(0);
-        var friend=guests.get(1);
-        var stranger=guests.get(2);
-        team.setAllowFriendlyFire(true);
-        board.addPlayerToTeam(teammate.getScoreboardName(),team);
-        check(p.isAlliedTo(teammate) && team.isAllowFriendlyFire() && w.getServer().isPvpAllowed(),
-                "team permits friendly fire, PvP enabled");
-        // ServerPlayer.tick has already counted down the 60-tick spawn shield.
-        // Prove all three (including the teammate) can take ordinary PvP damage
-        // before adding the Goety exemption and installing the attack recorder.
-        for(var guest:guests){
-            check(guest.invulnerableTime<=0 && guest.hurt(p.damageSources().playerAttack(p),1)
-                    && guest.getHealth()==99,"ordinary PvP hit after spawn protection: "+guest.getScoreboardName());
-            guest.setHealth(100);
-            guest.invulnerableTime=0;
-            guest.setDeltaMovement(Vec3.ZERO);
-        }
-        check(!p.isAlliedTo(friend) && SEHelper.addAllyEntity(p,friend) && SEHelper.isAlly(p,friend)
-                && !SEHelper.isAlly(friend,p),"caster alone registered the friend in Goety");
-        check(!p.isAlliedTo(stranger) && !SEHelper.isAlly(p,stranger),"stranger has no team or Goety entry");
-        witnesses.add(new Witness("same-team player",teammate,0,new ArrayList<>()));
-        witnesses.add(new Witness("Goety friend",friend,0,new ArrayList<>()));
-        witnesses.add(new Witness("stranger in rank",stranger,2,new ArrayList<>()));
-        // Record attempts as well as health. Vanilla invulnerability frames
-        // alone could otherwise disguise a duplicate center-square attack.
-        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST,true,LivingAttackEvent.class,event->{
-            if(event.getEntity().level()!=w)return;
-            for(var witness:witnesses)if(event.getEntity()==witness.mob)
-                witness.hits.add(new Hit(w.getGameTime()-cast,event.getAmount()));
+    private void equip(ServerLevel w,ServerPlayer p){
+        var mark=Gambit.SIGNET.get();
+        check(mark==item("sinistergears:regent_signet") && !(mark instanceof MagicFocus),
+                "existing mark id retained as an ingredient");
+        p.setItemInHand(HAND,new ItemStack(mark));
+        check(!p.gameMode.useItem(p,w,p.getMainHandItem(),HAND).consumesAction() && !p.isUsingItem()
+                && !p.getCooldowns().isOnCooldown(mark) && w.getEntitiesOfClass(RoyalOrder.class,ROOM).isEmpty(),
+                "using the mark alone does nothing");
+        var crystal=craft(w,p,"regent_focus","create:precision_mechanism","sinistergears:soul_cog",COST,DURATION,COOLDOWN);
+        var castle=craft(w,p,"castle_focus","create:brass_hand","minecraft:blaze_rod",16,10,160);
+        var guard=craft(w,p,"guard_focus","create:brass_sheet","sinistergears:tin_heart",30,15,600);
+        var wand=new ItemStack(ModItems.DARK_WAND.get());
+        var totem=new ItemStack(ModItems.TOTEM_OF_SOULS.get());
+        ITotem.setSoulsAmount(totem,BANK);
+        p.setItemInHand(InteractionHand.OFF_HAND,totem);
+        p.setItemInHand(HAND,wand);
+        p.getInventory().setItem(1,new ItemStack(Gambit.SIGNET.get()));
+        p.getInventory().setItem(2,crystal);
+        p.getInventory().setItem(3,castle);
+        p.getInventory().setItem(4,guard);
+        FocusReservation.toggle(p,FocusReservation.Source.INVENTORY,2);
+        check(IWand.resolveFocus(wand,p).is(crystal.getItem())
+                && ((IWand)wand.getItem()).getSpell(wand)==((MagicFocus)crystal.getItem()).getSpell(),
+                "Goety dark wand resolves the crafted focus from the hotbar");
+        check(SEHelper.getSoulAmountInt(p)==BANK,"offhand soul totem supplies "+BANK+" SE");
+        p.inventoryMenu.broadcastChanges();
+        center=witness(w,0,0);
+        target=witness(w,3,0);
+        diagonal=witness(w,3,3);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,ChangeSoulEnergyEvent.Loss.class,e->{
+            if(e.getEntity()==p)losses.add(e.getSoulChange());
         });
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingEntityUseItemEvent.Start.class,e->{
+            if(e.getEntity()==p && e.getItem().is(ModItems.DARK_WAND.get()) && !cast){
+                useTicks=0;
+                System.out.println("SG SIGNET server wand charge "+e.getDuration());
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingEntityUseItemEvent.Tick.class,e->{
+            if(e.getEntity()==p && e.getItem().is(ModItems.DARK_WAND.get()) && !cast)useTicks++;
+        });
+        equipped=true;
     }
 
-    private void verify(long age){
-        for(var witness:witnesses){
-            var expected=new ArrayList<Hit>();
-            if(age>=24 && (witness.pattern&1)!=0)expected.add(new Hit(24,20));
-            if(age>=44 && (witness.pattern&2)!=0)expected.add(new Hit(44,24));
-            float hp=100;
-            for(var hit:expected)hp-=hit.amount;
-            if(!expected.equals(witness.hits) || Math.abs(witness.mob.getHealth()-hp)>.01)
-                throw new AssertionError(witness.name+" age "+age+" expected "+expected+" hp "+hp
-                        +" got "+witness.hits+" hp "+witness.mob.getHealth());
+    private volatile String orderPhoto;
+    void client(Minecraft mc){
+        if(!equipped || failure!=null || mc.level==null || mc.player==null || mc.gameMode==null)return;
+        try{
+            if(orderPhoto!=null){
+                String file=orderPhoto;
+                orderPhoto=null;
+                Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),
+                        message->System.out.println("SG CRYPT PHOTO "+file));
+            }
+            if(mode!=0){
+                mc.options.keyShift.setDown(false);
+                mc.options.keyUse.setDown(false);
+                if(mode==4){
+                    if(++mcTicks==3){
+                        mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                        mc.player.setXRot(12);
+                    }else if(mcTicks==16){
+                        Screenshot.grab(mc.gameDirectory,"royal-guard.png",mc.getMainRenderTarget(),
+                                message->System.out.println("SG CRYPT PHOTO royal-guard.png"));
+                    }
+                }
+                return;
+            }
+            if(started){
+                if(!cast){
+                    mc.player.setYRot(180);
+                    mc.player.setYHeadRot(180);
+                    mc.player.setXRot(2);
+                }
+                mc.options.keyUse.setDown(!cast);
+                return;
+            }
+            var p=mc.player;
+            if(!p.getMainHandItem().is(ModItems.DARK_WAND.get()) || !p.getInventory().getItem(1).is(Gambit.SIGNET.get())
+                    || !p.getInventory().getItem(2).is(FocusItems.REGENT_FOCUS.get()) || SEHelper.getSoulAmountInt(p)!=BANK
+                    || !p.getInventory().getItem(3).is(item("sinistergears:castle_focus"))
+                    || !p.getInventory().getItem(4).is(item("sinistergears:guard_focus"))
+                    || !IWand.resolveFocus(p.getMainHandItem(),p).is(FocusItems.REGENT_FOCUS.get()))return;
+            if(frames==0){
+                if(mc.screen!=null)return;
+                mc.options.hideGui=false;
+                for(int slot:new int[]{1,2,3,4}){
+                    var stack=p.getInventory().getItem(slot);
+                    var lines=stack.getTooltipLines(p,TooltipFlag.NORMAL).stream().map(line->line.getString()).toList();
+                    System.out.println("SG SIGNET TOOLTIP "+stack.getDescriptionId()+" "+lines);
+                    check(!lines.isEmpty() && lines.stream().noneMatch(s->s.contains(".sinistergears.")),
+                            "localized "+stack.getDescriptionId());
+                }
+                mc.setScreen(new InventoryScreen(p));
+            }
+            if(++frames==10 && mc.screen instanceof InventoryScreen){
+                String file="edict-inventory.png";
+                Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),message->{
+                    saved=new java.io.File(mc.gameDirectory,"screenshots/"+file).isFile();
+                    System.out.println(saved?"SG CRYPT PHOTO "+file:"SG SIGNET screenshot failed "+message.getString());
+                });
+            }
+            if(frames==14 && mc.screen instanceof InventoryScreen)mc.screen.onClose();
+            if(frames>=20 && mc.screen==null && p.onGround() && !p.isShiftKeyDown()){
+                p.setYRot(180);
+                p.setYHeadRot(180);
+                p.setXRot(2);
+                started=true;
+                mc.options.keyUse.setDown(true);
+                // The client may return PASS before the server starts charging.
+                mc.gameMode.useItem(p,HAND);
+            }
+        }catch(Throwable problem){
+            mc.options.keyUse.setDown(false);
+            failure=problem;
         }
-        System.out.println("SG CRYPT PASS fixed 5x5 signet footprint age "+age+
-                " center "+witnesses.get(0).hits+" with pig, cow, owned cat, team and boundary controls");
-        if(age==45)System.out.println("SG CRYPT PASS player HP after cross, teammate "+guests.get(0).getHealth()
-                +" Goety friend "+guests.get(1).getHealth()+" stranger "+guests.get(2).getHealth());
+    }
+
+    private static void cooldown(ServerPlayer p,Item focus,int length){
+        var entries=new ListTag();
+        SEHelper.getFocusCoolDown(p).save(entries);
+        boolean found=false;
+        for(int i=0;i<entries.size();i++){
+            var entry=entries.getCompound(i);
+            if(entry.getInt("Item")==Item.getId(focus) && entry.getInt("TotalTime")==length
+                    && entry.getInt("Time")>=length-1)found=true;
+        }
+        check(found && SEHelper.isOnCooldown(p,new ItemStack(focus)),
+                "Goety cooldown for "+focus+" is "+length+" ticks "+entries);
     }
 
     boolean step(ServerLevel w,ServerPlayer p,int tick){
-        try{
-            boolean done=advance(w,p,tick);
-            if(done)leave(w,p);
-            return done;
-        }catch(RuntimeException | Error problem){
-            leave(w,p);
-            throw problem;
-        }
-    }
-
-    private boolean advance(ServerLevel w,ServerPlayer p,int tick){
-        if(failure!=null)throw new AssertionError("client tooltip "+failure,failure);
-        if(tick>290)throw new AssertionError("signet timeout, tooltips="+tooltips);
+        if(failure!=null)throw new AssertionError("client: "+failure,failure);
+        if(tick>560)throw new AssertionError("focus timeout mode="+mode+" equipped="+equipped+" started="+started+
+                " useTicks="+useTicks+" SE="+SEHelper.getSoulAmountInt(p)+" losses="+losses);
         if(tick==85){
             w.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,w.getServer());
+            w.setDayTime(30000);
             w.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false,w.getServer());
-            w.setDayTime(6000);
             p.setGameMode(GameType.SURVIVAL);
-            for(var pos:BlockPos.betweenClosed(-21,230,-20,21,230,25))
+            for(var pos:BlockPos.betweenClosed(-27,230,-13,13,230,13))
                 w.setBlock(pos,Blocks.POLISHED_BLACKSTONE.defaultBlockState(),2);
-            p.teleportTo(w,ORIGIN.x,ORIGIN.y,ORIGIN.z,0,0);
+            p.teleportTo(w,VANTAGE.x,VANTAGE.y,VANTAGE.z,180,2);
             p.setDeltaMovement(Vec3.ZERO);
             p.fallDistance=0;
-            p.setItemInHand(HAND,new ItemStack(Gambit.SIGNET.get()));
-            originalPvp=w.getServer().isPvpAllowed();
-            w.getServer().setPvpAllowed(true);
-            join(w,p,"SealTeammate",-3);
-            join(w,p,"SealFriend",3);
-            join(w,p,"SealStranger",5.5);
+            p.getInventory().selected=0;
         }
-        if(cast<0){
-            if(tick>=155 && tooltips && p.onGround())begin(w,p);
+        if(!equipped){
+            if(tick>=105 && p.onGround())equip(w,p);
             return false;
         }
-        long age=w.getGameTime()-cast;
-        if(age==23 || age==25 || age==43 || age==45 || age==59){
-            check(p.position().horizontalDistanceSqr()>85,"caster has left the original square");
-            verify(age);
+        var orders=w.getEntitiesOfClass(RoyalOrder.class,ROOM);
+        if(!cast){
+            if(orders.isEmpty())return false;
+            order=orders.get(0);
+            cast=true;
+            impactStart=w.getGameTime();
+            check(orders.size()==1 && order.position().distanceToSqr(center.position())<.001
+                    && p.distanceToSqr(VANTAGE)<.01 && p.onGround() && !p.isShiftKeyDown() && useTicks==DURATION,
+                    "standing cast on a creature 10 blocks away after "+useTicks+" server use ticks, order "+order.position());
+            cooldown(p,FocusItems.REGENT_FOCUS.get(),COOLDOWN);
+            check(losses.equals(List.of(COST)) && SEHelper.getSoulAmountInt(p)==BANK-COST,"one 40 SE debit "+losses);
+            p.teleportTo(w,VANTAGE.x,VANTAGE.y,VANTAGE.z,180,0);
+            return false;
         }
-        if(age<60 || saved.get()!=3 && age<78)return false;
-        if(saved.get()!=3)System.out.println("SG SIGNET optional screenshots saved mask "+saved.get());
-        return true;
+        long age=w.getGameTime()-impactStart;
+        if(age==17)orderPhoto="edict-bishop.png";
+        if(age==39)orderPhoto="edict-rook.png";
+        if(age==5){
+            p.gameMode.useItem(p,w,p.getMainHandItem(),HAND);
+            check(!p.isUsingItem() && orders.size()==1 && losses.size()==1,
+                    "dark wand refuses immediate recast during focus cooldown");
+        }
+        if(age==6){
+            // Shift the actual victim off the aim ray but keep it inside
+            // the central 3x3 cell, which must receive BOTH impacts.
+            center.moveTo(ORIGIN.add(-1.25,0,-1.25));
+        }
+        if(age<=50)waves(w,age,"aimed");
+        if(age<50)return false;
+        if(age==50){
+            check(SEHelper.getSoulAmountInt(p)==BANK-COST && losses.equals(List.of(COST))
+                    && SEHelper.isOnCooldown(p,new ItemStack(FocusItems.REGENT_FOCUS.get())),
+                    "both waves share one debit and one cooldown");
+            if(!saved)System.out.println("SG SIGNET optional inventory screenshot unavailable");
+            mode=1;
+            aimChecks(w,p);
+            p.teleportTo(w,ORIGIN.x,ORIGIN.y,ORIGIN.z,0,-65);
+        }
+        if(age==56)self(w,p);
+        long since=age-56;
+        if(since>=0 && since<=50)waves(w,since,"crouched");
+        if(since<50)return false;
+        if(!Boolean.getBoolean("sg.alt"))return true;
+        return alternate(w,p,since-50);
+    }
+
+    private static void look(ServerPlayer p,float yaw,float pitch){
+        p.setYRot(yaw);
+        p.setYHeadRot(yaw);
+        p.setYBodyRot(yaw);
+        p.setXRot(pitch);
+    }
+
+    private void waves(ServerLevel w,long age,String modeName){
+        if(age!=23 && age!=24 && age!=43 && age!=44 && age!=50)return;
+        var active=w.getEntitiesOfClass(RoyalOrder.class,ROOM);
+        boolean fixed=age==50 ? active.isEmpty() : active.size()==1 && active.get(0)==order
+                && order.position().distanceToSqr(ORIGIN)<.001 && center.position().distanceToSqr(ORIGIN)>1;
+        int bishop=age>=24?20:0,rook=age>=44?24:0;
+        check(fixed && center.getHealth()==100-bishop-rook && diagonal.getHealth()==100-bishop
+                && target.getHealth()==100-rook,modeName+" order +"+age+" center/diagonal/rank hp "
+                +center.getHealth()+"/"+diagonal.getHealth()+"/"+target.getHealth()+" markers "+active.size());
+    }
+
+    // Repeatable ray checks without consuming extra soul energy or resetting
+    // the cooldown established through the real client/server cast.
+    private void probeRay(ServerLevel w,ServerPlayer p,Vec3 expected,String label){
+        var wand=p.getMainHandItem();
+        var spell=((MagicFocus)FocusItems.REGENT_FOCUS.get()).getSpell();
+        boolean valid=spell.conditionsMet(w,p);
+        spell.SpellResult(w,p,wand,com.Polarice3.Goety.utils.WandUtil.getStats(p,spell));
+        var markers=w.getEntitiesOfClass(RoyalOrder.class,ROOM);
+        boolean correct=expected==null?markers.isEmpty():markers.size()==1
+                && markers.get(0).position().distanceToSqr(expected)<.001;
+        check(valid==(expected!=null) && correct,label+" valid="+valid+" origin="
+                +(markers.isEmpty()?"none":markers.get(0).position()));
+        for(var marker:markers)marker.discard();
+    }
+
+    private void aimChecks(ServerLevel w,ServerPlayer p){
+        check(p.distanceToSqr(VANTAGE)<.01,"ray probe at the same firing position");
+        look(p,180,-65);
+        probeRay(w,p,null,"open sky refuses an ordinary cast");
+        look(p,90,0);
+        center.moveTo(VANTAGE.add(-26,0,0));
+        probeRay(w,p,null,"26-block creature beyond wand reach");
+        center.moveTo(VANTAGE.add(-23.5,0,0));
+        probeRay(w,p,center.position(),"creature just inside 24-block reach");
+        center.moveTo(ORIGIN);
+        // Off-center top hit on a raised block must snap to its upper face.
+        var block=BlockPos.containing(VANTAGE.add(6,0,0));
+        w.setBlock(block,Blocks.IRON_BLOCK.defaultBlockState(),2);
+        look(p,-90,5.7f);
+        probeRay(w,p,Vec3.atBottomCenterOf(block.above()),"upper surface centered on raised block");
+        w.setBlock(block,Blocks.SMOOTH_STONE_SLAB.defaultBlockState(),2);
+        look(p,-90,10.2f);
+        probeRay(w,p,Vec3.atCenterOf(block),"half slab uses its actual surface height");
+        w.setBlock(block,Blocks.AIR.defaultBlockState(),2);
+        // A horizontal ray hits the side of this column before the creeper.
+        var wall=BlockPos.containing(ORIGIN.add(0,1,5));
+        w.setBlock(wall.below(),Blocks.IRON_BLOCK.defaultBlockState(),2);
+        w.setBlock(wall,Blocks.IRON_BLOCK.defaultBlockState(),2);
+        look(p,180,0);
+        probeRay(w,p,Vec3.atBottomCenterOf(wall.above()),"occluder top wins over creature behind it");
+        w.setBlock(wall,Blocks.AIR.defaultBlockState(),2);
+        w.setBlock(wall.below(),Blocks.AIR.defaultBlockState(),2);
+        center.moveTo(ORIGIN.add(-1.25,0,-1.25));
+    }
+
+    private void self(ServerLevel w,ServerPlayer p){
+        var wand=p.getMainHandItem();
+        var spell=((MagicFocus)FocusItems.REGENT_FOCUS.get()).getSpell();
+        for(var witness:List.of(center,target,diagonal)){
+            witness.setHealth(100);
+            witness.invulnerableTime=0;
+        }
+        look(p,0,-65);
+        p.setShiftKeyDown(true);
+        p.setPose(net.minecraft.world.entity.Pose.CROUCHING);
+        try{
+            check(SEHelper.isOnCooldown(p,IWand.resolveFocus(wand,p)) && ((IWand)wand.getItem()).cannotCast(p,wand),
+                    "crouching shares the standing regent cooldown");
+            check(spell.conditionsMet(w,p) && p.pick(24,1,false).getType()==net.minecraft.world.phys.HitResult.Type.MISS,
+                    "crouched cast accepts open sky");
+            spell.SpellResult(w,p,wand,com.Polarice3.Goety.utils.WandUtil.getStats(p,spell));
+        }finally{
+            p.setShiftKeyDown(false);
+            p.setPose(net.minecraft.world.entity.Pose.STANDING);
+        }
+        var active=w.getEntitiesOfClass(RoyalOrder.class,ROOM);
+        check(active.size()==1 && active.get(0).position().distanceToSqr(p.position())<.001,
+                "crouching locks the order at the caster's feet");
+        order=active.get(0);
+        p.teleportTo(w,VANTAGE.x,VANTAGE.y,VANTAGE.z,180,0);
+    }
+
+    private void select(ServerPlayer p,int slot){
+        FocusReservation.toggle(p,FocusReservation.Source.INVENTORY,slot);
+        p.inventoryMenu.broadcastChanges();
+    }
+
+    // The full use cycle above covers the wand's client/server charge. For
+    // these two cases complete the wand after selecting each actual focus.
+    private void complete(ServerLevel w,ServerPlayer p,Item focus,int cost,int ticks,int cd){
+        var wand=p.getMainHandItem();
+        var magic=(IWand)wand.getItem();
+        int before=SEHelper.getSoulAmountInt(p);
+        check(IWand.resolveFocus(wand,p).is(focus) && magic.getSpell(wand)==((MagicFocus)focus).getSpell()
+                && !p.isShiftKeyDown() && !magic.cannotCast(p,wand) && wand.getUseDuration()==ticks,
+                focus+" ready on the same wand with independent cooldown");
+        // The airborne outdoor test platform changes Goety's wind and geomancy prices.
+        int quote=magic.SoulUse(p,wand);
+        check(quote>0 && magic.getSpell(wand).defaultSoulCost()==cost,
+                focus+" base price "+cost+" SE, Goety price here "+quote);
+        expectedCharges.add(quote);
+        wand.finishUsingItem(w,p);
+        int charged=before-SEHelper.getSoulAmountInt(p);
+        check(charged==quote && losses.equals(expectedCharges),
+                focus+" debited "+charged+" SE against quote "+quote+" (events "+losses+")");
+        cooldown(p,focus,cd);
+    }
+
+    private boolean alternate(ServerLevel w,ServerPlayer p,long age){
+        if(age==0){
+            center.discard();
+            target.discard();
+            diagonal.discard();
+            unit=dev.sinistergears.CourtPiece.SOLDIER.type.get().create(w);
+            unit.setTrueOwner(p);
+            unit.setNoAi(true);
+            unit.moveTo(ORIGIN);
+            unit.setOnGround(true);
+            check(w.addFreshEntity(unit),"staged an owned soldier");
+            select(p,3);
+        }
+        if(age==12){
+            look(p,180,0);
+            complete(w,p,FocusItems.CASTLE_FOCUS.get(),16,10,160);
+            check(p.distanceToSqr(ORIGIN)<.1 && unit.distanceToSqr(ORIGIN.add(0,0,10))<.1,
+                    "castle focus exchanged soldier and standing owner");
+            var resistance=net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE;
+            check(unit.hasEffect(resistance) && unit.getEffect(resistance).getAmplifier()==2
+                    && unit.getEffect(resistance).getDuration()==60 && p.hasEffect(resistance)
+                    && p.getEffect(resistance).getAmplifier()==2 && p.getEffect(resistance).getDuration()==60,
+                    "both endpoints gained Resistance III for 3 seconds");
+            p.removeEffect(resistance);
+            unit.discard();
+            p.teleportTo(w,ORIGIN.x,ORIGIN.y,ORIGIN.z,0,-24);
+            select(p,4);
+        }
+        if(age==24){
+            look(p,0,-24);
+            complete(w,p,FocusItems.GUARD_FOCUS.get(),30,15,600);
+            check(w.getEntitiesOfClass(RoyalGuard.class,ROOM).size()==1,"guard focus produced a guard marker");
+            int total=expectedCharges.stream().mapToInt(Integer::intValue).sum();
+            check(SEHelper.getSoulAmountInt(p)==BANK-total && losses.equals(expectedCharges),
+                    "one charge per focus, "+total+" SE total");
+            check(w.getEntitiesOfClass(RoyalOrder.class,ROOM).isEmpty(),"neither alternate focus cast a damaging order");
+            attacker=EntityType.HUSK.create(w);
+            attacker.moveTo(ORIGIN.add(-5,0,0));
+            attacker.setNoAi(true);
+            check(w.addFreshEntity(attacker),"staged daylight-safe melee attacker");
+            mark=age;
+            mode=4;
+        }
+        if(mode!=4)return false;
+        int elapsed=(int)(age-mark);
+        if(elapsed>=28 && elapsed<=94 && (elapsed-28)%22==0){
+            int hit=(elapsed-28)/22;
+            float before=p.getHealth();
+            check(attacker.isAlive() && p.isAlive() && before>2,"live guard challenge "+(hit+1));
+            var source=hit==1?w.damageSources().arrow(
+                    new net.minecraft.world.entity.projectile.Arrow(w,attacker),attacker):w.damageSources().mobAttack(attacker);
+            p.hurt(source,2);
+            check(hit<3?p.getHealth()==before:p.getHealth()<before,
+                    "royal guard hit "+(hit+1)+" health "+before+" to "+p.getHealth());
+        }
+        return elapsed>95;
     }
 }

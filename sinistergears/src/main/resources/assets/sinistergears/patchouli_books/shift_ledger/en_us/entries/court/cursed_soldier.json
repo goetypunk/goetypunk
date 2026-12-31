@@ -13,7 +13,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:cursed_soldier_blueprint",
-      "text": "35% drop from a ruined works sentry. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
+      "text": "Each supply barrel in the ruined works has a 10% chance to hold an extra Cursed Soldier Blueprint. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
     },
     {
       "type": "patchouli:multiblock",

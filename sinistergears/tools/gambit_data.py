@@ -19,8 +19,8 @@ names={
 'key.categories.sinistergears':('诡厄动力','Sinister Gears'),
 'adv.sinistergears.duel_clock':('王座有客','Wind the wager'),
 'adv.sinistergears.duel_clock.desc':('坐到逆刻先王对面，执白开局。','Take the white pieces against the Counterking.'),
-'adv.sinistergears.borrowed_second':('逆刻王印','The Counterking’s Signet'),
-'adv.sinistergears.borrowed_second.desc':('取得逆刻先王掉落的王印','Claim the signet dropped by the Counterking.')
+'adv.sinistergears.borrowed_second':('先王刻印','The Counterking’s Seal'),
+'adv.sinistergears.borrowed_second.desc':('取得逆刻先王掉落的先王刻印','Recover the seal dropped by the Counterking.')
 }
 strings={
 'title':('终局棋庭','The Last Game'),

@@ -76,7 +76,8 @@ def loot():
         stock+=([entry('create:zinc_ingot',4,1,2),entry('minecraft:chain',6,1,3)],
                 [entry('minecraft:coal',6,2,6),entry('sinistergears:wraith_briquette',3,1,2)],
                 [entry('minecraft:string',6,3,7),entry('create:electron_tube',2),entry('minecraft:leather',4,1,3)])[i]
-        pools=[pool(stock,3+i),pool([entry(ticket(roles[i+1]))])]
+        pools=[pool(stock,3+i),pool([entry(ticket(roles[i+1]))]),
+               pool([entry(ticket('cursed_soldier'))],chance=0.10)]
         write(D/'loot_tables/chests'/(name+'.json'),dict(type='minecraft:chest',pools=pools))
 def items():
     for i,role in enumerate(roles):
@@ -93,7 +94,7 @@ def book(cn):
     folder=A/'patchouli_books/shift_ledger'/locale/'entries/court'
     def tr(z,e):return z if cn else e
     hints=[
-        tr('地表遗迹的守卫有 35% 概率掉落','35% drop from a ruined works sentry'),
+        tr('废厂物资桶，每桶有 10% 概率额外获得','10% chance per supply barrel in ruined works'),
         tr('废弃抽水站的物资桶','Inside a broken pump house'),
         tr('废弃锅炉厂的物资桶','Upstairs in a boiler yard'),
         tr('断梭纺机塔的物资桶','Upper gallery of a derelict loom tower'),
@@ -121,7 +122,8 @@ def book(cn):
             page['advancement']='sinistergears:blueprints/'+role
         row['pages']=[page for page in row['pages'] if page.get('item')!=ticket(role)]
         source=tr('$(l:sinistergears:gambit/divination)寻找落日铸庭$()','$(l:sinistergears:gambit/divination)Find the court$()') if i>=4 else tr('$(l:sinistergears:court/ruins)工业遗迹与蓝图$()','$(l:sinistergears:court/ruins)Abandoned works$()')
-        row['pages'].insert(1,dict(type='patchouli:spotlight',item=ticket(role),text=hints[i]+tr('。$(br2)右击阅读，解锁这份结构图和唤醒方法。$(br2)',' Read to unlock the formation and its materials.$(br2)')+source))
+        where=tr('废厂的每个物资桶都有 10% 的概率多出一张诅咒机兵蓝图','Each supply barrel at a ruined works has a 10% chance to hold an extra Cursed Soldier Blueprint.') if i==0 else hints[i]
+        row['pages'].insert(1,dict(type='patchouli:spotlight',item=ticket(role),text=where+tr('。$(br2)右击阅读，解锁这份结构图和唤醒方法。$(br2)',' Read to unlock the formation and its materials.$(br2)')+source))
         write(path,row)
     for k,z,e in zip(structures,['废弃抽水站','废弃锅炉厂','断梭纺机塔'],['Broken Pump','Boiler Yard','Loom Tower']):
         lang['structure.sinistergears.'+k]=tr(z,e)
@@ -131,7 +133,7 @@ def book(cn):
     row=json.loads(path.read_text('utf8'))
     row['pages'][0]['text']=tr('右击阅读蓝图。四种来自$(l:sinistergears:court/ruins)工业遗迹$()，另两种由$(l:sinistergears:gambit/requiem)逆刻先王$()掉落。空手右击心脏转向，潜行空手右击切换已学结构。悬影标缺料，红框标错放。持夜班簿右击核对。','Read a blueprint from $(l:sinistergears:court/ruins)abandoned works$() or the $(l:sinistergears:gambit/requiem)Counterking$(). Use the heart empty-handed to turn it. Sneak-use to cycle known plans. Ghosts mark gaps and red shows errors.')
     write(path,row)
-    parts=[('工业遗迹','主世界地表散落着三种废厂。每处只布防一次。守卫最大生命 44。初始生命在上限的 1/3 至 2/3 之间随机，盾可格挡三次。$(br2)击败一名守卫可得 1 至 3 枚诅咒金属锭，另有 35% 机会得到诅咒机兵制作蓝图。','Abandoned works','Three types of surface works appear in the Overworld. Each has one garrison. Initial health varies continuously from 1/3 to 2/3 of 44. Each defeated sentry drops 1 to 3 cursed ingots and has a 35% chance of dropping a Cursed Soldier Blueprint.'),
+    parts=[('工业遗迹','守卫只出现一次，满血 44。初始血量随机，介于上限的 1/3 与 2/3 之间。盾能挡三次攻击。击败守卫可得 1 至 3 枚诅咒金属锭。$(br2)三种废厂的物资桶里，每桶都有 10% 的概率多出一张诅咒机兵蓝图。','Abandoned works','The Overworld has three kinds of ruined works. Sentries spawn once with 1/3 to 2/3 of their 44 health and drop 1 to 3 cursed ingots each. Each supply barrel has a 10% chance to hold an extra Cursed Soldier Blueprint.'),
         ('废弃抽水站','两名机兵看守停转的游梁。进泵房搜索物资桶，里面收着不祥黑骑的图纸。','Broken pump','Two sentries guard the leaning walking beam. Find the supply barrel in the pump house to recover the Ominous Knight drawing.'),
         ('废弃锅炉厂','四名机兵看守残破的双烟囱。走上钢梁旁的楼梯，在高处找桶。每桶一张亵渎主教蓝图。','Boiler yard','Four sentries guard the broken smokestacks. Climb the stairs to find the barrel. It contains the Profane Bishop plan.'),
         ('断梭纺机塔','六名机兵分守底层与回廊。循两层木梯上行，在大轮后的高台搜寻。灵魂战车图纸必定出现。铁面皇后与虚伪国王的图纸只有逆刻先王会掉落。','Loom tower','Six guards hold the floor and gallery. Take both ladders to the barrel behind the wheel. The Soul Chariot plan is guaranteed. Only the Counterking drops the Iron Queen and False King blueprints.'),

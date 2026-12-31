@@ -70,13 +70,13 @@ for code,lang in zip(('en_us','zh_cn'),langs):
     keys+=[p+str(n)+s for p in ('strings','bastion','spiral','decree','warning') for n in range(1,5) for s in ('','b')]
     assert all(lang['gambit.sinistergears.'+k].strip() for k in keys)
     entries=[obj(p) for p in (assets/'patchouli_books/shift_ledger'/code/'entries').rglob('*.json')]
-    assert len(entries)==31 and sum(len(e['pages']) for e in entries)==160
+    assert len(entries)==34 and sum(len(e['pages']) for e in entries)==166
     assert not any('spawn_egg' in json.dumps(e) for e in entries)
     for entry in entries:
         for page in entry['pages']:
             for img in page.get('images',[]):
                 if img.startswith('sinistergears:'):assert (assets/img.partition(':')[2]).is_file(),img
-    print(code,len(lang),'translations; 31 entries, 160 pages')
+    print(code,len(lang),'translations; 34 entries, 166 pages')
 studio=project/'gallery/沉日铸庭/动作工程'
 total=0
 for i,role in enumerate(ids):

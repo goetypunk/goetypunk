@@ -19,8 +19,8 @@ import net.minecraft.world.phys.*;
 import net.minecraftforge.registries.RegistryObject;
 import java.util.UUID;
 
-/** A stationary, short-lived cast. The king and the wielder use the same
- * inverted decree, including the boardless layout and absolute impact ticks. */
+/** Both pieces share the cast site locked when the wand finishes charging.
+ * Later movement cannot change the ranks, files or diagonals. */
 public final class RoyalOrder extends Entity {
     public static final RegistryObject<EntityType<RoyalOrder>> TYPE=SinisterGears.ENTITIES.register("royal_order",
             ()->EntityType.Builder.<RoyalOrder>of(RoyalOrder::new,MobCategory.MISC)
@@ -43,11 +43,12 @@ public final class RoyalOrder extends Entity {
     @Override public boolean shouldRenderAtSqrDistance(double d){return d<96*96;}
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(8,6,8);}
 
-    static boolean cast(ServerPlayer player){
+    static boolean cast(ServerPlayer player,Vec3 square){
         ServerLevel world=player.serverLevel();
         var seal=new RoyalOrder(TYPE.get(),world);
         seal.owner=player.getUUID();
-        seal.setPos(player.position());
+        seal.setPos(square);
+        seal.setYRot(player.getYRot());
         seal.entityData.set(START,world.getGameTime());
         if(!world.addFreshEntity(seal))return false;
         seal.playSound(SoundEvents.BELL_RESONATE,1.3f,.62f);
@@ -63,7 +64,7 @@ public final class RoyalOrder extends Entity {
 
     private static boolean canStrike(ServerPlayer player,LivingEntity e){
         if(e==player || !e.isAlive() || e.isSpectator() || !e.isAttackable() || e.isInvulnerable()
-                || e.isAlliedTo(player) || player.isAlliedTo(e)
+                || e.isAlliedTo(player) || player.isAlliedTo(e) || SEHelper.isAlly(player,e)
                 || e instanceof OwnableEntity pet && pet.getOwnerUUID()!=null
                 || e instanceof AbstractHorse horse && horse.isTamed()
                 || e instanceof TamableAnimal pet && pet.isTame()
@@ -73,7 +74,7 @@ public final class RoyalOrder extends Entity {
             // make themselves immune by adding the wielder to their own book.
             return player.serverLevel().getServer().isPvpAllowed() && player.canHarmPlayer(other)
                     && !other.isCreative() && !other.getAbilities().invulnerable
-                    && !SEHelper.isAlly(player,other) && !ChariotFactions.sameParty(player,other);
+                    && !ChariotFactions.sameParty(player,other);
         }
         if(e instanceof Horologist king)return king.contesting() && !king.playing();
         if(e instanceof IOwned servant)return servant.isHostile() && servant.getOwnerId()==null;

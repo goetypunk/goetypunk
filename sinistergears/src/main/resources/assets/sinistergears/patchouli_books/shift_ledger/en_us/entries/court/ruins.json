@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "Abandoned works",
-      "text": "Three types of surface works appear in the Overworld. Each has one garrison. Initial health varies continuously from 1/3 to 2/3 of 44. Each defeated sentry drops 1 to 3 cursed ingots and has a 35% chance of dropping a Cursed Soldier Blueprint."
+      "text": "The Overworld has three kinds of ruined works. Sentries spawn once with 1/3 to 2/3 of their 44 health and drop 1 to 3 cursed ingots each. Each supply barrel has a 10% chance to hold an extra Cursed Soldier Blueprint."
     },
     {
       "type": "patchouli:text",
