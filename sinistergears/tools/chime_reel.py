@@ -23,7 +23,7 @@ CUTS=[
  ('lines',66,1,'Ⅷ   /   FILE AND DIAGONAL','车象易位','先避开正十字。\n再换个方向，躲掉\n1.15 秒后的斜线。','dial2',3),
  ('bell',74,1,'Ⅸ   /   HOLLOW TOLL','空心丧钟','躲进空心处，\n等外环消失，\n迅速离开钟心。','dial1',5),
  ('last',102,1,'Ⅹ   /   REINFORCEMENTS','两军交锋','21 名幸存者，\n加上 22 名新援军。\n这一刻，43 名机兵\n在场上厮杀。','man21',4),
- ('fall',51,.68,'Ⅺ   /   THE LAST SECOND','钟声落幕','战斗结束。\n临时部队全部散架。\n带走借秒怀表，\n为自己留一条退路。','relic1',11)
+ ('fall',51,.68,'Ⅺ   /   THE LAST SECOND','钟声落幕','战斗结束。\n临时部队全部散架。\n带上王印，\n还有国王和皇后的蓝图。','relic1',11)
 ]
 theme={'bg':'#15131b','box':'#201c25','ink':'#faebd3','gold':'#eec582','copper':'#8c643f','gray':'#d7c6b6','jade':'#85dfda','red':'#fa8069'}
 TOTAL=sum(c[1] for c in CUTS)

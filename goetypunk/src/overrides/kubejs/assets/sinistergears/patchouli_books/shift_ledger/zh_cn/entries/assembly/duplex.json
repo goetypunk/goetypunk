@@ -1,0 +1,44 @@
+{
+  "name": "双线工坊",
+  "category": "sinistergears:assembly",
+  "icon": "create:schematicannon",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:schematicannon",
+      "text": "蓝图 sg_07_duplex_foundry$(br)宽 7 格，深 3 格，高 5 格。$(br)用蓝图加农炮搭建需另备火药。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "机械手 6 个，动力冲压机 2 台$(br)齿轮 7 个，传动杆 4 根$(br)传送带 2 条$(br)安山漏斗 2 个，漏斗 8 个$(br)木桶 10 个，黄铜块 2 个$(br)灯笼和灵魂灯笼各 1 盏$(br2)另备动力源和接入用的传动杆。",
+      "title": "备料（共 45 件）"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/hearts.png"
+      ],
+      "text": "认准普通灯笼，这一侧做铁皮心脏。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)下方$()放精密构件。$(br2)$(bold)上方$()从进料端起，依次放缚魂齿轮、红石粉和丧钟薄板。$(br2)普通灯笼下收货。",
+      "title": "铁皮心脏线"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/cores.png"
+      ],
+      "text": "蓝色的灵魂灯笼标着活力核心的出料口。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "下方放空法术聚晶。上方依次放母模、缚魂齿轮和黄铜板。$(br2)两条线共用一根传动杆，传送带都朝各自的灯笼送货。",
+      "title": "活力核心线"
+    }
+  ]
+}

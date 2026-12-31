@@ -1,5 +1,5 @@
 {
-  "name": "活力核心的母模",
+  "name": "批量制作活力核心",
   "category": "sinistergears:assembly",
   "icon": "goety:animation_core",
   "sortnum": 1,
@@ -11,17 +11,17 @@
     {
       "type": "patchouli:spotlight",
       "item": "goety:animation_core",
-      "text": "活力仪式制得的第一颗活力核心留作生产线的母模。它也能唤醒机兵，需与成品分开存放。那晚库门落了锁，里头也响了一声。"
+      "text": "活力仪式做出的第一颗核心适合留作母模，往后可以批量生产。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:incomplete_core",
-      "text": "只给第一台普通机械手放一颗母模。空法术聚晶从掌下经过，变成待铆合的活力核心。母模仍在手里。"
+      "text": "机械手用母模把空法术聚晶加工成半成品，母模可以反复用。"
     },
     {
       "type": "patchouli:text",
-      "text": "第二台机械手装缚魂齿轮，第三台装黄铜板。末端冲压一次，每轮出一颗新的活力核心。$(br2)$(l:sinistergears:assembly/duplex)灵魂灯笼下收核心。$()",
-      "title": "一轮一颗"
+      "text": "装上缚魂齿轮和黄铜板，冲压一次就能成形。$(br2)$(l:sinistergears:assembly/duplex)双线工坊$()的成品在灵魂灯笼下方。",
+      "title": "每轮产出一颗"
     }
   ]
 }

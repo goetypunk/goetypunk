@@ -4,7 +4,8 @@ from pathlib import Path
 from collections import Counter
 
 project=Path(__file__).resolve().parents[1]
-version='1.5.0-preview.3'
+import re
+version=re.search(r"(?m)^version\s*=\s*'([0-9.]+)'",(project/'build.gradle').read_text('utf8'))[1]
 jar=Path(sys.argv[1]) if len(sys.argv)>1 else project/'build/libs'/('sinistergears-1.20.1-'+version+'.jar')
 res=project/'src/main/resources'
 assets=res/'assets/sinistergears'
@@ -63,17 +64,19 @@ langs=[obj(assets/'lang'/(code+'.json')) for code in ('en_us','zh_cn')]
 assert langs[0].keys()==langs[1].keys()
 for code,lang in zip(('en_us','zh_cn'),langs):
     keys=['host1','host2','host3','host4','hot','needle','early1','late1','early2','late2']
-    keys+=[p+str(n) for n in range(5) for p in ('clock','selected')]
+    keys+=['afraid','watch_hint','resume_hint','vote_hint','voted','vote','watching','leave_view','white_turn','zoom_hint']
+    assert not any('gambit.sinistergears.'+p+str(n) in lang for n in range(5) for p in ('clock','selected'))
+    assert all(lang['adv.sinistergears.'+k].strip() for k in ('find_sunken_court','defeat_counterking'))
     keys+=[p+str(n)+s for p in ('strings','bastion','spiral','decree','warning') for n in range(1,5) for s in ('','b')]
     assert all(lang['gambit.sinistergears.'+k].strip() for k in keys)
     entries=[obj(p) for p in (assets/'patchouli_books/shift_ledger'/code/'entries').rglob('*.json')]
-    assert len(entries)==28 and sum(len(e['pages']) for e in entries)==138
+    assert len(entries)==31 and sum(len(e['pages']) for e in entries)==160
     assert not any('spawn_egg' in json.dumps(e) for e in entries)
     for entry in entries:
         for page in entry['pages']:
             for img in page.get('images',[]):
                 if img.startswith('sinistergears:'):assert (assets/img.partition(':')[2]).is_file(),img
-    print(code,len(lang),'translations; 28 entries, 138 pages')
+    print(code,len(lang),'translations; 31 entries, 160 pages')
 studio=project/'gallery/沉日铸庭/动作工程'
 total=0
 for i,role in enumerate(ids):

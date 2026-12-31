@@ -35,31 +35,27 @@ public final class ClockScreen extends Screen {
     private static boolean preferMap;
     private boolean aerial;
     private int missingFrames;
-    private boolean skippedTurn;
-
-    // The automatic overhead camera otherwise hides the entire change of
-    // faces. No artificial lock is set on the server. An ordinary click,
-    // a key or the overturn button works from the very first frame.
-    public boolean royalReveal(){
-        if(skippedTurn || host.guise()!=4 || seen==null || !seen.active() || width<300)return false;
-        return host.muster(0)<MusterTiming.DURATION;
+    private boolean voted;
+    private boolean white(){
+        return minecraft!=null && minecraft.player!=null && minecraft.player.getUUID().equals(host.playerId());
     }
-    private void skipReveal(){send(Gambit.Decision.SKIP);skippedTurn=true;view.invalidate();}
-    private void revealHud(GuiGraphics g,int mx,int my){
-        int w=rim(),x=sideX(),y=footY();
-        g.fillGradient(0,height-49,width,height,0x00080a11,0xea080a11);
-        plaque(g,6,y-10,w,20,0xce171526,0xffbc8d55);
-        text(g,line("join"),6+w/2,y,w-6,CREAM,.93f);
-        String title=host.muster(0)>=0?(round==1?"summon":"summon2"):
-                host.procession(0)>=0?(round==1?"walk":"walk2"):round==1?"entrance":"bar4_2";
-        text(g,line(title),width/2,y,width-2*w-38,GOLD,1.12f);
-        plaque(g,width-w-6,y-10,w,20,flip(mx,my)?0xf2bc3c2c:0xed732532,0xffda9755);
-        text(g,line(seen.result==0?"flip":"ending"),x,y,w-8,CREAM,1f);
-        if(flip(mx,my)){
-            plaque(g,width-w-6,y-41,w,29,0xdc1c1219,0xff9d7239);
-            text(g,line(round==2?"late_cost1":"cost1"),x,y-33,w-8,RED,.84f);
-            text(g,line(round==2?"late_cost2":"cost2"),x,y-20,w-8,RED,.84f);
+    public boolean royalReveal(){return host.voting();}
+    private boolean mayVote(){return minecraft.player!=null && !minecraft.player.isSpectator();}
+    private void skipReveal(){
+        if(!voted && mayVote() && royalReveal()){
+            send(Gambit.Decision.SKIP);
+            voted=true;
         }
+    }
+    private int voteWidth(){return Math.min(width-20,174);}
+    private boolean voteButton(double x,double y){
+        return inside(x,y,(width-voteWidth())/2,8,voteWidth(),20);
+    }
+    private void revealHud(GuiGraphics g,int mx,int my){
+        if(!mayVote())return;
+        int w=voteWidth();
+        plaque(g,(width-w)/2,8,w,20,voteButton(mx,my)?0xf0574127:0xd313121c,0xffbb8346);
+        text(g,line(voted?"voted":"vote",host.voteCount(),Math.max(1,host.voters())),width/2,18,w-8,voted?JADE:CREAM,.93f);
     }
     private final FoundryCamera view=new FoundryCamera();
     public boolean floorView(){return aerial || royalReveal();}
@@ -97,11 +93,11 @@ public final class ClockScreen extends Screen {
         if(next==seen) return;
         seen=next;
         pick=upgrade=-1;
-        legal=next!=null && next.active()?next.board.legal():List.of();
+        legal=white() && next!=null && next.active()?next.board.legal():List.of();
     }
     @Override public void tick(){
         if(host.isRemoved() || !host.isAlive() || !host.playing() || host.round()!=round ||
-                minecraft.player==null || !minecraft.player.isAlive() || !minecraft.player.getUUID().equals(host.playerId())){
+                !host.mayView(minecraft.player)){
             onClose();return;
         }
         update();
@@ -121,19 +117,20 @@ public final class ClockScreen extends Screen {
     }
     private int actionHeight(){return Math.min(20,Math.max(15,ph/12));}
     private boolean flip(double x,double y){
-        if(aerial || royalReveal())return inside(x,y,sideX()-rim()/2,footY()-10,rim(),20);
+        if(!white() || royalReveal())return false;
+        if(aerial)return inside(x,y,sideX()-rim()/2,footY()-10,rim(),20);
         return inside(x,y,panel+8,flipY()-actionHeight()/2,pw-16,actionHeight());
     }
     private boolean toggle(double x,double y){
         if(aerial)return inside(x,y,6,footY()-10,rim(),20);
         return inside(x,y,panel+8,py+ph-60,pw-16,14);}
     private void send(int m){
-        if(seen==null || seen.result!=0) return;
+        if(seen==null || seen.result!=0 || m!=Gambit.Decision.SKIP && (!white() || royalReveal()))return;
         new Gambit.Decision(host.getUUID(),round,seen.board.ply,m).send();
         pick=upgrade=-1;
     }
     private void choose(int sq){
-        if(seen==null || !seen.active()) return;
+        if(!white() || royalReveal() || seen==null || !seen.active()) return;
         if(pick==sq || sq<0){pick=upgrade=-1;return;}
         if(seen.board.at(sq)>0){
             pick=sq;
@@ -151,11 +148,19 @@ public final class ClockScreen extends Screen {
         if(!inside(x,y,base+2*cell,top+size/2-cell/2,cell*4,cell)) return -1;
         return OFFERS[(int)(x-base-2*cell)/cell];
     }
+    @Override public boolean mouseScrolled(double x,double y,double delta){
+        if(!aerial || royalReveal())return super.mouseScrolled(x,y,delta);
+        view.zoom(x,y,delta);
+        keys=false;
+        return true;
+    }
     @Override public boolean mouseClicked(double x,double y,int button){
         update();keys=false;
-        if(royalReveal() && (button==1 || button==0 && !flip(x,y))){
-            skipReveal();return true;
+        if(royalReveal()){
+            if(button==1 || button==0 && voteButton(x,y))skipReveal();
+            return true;
         }
+        if(button==2 && aerial){view.recenter();keys=false;return true;}
         if(button==1){pick=upgrade=-1;return true;}
         if(button!=0 || seen==null) return false;
         if(flip(x,y)){send(Gambit.Decision.OVERTURN);return true;}
@@ -175,9 +180,12 @@ public final class ClockScreen extends Screen {
     }
     @Override public void mouseMoved(double x,double y){keys=false;}
     @Override public boolean keyPressed(int key,int scan,int mods){
+        if(key==GLFW.GLFW_KEY_ESCAPE && upgrade<0 || ClockClient.boardKey(key,scan)){
+            onClose();return true;
+        }
         if(royalReveal()){
-            skipReveal();
-            if(key!=GLFW.GLFW_KEY_ESCAPE && key!=GLFW.GLFW_KEY_V && key!=GLFW.GLFW_KEY_TAB)return true;
+            if(key==GLFW.GLFW_KEY_SPACE || key==GLFW.GLFW_KEY_ENTER)skipReveal();
+            return true;
         }
         if(upgrade>=0){
             int role=switch(key){
@@ -435,11 +443,11 @@ public final class ClockScreen extends Screen {
         int shift=crest>21?crest:0;
         if(shift>0) image(g,SEALS[host.guise()],panel+(pw-crest)/2,py+6,crest,crest,128,128);
         int y=py+shift+13;
-        center(g,line((round==1?"early":"late")+(host.guise()==0?"":host.guise())),y,GOLD);
+        center(g,line((round==1?"early":"late")+(host.guise()==0?"":host.guise()),host.chessRating()),y,GOLD);
         int move=seen.move==0?seen.last:seen.move;
         String u=move==0?"—":uci(move);
         if(move!=0) u=u.substring(0,2)+"–"+u.substring(2);
-        String key=seen.move!=0?seen.victim>=0?"taking":"moving":seen.board.turn<0?"thinking":seen.board.checked()?"check":"turn";
+        String key=seen.move!=0?seen.victim>=0?"taking":"moving":seen.board.turn<0?"thinking":seen.board.checked()?"check":white()?"turn":"white_turn";
         center(g,seen.result==0?line(key):line("result"+seen.result),y+13,seen.board.checked()?RED:JADE);
         center(g,Component.literal((seen.board.ply/2+1)+"  ·  "+u),y+25,MUTE);
         int space=py+ph-64-(y+32);
@@ -454,12 +462,17 @@ public final class ClockScreen extends Screen {
         tally(g,1,lower);
         int focus=hover>=0 && seen.board.at(hover)!=0?hover:pick;
         if(space>115){
-            var name=focus>=0?line("on",square(focus),roleName(seen.board.at(focus))):line("select");
+            var name=focus>=0?line("on",square(focus),roleName(seen.board.at(focus))):line(white()?"select":"watching");
             center(g,name,py+ph-70,CREAM);
         }
         boolean highlight=toggle(mx,my);
         g.fill(panel+8,py+ph-60,panel+pw-8,py+ph-46,highlight?0xff674738:0xff2e2832);
         center(g,line(flat?"sculpt":"flat"),py+ph-53,highlight?CREAM:MUTE);
+        if(!white()){
+            center(g,line("watching"),py+ph-33,JADE);
+            center(g,line("leave_view"),flipY(),CREAM);
+            return;
+        }
         center(g,line(round==2?"late_cost1":"cost1"),py+ph-39,0xfffba386);
         center(g,line(round==2?"late_cost2":"cost2"),py+ph-29,0xfffba386);
         boolean over=flip(mx,my);
@@ -508,9 +521,9 @@ public final class ClockScreen extends Screen {
         int logo=Math.min(45,h-51);
         if(logo>=12)image(g,SEALS[host.guise()],x-logo/2,13,logo,logo,128,128);
         text(g,host.getDisplayName(),x,h-30,wide,CREAM,1.15f);
-        text(g,line((round==1?"early":"late")+(host.guise()==0?"":host.guise())),x,h-15,wide,GOLD,.92f);
-        text(g,line("floorName"),x,h-3,wide,MUTE,.81f);
-        String state=seen.move!=0?seen.victim>=0?"taking":"moving":seen.board.turn<0?"thinking":seen.board.checked()?"check":"turn";
+        text(g,line((round==1?"early":"late")+(host.guise()==0?"":host.guise()),host.chessRating()),x,h-15,wide,GOLD,.92f);
+        text(g,line("zoom_hint"),x,h-3,wide,MUTE,.81f);
+        String state=seen.move!=0?seen.victim>=0?"taking":"moving":seen.board.turn<0?"thinking":seen.board.checked()?"check":white()?"turn":"white_turn";
         plaque(g,width-w-6,8,w,77,0xe0121119,0xffac7948);
         text(g,line(state),right,23,wide,seen.board.checked()?RED:JADE,1.07f);
         int last=seen.move!=0?seen.move:seen.last;
@@ -550,7 +563,7 @@ public final class ClockScreen extends Screen {
         }
         int focus=hover>=0 && seen.board.at(hover)!=0?hover:pick;
         if(height>210){
-            var info=focus>=0?line("on",square(focus),roleName(seen.board.at(focus))):line("select");
+            var info=focus>=0?line("on",square(focus),roleName(seen.board.at(focus))):line(white()?"select":"watching");
             plaque(g,6,fy-68,w,21,0xc3111719,0xff644837);
             text(g,info,x,fy-57,wide,JADE,.94f);
         }
@@ -559,11 +572,17 @@ public final class ClockScreen extends Screen {
         text(g,line("paperView"),x,fy-24,wide,CREAM,.94f);
         plaque(g,6,fy-10,w,20,toggle(mx,my)?0xf0574127:0xe114121a,0xffa9743f);
         text(g,line(flat?"sculpt":"flat"),x,fy,wide,CREAM,.94f);
-        plaque(g,width-w-6,fy-44,w,31,0xcd160f17,0xff6a3827);
-        text(g,line(round==2?"late_cost1":"cost1"),right,fy-34,wide,0xffffb38c,.9f);
-        text(g,line(round==2?"late_cost2":"cost2"),right,fy-23,wide,0xffffb38c,.9f);
-        plaque(g,width-w-6,fy-10,w,20,flip(mx,my)?0xf2bc3c2c:0xed732532,0xffda9755);
-        text(g,line(seen.result==0?"flip":"ending"),right,fy,wide,CREAM,1f);
+        if(white()){
+            plaque(g,width-w-6,fy-44,w,31,0xcd160f17,0xff6a3827);
+            text(g,line(round==2?"late_cost1":"cost1"),right,fy-34,wide,0xffffb38c,.9f);
+            text(g,line(round==2?"late_cost2":"cost2"),right,fy-23,wide,0xffffb38c,.9f);
+            plaque(g,width-w-6,fy-10,w,20,flip(mx,my)?0xf2bc3c2c:0xed732532,0xffda9755);
+            text(g,line(seen.result==0?"flip":"ending"),right,fy,wide,CREAM,1f);
+        }else{
+            plaque(g,width-w-6,fy-24,w,34,0xcd160f17,0xff6a3827);
+            text(g,line("watching"),right,fy-15,wide,JADE,.94f);
+            text(g,line("leave_view"),right,fy,wide,CREAM,.91f);
+        }
         if(upgrade>=0){
             int old=left;
             left=(width-size)/2;
@@ -591,9 +610,8 @@ public final class ClockScreen extends Screen {
         update();
         if(seen==null) return;
         if(royalReveal()){
-            if(view.ready()){revealHud(g,mx,my);return;}
-            if(++missingFrames<=8)return;
-            skipReveal();
+            revealHud(g,mx,my);
+            return;
         }
         hover=keys?keyboard:cellAt(mx,my);
         if(aerial){

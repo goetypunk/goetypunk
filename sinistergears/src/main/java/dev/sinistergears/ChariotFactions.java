@@ -17,6 +17,10 @@ import java.util.UUID;
 final class ChariotFactions {
     private ChariotFactions() {}
 
+    static boolean sameParty(Player first,Player second) {
+        return Parties.friendly(first.getServer(), first.getUUID(), second.getUUID());
+    }
+
     static boolean canHit(CourtServant ram, LivingEntity victim) {
         if (ram == victim || !victim.isAlive() || victim.isSpectator() || !victim.isAttackable()
                 || victim instanceof ArmorStand || victim.level() != ram.level()

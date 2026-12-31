@@ -6,15 +6,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "sinistergears:borrowed_second"
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "sinistergears:regent_signet"
         }
       ]
@@ -25,7 +16,12 @@
         {
           "type": "minecraft:item",
           "name": "sinistergears:false_king_blueprint"
-        },
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
           "type": "minecraft:item",
           "name": "sinistergears:iron_queen_blueprint"

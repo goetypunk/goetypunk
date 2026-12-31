@@ -96,6 +96,9 @@ public final class SinisterGears {
         CourtBlueprint.register();
         RuinSentry.install();
         Gambit.register();
+        CrownBolt.init();
+        RoyalOrder.init();
+        RoyalSounds.SOUNDS.register(bus);
         BuriedCourt.register(bus);
         DerelictWorks.register(bus);
         TABS.register("workshop", () -> CreativeModeTab.builder().title(Component.translatable("tab.sinistergears"))

@@ -2,7 +2,6 @@ package dev.sinistergears;
 
 import com.Polarice3.Goety.common.entities.ally.Summoned;
 import com.Polarice3.Goety.common.items.ServantSpawnEggItem;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.*;
@@ -36,11 +35,7 @@ public final class ServantEgg extends ServantSpawnEggItem {
     static void tab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey()==CreativeModeTabs.SPAWN_EGGS) for (var item: EGGS) event.accept(item.get());
     }
-    @Override public void appendHoverText(ItemStack stack,Level level,List<Component> lines,TooltipFlag flags) {
-        super.appendHoverText(stack,level,lines,flags);
-        if (piece!=null && piece.limit>0) lines.add(Component.translatable("egg.sinistergears.limit",piece.limit)
-                .withStyle(ChatFormatting.GRAY));
-    }
+
 
     // Goety attaches the owner after spawning. Reject a full roster first so
     // sneaking at the limit cannot leave an unintended neutral unit behind.

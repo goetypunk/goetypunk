@@ -1,0 +1,78 @@
+{
+  "name": "法术书与装备升级",
+  "icon": "irons_spellbooks:arcane_anvil",
+  "category": "irons_spellbooks:root",
+  "sortnum": -1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "奥术铁砧",
+      "text": "同种同级的卷轴，两张能合成一张高一级的。奥术铁砧还能安装升级法球，给武器附上法术。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:arcane_anvil"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "远古法典",
+      "text": "远古法典和龙鳞法术书各需一本颓残之书。去远古城市找找。",
+      "recipe": "irons_spellbooks:netherite_spell_book"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:dragonskin_spell_book",
+      "text": "还要六片龙鳞和两块黑曜石。龙鳞由末影龙掉落。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:cryomancer_helmet_crafting",
+      "recipe2": "irons_spellbooks:pyromancer_helmet_crafting",
+      "title": "流派套装"
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "冰霜术士套装",
+      "entity": "minecraft:armor_stand{ArmorItems:[{id:'irons_spellbooks:cryomancer_boots',Count:1b},{id:'irons_spellbooks:cryomancer_leggings',Count:1b},{id:'irons_spellbooks:cryomancer_chestplate',Count:1b},{id:'irons_spellbooks:cryomancer_helmet',Count:1b}],NoBasePlate:1b}",
+      "text": "同一顶巫师头盔，配冰霜符文能做兜帽，换炽焰符文就能做法帽。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "irons_spellbooks:upgrade_orb",
+      "title": "升级法球",
+      "text": "八枚同种符文决定法球的流派。做好后，在奥术铁砧上装到盔甲或法术书里。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "irons_spellbooks:upgrade_orb",
+      "recipe2": "irons_spellbooks:fire_upgrade_orb"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "寻找秘银",
+      "enable_visualize": false,
+      "multiblock": {
+        "pattern": [
+          [
+            " D S ",
+            "DA0PF"
+          ]
+        ],
+        "mapping": {
+          "D": "minecraft:deepslate",
+          "A": "irons_spellbooks:deepslate_mithril_ore",
+          "P": "irons_spellbooks:armor_pile",
+          "S": "minecraft:soul_sand",
+          "F": "minecraft:soul_fire"
+        }
+      },
+      "text": "秘银藏在主世界 Y=-38 以下的岩层里。记得带下界合金镐。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "irons_spellbooks:citadel_keeper",
+      "text": "打碎下界的「散落的盔甲」会唤醒远古骑士。它有机会掉落灰烬源质。"
+    }
+  ]
+}

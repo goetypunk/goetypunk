@@ -1,0 +1,28 @@
+{
+  "name": "缄魂匣",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:reliquary",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:reliquary",
+      "text": "缄魂匣最多存 1000 点灵魂能量（SE），与灵魂吸收器通用燃料。每 5 刻吸收一份，存不下就停。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:wraith_briquette",
+      "text": "怨烬煤饼不用加热就能搅拌制成。每块提供 12 SE，灵魂吸收器也能用。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:soul_sand",
+      "text": "一块灵魂沙能提供 25 SE。拿图腾存取灵魂，整匣搬走也不会损失储量。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:comparator",
+      "text": "比较器能读出匣里的灵魂储量或车床的出料量，信号强度为 0 到 15 级。别把信号接回车床，会停机。"
+    }
+  ]
+}

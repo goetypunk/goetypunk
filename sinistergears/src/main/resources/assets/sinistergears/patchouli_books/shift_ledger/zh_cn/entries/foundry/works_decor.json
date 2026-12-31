@@ -1,13 +1,13 @@
 {
-  "name": "废厂装饰",
+  "name": "废厂装饰方块",
   "category": "sinistergears:foundry",
   "icon": "sinistergears:pressure_dial",
   "sortnum": 12,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "旧厂的五金",
-      "text": "废旧工业设施里的装饰方块可用镐回收，也能在工作台制作。法兰束管和束槽铁柱沿放置面转向。压力表和齿轮浮雕朝向放置者。表盘和管道只作装饰，两种笼灯都能照明。$(br2)走廊尽头是堵实墙。灯下却有一道半开的门影。"
+      "title": "放置与朝向",
+      "text": "废厂装饰都能用镐回收，也能合成。放下压力表和齿轮浮雕时，正面朝你。两种笼灯都能照明。"
     },
     {
       "type": "patchouli:crafting",

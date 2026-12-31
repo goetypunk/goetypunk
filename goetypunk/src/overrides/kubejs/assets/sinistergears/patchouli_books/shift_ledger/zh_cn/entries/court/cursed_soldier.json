@@ -1,0 +1,75 @@
+{
+  "name": "诅咒机兵",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:cursed_soldier_blueprint",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:cursed_soldier",
+      "scale": 1.15,
+      "text": "生命 44　护甲 8$(br)近战伤害 9，数量不限。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:cursed_soldier_blueprint",
+      "text": "废厂守卫有 35% 的概率掉落诅咒机兵蓝图。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "   "
+          ],
+          [
+            "TI "
+          ],
+          [
+            "W0X"
+          ],
+          [
+            " IC"
+          ],
+          [
+            "   "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "T": "minecraft:iron_bars"
+        }
+      },
+      "enable_visualize": false,
+      "text": "连同心脏共 7 块。见思索第 1 幕。",
+      "advancement": "sinistergears:blueprints/cursed_soldier"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 3 × 高 3 × 深 1$(br2)1 × 铁皮心脏$(br)1 × 咒纹机壳$(br)1 × 小齿轮$(br)2 × 铁块$(br)1 × 切制铜块$(br)1 × 铁栏杆",
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/cursed_soldier"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "心脏在前排，从左数第 2 列，从下数第 2 层。",
+      "title": "心脏位置",
+      "advancement": "sinistergears:blueprints/cursed_soldier"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每剑造成 9 点伤害。盾牌能挡三次攻击，挨打后会逐渐碎裂。盾上还有几枚亮铆钉，就能再挡几次。",
+      "title": "看盾牌判断耐久"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:cursed_ingot",
+      "text": "每锭诅咒金属回复 11 点生命，补一次格挡。盾碎了也能修。"
+    }
+  ]
+}

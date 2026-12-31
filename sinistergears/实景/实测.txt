@@ -1,0 +1,99 @@
+
+A
+SG CRYPT PASS staged physical chess floor
+SG CRYPT PASS independent second ServerPlayer present in the arena
+SG CRYPT PASS entrance rejects moves and overturn
+SG CRYPT PASS witness has voting rights
+SG CRYPT PASS one of two votes and duplicate cannot skip
+SG CRYPT PASS two distinct votes unlock chess
+SG CRYPT PASS witness cannot move or overturn
+SG CRYPT PASS observer outside portable arena excluded
+SG CRYPT PASS challenger can overturn after skip
+SG CRYPT PASS Goety boss interval is 15 ticks
+SG CRYPT PASS hits at 0 and 8 only; ticks 1-7 blocked including stronger hit at 5
+SG CRYPT PHOTO vigil-cleave.png impact +6.120014
+SG CRYPT PHOTO vigil-stomp.png impact +8.060017
+SG CRYPT PASS all 625 sampled floor blocks unchanged
+SG CRYPT PASS no real falling blocks or items
+SG CRYPT PASS half-health transition requires another vote
+SG VIGIL client requested skip via right click
+SG CRYPT PASS single client network vote skipped second entrance
+SG CRYPT END
+
+WatchA
+SG CRYPT PASS staged spectator court
+SG CRYPT PASS second ServerPlayer woke the king and holds white
+SG CRYPT PASS eligible observer keeps own camera without pressing G
+SG CRYPT PASS observer pressed G to join
+SG CRYPT PASS observer sees active board
+SG CRYPT PHOTO watch-view.png
+SG CRYPT PASS watcher cannot move or overturn
+SG CRYPT PASS G exits without resigning or forced reopen
+SG CRYPT PASS G rejoins the same game
+SG CRYPT PASS server retained white and untouched board
+SG CRYPT PASS challenger initiated e4xd5
+SG CRYPT PASS one white prize after live capture
+SG CRYPT PASS one reinforcement deployed at settlement
+SG CRYPT PASS captured pawn belongs only to initial challenger
+SG CRYPT PASS rejected both observer ownership transfers
+SG CRYPT PASS observer client sees original player as white reinforcement owner
+SG CRYPT PASS ownership retained on subsequent ticks; observer UI closed at settlement
+SG CRYPT PASS initial approach earned discovery
+SG CRYPT PASS no kill credit while alive
+SG CRYPT PASS second round before final blow
+SG CRYPT PASS original allegiance survives second settlement
+SG CRYPT PASS reducing health alone did not award victory
+SG CRYPT PASS observer landed lethal hit as combat participant
+SG CRYPT PASS original duelist awarded victory at death without loot
+SG CRYPT PASS attacking player awarded victory at death without loot
+SG CRYPT END
+
+ZoomA
+SG CRYPT PASS full tomb placed
+SG CRYPT PASS real grand board attached
+SG CRYPT PASS server accepted skip before zoom
+SG CRYPT PASS default projection and hit agree for 64 visible square centres
+SG CRYPT PASS default height 31.99999988079071
+SG CRYPT PASS positive wheel accepted
+SG CRYPT PHOTO zoom-default.png
+SG CRYPT PASS near projection and hit agree for 64 visible square centres
+SG CRYPT PASS positive wheel approaches board 24.000002103580556
+SG CRYPT PASS middle click accepted
+SG CRYPT PHOTO zoom-near.png
+SG CRYPT PASS middle click restored height 31.999997110890433
+SG CRYPT PASS negative wheel accepted
+SG CRYPT PASS far projection and hit agree for 64 visible square centres
+SG CRYPT PASS negative wheel retreats from board 35.99999882030545
+SG CRYPT PHOTO zoom-far.png
+SG CRYPT PASS server confirmed e2-e4 at far zoom
+SG CRYPT END
+
+TreatyA
+SG CRYPT PASS localized tooltip item.sinistergears.regent_signet lines=1
+SG CRYPT PASS localized tooltip item.sinistergears.corvid_focus lines=5
+SG CRYPT PASS localized tooltip item.sinistergears.flywheel_focus lines=5
+SG CRYPT PASS localized tooltip item.sinistergears.polarity_focus lines=5
+SG CRYPT PASS empty-sky cast at the player's feet without a court or servants
+SG CRYPT PASS 25-second cooldown prevents recast
+SG CRYPT PASS caster can walk away before the first beat
+SG CRYPT PASS scoreboard ally placed in a diagonal tile
+SG CRYPT PASS team permits friendly fire, PvP enabled
+SG CRYPT PASS ordinary PvP hit after spawn protection: SealTeammate
+SG CRYPT PASS ordinary PvP hit after spawn protection: SealFriend
+SG CRYPT PASS ordinary PvP hit after spawn protection: SealStranger
+SG CRYPT PASS caster alone registered the friend in Goety
+SG CRYPT PASS stranger has no team or Goety entry
+SG CRYPT PASS caster has left the original square
+SG CRYPT PASS fixed 5x5 signet footprint age 23 center [] with pig, cow, owned cat, team and boundary controls
+SG CRYPT PASS caster has left the original square
+SG CRYPT PASS fixed 5x5 signet footprint age 25 center [Hit[age=24, amount=20.0]] with pig, cow, owned cat, team and boundary controls
+SG CRYPT PHOTO signet-diagonal.png age 26
+SG CRYPT PASS caster has left the original square
+SG CRYPT PASS fixed 5x5 signet footprint age 43 center [Hit[age=24, amount=20.0]] with pig, cow, owned cat, team and boundary controls
+SG CRYPT PASS caster has left the original square
+SG CRYPT PASS fixed 5x5 signet footprint age 45 center [Hit[age=24, amount=20.0], Hit[age=44, amount=24.0]] with pig, cow, owned cat, team and boundary controls
+SG CRYPT PASS player HP after cross, teammate 100.0 Goety friend 100.0 stranger 76.0
+SG CRYPT PHOTO signet-cross.png age 46
+SG CRYPT PASS caster has left the original square
+SG CRYPT PASS fixed 5x5 signet footprint age 59 center [Hit[age=24, amount=20.0], Hit[age=44, amount=24.0]] with pig, cow, owned cat, team and boundary controls
+SG CRYPT END

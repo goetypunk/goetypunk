@@ -3,19 +3,15 @@ package dev.sinistergears;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import vazkii.patchouli.api.PatchouliAPI;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -93,7 +89,7 @@ public final class ClientEvents {
         PatchouliAPI.get().openBookGUI(SinisterGears.id("shift_ledger"));
     }
     @Mod.EventBusSubscriber(modid = SinisterGears.ID, value = Dist.CLIENT)
-    public static final class Tooltips {
+    public static final class SealedControls {
         @SubscribeEvent public static void hideInside(RenderLivingEvent.Pre<?,?> event) {
             var target=event.getEntity();
             if (QueenServant.sealed(target) && target.getVehicle() instanceof QueenServant queen
@@ -112,16 +108,6 @@ public final class ClientEvents {
                 event.setCanceled(true);
             }
         }
-        @SubscribeEvent public static void hover(ItemTooltipEvent event) {
-            var stack = event.getItemStack();
-            String key = stack.getDescriptionId();
-            if (!key.startsWith("item.sinistergears.") && !key.startsWith("block.sinistergears.")) return;
-            for (int i = 1; i <= 2; i++)
-                if (I18n.exists(key + ".tip" + i))
-                    event.getToolTip().add(Component.translatable(key + ".tip" + i).withStyle(i == 1 ? ChatFormatting.AQUA : ChatFormatting.GRAY));
-            if (stack.is(SinisterGears.RELIQUARY.get().asItem()) && stack.getTagElement("BlockEntityTag") != null)
-                event.getToolTip().add(Component.translatable("hint.sinistergears.reserve",
-                        stack.getTagElement("BlockEntityTag").getInt("Souls"), ReliquaryEntity.CAPACITY).withStyle(ChatFormatting.DARK_AQUA));
-        }
+
     }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "第一夜",
+  "name": "入门",
   "category": "sinistergears:foundry",
   "icon": "sinistergears:shift_ledger",
   "sortnum": 0,
@@ -7,22 +7,22 @@
     {
       "type": "patchouli:crafting",
       "recipe": "sinistergears:shift_ledger",
-      "text": "书、齿轮和骨粉可在工作台合成夜班簿。对空右击翻阅。持簿右击铁皮心脏查缺口，右击机兵查维修。"
+      "text": "拿《夜班簿》右击铁皮心脏，能查出搭机兵时漏放了哪些方块。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "sinistergears:hexed_casing",
-      "text": "一份配料能做两个咒纹机壳，摄魂车床和缄魂匣各用一个。用铁锭试车，成品应是诅咒金属锭。"
+      "text": "一次做出的两个咒纹机壳，正好够做一台车床和一只缄魂匣。"
     },
     {
       "type": "patchouli:text",
-      "text": "入夜，厂房的窗一扇扇亮了。空荡的更衣室里，一件工装缓缓卷起了两只袖口。$(br2)$(l:sinistergears:foundry/machines)① 安装两台机器$()$(br)$(l:sinistergears:foundry/reserve)② 存入灵魂$()$(br)$(l:sinistergears:foundry/cogs)③ 做出第一枚缚魂齿轮$()$(br)$(l:sinistergears:assembly/heart)④ 装配铁皮心脏$()$(br)$(l:sinistergears:court/plans)⑤ 唤醒一名诅咒机兵$()",
-      "title": "值班次序"
+      "text": "试车带一锭铁就够。加工出的诅咒金属能做薄板和齿轮。$(br2)$(l:sinistergears:foundry/machines)安装摄魂车床和缄魂匣$()$(br)$(l:sinistergears:foundry/reserve)给缄魂匣补充灵魂$()$(br)$(l:sinistergears:foundry/cogs)制作缚魂齿轮$()$(br)$(l:sinistergears:assembly/heart)装配铁皮心脏$()$(br)$(l:sinistergears:court/plans)搭建并唤醒机兵$()",
+      "title": "从铁锭到机兵"
     },
     {
       "type": "patchouli:text",
-      "text": "目录通往各章，点击青色字可直接跳转。长按 W 查看摄魂车床、缄魂匣、铁皮心脏或缠魂机械手的思索演示。$(br2)$(l:sinistergears:foundry/engine)用灵魂驱动工坊$()$(br)$(l:sinistergears:assembly/duplex)双线工坊与蓝图炮$()$(br)$(l:sinistergears:magic/corvid_focus)铜羽报丧鸦的收货站$()$(br)$(l:sinistergears:service/repair)喂食与裂纹$()$(br)$(l:sinistergears:service/help)工坊排障$()",
-      "title": "常用页"
+      "text": "点青色文字可跳转。物品有「思索」时，长按 W 看演示。$(br2)$(l:sinistergears:foundry/engine)用魂焰引擎供能$()$(br)$(l:sinistergears:assembly/duplex)搭建双线工坊$()$(br)$(l:sinistergears:magic/corvid_focus)让报丧鸦帮你收货$()$(br)$(l:sinistergears:service/repair)修理机兵$()$(br)$(l:sinistergears:service/help)常见问题$()",
+      "title": "常用条目"
     }
   ]
 }

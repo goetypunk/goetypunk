@@ -76,7 +76,7 @@ public final class Gambit {
     }
     static void attributes(EntityAttributeCreationEvent e){
         e.put(BOSS.get(),Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH,400).add(Attributes.ARMOR,15).add(Attributes.ARMOR_TOUGHNESS,6)
+                .add(Attributes.MAX_HEALTH,800).add(Attributes.ARMOR,15).add(Attributes.ARMOR_TOUGHNESS,6)
                 .add(Attributes.ATTACK_DAMAGE,16).add(Attributes.KNOCKBACK_RESISTANCE,.96)
                 .add(Attributes.MOVEMENT_SPEED,.255).add(Attributes.FOLLOW_RANGE,48).build());
     }
@@ -131,6 +131,16 @@ public final class Gambit {
         var target=event.getNewTarget();
         if(target instanceof CourtServant c && c.crowned() || target instanceof Horologist h && h.sleeping())
             event.setNewTarget(null);
+    }
+    // Take the first qualifying approach in server tick order. A later player
+    // can no longer steal white by walking closer between two boss scans.
+    @SubscribeEvent public static void approach(net.minecraftforge.event.TickEvent.PlayerTickEvent event){
+        if(event.phase!=net.minecraftforge.event.TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)
+                || p instanceof FakePlayer || p.isSpectator() || !p.isAlive())return;
+        if(p.tickCount%10==0)CourtMilestones.visit(p);
+        if(p.serverLevel().getDifficulty()==Difficulty.PEACEFUL)return;
+        for(var h:p.serverLevel().getEntitiesOfClass(Horologist.class,p.getBoundingBox().inflate(12),Horologist::sleeping))
+            h.approachThrone(p);
     }
     @SubscribeEvent public static void truce(LivingAttackEvent event){
         if(event.getEntity().level() instanceof ServerLevel world){

@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "read": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "patchouli:guide_book"
+            ],
+            "nbt": "{\"patchouli:book\":\"goety:black_book\"}"
+          }
+        ]
+      }
+    }
+  }
+}

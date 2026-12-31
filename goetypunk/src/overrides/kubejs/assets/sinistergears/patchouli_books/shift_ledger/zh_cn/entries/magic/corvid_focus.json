@@ -1,0 +1,29 @@
+{
+  "name": "铜羽聚晶",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:corvid_focus",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:corvid_focus",
+      "text": "每次消耗 16 SE，施法 1 秒，冷却 3 秒。"
+    },
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:brass_corvid",
+      "scale": 1.45,
+      "text": "生命 20，护甲 4，攻击伤害 5。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "对准 8 格内的容器施法，报丧鸦会收集容器周围 8 格内的掉落物，从顶部送进去。$(br2)对空施法让它跟随。空手右击能取回它嘴里的东西。",
+      "title": "指定收货点"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "聚晶优先召回 32 格内最近的报丧鸦。附近没有才会召唤新的，记得留出起落的地方。",
+      "title": "召回或召唤"
+    }
+  ]
+}

@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "由龙骨拼成的巨龙，仍记得飞翔。\n\n击杀后掉落骸骨巨龙蛋。\n\n喂食腐肉回复 5 点、生肉 10 点、熟肉 15 点生命。"
+      "text": "找片空地，用骸骨巨龙蛋举行死灵仪式。巨龙阵亡后还能捡回蛋。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:skeletosaurus_servant",
       "scale": 0.35,
-      "text": "以仪式召唤，见下一页。"
+      "text": "巨龙吃腐肉能回 5 点生命，吃生肉回 10 点，吃熟肉回 15 点。"
     },
     {
       "type": "goety:ritual",

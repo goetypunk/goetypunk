@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
@@ -16,12 +17,14 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.registries.RegistryObject;
 import com.Polarice3.Goety.common.effects.GoetyEffects;
 import com.Polarice3.Goety.api.entities.IOwned;
 import java.util.*;
@@ -32,6 +35,7 @@ import com.mojang.logging.LogUtils;
 public final class Horologist extends Monster {
     public static final double STEP=1.3, RADIUS_SQ=40*40;
     private static final EntityDataAccessor<CompoundTag> TABLE=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<Integer> REVIVALS=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TRAIN=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<CompoundTag> STRIKE=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<Integer> GUISE=SynchedEntityData.defineId(Horologist.class,EntityDataSerializers.INT);
@@ -64,6 +68,11 @@ public final class Horologist extends Monster {
     private boolean loading, finished, rebuild, entombed, rekindled;
     private long matchSeed;
     private int rateLimit;
+    private long nextInjury;
+    private final Set<UUID> contributors=new HashSet<>();
+    private final Set<UUID> skipVotes=new HashSet<>();
+    private int electorate;
+
     private final TableMan[] actors=new TableMan[64];
     private final List<Integer> recruits=new ArrayList<>();
     private CompletableFuture<Integer> thinking;
@@ -92,6 +101,7 @@ public final class Horologist extends Monster {
         super.defineSynchedData();
         entityData.define(TABLE,new CompoundTag());
         entityData.define(TRAIN,0);
+        entityData.define(REVIVALS,0);
         entityData.define(STRIKE,new CompoundTag());
         entityData.define(GUISE,4);
         entityData.define(HALL,-1);
@@ -172,6 +182,11 @@ public final class Horologist extends Monster {
     }
     public boolean playing(){return level().isClientSide?!entityData.get(TABLE).isEmpty():game!=null;}
     public int round(){return entityData.get(TRAIN);}
+    public int revivals(){return entityData.get(REVIVALS);}
+    public int chessRating(){
+        int base=round()==2?1500:700;
+        return Math.min(3200,base+100*Math.min(25,revivals()));
+    }
     public UUID playerId(){
         if(!level().isClientSide) return challenger;
         var t=entityData.get(TABLE);
@@ -183,6 +198,43 @@ public final class Horologist extends Monster {
     boolean contesting(){
         var p=player();
         return p!=null && p.isAlive() && !p.isSpectator() && p.distanceToSqr(home)<=RADIUS_SQ;
+    }
+    // A spectator can follow the board but never holds up a vote. Nobody
+    // becomes a contestant merely by opening a view of somebody else's game.
+    public boolean mayView(Player p){
+        if(p==null || !playing() || !isAlive() || p.level()!=level() || !p.isAlive()
+                || p.isRemoved() || p instanceof FakePlayer)return false;
+        if(p.getUUID().equals(playerId()))return p.distanceToSqr(center())<=RADIUS_SQ;
+        if(guise()!=4)return false;
+        if(!grand())return p.distanceToSqr(center())<=RADIUS_SQ;
+        return inHall(p);
+    }
+    boolean inHall(Player p){
+        if(!grand())return false;
+        SunkenCourt room=court();
+        double y=p.getY()-room.origin().y;
+        return Math.abs(room.file(p.position()))<SunkenCourt.SIZE.getX()/2.0
+                && Math.abs(room.rank(p.position()))<SunkenCourt.SIZE.getZ()/2.0
+                && y>=-6 && y<SunkenCourt.SIZE.getY()-6;
+    }
+    public boolean voting(){return playing() && route!=null;}
+    int voteCount(){return entityData.get(TABLE).getInt("Votes");}
+    int voters(){return entityData.get(TABLE).getInt("Voters");}
+    private void pollEntrance(ServerLevel world,ServerPlayer voter){
+        if(route==null)return;
+        Set<UUID> present=new HashSet<>();
+        for(ServerPlayer p:world.players())
+            if(!p.isSpectator() && mayView(p))present.add(p.getUUID());
+        boolean changed=skipVotes.retainAll(present);
+        if(voter!=null && present.contains(voter.getUUID()))changed|=skipVotes.add(voter.getUUID());
+        // A missing duelist suspends play; a departing witness must not veto
+        // the others, and a new entrant gets a vote even halfway through.
+        if(present.contains(challenger) && skipVotes.containsAll(present)){
+            finishEntrance();
+        }else if(changed || present.size()!=electorate){
+            electorate=present.size();
+            sync();
+        }
     }
     private void syncHall(){entityData.set(ORIGIN,BlockPos.containing(home));}
     public Vec3 center(){
@@ -299,6 +351,8 @@ public final class Horologist extends Monster {
     }
     private void finishEntrance(){
         if(route==null)return;
+        skipVotes.clear();
+        electorate=0;
         var dest=route.seat();
         if(passage(position(),dest))setPos(dest);
         route=null;
@@ -340,7 +394,9 @@ public final class Horologist extends Monster {
         setYRot(yaw);
         yHeadRot=yBodyRot=yaw;
     }
-    void rekindle(ServerPlayer player,Vec3 center){
+    void rekindle(ServerPlayer player,Vec3 center,int previous){
+        // Only reached once both the spawn and the socket removal succeeded.
+        entityData.set(REVIVALS,previous==Integer.MAX_VALUE?previous:previous+1);
         rekindled=true;
         challenge(player,center);
     }
@@ -351,12 +407,15 @@ public final class Horologist extends Monster {
         entityData.set(ASLEEP,false);
         bar.setVisible(true);
         challenger=player.getUUID();
+        if(entombed && grand())CourtMilestones.discover(player);
         ArenaBook.get((ServerLevel)level()).open(getUUID(),challenger,home);
         startGame(1);
         var visit=player.getServer().getAdvancements().getAdvancement(SinisterGears.id("workshop/duel_clock"));
         if(visit!=null)player.getAdvancements().award(visit,"get");
     }
     private void startGame(int number){
+        skipVotes.clear();
+        electorate=0;
         round=number;
         entityData.set(TRAIN,number);
         if(guise()==4){
@@ -379,12 +438,15 @@ public final class Horologist extends Monster {
         bar.setName(gameTitle(number));
         bar.setColor(number==1?BossEvent.BossBarColor.YELLOW:BossEvent.BossBarColor.PURPLE);
         playSound(SoundEvents.BELL_BLOCK,2,number==1?.92f:.63f);
-        if(player()!=null) player().displayClientMessage(Gambit.line("start",number,number==1?700:1500),false);
     }
     private void sync(){
         var tag=game.view(level().getGameTime());
         tag.putUUID("Player",challenger);
-        if(route!=null)tag.put("Route",route.pack(0));
+        if(route!=null){
+            tag.put("Route",route.pack(0));
+            tag.putInt("Votes",skipVotes.size());
+            tag.putInt("Voters",electorate);
+        }
         tag.putDouble("X",home.x); tag.putDouble("Y",home.y); tag.putDouble("Z",home.z);
         entityData.set(TABLE,tag);
     }
@@ -415,32 +477,54 @@ public final class Horologist extends Monster {
         Arrays.fill(actors,null);
     }
     @Override protected InteractionResult mobInteract(Player actor,InteractionHand hand){
-        if(playing() && actor.getUUID().equals(playerId())){
+        if(mayView(actor)){
             if(level().isClientSide) ClockClient.reopen(this);
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
         return super.mobInteract(actor,hand);
     }
     public void decide(ServerPlayer player,int stage,int ply,int move){
-        if(game==null || !isAlive() || finished || !contesting() || player!=player() || stage!=round
-                || game.result!=Chess.PLAY || player instanceof FakePlayer) return;
+        if(game==null || finished || !contesting() || stage!=round || game.result!=Chess.PLAY
+                || !mayView(player) || player.isSpectator())return;
+        if(route!=null){
+            if(move==Gambit.Decision.SKIP && ply==game.board.ply && !skipVotes.contains(player.getUUID()))
+                pollEntrance((ServerLevel)level(),player);
+            return;
+        }
+        if(player!=player() || move==Gambit.Decision.SKIP)return;
         if(move==Gambit.Decision.OVERTURN){
             settle(Chess.FLIP);
             return;
         }
         if(!game.ready() || game.board.turn!=1 || game.board.ply!=ply || rateLimit>0) return;
-        if(move==Gambit.Decision.SKIP){
-            finishEntrance();
-            return;
-        }
         rateLimit=2;
         beginMove(move);
     }
     private void beginMove(int chosen){
-        if(!game.begin(chosen,level().getGameTime())) return;
-        if(route!=null)finishEntrance();
+        if(route!=null || !game.begin(chosen,level().getGameTime())) return;
         sync();
-        playSound(SoundEvents.CHAIN_HIT,1.15f,game.target()<0?1.55f:.91f);
+        int from=Chess.from(chosen);
+        chessSound(from,RoyalSounds.MOVE,.74f,piecePitch(game.board.at(from)));
+    }
+    private static float piecePitch(int piece){
+        return switch(Math.abs(piece)){
+            case Chess.PAWN -> 1.18f;
+            case Chess.KNIGHT -> 1.07f;
+            case Chess.ROOK -> .73f;
+            case Chess.KING,Chess.QUEEN -> .88f;
+            default -> 1f;
+        };
+    }
+    private void chessSound(int square,RegistryObject<SoundEvent> cue,float gain,float pitch){
+        if(isSilent() || !(level() instanceof ServerLevel world)) return;
+        Vec3 pos=centerOf(square);
+        // A listener can be on the opposite edge of the giant board. Keep the
+        // sound at the actual square, but send only to players inside this arena.
+        var packet=new ClientboundSoundPacket(cue.getHolder().orElseThrow(),SoundSource.BLOCKS,
+                pos.x,pos.y+.4,pos.z,gain,pitch,world.random.nextLong());
+        for(var listener:world.players()){
+            if(listener.distanceToSqr(home)<=RADIUS_SQ) listener.connection.send(packet);
+        }
     }
     private void stopSearch(){
         if(thinking!=null) thinking.cancel(false);
@@ -449,11 +533,11 @@ public final class Horologist extends Monster {
     private void plan(){
         Chess p=game.board;
         if(thinking==null){
-            boolean late=round==2;
+            int rating=chessRating();
             long seed=matchSeed+5491L*p.ply;
             var history=Map.copyOf(game.repeats);
             try{
-                thinking=CompletableFuture.supplyAsync(()->ClockworkPlayer.choose(p,late,seed,history),BRAIN);
+                thinking=CompletableFuture.supplyAsync(()->ClockworkPlayer.choose(p,rating,seed,history),BRAIN);
             }catch(RejectedExecutionException ex){return;}
         }
         if(!thinking.isDone() || game.age(level().getGameTime())<(round==1?13:18)) return;
@@ -468,29 +552,38 @@ public final class Horologist extends Monster {
         long now=world.getGameTime();
         setDeltaMovement(Vec3.ZERO);
         if(rateLimit>0) rateLimit--;
-        if(route!=null){ceremony(world,now);return;}
+        if(route!=null){
+            pollEntrance(world,null);
+            if(route!=null)ceremony(world,now);
+            return;
+        }
         face(home);
         if(game.result!=0){
             if(game.age(now)>=ClockMatch.VERDICT) settle(game.result);
             return;
         }
         if(game.move!=0){
+            int m=game.move;
+            Chess before=game.board;
+            int piece=Math.abs(before.at(Chess.from(m)));
+            if(game.windingUp(now)) chessSound(game.target(),RoyalSounds.STRIKE,.92f,piecePitch(piece));
             if(game.strike(now)){
                 sync();
                 Vec3 pos=centerOf(game.target());
                 world.sendParticles(ParticleTypes.ELECTRIC_SPARK,pos.x,pos.y+.4,pos.z,16,.22,.21,.22,.08);
-                world.playSound(null,pos.x,pos.y,pos.z,SoundEvents.GLASS_BREAK,SoundSource.HOSTILE,1.3f,.62f);
-                world.playSound(null,pos.x,pos.y,pos.z,SoundEvents.PLAYER_ATTACK_STRONG,SoundSource.HOSTILE,.85f,.9f);
+                chessSound(game.target(),RoyalSounds.SHATTER,1f,piecePitch(before.at(game.target())));
             }
-            int m=game.move;
-            Chess before=game.board;
+            boolean ram=piece==Chess.ROOK && game.target()>=0;
             if(game.advance(now)){
                 transfer(Chess.from(m),Chess.to(m));
                 if(before.castles(m)) transfer(Chess.rookFrom(m),Chess.rookTo(m));
                 sync();
                 makeTable();
-                playSound(game.result!=0?SoundEvents.BELL_RESONATE:game.board.checked()?
-                        SoundEvents.NOTE_BLOCK_CHIME.value():SoundEvents.COPPER_PLACE,1.28f,game.result==0?1.13f:.67f);
+                // A ramming rook already arrived on impact. Castling lands as one chord.
+                if(!ram) chessSound(Chess.to(m),RoyalSounds.LAND,.86f,piecePitch(piece));
+                if(before.castles(m)) chessSound(Chess.rookTo(m),RoyalSounds.LAND,.66f,piecePitch(Chess.ROOK));
+                if(game.result!=0) playSound(SoundEvents.BELL_RESONATE,1.28f,.67f);
+                else if(game.board.checked()) playSound(SoundEvents.NOTE_BLOCK_CHIME.value(),1.28f,1.13f);
             }
         }else if(game.board.turn<0) plan();
     }
@@ -498,15 +591,10 @@ public final class Horologist extends Monster {
         ServerPlayer owner=player();
         if(owner==null || game==null) return;
         stopSearch();
-        int white=0,black=0;
         if(outcome==Chess.WHITE_MATE || outcome==Chess.BLACK_MATE){
             recruits.add(outcome==Chess.WHITE_MATE?Chess.KING:-Chess.KING);
-            owner.displayClientMessage(Gambit.line(outcome==Chess.WHITE_MATE?"white_crown":"black_crown"),false);
         }
-        for(int reward:game.spoils(level().getGameTime())){
-            recruits.add(reward);
-            if(reward>0) white++; else black++;
-        }
+        for(int reward:game.spoils(level().getGameTime()))recruits.add(reward);
         game=null;
         route=null;
         removeTable();
@@ -528,7 +616,6 @@ public final class Horologist extends Monster {
         wait=outcome==Chess.WHITE_MATE?120:outcome==Chess.BLACK_MATE?15:outcome==Chess.FLIP?30:60;
         sequence=0;
         previousRoyal=approach=0;
-        owner.displayClientMessage(Gambit.line("summary",Gambit.line("result"+outcome),white,black),false);
         deploy((ServerLevel)level());
     }
     private void deploy(ServerLevel world){
@@ -603,7 +690,37 @@ public final class Horologist extends Monster {
     @Override public boolean hurt(DamageSource source,float amount){
         if(source.is(DamageTypes.GENERIC_KILL)){abandon();return true;}
         if(game!=null || round==0 || finished || !contesting() || dark(source.getEntity())) return false;
-        return super.hurt(source,venting()?amount*1.5f:amount);
+        if(guise()!=4 || level().isClientSide)return super.hurt(source,venting()?amount*1.5f:amount);
+        // Match the Apostle: only an actual hit from an entity starts the
+        // cooldown. Stronger hits cannot leak vanilla differential damage.
+        long now=level().getGameTime();
+        if(now<nextInjury)return false;
+        float before=getHealth();
+        boolean accepted=super.hurt(source,amount);
+        if(accepted && getHealth()<before && source.getEntity()!=null){
+            recordAttacker(source);
+            int ticks=com.Polarice3.Goety.config.MobsConfig.BossInvulnerabilityTime.get();
+            int gap=ticks/2+ticks%2;
+            nextInjury=now+gap;
+            // Vanilla rejects equal hits while invulnerableTime > 10.
+            invulnerableTime=Math.min(invulnerableTime,10+gap);
+        }
+        return accepted;
+    }
+    // The pack doubles base HP on join. The vanilla ranged attribute saturates
+    // at 1024, although its raw base and the synced health field are still intact.
+    // Apply vanilla's modifier order locally without changing any other mob.
+    @Override public double getAttributeValue(Attribute key){
+        double ordinary=super.getAttributeValue(key);
+        if(key!=Attributes.MAX_HEALTH || ordinary<1024 || guise()!=4)return ordinary;
+        AttributeInstance hp=getAttribute(key);
+        if(hp==null || hp.getBaseValue()<=1024)return ordinary;
+        double base=hp.getBaseValue();
+        for(var m:hp.getModifiers(AttributeModifier.Operation.ADDITION))base+=m.getAmount();
+        double total=base;
+        for(var m:hp.getModifiers(AttributeModifier.Operation.MULTIPLY_BASE))total+=base*m.getAmount();
+        for(var m:hp.getModifiers(AttributeModifier.Operation.MULTIPLY_TOTAL))total*=1+m.getAmount();
+        return Double.isFinite(total)?Math.max(ordinary,total):ordinary;
     }
     @Override public void setHealth(float value){
         // Clamp the post-armour result, not the incoming amount. Even a fatal blow
@@ -632,13 +749,10 @@ public final class Horologist extends Monster {
             getNavigation().stop();
             Verdict current=attack;
             int age=current.age(now);
-            if(current.form==3 && current.late && current.kind==Verdict.BELL && age==current.hit)
-                player.displayClientMessage(Gambit.line("invert"),true);
             if(current.form==2 && current.late && age==current.hit && !current.traced){
                 // Record the second position before applying the first hit's impulse.
                 current=current.thread(player.position());
                 cast(current);
-                player.displayClientMessage(Gambit.line("needle"),true);
             }
             if(current.stepping()){
                 Verdict next=current.advance(this,age);
@@ -653,7 +767,6 @@ public final class Horologist extends Monster {
                 if(current.kind==Verdict.BELL && age==current.hit && player.isAlive()) castle(world,current.aim);
                 if(age==current.lastHit()+4) {
                     bar.setName(Gambit.line("hot"));
-                    player.displayClientMessage(Gambit.line("hot"),true);
                     playSound(SoundEvents.FIRE_EXTINGUISH,1.25f,.63f);
                 }
                 if(age==current.lastHit()+44) bar.setName(getDisplayName());
@@ -684,15 +797,15 @@ public final class Horologist extends Monster {
         if(wait>0){
             wait--;
             if(nearest>10 && wait<32 && (tickCount%5==0 || getNavigation().isDone()))
-                getNavigation().moveTo(target,guise()==4?(round==2?1.55:1.02):(round==2?1.18:1.04));
+                getNavigation().moveTo(target,guise()==4?(round==2?1.55:1.14):(round==2?1.18:1.04));
             else if(nearest<=10) getNavigation().stop();
             return;
         }
         // Walk between phrases. Once committed, every hit uses the original
         // anchor. Never rotate a follow-up through an already safe square.
-        if(guise()==4 && nearest>36 && (previousRoyal==2 || previousRoyal==4 || sequence==0)
+        if(guise()==4 && nearest>36 && (previousRoyal==Verdict.LANES || previousRoyal==Verdict.BELL || sequence==0)
                 && approach<(round==2?38:29)){
-            if(approach++%7==0)getNavigation().moveTo(target,round==2?1.6:1.08);
+            if(approach++%7==0)getNavigation().moveTo(target,round==2?1.6:1.21);
             return;
         }
         approach=0;
@@ -702,15 +815,22 @@ public final class Horologist extends Monster {
             // A measured procession in the first reign. Break the cadence after
             // inversion, but never immediately repeat the same attack.
             if(nearest>42){
-                which=previousRoyal==Verdict.LANES?Verdict.BELL:
-                      previousRoyal==Verdict.BELL?Verdict.LANES:
-                      round==1?Verdict.LANES:Verdict.BELL;
+                // Alternate a dodgeable projectile fan with the board and light beams.
+                // Only bolts can reach a player perched above the horizontal strikes.
+                if(Math.abs(player.getY()-getY())>2.65 && previousRoyal!=Verdict.VOLLEY)
+                    which=Verdict.VOLLEY;
+                else which=switch(previousRoyal){
+                    case Verdict.LANES -> Verdict.VOLLEY;
+                    case Verdict.VOLLEY -> Verdict.BELL;
+                    case Verdict.BELL -> Verdict.LANES;
+                    default -> round==1?Verdict.LANES:Verdict.VOLLEY;
+                };
             }else if(round==1){
-                int[] ritual={1,2,5,3,4};
+                int[] ritual={1,2,5,3,4,6};
                 which=ritual[Math.floorMod(sequence,ritual.length)];
                 if(which==previousRoyal)which=1;
             }else{
-                int[] fury={1,5,3,2,1,4,5,3,1,2};
+                int[] fury={1,5,3,2,1,4,6,5,3,1,2,6};
                 which=fury[Math.floorMod(sequence,fury.length)];
                 if(which==previousRoyal)which=which==5?1:5;
             }
@@ -725,7 +845,7 @@ public final class Horologist extends Monster {
         }else if(sequence%4==3) which=Verdict.BELL;
         else if(nearest<23 && sequence%2==0) which=Verdict.SCYTHE;
         else which=sequence%2==0?Verdict.FORK:Verdict.LANES;
-        if(guise()==4?which==Verdict.LANES || which==Verdict.BELL:which!=Verdict.SCYTHE)target=player;
+        if(guise()==4?which==Verdict.LANES || which==Verdict.BELL || which==Verdict.VOLLEY:which!=Verdict.SCYTHE)target=player;
         face(target.position());
         sequence++;
         var strike=new Verdict(which,round==2,now,position(),target.position(),getYRot(),guise());
@@ -734,12 +854,22 @@ public final class Horologist extends Monster {
         cast(strike);
         if(strike.form==4){
             // Both reigns telegraph attacks through the arena and mechanical sounds alone.
-            playSound(which==Verdict.BELL?SoundEvents.BELL_RESONATE:SoundEvents.IRON_GOLEM_REPAIR,1.56f,round==2?.61f:.87f);
+            if(which==Verdict.VOLLEY || which==Verdict.LANES)
+                playSound(RoyalSounds.WIND.get(),2.45f,which==Verdict.VOLLEY?.84f:1.35f);
+            else playSound(which==Verdict.BELL?SoundEvents.BELL_RESONATE:SoundEvents.IRON_GOLEM_REPAIR,1.56f,round==2?.61f:.87f);
             return;
         }
         if(strike.form==3)playSound(which==Verdict.BELL?SoundEvents.BEACON_POWER_SELECT:SoundEvents.SCULK_CLICKING,1.72f,round==2?.69f:.86f);
         else playSound(which==Verdict.BELL?SoundEvents.BELL_BLOCK:SoundEvents.IRON_GOLEM_REPAIR,1.6f,round==2?.85f:.63f);
-        player.displayClientMessage(Gambit.line((strike.form==1?"bastion":strike.form==2?"strings":strike.form==3?"spiral":"warning")+which+(round==2?"b":"")),true);
+    }
+    boolean builtTomb(){return entombed && grand();}
+    void approachThrone(ServerPlayer guest){
+        if(!sleeping() || round!=0 || !isAlive() || !guest.isAlive() || guest.isSpectator()
+                || guest instanceof FakePlayer || guest.level()!=level() || distanceToSqr(guest)>144
+                || Math.abs(guest.getY()-home.y)>=5 || !hasLineOfSight(guest)
+                || ArenaBook.get(guest.serverLevel()).busy(guest.getUUID()))return;
+        reserved=chooseSeat(home,guest,true);
+        challenge(guest,home);
     }
     @Override public void tick(){
         super.tick();
@@ -748,16 +878,6 @@ public final class Horologist extends Monster {
         if(round==0){
             if(sleeping()){
                 setDeltaMovement(Vec3.ZERO);
-                if(tickCount%5!=0 || world.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL)return;
-                // Do not wake through a tomb wall, the ceiling or the floor.
-                var guest=world.players().stream().filter(e->e.isAlive() && !e.isSpectator() && !(e instanceof FakePlayer)
-                        && distanceToSqr(e)<=12*12 && Math.abs(e.getY()-home.y)<5 && hasLineOfSight(e)
-                        && !ArenaBook.get(world).busy(e.getUUID()))
-                        .min(Comparator.comparingDouble(e->distanceToSqr(e))).orElse(null);
-                if(guest!=null){
-                    reserved=chooseSeat(home,guest,true);
-                    challenge(guest,home);
-                }
                 return;
             }
             // /summon waits for an actual challenger.
@@ -818,12 +938,28 @@ public final class Horologist extends Monster {
         finish();
         discard();
     }
+    private void recordAttacker(DamageSource source){
+        var entity=source.getEntity();
+        if(entity instanceof ServerPlayer p && !(p instanceof FakePlayer))contributors.add(p.getUUID());
+        else if(entity instanceof IOwned servant && servant.getOwnerId()!=null)contributors.add(servant.getOwnerId());
+        else if(entity instanceof OwnableEntity pet && pet.getOwnerUUID()!=null)contributors.add(pet.getOwnerUUID());
+    }
     @Override public void die(DamageSource source){
         super.die(source);
         if(isDeadOrDying() && !level().isClientSide){
             cast(null);
-            if(!finished && guise()==4 && round>0 && level() instanceof ServerLevel world)
+            if(!finished && guise()==4 && round>0 && level() instanceof ServerLevel world){
+                // die() runs inside the final hurt(), before that call returns.
+                recordAttacker(source);
+                contributors.add(challenger);
+                for(UUID id:contributors){
+                    if(id!=null && world.getPlayerByUUID(id) instanceof ServerPlayer p && p.isAlive()
+                            && !p.isSpectator() && !(p instanceof FakePlayer)
+                            && (p.getUUID().equals(challenger) || p.distanceToSqr(home)<=RADIUS_SQ || inHall(p)))
+                        CourtMilestones.defeat(p);
+                }
                 EmptyCrown.leave(world,this);
+            }
             finish();
         }
     }
@@ -861,9 +997,11 @@ public final class Horologist extends Monster {
     @Override public void addAdditionalSaveData(CompoundTag t){
         super.addAdditionalSaveData(t);
         t.putInt("ClockCourt",guise());
+        t.putBoolean("CrownVitalityV2",true);
         t.putInt("LastRoyal",previousRoyal);
         if(entombed)t.putBoolean("Entombed",true);
         if(rekindled)t.putBoolean("Rekindled",true);
+        t.putInt("CrownRevivals",revivals());
         if(route!=null)t.put("Procession",route.pack(level().getGameTime()));
         if(grand())t.putInt("HallSide",entityData.get(HALL));
         if(sleeping()){
@@ -872,6 +1010,9 @@ public final class Horologist extends Monster {
         }
         if(challenger==null) return;
         t.putUUID("Duelist",challenger);
+        var allies=new net.minecraft.nbt.ListTag();
+        for(UUID id:contributors)allies.add(net.minecraft.nbt.NbtUtils.createUUID(id));
+        if(!allies.isEmpty())t.put("CourtContributors",allies);
         t.putInt("Round",round);
         t.putLong("ClockSeed",matchSeed);
         t.putDouble("BoardX",home.x);t.putDouble("BoardY",home.y);t.putDouble("BoardZ",home.z);
@@ -884,12 +1025,32 @@ public final class Horologist extends Monster {
         }
     }
     @Override public void readAdditionalSaveData(CompoundTag t){
+        skipVotes.clear();
+        electorate=0;
+        nextInjury=0;
+        contributors.clear();
+        for(var id:t.getList("CourtContributors",net.minecraft.nbt.Tag.TAG_INT_ARRAY))
+            contributors.add(net.minecraft.nbt.NbtUtils.loadUUID(id));
         loading=true;
         try{super.readAdditionalSaveData(t);} finally{loading=false;}
         guise(t.contains("ClockCourt")?t.getInt("ClockCourt"):4);
+        // Preserve the health fraction of an old sleeping king or ongoing duel.
+        // Only migrate known defaults. A custom boss keeps its configured HP.
+        if(guise()==4 && !t.getBoolean("CrownVitalityV2") && t.contains("Attributes")){
+            var hp=getAttribute(Attributes.MAX_HEALTH);
+            boolean buffed=getPersistentData().getBoolean("goetypunk_boss_buffed")
+                    || t.getCompound("ForgeData").getBoolean("goetypunk_boss_buffed");
+            if(hp!=null && hp.getBaseValue()==(buffed?800:400)){
+                double ratio=getHealth()/Math.max(1f,getMaxHealth());
+                hp.setBaseValue(buffed?1600:800);
+                super.setHealth((float)(ratio*getMaxHealth()));
+            }
+        }
         previousRoyal=t.getInt("LastRoyal");
         entombed=t.getBoolean("Entombed");
         rekindled=t.getBoolean("Rekindled");
+        entityData.set(REVIVALS,t.contains("CrownRevivals")
+                ? Math.max(0,t.getInt("CrownRevivals")) : (rekindled?1:0));
         hall(t.contains("HallSide")?Direction.from2DDataValue(t.getInt("HallSide")):null);
         if(!t.hasUUID("Duelist")){
             if(grand() && t.getBoolean("Slumber"))slumber(new SunkenCourt(

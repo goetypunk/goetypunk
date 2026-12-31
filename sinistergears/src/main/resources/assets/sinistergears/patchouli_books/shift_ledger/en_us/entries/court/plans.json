@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:tin_heart",
-      "text": "Read a blueprint from $(l:sinistergears:court/ruins)abandoned works$(). Use the heart empty-handed to turn it. Sneak-use to cycle known plans. Ghosts mark gaps and red shows errors."
+      "text": "Read a blueprint. Use the heart empty-handed to rotate it. Sneak-use to switch designs. Ghosts mark gaps and red shows errors.$(br2)$(l:sinistergears:court/ruins)Four plans from ruined works$()$(br)$(l:sinistergears:gambit/requiem)Two from the Counterking$()"
     },
     {
       "type": "patchouli:spotlight",

@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "被重新缝合起来的骑士，长戟依旧锋利。\n\n击杀后掉落复生长戟；喂食灵质可回复 20 点生命。"
+      "text": "在死灵仪式里献祭一名卫道士，用骷髅头颅召唤复生骑士。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:resurrected_knight_servant",
       "scale": 0.45,
-      "text": "以仪式召唤，见下一页。"
+      "text": "每份灵质回复 20 点生命。阵亡后留下复生长戟。"
     },
     {
       "type": "goety:ritual",

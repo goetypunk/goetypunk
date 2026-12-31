@@ -1,77 +1,63 @@
 # 诡厄朋克 · GoetyPunk
 
-**Minecraft Java 1.20.1　·　Forge 47.4.20　·　Java 17**
+**整合包 0.5.5　·　内置诡厄动力 1.11.5**
 
-## 诡厄动力独立版 1.9.0 · 空冠之下
+Minecraft Java 版 1.20.1　·　Forge 47.4.20　·　Java 17
 
-[模组下载](https://github.com/goetypunk/goetypunk/releases/download/sinistergears-v1.9.0/sinistergears-1.20.1-1.9.0.jar)　·　[发布说明与完整包](https://github.com/goetypunk/goetypunk/releases/tag/sinistergears-v1.9.0)　·　[安装与玩法](sinistergears/从这里开始.md)　·　[实机记录](sinistergears/验证记录.md)
+在诡厄朋克里，灵魂能带动传动杆，传送带上能造出一颗跳动的铁皮心脏。你可以跟着任务书学诡厄巫法，搭一座自动装配机兵的工坊，也可以约上朋友去地下的落日铸庭，和逆刻先王下两盘棋。吃下的棋子会在棋局结束后替你作战。
 
-前往落日铸庭，穿过六间随葬墓室，走近黑方半场沉睡的逆刻先王。每次将杀都能赢得一名临时国王。战胜先王后，持铁皮心脏右击它留下的空冠即可重战。
+[本版发布页](https://github.com/goetypunk/goetypunk/releases/tag/v0.5.5)　·　[整合包更新记录](goetypunk/CHANGELOG.md)　·　[诡厄动力玩法与构建](sinistergears/README.md)
 
-![先王的两阶段生命条](sinistergears/gallery/先王生命条.png)
+## 下载与安装
 
-本次只更新独立模组。下方整合包 0.1.3 仍内置诡厄动力 1.2.1。升级旧世界前请备份存档，新版生存模式需要阅读对应蓝图才能唤醒机兵。
+想玩整合包，选表格前两项中的一份即可。两份内容相同，都已包含诡厄动力，均不附带启动器。
 
-## 诡厄朋克 0.1.3
-
-[下载诡厄朋克 0.1.3 和诡厄动力 1.2.1](https://github.com/goetypunk/goetypunk/releases/tag/v0.1.3)　·　[更新记录](goetypunk/CHANGELOG.md)　·　[夜班工坊指南](sinistergears/夜班工坊指南.md)　·　[分层图纸](sinistergears/王庭结构图纸.md)
-
-![铁皮王庭六种机兵](sinistergears/gallery/铁皮王庭.png)
-
-## 选一份安装包
-
-在发布页的 **Assets** 中选择对应文件。
-
-| 用途 | 文件 |
+| 用途 | 下载 |
 | --- | --- |
-| 用已安装的 PCL 直接导入 | [GoetyPunk-0.1.3-PCL.zip](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/GoetyPunk-0.1.3-PCL.zip) |
-| 用支持 Modrinth 整合包的启动器导入 | [GoetyPunk-0.1.3.mrpack](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/GoetyPunk-0.1.3.mrpack) |
-| 已有机械动力和诡厄巫法，只装附属模组 | [sinistergears-1.20.1-1.2.1.jar](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/sinistergears-1.20.1-1.2.1.jar) |
-| 离线旋转模型、演示动作、计算材料和下载蓝图 | [铁皮王庭搭建手册](https://github.com/goetypunk/goetypunk/releases/download/v0.1.3/SinisterGears-1.2.1-handbook.html) |
+| 用 PCL 导入整合包 | [GoetyPunk-0.5.5-PCL.zip](https://github.com/goetypunk/goetypunk/releases/download/v0.5.5/GoetyPunk-0.5.5-PCL.zip) |
+| 用支持 Modrinth 整合包的启动器导入 | [GoetyPunk-0.5.5.mrpack](https://github.com/goetypunk/goetypunk/releases/download/v0.5.5/GoetyPunk-0.5.5.mrpack) |
+| 单独安装诡厄动力 | [sinistergears-1.20.1-1.11.5.jar](https://github.com/goetypunk/goetypunk/releases/download/v0.5.5/sinistergears-1.20.1-1.11.5.jar) |
+| 诡厄动力完整包，含模组、离线手册、图纸和模型 | [SinisterGears-1.11.5-full.zip](https://github.com/goetypunk/goetypunk/releases/download/v0.5.5/SinisterGears-1.11.5-full.zip) |
+| 诡厄动力源码 | [SinisterGears-1.11.5-source.zip](https://github.com/goetypunk/goetypunk/releases/download/v0.5.5/SinisterGears-1.11.5-source.zip) |
+| 核对下载文件的 SHA-256 | [SHA256SUMS.txt](https://github.com/goetypunk/goetypunk/releases/download/v0.5.5/SHA256SUMS.txt) |
 
-ZIP 和 MRPACK 内容相同，均不含启动器。用已安装的 PCL 选择「安装整合包」，直接选择下载的 ZIP 或 MRPACK，无需解压。整合包已经带有诡厄动力、七份蓝图和配方适配。首次导入需要联网下载清单依赖。GitHub 自动生成的 **Source code** 压缩包用于开发。
+**导入整合包**　在已安装的 PCL 中选择「安装整合包」，直接选上面的 PCL 压缩包，无需解压。首次安装需要联网下载清单里的依赖。升级前请备份存档。
 
-单装模组需要机械动力、诡厄巫法、Curios 和帕秋莉手册等前置。客户端与服务端使用相同的 JAR。另将 [schematics](sinistergears/schematics) 下的七份文件放入实例的同名目录。
+**单装模组**　在 Forge 实例中装好机械动力 6.0.8、诡厄巫法 2.5、帕秋莉手册、Curios 和各自的前置，再把诡厄动力的 JAR 放入 `mods`。多人游戏的客户端与服务端要用同一版本。更新时移出旧 JAR，每个实例只留一份诡厄动力。
 
-升级前请先备份存档。从 0.1.2 升级可沿用现有七张蓝图。手动更新时请移走诡厄动力 1.2.0 再放入 1.2.1。
+## 这次可以一起观棋了
 
-## 面具之下
+用预言仪式找到落日铸庭。非和平难度下，走近棋盘北面沉睡的先王就能唤醒他。最先触发挑战的人执白，开场和半血时的两盘棋都由他落子。同行者可以随时进出观棋界面，各自调整镜头。
 
-主手空着，站立右击自己的国王或皇后即可摘下面具，再次右击戴回。无主单位也可操作。重伤时戴回的仍是残面，维修与存档不会重置摘戴选择。
+| 操作 | 诡厄朋克整合包 | 诡厄动力独立版 |
+| --- | --- | --- |
+| 在铸庭内观棋 | 分号键 | G |
+| 退出观棋 | Esc | Esc |
+| 开场或半血过场中，未打开棋盘时同意跳过 | Shift + 分号键 | Shift + G |
 
-![王后完好、残损与摘下面具的外观](sinistergears/gallery/王庭面具.png)
+打开棋盘后，右击就能投票。场内所有存活且不处于旁观模式的玩家都同意，过场才会提前结束。滚轮调整视角远近，按下中键复位。
 
-皇后静立时垂剑，开始移动或接敌时左手托剑，右手翻腕正握。踏步转胯斜斩后仍以正手戒备。目标在高台上、追近受阻或挥空时，她会寻找远射角度。国王能躲避射手，着火寻找浅水，窒息时尝试挤出空隙。王座旁请留下宽两格、高四格的出口。
+| [观棋视角](sinistergears/实景/watch-view.png) | [先王重斩](sinistergears/实景/vigil-cleave.png) |
+| --- | --- |
+| ![从上方观看对局](sinistergears/实景/watch-view.png) | ![逆刻先王挥剑震起地面方块](sinistergears/实景/vigil-cleave.png) |
 
-![皇后双手重斩的半速演示](sinistergears/gallery/皇后重斩.gif)
+进入铸庭可达成「长眠之地」。击败先王时，在场的执棋人和实际造成过伤害的参战者可达成「王座再空」。
 
-## 从第一颗心脏开始
+每次战胜先王，都能得到一枚**逆刻王印**，以及铁面皇后和虚伪国王的制作蓝图各一张。手持王印右击，就能在脚下发动先王第二阶段的王令。两条斜线过后，十字攻势紧随而至，离开棋盘也能使用。王令会伤到普通动物。服务器允许 PvP 时，施法者本人、同队玩家和施法者用亲善之书登记的玩家免伤。想再战，拿铁皮心脏右击先王留下的空冠。
 
-1. 用书、机械动力的小齿轮和骨粉合成帕秋莉《夜班簿》。翻开第一章，按本实例的配方制作摄魂车床与缄魂匣。
-2. 给车床接上动力，向匣子补充灵魂。把诅咒金属锭加工成丧钟薄板，再将空腔齿轮加工成缚魂齿轮。
-3. 把缚魂齿轮、红石和丧钟薄板依次装到精密构件上，最后冲压成铁皮心脏。保留第一颗活力核心作为母模，另一条传送带可持续生产新核心。
-4. 空手潜行右击心脏选择图纸，普通空手右击转向，拿《夜班簿》右击检查缺口。放齐材料后，用活力核心右击铁皮心脏。自动生产时可让缠魂机械手代为唤醒。
+## 从工坊到铁皮王庭
 
-## 铁皮王庭
+打开帕秋莉《夜班簿》，按当前实例的配方制作摄魂车床与缄魂匣。把缚魂齿轮、红石粉和丧钟薄板依次装到精密构件上，冲压成铁皮心脏。
 
-黑骑按敌人位置调整起跳距离，落地范围劈砍。皇后使用双手剑横扫，还能将非首领敌人锁在胸腔内。战车越过目标，沿途撞飞主人阵营外的生物。无阵营的村民和牲畜也会受伤。
+四种机兵的制作蓝图可以在地表废厂找到。铁面皇后和虚伪国王的蓝图只由逆刻先王掉落。右击阅读蓝图，潜行时空手右击心脏切换投影。搭好结构后，用活力核心右击心脏就能唤醒机兵，也可以交给缠魂机械手代劳。
 
-![王庭机兵损伤](sinistergears/gallery/装甲损伤.png)
-
-**创造模式测试**　七枚仆从刷怪蛋沿用诡厄巫法的操作。普通右击生成无主中立生物，潜行右击生成自己的仆从。中立单位不计入玩家名额。可以用 `/give @s sinistergears:soul_chariot_spawn_egg` 取得战车刷怪蛋。
-
-![王庭刷怪蛋](sinistergears/gallery/王庭刷怪蛋.png)
+[夜班工坊指南](sinistergears/夜班工坊指南.md)　·　[分层搭建图](sinistergears/王庭结构图纸.md)　·　[机械动力图纸](sinistergears/schematics)
 
 ## 开发目录
 
-- [goetypunk/src](goetypunk/src) 保存整合包清单、配置、资源、KubeJS 适配与图纸。清单的 `versionId` 是整合包版本。
-- [sinistergears](sinistergears) 是诡厄动力的 Forge 工程。参见[构建与测试说明](sinistergears/README.md)、[Blockbench 工程](sinistergears/artwork)及[美术工具](sinistergears/tools)。
-- 诡厄动力与整合包单独编号。原包内其他模组和素材保留各自的授权条件。
+- [goetypunk/src](goetypunk/src) 存放整合包清单、配置、资源、KubeJS 适配与图纸。版本号以 `modrinth.index.json` 中的 `versionId` 为准。
+- [sinistergears](sinistergears) 是诡厄动力的 Forge 工程，附有 [Blockbench 工程](sinistergears/artwork)和[美术工具](sinistergears/tools)。模组和整合包分别编号。其他模组和素材保留各自的授权条件。
 
-### 从团队仓库重打整合包
+在仓库根目录执行 `python goetypunk/build.py`，可按当前版本重打整合包。脚本读取 `goetypunk/src`，在 `dist/goetypunk/` 生成 ZIP 和 MRPACK。同版本重新打包时，如果内容有变，原文件会保存在 `dist/goetypunk/历史版本/`。
 
-在 `main` 分支的仓库根目录执行 `python goetypunk/build.py`。打包脚本直接读取 `goetypunk/src`，无需原始 ZIP 或启动器。脚本保持当前版本，在 `dist/goetypunk/` 生成内容相同的 ZIP 与 MRPACK。两个文件的根目录均有 `modrinth.index.json` 和 `overrides/`。其中 `overrides/PCL/` 保存游戏实例设置。
-
-每个版本都有独立文件名。同一版本重新打包且内容变化时，脚本先把旧 ZIP 和 MRPACK 成对备份到 `dist/goetypunk/历史版本/`，核对副本后再输出新包。
-
-若修改了诡厄动力，先将新 JAR 放入 `goetypunk/src/overrides/mods`，再重建配套图纸与仪式。
+如果改了诡厄动力，按[模组构建说明](sinistergears/README.md)生成 JAR，更新 `goetypunk/src/overrides/mods` 中的对应文件，再打包。

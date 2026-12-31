@@ -387,6 +387,8 @@
 		#How many uses before the Philosopher's Mace breaks, Default: 128
 		#Range: > 1
 		philosophersMaceDurability = 128
+		#Whether the Philosopher's Mace causes Ancient Debris to drop Netherite Scrap directly and be affected by Fortune, Default: true
+		philosophersMaceFortuneScrap = true
 
 	["Tools & Weapons"."Special Tools"]
 		#How much base damage Sickles deals, the damage added depends on material the sickle is made off (ie. Iron = 2.0), Default: 0.5

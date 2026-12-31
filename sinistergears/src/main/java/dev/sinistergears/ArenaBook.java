@@ -81,8 +81,6 @@ public final class ArenaBook extends SavedData {
             boolean found=world.getEntity(id) instanceof Horologist;
             if(!away && found) item.absent=0;
             else if(++item.absent>=(player==null?120:away?12:30)) cancel(id);
-            else if(away && player!=null && item.absent>=2)
-                player.displayClientMessage(Gambit.line("return",12-item.absent),true);
         }
     }
     @SubscribeEvent public static void tick(TickEvent.LevelTickEvent event){

@@ -607,6 +607,7 @@ final class WagerTest {
             if(clock==60){
                 expect(count(w)==32,"board survived a midgame reload in form "+GUISE);
                 int round=action==0?1:2;
+                if(h.voting())h.decide(p,round,0,Gambit.Decision.SKIP);
                 h.decide(p,round,0,Gambit.Decision.OVERTURN);
                 expect(!h.playing() && h.round()==round,"a new game may be flipped before move one");
                 p.removeEffect(GoetyEffects.SOUL_HUNGER.get());
@@ -901,8 +902,8 @@ final class WagerTest {
                 }
                 if(clock==30){
                     var drops=w.getEntitiesOfClass(ItemEntity.class,new AABB(stage).inflate(20),
-                            item->item.getItem().is(Gambit.WATCH.get()));
-                    expect(drops.size()==1,"unique watch dropped");
+                            item->item.getItem().is(Gambit.SIGNET.get()));
+                    expect(drops.size()==1,"unique signet dropped");
                     look(p,home.add(0,0,8),home);
                 }
                 if(clock==36){

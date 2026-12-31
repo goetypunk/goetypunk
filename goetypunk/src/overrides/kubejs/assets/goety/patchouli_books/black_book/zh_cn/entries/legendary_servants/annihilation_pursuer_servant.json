@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "在维度夹缝中追猎的残影。\n\n击杀后掉落眼之水晶。\n\n末影类仆从，可被虚空长袍回血。"
+      "text": "去末地献祭一只末影人，用湮灭之眼召唤猎影。它阵亡后留下的眼之水晶能用来召唤湮灭构造体。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:annihilation_pursuer_servant",
       "scale": 0.5,
-      "text": "以仪式召唤，见下一页。"
+      "text": "穿上虚空长袍可以为猎影疗伤。"
     },
     {
       "type": "goety:ritual",

@@ -82,7 +82,7 @@ def drops():
     def pool(*names):
         return dict(rolls=1,entries=[dict(type='minecraft:item',name='sinistergears:'+n) for n in names])
     write(root/'data/sinistergears/loot_tables/entities/last_horologist.json',dict(type='minecraft:entity',pools=[
-        pool('borrowed_second'),pool('regent_signet'),pool('false_king_blueprint','iron_queen_blueprint')]))
+        pool('regent_signet'),pool('false_king_blueprint'),pool('iron_queen_blueprint')]))
 if __name__=='__main__':
     crown()
     signet()

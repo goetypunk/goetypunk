@@ -7,24 +7,24 @@
     {
       "type": "patchouli:spotlight",
       "item": "create:schematicannon",
-      "text": "蓝图桌上选 sg_07_duplex_foundry。场地留宽 7、深 3、高 5 格。蓝图加农炮要用火药，建材列在下页。"
+      "text": "蓝图 sg_07_duplex_foundry$(br)宽 7 格，深 3 格，高 5 格。$(br)用蓝图加农炮搭建需另备火药。"
     },
     {
       "type": "patchouli:text",
-      "text": "6 机械手，2 动力冲压机$(br)7 小齿轮，4 传动杆$(br)2 机械动力传送带$(br)2 安山漏斗，8 漏斗$(br)10 木桶，2 黄铜块$(br)灯笼和灵魂灯笼各 1 盏$(br2)另备动力源和接入用轴。",
-      "title": "备料 · 共 45 件"
+      "text": "机械手 6 个，动力冲压机 2 台$(br)齿轮 7 个，传动杆 4 根$(br)传送带 2 条$(br)安山漏斗 2 个，漏斗 8 个$(br)木桶 10 个，黄铜块 2 个$(br)灯笼和灵魂灯笼各 1 盏$(br2)另备动力源和接入用的传动杆。",
+      "title": "备料（共 45 件）"
     },
     {
       "type": "patchouli:image",
       "images": [
         "sinistergears:textures/gui/ledger/hearts.png"
       ],
-      "text": "普通灯笼照着铁皮心脏线。",
+      "text": "认准普通灯笼，这一侧做铁皮心脏。",
       "border": false
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)低处进料桶$()$(br)装精密构件。$(br2)$(bold)顶部三只木桶$()$(br)靠进料端的装缚魂齿轮，中间装红石粉，靠灯笼的装丧钟薄板。$(br2)普通灯笼下收铁皮心脏。",
+      "text": "$(bold)下方$()放精密构件。$(br2)$(bold)上方$()从进料端起，依次放缚魂齿轮、红石粉和丧钟薄板。$(br2)普通灯笼下收货。",
       "title": "铁皮心脏线"
     },
     {
@@ -32,12 +32,12 @@
       "images": [
         "sinistergears:textures/gui/ledger/cores.png"
       ],
-      "text": "灵魂灯笼下是活力核心线。那夜工坊空着，两盏灯照出三道人影。",
+      "text": "蓝色的灵魂灯笼标着活力核心的出料口。",
       "border": false
     },
     {
       "type": "patchouli:text",
-      "text": "低处进料桶装空法术聚晶。顶部靠进料端的桶放一颗母模，中间放缚魂齿轮，靠灯笼的放黄铜板。$(br2)动力接在进料端的传动杆上。两条带子都要朝灯笼转。灵魂灯笼下收活力核心。",
+      "text": "下方放空法术聚晶。上方依次放母模、缚魂齿轮和黄铜板。$(br2)两条线共用一根传动杆，传送带都朝各自的灯笼送货。",
       "title": "活力核心线"
     }
   ]

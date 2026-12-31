@@ -1,0 +1,22 @@
+version = 3
+
+# Keep vanilla chunk ticking around moving contraptions and airships.
+[noTickViewDistance]
+enabled = false
+
+# Keep the existing chunk storage and autosave paths.
+[ioSystem]
+replaceImpl = false
+async = false
+gcFreeChunkSerializer = false
+recoverFromErrors = false
+
+[generalOptimizations.autoSave]
+mode = "VANILLA"
+
+[vanillaWorldGenOptimizations]
+useEndBiomeCache = false
+
+# Use C2ME's automatic worker count for each machine.
+[threadedWorldGen]
+enabled = true

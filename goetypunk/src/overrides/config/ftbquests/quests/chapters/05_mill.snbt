@@ -1,0 +1,238 @@
+{
+  "id": "48CEBE7A11718F4A",
+  "group": "476650965AC7A934",
+  "order_index": 4,
+  "filename": "05_mill",
+  "title": "机械动力",
+  "icon": "create:water_wheel",
+  "subtitle": [
+    "有条小河就能架水车开工。想看机器怎么摆，把鼠标移到物品上长按 W。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "487F59CE0F04A554",
+      "title": "架起水车",
+      "description": [
+        "让水沿轮缘流。要是水车不转，看看两边的水流是不是在往相反的方向推。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "48B87E9EEC0874AA",
+          "type": "item",
+          "item": "create:water_wheel"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "42824B385CD4D076",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4CD17FE5068B6B55",
+      "title": "压一张铁板",
+      "description": [
+        "接上动力冲压机，拿一锭铁试试。压好的铁板能用来做烈焰人燃烧室。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4A1C30C51CD03FC4",
+          "type": "item",
+          "item": "create:mechanical_press"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "487F59CE0F04A554"
+      ],
+      "rewards": [
+        {
+          "id": "4E2F0C9C8B6DC28F",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "462DB8C3CEDFEF61",
+      "title": "搅拌器转得够快吗",
+      "description": [
+        "搅拌器至少要 32 RPM。水车带不动时，试试用大齿轮带小齿轮提速。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "40926A770249B775",
+          "type": "item",
+          "item": "create:mechanical_mixer"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4CD17FE5068B6B55"
+      ],
+      "rewards": [
+        {
+          "id": "42245E95C7E8807E",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4E3E8C121F74D927",
+      "title": "空的烈焰人燃烧室",
+      "description": [
+        "带着空的烈焰人燃烧室去下界要塞。遇到烈焰人或它的刷怪笼都能装。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4766817B91082DA1",
+          "type": "item",
+          "item": "create:empty_blaze_burner"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4CD17FE5068B6B55"
+      ],
+      "rewards": [
+        {
+          "id": "46D45E2A34113586",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4527680FA155FB32",
+      "title": "铜和锌炼成黄铜",
+      "description": [
+        "给燃烧室里的烈焰人喂块煤，把铜和锌放进加热的工作盆里搅拌，就能炼出黄铜。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "45625DC97F8DE903",
+          "type": "item",
+          "item": "create:brass_ingot"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "462DB8C3CEDFEF61"
+      ],
+      "rewards": [
+        {
+          "id": "4CE6D0C37DB71F59",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "49A81CC9C318134B",
+      "title": "装配用的机械手",
+      "description": [
+        "机械手能替你给零件做装配。它够得着正前方第二格的东西。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "44193D6A7783A612",
+          "type": "item",
+          "item": "create:deployer"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4527680FA155FB32"
+      ],
+      "rewards": [
+        {
+          "id": "4C0B939291D3D148",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4CBEA96E3AD26D38",
+      "title": "批量做精密构件",
+      "description": [
+        "装配精密构件要让金板在传送带上走满五轮。偶尔会出次品，急用时多备几套材料。"
+      ],
+      "x": 10.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "420134315376E2D7",
+          "type": "item",
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "49A81CC9C318134B"
+      ],
+      "rewards": [
+        {
+          "id": "49BCDEAE273A9D0B",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "43652A9901D12DBF",
+      "title": "用鼓风机洗沙砾",
+      "description": [
+        "让风穿过水去洗沙砾，能洗出燧石，偶尔还有铁粒。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4DC16A7139639E97",
+          "type": "item",
+          "item": "create:encased_fan"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4CD17FE5068B6B55"
+      ],
+      "rewards": [
+        {
+          "id": "476CEC4FE1BA9873",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

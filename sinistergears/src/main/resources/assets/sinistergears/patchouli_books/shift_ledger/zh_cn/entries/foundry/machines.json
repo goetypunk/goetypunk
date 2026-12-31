@@ -1,5 +1,5 @@
 {
-  "name": "两台机器",
+  "name": "安装车床与缄魂匣",
   "category": "sinistergears:foundry",
   "icon": "sinistergears:soul_lathe",
   "sortnum": 1,
@@ -7,22 +7,22 @@
     {
       "type": "patchouli:crafting",
       "recipe": "sinistergears:soul_lathe",
-      "text": "给诅咒注入器装上转轴，改成摄魂车床。紫水晶朝上，动力从底部接入。"
+      "text": "摄魂车床沿用诅咒注入器的大部分配方。"
     },
     {
       "type": "patchouli:crafting",
       "recipe": "sinistergears:reliquary",
-      "text": "缄魂匣给紧贴侧面的车床供魂。两个方块都能用镐拆下。空厂房里，两台机器的影子之间还夹着个弯腰的人影。"
+      "text": "缄魂匣把燃料转化为灵魂能量，供给旁边的车床或引擎。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "create:shaft",
-      "text": "车床底部接竖直传动轴，正反转均可。转速至少 16 RPM，每 RPM 占用 4 SU。缄魂匣可贴在任一水平侧面。"
+      "text": "车床底部接动力，侧面贴缄魂匣。最低 16 RPM，正反转都行。每 1 RPM 消耗 4 SU。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "create:goggles",
-      "text": "戴上工程师护目镜，核对车床的转速和灵魂供应。手持铁锭右击试车。水晶亮起时，空手右击取成品。"
+      "text": "拿铁锭右击试车，水晶亮了就能空手取货。戴工程师护目镜可查转速和灵魂储量。"
     }
   ]
 }

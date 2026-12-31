@@ -160,6 +160,9 @@ public class CourtServant extends Summoned {
         if(crowned()) return false;
         if (arena!=null && level() instanceof ServerLevel w && (!ArenaBook.get(w).live(arena)
                 || !(w.getEntity(arena) instanceof Horologist h) || h.playing())) return false;
+        // Chess recruits alone take triple attack damage from their own opposing king.
+        if (livery()>0 && source.getEntity() instanceof Horologist king
+                && king.guise()==4 && inBattle(king.getUUID())) amount*=3f;
         if (retreat==null) return super.hurt(source,amount);
         float hp=getHealth()+getAbsorptionAmount();
         boolean accepted=super.hurt(source,amount);
@@ -383,6 +386,7 @@ public class CourtServant extends Summoned {
             tag.putUUID("Battle",arena);
             tag.putUUID("Captain",allegiance);
         }
+        if(kind==BISHOP)tag.putBoolean("BishopPace",true);
         tag.putInt("DecreeClock",decreeClock);
         tag.putInt("CourtCooldown",cooldown);
         if (hasMask()) tag.putBoolean("MaskRemoved",isUnmasked());
@@ -395,6 +399,11 @@ public class CourtServant extends Summoned {
             entityData.set(LIVERY,arena.equals(allegiance)?-1:1);
         }
         super.readAdditionalSaveData(tag);
+        if(kind==BISHOP && !tag.getBoolean("BishopPace")){
+            var speed=getAttribute(Attributes.MOVEMENT_SPEED);
+            if(speed!=null && speed.getBaseValue()==BishopFootwork.OLD_SPEED)
+                speed.setBaseValue(BISHOP.speed);
+        }
         if(allegiance!=null) setOwnerId(allegiance);
         if(crowned())setInvulnerable(true);
         // LivingEntity loads saved effects directly, bypassing canBeAffected.

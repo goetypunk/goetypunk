@@ -1,0 +1,229 @@
+{
+  "SoulFireEntityMixin": {
+    "setRemainingFireTicks": [
+      "net/minecraft/world/entity/Entity",
+      "m_7311_",
+      ""
+    ]
+  },
+  "SoulFireBlockMixin": {
+    "entityInside": [
+      "net/minecraft/world/level/block/BaseFireBlock",
+      "m_7892_",
+      ""
+    ]
+  },
+  "HumanoidArmorLayerMixin": {
+    "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V": [
+      "net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer",
+      "m_6494_",
+      ""
+    ],
+    "Lnet/minecraft/client/renderer/entity/layers/HumanoidArmorLayer;renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;)V": [
+      "net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer",
+      "m_117118_",
+      ""
+    ]
+  },
+  "PlayerAccessor": {
+    "DATA_PLAYER_MODE_CUSTOMISATION": [
+      "net/minecraft/world/entity/player/Player",
+      "f_36089_",
+      "Lnet/minecraft/network/syncher/EntityDataAccessor;"
+    ]
+  },
+  "HumanoidModelMixin": {
+    "Lnet/minecraft/client/model/HumanoidModel;setupAttackAnimation(Lnet/minecraft/world/entity/LivingEntity;F)V": [
+      "net/minecraft/client/model/HumanoidModel",
+      "m_7884_",
+      ""
+    ],
+    "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": [
+      "net/minecraft/client/model/HumanoidModel",
+      "m_6973_",
+      ""
+    ]
+  },
+  "ArmorStandAccessor": {
+    "armorItems": [
+      "net/minecraft/world/entity/decoration/ArmorStand",
+      "f_31539_",
+      "Lnet/minecraft/core/NonNullList;"
+    ]
+  },
+  "ItemInHandLayerMixin": {
+    "renderArmWithItem": [
+      "net/minecraft/client/renderer/entity/layers/ItemInHandLayer",
+      "m_117184_",
+      ""
+    ],
+    "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": [
+      "net/minecraft/client/renderer/ItemInHandRenderer",
+      "m_269530_",
+      ""
+    ]
+  },
+  "ItemMixin": {
+    "use": [
+      "net/minecraft/world/item/Item",
+      "m_7203_",
+      ""
+    ],
+    "getUseDuration": [
+      "net/minecraft/world/item/Item",
+      "m_8105_",
+      ""
+    ]
+  },
+  "EntityRenderDispatcherMixin": {
+    "render": [
+      "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+      "m_114384_",
+      ""
+    ]
+  },
+  "ItemInHandRendererMixin": {
+    "renderArmWithItem": [
+      "net/minecraft/client/renderer/ItemInHandRenderer",
+      "m_109371_",
+      ""
+    ],
+    "Lnet/minecraft/client/renderer/ItemInHandRenderer;renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": [
+      "net/minecraft/client/renderer/ItemInHandRenderer",
+      "m_269530_",
+      ""
+    ],
+    "Lnet/minecraft/world/item/ItemStack;getUseAnimation()Lnet/minecraft/world/item/UseAnim;": [
+      "net/minecraft/world/item/ItemStack",
+      "m_41780_",
+      ""
+    ]
+  },
+  "ClientPlayerMixin": {
+    "isModelPartShown": [
+      "net/minecraft/world/entity/player/Player",
+      "m_36170_",
+      ""
+    ],
+    "getItemBySlot": [
+      "net/minecraft/world/entity/player/Player",
+      "m_6844_",
+      ""
+    ]
+  },
+  "ScreenEffectRendererMixin": {
+    "Lnet/minecraft/client/resources/model/ModelBakery;FIRE_1:Lnet/minecraft/client/resources/model/Material;": [
+      "net/minecraft/client/resources/model/ModelBakery",
+      "f_119220_",
+      "Lnet/minecraft/client/resources/model/Material;"
+    ],
+    "renderFire": [
+      "net/minecraft/client/renderer/ScreenEffectRenderer",
+      "m_110728_",
+      ""
+    ]
+  },
+  "ServerGamePacketListenerImplMixin": {
+    "handleMovePlayer": [
+      "net/minecraft/server/network/ServerGamePacketListenerImpl",
+      "m_7185_",
+      ""
+    ],
+    "Lnet/minecraft/server/level/ServerPlayer;checkMovementStatistics(DDD)V": [
+      "net/minecraft/server/level/ServerPlayer",
+      "m_36378_",
+      ""
+    ],
+    "Lnet/minecraft/server/level/ServerPlayer;setOnGroundWithKnownMovement(ZLnet/minecraft/world/phys/Vec3;)V": [
+      "net/minecraft/server/level/ServerPlayer",
+      "m_289603_",
+      ""
+    ],
+    "handleMoveVehicle": [
+      "net/minecraft/server/network/ServerGamePacketListenerImpl",
+      "m_5659_",
+      ""
+    ]
+  },
+  "CommonLivingEntityMixin": {
+    "Lnet/minecraft/world/entity/LivingEntity;getArmorValue()I": [
+      "net/minecraft/world/entity/LivingEntity",
+      "m_21230_",
+      ""
+    ],
+    "getDamageAfterArmorAbsorb": [
+      "net/minecraft/world/entity/LivingEntity",
+      "m_21161_",
+      ""
+    ]
+  },
+  "GuiGraphicsMixin": {
+    "renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V": [
+      "net/minecraft/client/gui/GuiGraphics",
+      "m_280302_",
+      ""
+    ]
+  },
+  "ClientArmorStandMixin": {
+    "getItemBySlot": [
+      "net/minecraft/world/entity/decoration/ArmorStand",
+      "m_6844_",
+      ""
+    ]
+  },
+  "SoulFireEntityRenderDispatcherMixin": {
+    "Lnet/minecraft/client/resources/model/ModelBakery;FIRE_1:Lnet/minecraft/client/resources/model/Material;": [
+      "net/minecraft/client/resources/model/ModelBakery",
+      "f_119220_",
+      "Lnet/minecraft/client/resources/model/Material;"
+    ],
+    "renderFlame": [
+      "net/minecraft/client/renderer/entity/EntityRenderDispatcher",
+      "m_114453_",
+      ""
+    ],
+    "Lnet/minecraft/client/resources/model/ModelBakery;FIRE_0:Lnet/minecraft/client/resources/model/Material;": [
+      "net/minecraft/client/resources/model/ModelBakery",
+      "f_119219_",
+      "Lnet/minecraft/client/resources/model/Material;"
+    ]
+  },
+  "LocalPlayerMixin": {
+    "aiStep": [
+      "net/minecraft/client/player/LocalPlayer",
+      "m_8107_",
+      ""
+    ],
+    "Lnet/minecraft/client/player/LocalPlayer;isUsingItem()Z": [
+      "net/minecraft/client/player/LocalPlayer",
+      "m_6117_",
+      ""
+    ],
+    "canStartSprinting": [
+      "net/minecraft/client/player/LocalPlayer",
+      "m_264082_",
+      ""
+    ]
+  },
+  "PlayerRendererMixin": {
+    "getArmPose": [
+      "net/minecraft/client/renderer/entity/player/PlayerRenderer",
+      "m_117794_",
+      ""
+    ]
+  },
+  "ServerPlayerMixin": {
+    "startRiding(Lnet/minecraft/world/entity/Entity;Z)Z": [
+      "net/minecraft/server/level/ServerPlayer",
+      "m_7998_",
+      ""
+    ]
+  },
+  "HumanoidArmorLayerInvoker": {
+    "setPartVisibility": [
+      "net/minecraft/client/renderer/entity/layers/HumanoidArmorLayer",
+      "m_117125_",
+      ""
+    ]
+  }
+}

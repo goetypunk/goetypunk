@@ -5,7 +5,7 @@ tr={
 "item.sinistergears.duel_clock.tip1":["潜行右击切换对手。站直后右击开阔平地敲钟。","Sneak-use to switch rivals. Stand and use on clear, level ground."],
 "item.sinistergears.duel_clock.tip2":["开战前与半血时各下一盘棋。吃到的子为你而战。","Play before battle and at half health. Captures fight for you."],
 "adv.sinistergears.duel_clock.desc":["制成双响棋钟，准备对弈。","Craft a Duel Clock and take your seat."],
-"adv.sinistergears.borrowed_second.desc":["击败棋庭之主，取得借秒怀表。","Defeat the lord of the board and take the Borrowed Second."],
+"adv.sinistergears.borrowed_second.desc":["取得逆刻先王掉落的王印","Claim the signet dropped by the Counterking."],
 "space":["棋庭太窄。请在更空旷的地面敲钟。","The court needs more room. Find clear ground."],
 "reopen":["按 %s 重返棋盘，或右击对手。","Press %s to return, or use your opponent."],
 "result1":["将死黑王，对手停摆六秒","Black checkmated. Your opponent stalls for six seconds"],

@@ -1,0 +1,718 @@
+{
+  "id": "43553DAD9BBB2EAD",
+  "group": "40F6B46CD5087D54",
+  "order_index": 1,
+  "filename": "02_sabbath",
+  "title": "二　进阶仪式与使徒",
+  "icon": "goety:dark_altar",
+  "subtitle": [
+    "到下界备齐材料，回主世界召唤使徒。亲手击败他，或让仆从代劳，都能开启第三章。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [
+    {
+      "id": "4921D6A4A0A343B8",
+      "linked_quest": "4C614EC6D8EC7874",
+      "x": -2.0,
+      "y": 0.0,
+      "size": 0.85,
+      "shape": "diamond"
+    }
+  ],
+  "quests": [
+    {
+      "id": "4AE96372497C663B",
+      "title": "去一趟下界",
+      "description": [
+        "过了传送门，记下回去的坐标。路上顺手挖些灵魂沙或灵魂土。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "49203DCB565497C0",
+          "type": "advancement",
+          "advancement": "minecraft:story/enter_the_nether"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "4C614EC6D8EC7874"
+      ],
+      "rewards": [
+        {
+          "id": "4D890B727AC44972",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "43875B977314D203",
+      "title": "灵魂灯笼",
+      "description": [
+        "灵魂灯笼发出的蓝光比普通灯笼暗些。做灵魂图腾也要用一盏。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4C9B534699FB8F97",
+          "type": "item",
+          "item": "minecraft:soul_lantern"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4AE96372497C663B"
+      ],
+      "rewards": [
+        {
+          "id": "423DDD23A4CC81FA",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4809E1B112CC5113",
+      "title": "灵魂图腾",
+      "description": [
+        "有了第二只图腾，一只留给祭坛，另一只就能随身带着。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4F36EBE9B6CE2A07",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_totem"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "43875B977314D203"
+      ],
+      "rewards": [
+        {
+          "id": "4ADB287F36AB84BB",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "425CD38CB9456909",
+      "title": "收集哭泣的黑曜石",
+      "description": [
+        "安息仪式要八块哭泣的黑曜石。废弃传送门旁能找到一些，缺的可以跟猪灵换。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4968A69679FB3643",
+          "type": "advancement",
+          "advancement": "minecraft:nether/obtain_crying_obsidian"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4809E1B112CC5113"
+      ],
+      "rewards": [
+        {
+          "id": "473ADD20176804E6",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "41ECF5E27C8B8C02",
+      "title": "布置安息仪式",
+      "description": [
+        "照《黑书》里的图布置黑曜石，点起灵魂火。火焰应该是蓝色的。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "43A11B1F9025CE14",
+          "type": "item",
+          "item": "minecraft:obsidian"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "425CD38CB9456909"
+      ],
+      "rewards": [
+        {
+          "id": "48969941AC8692AA",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "45D376855EA0D0E2",
+      "title": "远古残骸",
+      "description": [
+        "挖四块远古残骸，熔炼出的碎片刚好够做一锭下界合金。"
+      ],
+      "x": 10.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4F361DCC6DA78872",
+          "type": "advancement",
+          "advancement": "minecraft:nether/obtain_ancient_debris"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "41ECF5E27C8B8C02"
+      ],
+      "rewards": [
+        {
+          "id": "47FCAEABCD1D4395",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "48B06B79AF477148",
+      "title": "召唤使徒的供品",
+      "description": [
+        "用下界合金锭启动仪式。四件供品的配方要巫婆帽，八件供品的配方可以用女巫帽，别拿混了。"
+      ],
+      "x": 12.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4C06491F7BFF3DEC",
+          "type": "item",
+          "item": "minecraft:netherite_ingot"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "45D376855EA0D0E2"
+      ],
+      "rewards": [
+        {
+          "id": "416EB861E49E341F",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4D85B22A94B2641C",
+      "title": "召唤使徒",
+      "description": [
+        "使徒在下界更强。建议回主世界，挑一片离家远些的空地举行安息仪式。"
+      ],
+      "x": 14.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4D8D388C859E1DEF",
+          "type": "advancement",
+          "advancement": "goety:goety/summon_apostle"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "48B06B79AF477148"
+      ],
+      "rewards": [
+        {
+          "id": "48A722AC69A31016",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "45B5BBD916D4FA67",
+      "title": "亲手击败使徒",
+      "description": [
+        "使徒的血量降到一半时会恢复。留点补给应付第二阶段，致命一击记得自己打。"
+      ],
+      "x": 16.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4A6579B0F789AA8C",
+          "type": "advancement",
+          "advancement": "goety:goety/kill_a_apostle"
+        }
+      ],
+      "shape": "diamond",
+      "size": 1.25,
+      "optional": true,
+      "subtitle": "与「让仆从击败使徒」任选其一。",
+      "dependencies": [
+        "48B06B79AF477148"
+      ],
+      "rewards": [
+        {
+          "id": "4978DB65357CF054",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "4EFB59283C11DC93",
+      "title": "炼狱魔典",
+      "description": [
+        "异教徒手里有炼狱魔典，也能通过进阶下界仪式自己做一本。"
+      ],
+      "x": 2.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "43CF727FBBFC900D",
+          "type": "item",
+          "item": "goety:infernal_tome"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4AE96372497C663B"
+      ],
+      "rewards": [
+        {
+          "id": "45519D2F8523ADF4",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4EFB0FE253F4AC86",
+      "title": "下界要塞的烈焰人",
+      "description": [
+        "去要塞多带几根烈焰棒回来。做酿造台要一根，其余的磨成烈焰粉当燃料。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "49B37013CDC41141",
+          "type": "advancement",
+          "advancement": "minecraft:nether/obtain_blaze_rod"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4EFB59283C11DC93"
+      ],
+      "rewards": [
+        {
+          "id": "46EDC7DC4AB4BE21",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4E41B1DB819090BB",
+      "title": "酿一瓶抗火药水",
+      "description": [
+        "岩浆膏能用来酿抗火药水。在下界挖矿时，带一瓶在身上更放心。"
+      ],
+      "x": 6.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "425A72818E8F313D",
+          "type": "advancement",
+          "advancement": "minecraft:nether/brew_potion"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4EFB0FE253F4AC86"
+      ],
+      "rewards": [
+        {
+          "id": "4BB46E3134E2930F",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4AFA61BA9D33BFAD",
+      "title": "活力核心",
+      "description": [
+        "拿空法术聚晶启动活力仪式，一次能得到两颗活力核心。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "418104CCFD985045",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_animation_core"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4809E1B112CC5113"
+      ],
+      "rewards": [
+        {
+          "id": "46BE715DB5AF2F00",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4AE2850BE7421FF8",
+      "title": "召唤僵尸仆从",
+      "description": [
+        "夜里用死灵仪式做出腐烂聚晶，装进魔杖就能召唤僵尸仆从。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "41E7AF23A22ECDEE",
+          "type": "advancement",
+          "advancement": "goety:goety/summon_zombie"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4AFA61BA9D33BFAD"
+      ],
+      "rewards": [
+        {
+          "id": "4E51BC06C2AB3E50",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "419BFD36DB1B03A2",
+      "title": "带回幽匿催发体",
+      "description": [
+        "带上有精准采集的工具去深暗之域。记下这里的坐标，做完亡灵火炉还要回来。"
+      ],
+      "x": 6.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "47A1FEA86B0CCC3D",
+          "type": "item",
+          "item": "minecraft:sculk_catalyst"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4AFA61BA9D33BFAD"
+      ],
+      "rewards": [
+        {
+          "id": "496ABCE3AF81BC00",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4080EC46E1357CA6",
+      "title": "亡灵火炉",
+      "description": [
+        "用锻造仪式做出亡灵火炉，带到深暗之域。诅咒之笼和灵魂蜡烛能给它供能。"
+      ],
+      "x": 8.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "48B4881592E412A5",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_necro_brazier"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "419BFD36DB1B03A2"
+      ],
+      "rewards": [
+        {
+          "id": "4AFBD1160A776DD8",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4DFCE7D2F1F273F7",
+      "title": "黑暗金属锭",
+      "description": [
+        "在亡灵火炉里冶炼黑暗金属。用暗影精粹替代恶魂之泪，能省下不少灵魂能量。"
+      ],
+      "x": 10.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "4188313C96E045C3",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_dark_ingot"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4080EC46E1357CA6"
+      ],
+      "rewards": [
+        {
+          "id": "42F776EA474DBDB7",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "42621E1AFC5DA70A",
+      "title": "寻找朽坏木屋",
+      "description": [
+        "去针叶林或沼泽找朽坏木屋。碰水晶球之前，做好跟巫婆交手的准备。"
+      ],
+      "x": 8.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4A90B0F908713DC0",
+          "type": "advancement",
+          "advancement": "goety:goety/find_blighted_shack"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "425CD38CB9456909"
+      ],
+      "rewards": [
+        {
+          "id": "4D3A568A7302C5DB",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4BE42AE9A0101AFC",
+      "title": "巫婆帽的来历",
+      "description": [
+        "巫婆会反伤。击败她后留意有没有掉巫婆帽，四件供品的安息仪式只认这顶帽子。"
+      ],
+      "x": 10.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "41A37F4D78D2E92D",
+          "type": "advancement",
+          "advancement": "goety:goety/kill_a_crone"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "42621E1AFC5DA70A"
+      ],
+      "rewards": [
+        {
+          "id": "40297EB05DC4B36D",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "43926F559EA8AEDE",
+      "title": "术士腰带",
+      "description": [
+        "术士召来的疣蛛很缠人。隔远点用弓打术士，腰带留给安息仪式。"
+      ],
+      "x": 12.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4F4ED89139B5A911",
+          "type": "item",
+          "item": "goety:warlock_sash"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4BE42AE9A0101AFC"
+      ],
+      "rewards": [
+        {
+          "id": "467F17DD87A918D3",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4D42A7485F7F4E7B",
+      "title": "异教牧首的头盔",
+      "description": [
+        "想找恶骸骨盔，可以去打异教牧首。舍不得用掉头盔的话，安息仪式还有另一套配方。"
+      ],
+      "x": 12.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4553949BD3935E55",
+          "type": "advancement",
+          "advancement": "goety:goety/kill_a_heresiarch"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "48B06B79AF477148"
+      ],
+      "rewards": [
+        {
+          "id": "4464AF85FEE2A5C5",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "4A2D03A29030259B",
+      "title": "黑暗卷轴",
+      "description": [
+        "黑暗卷轴能引出灾厄宰相。合成要用掉一枚不死图腾，找到林地府邸再做也不迟。"
+      ],
+      "x": 8.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4F4705C0A723A198",
+          "type": "item",
+          "item": "goety:dark_scroll"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4E41B1DB819090BB"
+      ],
+      "rewards": [
+        {
+          "id": "4F66C0F492548EA4",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "42D58B372FA425F4",
+      "title": "林地府邸里的灾厄宰相",
+      "description": [
+        "在林地府邸使用黑暗卷轴。宰相会靠怒鬼回血，别让它们越聚越多。"
+      ],
+      "x": 10.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4BAFBA5D569088D7",
+          "type": "advancement",
+          "advancement": "goety:goety/kill_a_vizier"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4A2D03A29030259B"
+      ],
+      "rewards": [
+        {
+          "id": "4A070DC05EFE9FF8",
+          "type": "xp",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "469FE82C7977C44C",
+      "title": "让仆从击败使徒",
+      "description": [
+        "你负责拆方尖碑、清杂兵，把致命一击留给仆从。"
+      ],
+      "x": 16.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "41F777701903E687",
+          "type": "advancement",
+          "advancement": "goety:goety/servant_kill_apostle"
+        }
+      ],
+      "shape": "diamond",
+      "size": 1.0,
+      "optional": true,
+      "icon": "minecraft:netherite_sword",
+      "subtitle": "与「亲手击败使徒」任选其一。",
+      "dependencies": [
+        "48B06B79AF477148"
+      ],
+      "rewards": [
+        {
+          "id": "4EB3661BB8E0472B",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

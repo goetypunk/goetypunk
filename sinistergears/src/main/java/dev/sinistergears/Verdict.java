@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.core.Direction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.AABB;
@@ -13,10 +14,10 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Exactly the same shapes drive the luminous floor marks and server damage.
+/** The same shapes drive chess squares, impact effects and server damage.
  * The targets lock before the warning. No hitboxes follow a player after that point. */
 public final class Verdict {
-    public static final int SCYTHE=1, LANES=2, FORK=3, BELL=4, SWEEP=5;
+    public static final int SCYTHE=1, LANES=2, FORK=3, BELL=4, SWEEP=5, VOLLEY=6;
     // Contact ticks are shared by the animation, ground telegraph, client
     // impact and authoritative damage. Every interval exceeds vanilla's
     // hurt cooldown, so no reset of an entity's invulnerability is needed.
@@ -29,14 +30,16 @@ public final class Verdict {
         new Cadence(58,new Beat(40,18)),
         new Cadence(60,new Beat(28,19),new Beat(43,16)),
         new Cadence(68,new Beat(50,24)),
-        new Cadence(58,new Beat(38,22))
+        new Cadence(58,new Beat(38,22)),
+        new Cadence(45,new Beat(28,16))
     };
     private static final Cadence[] MADNESS={
         new Cadence(66,new Beat(18,14),new Beat(31,14),new Beat(50,24)),
         new Cadence(50,new Beat(16,12),new Beat(27,12),new Beat(38,14)),
         new Cadence(57,new Beat(16,14),new Beat(28,14),new Beat(43,20)),
         new Cadence(58,new Beat(24,20),new Beat(44,24)),
-        new Cadence(54,new Beat(22,20),new Beat(38,18))
+        new Cadence(54,new Beat(22,20),new Beat(38,18)),
+        new Cadence(60,new Beat(16,12),new Beat(29,12),new Beat(42,16))
     };
     public record Zone(Vec3 at,double start,double arc,double inner,double outer,double width){
         public boolean lane(){return width>0;}
@@ -52,6 +55,15 @@ public final class Verdict {
             if(d<inner*inner || d>outer*outer) return false;
             if(arc>=2*Math.PI || d<.01) return true;
             return (x*Math.cos(start)+z*Math.sin(start))/Math.sqrt(d)>=Math.cos(arc/2);
+        }
+        // Intersect the actual light cylinder with the vertical segment at a
+        // target's feet. A ledge wholly above the beam provides real cover.
+        boolean beamHits(LivingEntity e){
+            if(!contains(e.position()))return false;
+            double offset=(e.getZ()-at.z)*Math.cos(start)-(e.getX()-at.x)*Math.sin(start);
+            double center=at.y+.12+width;
+            double dy=Math.max(0,Math.max(e.getY()-center,center-e.getBoundingBox().maxY));
+            return offset*offset+dy*dy<=width*width;
         }
         Vec3 point(double a,double b){
             if(lane()){
@@ -87,7 +99,7 @@ public final class Verdict {
     private Verdict(int kind,boolean late,long at,Vec3 source,Vec3 aim,float yaw,int form,Vec3 trace,SunkenCourt court,
                     double step,double stop){
         this.court=court;
-        this.kind=Mth.clamp(kind,1,form==4?SWEEP:BELL);this.late=late;this.at=at;this.source=source;this.aim=aim;this.yaw=yaw;
+        this.kind=Mth.clamp(kind,1,form==4?VOLLEY:BELL);this.late=late;this.at=at;this.source=source;this.aim=aim;this.yaw=yaw;
         this.form=form;this.traced=trace!=null;this.trace=traced?trace:aim;
         rhythm=form==4?(late?MADNESS:REIGN)[this.kind-1]:legacyCadence();
         hit=contact(0);
@@ -429,24 +441,26 @@ public final class Verdict {
         }
         return List.copyOf(areas);
     }
-    private void royalEffects(Horologist caster,ServerLevel world,int beat,int left){
+    void royalEffects(net.minecraft.world.entity.Entity caster,ServerLevel world,int beat,int left){
         boolean finalHit=beat==pulses()-1;
-        if(left==2 && stepping() && distanceAt(contact(beat))>distanceAt(contact(beat)-9))
-            Ceremony.footfall(caster,world,beat);
-        if(left==7)caster.playSound(late?SoundEvents.CHAIN_BREAK:SoundEvents.CHAIN_PLACE,1.26f,late?1.31f+beat*.17f:.75f);
+        if(left==2 && stepping() && caster instanceof Horologist boss && distanceAt(contact(beat))>distanceAt(contact(beat)-9))
+            Ceremony.footfall(boss,world,beat);
+        // Keep the anticipation on the mechanism. Only chess moves can paint
+        // a future danger square. The remaining effects begin on contact.
+        if(left==7 && kind!=LANES)caster.playSound(late?SoundEvents.CHAIN_BREAK:SoundEvents.CHAIN_PLACE,1.26f,late?1.31f+beat*.17f:.75f);
         if(left==3 && (kind==SCYTHE || kind==SWEEP))
             caster.playSound(SoundEvents.PLAYER_ATTACK_SWEEP,1.58f,late?.88f+beat*.11f:.53f);
         if(left==0){
             caster.playSound(switch(kind){
-                case SCYTHE -> finalHit?SoundEvents.ANVIL_LAND:SoundEvents.IRON_GOLEM_ATTACK;
-                case LANES -> late?SoundEvents.AMETHYST_CLUSTER_BREAK:SoundEvents.BEACON_DEACTIVATE;
-                case FORK -> finalHit?SoundEvents.GENERIC_EXPLODE:SoundEvents.IRON_GOLEM_ATTACK;
+                case SCYTHE -> finalHit?RoyalSounds.IMPACT.get():SoundEvents.IRON_GOLEM_ATTACK;
+                case LANES -> RoyalSounds.BEAM.get();
+                case FORK -> finalHit?RoyalSounds.IMPACT.get():SoundEvents.IRON_GOLEM_ATTACK;
                 case BELL -> late && !finalHit?SoundEvents.RESPAWN_ANCHOR_DEPLETE.value():SoundEvents.BELL_BLOCK;
                 default -> late && finalHit?SoundEvents.TRIDENT_THUNDER:SoundEvents.PLAYER_ATTACK_KNOCKBACK;
-            },1.42f,late && !finalHit?.87f+.15f*beat:.57f);
+            },1.42f,kind==LANES ? (late ? 1.06f : 1f) : (late && !finalHit?.87f+.15f*beat:.57f));
             if((kind==SCYTHE || kind==FORK) && finalHit)
                 caster.playSound(SoundEvents.IRON_GOLEM_ATTACK,1.14f,.59f);
-        }else if(left!=5 && left!=10 && left!=20 && left!=30)return;
+        }else if(kind!=BELL || (left!=5 && left!=10 && left!=20 && left!=30))return;
         var hot=late?ParticleTypes.FLAME:ParticleTypes.SOUL_FIRE_FLAME;
         for(var area:wave(beat)){
             Vec3 p=area.at;
@@ -455,7 +469,14 @@ public final class Verdict {
                         p.x,p.y+.25,p.z,left==0?20:4,area.outer*.48,.18,area.width*.48,.045);
                 continue;
             }
-            // A single pulse uses at most 54 point packets, even for long
+            if(left!=0)continue;
+            if(kind==LANES){
+                for(int spot=1;spot<7;spot++){
+                    Vec3 c=area.point(spot/7.,.5);
+                    world.sendParticles(ParticleTypes.SMOKE,c.x,c.y+.03,c.z,4,.34,.038,.34,.038);
+                }
+            }
+            // Shared cues for clients with reduced effects, even for long
             // rays. Broad ground slashes kick up a separate burst at the tip.
             int n=left==0?(area.lane() || wave(beat).size()>1?18:38):7;
             for(int i=0;i<n;i++){
@@ -463,7 +484,15 @@ public final class Verdict {
                 world.sendParticles(left==0?hot:ParticleTypes.ELECTRIC_SPARK,
                         v.x,v.y+.01,v.z,left==0?3:1,.09,left==0?.23:.04,.09,left==0?.07:.02);
             }
-            if(left==0 && kind==SCYTHE && finalHit){
+            if(kind==SCYTHE && finalHit){
+                for(int k=1;k<7;k++){
+                    Vec3 impact=area.point(k/7.,.5);
+                    BlockPos below=BlockPos.containing(impact.add(0,-.28,0));
+                    var state=world.getBlockState(below);
+                    if(!state.isAir())world.sendParticles(new net.minecraft.core.particles.BlockParticleOption(
+                            ParticleTypes.BLOCK,state),impact.x,impact.y,impact.z,7,.28,.05,.28,.14);
+                    world.sendParticles(ParticleTypes.CLOUD,impact.x,impact.y+.03,impact.z,3,.44,.04,.32,.068);
+                }
                 Vec3 tip=shift(originAt(contact(beat)),angle(),4);
                 world.sendParticles(ParticleTypes.POOF,tip.x,tip.y+.18,tip.z,22,.58,.11,.63,.089);
             }
@@ -477,6 +506,14 @@ public final class Verdict {
         if(beat<0 || age<0)return;
         boolean echo=beat!=0;
         int left=contact(beat)-age;
+        if(form==4 && kind==VOLLEY){
+            if(left==6 && beat>0)caster.playSound(RoyalSounds.WIND.get(),1.42f,1.64f);
+            if(left==0){
+                caster.playSound(RoyalSounds.BOLT.get(),2.55f,late?1.1f+.09f*beat:.82f);
+                CrownBolt.fire(caster,world,this,beat,(float)(caster.getAttributeValue(Attributes.ATTACK_DAMAGE)*damageAt(beat)/16.0));
+            }
+            return;
+        }
         List<Zone> areas=wave(beat);
         if(areas.isEmpty()) return;
         if(form==4)royalEffects(caster,world,beat,left);
@@ -526,7 +563,19 @@ public final class Verdict {
         for(var foe:world.getEntitiesOfClass(LivingEntity.class,volume.inflate(form==0?16:1,5,form==0?16:1),
                 e->e!=caster && e.isAlive() && !e.isSpectator() && e.isAttackable() && !caster.isAlliedTo(e))){
             if(foe.getY()>center.y+2.75 || foe.getY()+foe.getBbHeight()<center.y-1.6
-                    || !caster.hasLineOfSight(foe) || areas.stream().noneMatch(a->a.contains(foe.position()))) continue;
+                    || !caster.hasLineOfSight(foe) || areas.stream().noneMatch(a->
+                    form==4 && kind==LANES?a.beamHits(foe):a.contains(foe.position()))) continue;
+            // The final vertical cut breaks a raised shield from the front only.
+            // Use the active item so modded shields get their own cooldown.
+            if(form==4 && late && kind==SCYTHE && beat==2 && foe instanceof net.minecraft.world.entity.player.Player guard
+                    && guard.isBlocking() && !guard.getAbilities().invulnerable
+                    && guard.getViewVector(1).dot(caster.position().subtract(guard.position()).multiply(1,0,1))>0){
+                var shield=guard.getUseItem().getItem();
+                guard.getCooldowns().addCooldown(shield,100);
+                guard.stopUsingItem();
+                // Vanilla event 30 already plays item.shield.break on each tracking client.
+                world.broadcastEntityEvent(guard,(byte)30);
+            }
             if(foe.hurt(caster.damageSources().mobAttack(caster),amount)){
                 if(form==4)foe.knockback(impulse(beat),caster.getX()-foe.getX(),caster.getZ()-foe.getZ());
                 else if(form==2 && kind==LANES && !echo)
@@ -543,7 +592,7 @@ public final class Verdict {
             default->switch(kind){case BELL->1.125f;case LANES->.875f;case FORK->.9375f;default->1;};
         };
     }
-    private double impulse(int beat){
+    double impulse(int beat){
         // Keep the first two cuts short. Only the finishing blow hurls a
         // victim out of the follow-up, and knockback resistance still applies.
         if(beat+1<pulses())return kind==SWEEP || kind==FORK?.44:.21;

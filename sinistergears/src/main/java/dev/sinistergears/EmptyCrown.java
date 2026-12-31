@@ -38,6 +38,7 @@ public final class EmptyCrown extends BaseEntityBlock {
             if(world.setBlockAndUpdate(tile,SinisterGears.CROWN.get().defaultBlockState())
                     && world.getBlockEntity(tile) instanceof Memory memory){
                 memory.anchor=boss.center();
+                memory.revivals=boss.revivals();
                 memory.side=boss.grand()?boss.south():null;
                 memory.setChanged();
                 world.playSound(null,tile,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,1.8f,.55f);
@@ -77,18 +78,20 @@ public final class EmptyCrown extends BaseEntityBlock {
             next.discard();
             return InteractionResult.FAIL;
         }
-        next.rekindle(actor,home);
+        next.rekindle(actor,home,memory.revivals);
         if(!actor.getAbilities().instabuild)heart.shrink(1);
         return InteractionResult.CONSUME;
     }
 
     public static final class Memory extends BlockEntity {
         private Vec3 anchor;
+        private int revivals;
         private Direction side;
         Memory(BlockPos pos,BlockState state){super(SinisterGears.CROWN_BE.get(),pos,state);}
         @Override protected void saveAdditional(CompoundTag tag){
             super.saveAdditional(tag);
             if(anchor==null)return;
+            tag.putInt("CrownRevivals",revivals);
             tag.putDouble("BoardX",anchor.x);
             tag.putDouble("BoardY",anchor.y);
             tag.putDouble("BoardZ",anchor.z);
@@ -96,6 +99,7 @@ public final class EmptyCrown extends BaseEntityBlock {
         }
         @Override public void load(CompoundTag tag){
             super.load(tag);
+            revivals=Math.max(0,tag.getInt("CrownRevivals"));
             if(tag.contains("BoardY"))anchor=new Vec3(tag.getDouble("BoardX"),tag.getDouble("BoardY"),tag.getDouble("BoardZ"));
             side=tag.contains("South")?Direction.from2DDataValue(tag.getInt("South")):null;
         }

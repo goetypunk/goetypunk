@@ -1,0 +1,38 @@
+{
+  "name": "废厂装饰方块",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:pressure_dial",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "放置与朝向",
+      "text": "废厂装饰都能用镐回收，也能合成。放下压力表和齿轮浮雕时，正面朝你。两种笼灯都能照明。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:riveted_plate",
+      "recipe2": "sinistergears:verdigris_plate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:soot_vent",
+      "recipe2": "sinistergears:warning_plate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:flanged_pipe",
+      "recipe2": "sinistergears:fluted_column"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:pressure_dial",
+      "recipe2": "sinistergears:gear_relief"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:ember_lamp",
+      "recipe2": "sinistergears:vigil_lamp"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "name": "两台机器",
+  "name": "安装车床与缄魂匣",
   "category": "sinistergears:foundry",
   "icon": "sinistergears:soul_lathe",
   "sortnum": 1,
@@ -15,12 +15,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "create:shaft",
-      "text": "在车床底部接竖直轴，转速至少 16 RPM，正反转均可。每 RPM 占 4 SU。把匣贴在车床任意水平侧面。"
+      "text": "车床底部接动力，侧面贴缄魂匣。最低 16 RPM，正反转都行。每 1 RPM 消耗 4 SU。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "create:goggles",
-      "text": "戴上工程师护目镜，确认车床已收到转速和灵魂。先拿铁锭右击试车，水晶亮起后空手取走成品。"
+      "text": "拿铁锭右击试车，水晶亮了就能空手取货。戴工程师护目镜可查转速和灵魂储量。"
     }
   ]
 }

@@ -1,0 +1,238 @@
+{
+  "id": "4E61786F75C2734D",
+  "group": "476650965AC7A934",
+  "order_index": 6,
+  "filename": "07_crucible",
+  "title": "匠魂",
+  "icon": "tconstruct:rose_gold_ingot",
+  "subtitle": [
+    "从一炉铜做起。浇出控制器，就能搭一座能配合金的冶炼炉了。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "4981C21779582930",
+      "title": "备好砖泥",
+      "description": [
+        "拿把锹去河边找黏土、沙子和沙砾，做砖泥的材料往往能在一处凑齐。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4C0B17CD49CADC8B",
+          "type": "item",
+          "item": "tconstruct:grout"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "49F41ED848A07C77",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4BFC0CE892FF0A8A",
+      "title": "烧制焦黑砖",
+      "description": [
+        "烧好的焦黑砖别全合成方块，加热器和浇注口都要用散砖。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "456F9D111F406698",
+          "type": "item",
+          "item": "tconstruct:seared_brick"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4981C21779582930"
+      ],
+      "rewards": [
+        {
+          "id": "45A8CA4C49B434E9",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "422222F6CB095AE8",
+      "title": "焦黑加热器",
+      "description": [
+        "加热器烧煤就能给熔化炉供热，暂时用不着找熔岩。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4BF9F8E1E85C2297",
+          "type": "item",
+          "item": "tconstruct:seared_heater"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4BFC0CE892FF0A8A"
+      ],
+      "rewards": [
+        {
+          "id": "4AEE59E7335E92B1",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "46D1D1F9250CF78F",
+      "title": "熔化炉",
+      "description": [
+        "熔化炉架在加热器上。浇控制器要熔四锭铜，放不下就分批加。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "412557A9E3B12AE1",
+          "type": "item",
+          "item": "tconstruct:seared_melter"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4BFC0CE892FF0A8A"
+      ],
+      "rewards": [
+        {
+          "id": "4FABCA39194A96DF",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4180B24A9A61BBA6",
+      "title": "焦黑铸造盆",
+      "description": [
+        "铸造盆放在浇注口下方，盆里放好焦黑砖块，准备浇铜。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "49761697F8BA6F41",
+          "type": "item",
+          "item": "tconstruct:seared_basin"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "46D1D1F9250CF78F"
+      ],
+      "rewards": [
+        {
+          "id": "49372CB02A57E057",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "437BBA6DC107341A",
+      "title": "浇出冶炼炉控制器",
+      "description": [
+        "往焦黑砖块上浇熔融铜。等铜冷却，取出控制器，嵌进冶炼炉的炉墙。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "41A3A7B67EFF07AC",
+          "type": "item",
+          "item": "tconstruct:smeltery_controller"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4180B24A9A61BBA6"
+      ],
+      "rewards": [
+        {
+          "id": "4B498570CED841E7",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4E93AE012A6EDECC",
+      "title": "能反复用的锭模",
+      "description": [
+        "拿铁锭做模子，浇上熔融金。铁锭会被消耗掉，做出的锭模可以一直用。"
+      ],
+      "x": 6.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "482B92A7AF68D89D",
+          "type": "item",
+          "item": "tconstruct:ingot_cast"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "46D1D1F9250CF78F"
+      ],
+      "rewards": [
+        {
+          "id": "476E795FE6A8CBCD",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4336F35572762577",
+      "title": "熔炼玫瑰金",
+      "description": [
+        "冶炼炉里的铜和金能熔成玫瑰金。有几种熔液时，选中玫瑰金调到底层再浇。"
+      ],
+      "x": 10.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "40726E211039B2D1",
+          "type": "item",
+          "item": "tconstruct:rose_gold_ingot"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "437BBA6DC107341A"
+      ],
+      "rewards": [
+        {
+          "id": "4F14354A9D9D60DE",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

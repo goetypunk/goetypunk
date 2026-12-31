@@ -15,7 +15,12 @@
         "sinistergears:textures/gui/ledger/counterking.png"
       ],
       "border": false,
-      "text": "Six feet rise, twenty vanes lock. Click to skip the close-up or overturn immediately."
+      "text": "The challenger plays White in both games and commands all reinforcements earned by White."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Joining a friend",
+      "text": "Press G inside the hall to watch, Esc to leave. Only White can play or overturn the board.$(br2)Right-click during either scene to skip, or use Shift + G from outside the board view. All living players in the hall must agree. Spectator mode is exempt."
     },
     {
       "type": "patchouli:text",
@@ -25,7 +30,7 @@
     {
       "type": "patchouli:text",
       "title": "Two chimes",
-      "text": "The king has 400 base health and 15 armour. Each hit takes at most 20 health. He plays Black on waking and stops all damage at half health for another game.$(br2)$(l:sinistergears:gambit/table)Play and overturn$()$(br)$(l:sinistergears:gambit/requiem)Dynasties and spoils$()"
+      "text": "The king has 800 base health and 15 armour. Hits cost at most 20 health, with half the Apostle’s protection time (8 ticks by default). He plays Black on waking and stops all damage at half health for another game.$(br2)$(l:sinistergears:gambit/table)Play and overturn$()$(br)$(l:sinistergears:gambit/requiem)Dynasties and spoils$()"
     }
   ]
 }

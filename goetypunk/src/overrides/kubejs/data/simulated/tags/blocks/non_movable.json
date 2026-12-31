@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:immovable",
+    "#forge:relocation_not_supported",
+    "#waystones:is_teleport_target",
+    "#lootr:containers",
+    "#tconstruct:heater_controllers",
+    "tconstruct:smeltery_controller",
+    "tconstruct:foundry_controller",
+    "gravestone:gravestone",
+    "cataclysm:altar_of_fire",
+    "cataclysm:altar_of_void",
+    "cataclysm:altar_of_abyss",
+    "cataclysm:boss_respawner"
+  ]
+}

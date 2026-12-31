@@ -1,0 +1,23 @@
+{
+  "name": "永恒指路石",
+  "icon": "goety_revelation:eternal_waystone",
+  "category": "goety:revelation/crafts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "常去的地方，留一块永恒指路石就够了。简易仪式不会消耗它，还能复制给同伴。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "goety_revelation:eternal_waystone_clone"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "仪式范围内的生物会一起传送，彼此的位置不变。落点旁有悬崖时，尽量站得拢些。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_revelation:eternal_waystone"
+    }
+  ]
+}

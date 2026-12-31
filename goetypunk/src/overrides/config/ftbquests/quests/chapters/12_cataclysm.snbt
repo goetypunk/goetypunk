@@ -1,0 +1,327 @@
+{
+  "id": "4DC5859626678074",
+  "group": "4F31C8FDB3C0CBDE",
+  "order_index": 11,
+  "filename": "12_cataclysm",
+  "title": "灾变",
+  "icon": "cataclysm:flame_eye",
+  "subtitle": [
+    "四种眼睛各指向一处遗迹。烈焰之眼和巨兽之眼在下界用，虚空之眼带去末地，深渊之眼留在主世界。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "482F4193E9946C14",
+      "title": "留几枚末影之眼",
+      "description": [
+        "每种眼睛都要用一枚末影之眼。四处遗迹都想去的话，多留几枚。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4ED22996A6B60813",
+          "type": "item",
+          "item": "minecraft:ender_eye"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "4F34A1C180892363",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "42F9327C3E668615",
+      "title": "烈焰之眼",
+      "description": [
+        "带着烈焰之眼去下界，跟着它找熔岩竞技场。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "406FE40D145C6C1F",
+          "type": "item",
+          "item": "cataclysm:flame_eye"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "482F4193E9946C14"
+      ],
+      "rewards": [
+        {
+          "id": "436EECA423ED8111",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "48499DF00D3DB4D3",
+      "title": "收集炽燃余烬",
+      "description": [
+        "炽燃遗魂会掉落炽燃余烬。打炽燃狂魂拿到的将熄余烬，凑齐四份也能合成一份。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "468A2DDAC92EB889",
+          "type": "item",
+          "item": "cataclysm:burning_ashes"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "42F9327C3E668615"
+      ],
+      "rewards": [
+        {
+          "id": "4C17114922B35AFD",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4BE6617A107A80D6",
+      "title": "击败焰魔",
+      "description": [
+        "把炽燃余烬放上烈焰祭坛就会开战。抗火药水挡不住焰魔的剑，打赢记得带走腾炎锭。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4467A9883A3E8BE5",
+          "type": "item",
+          "item": "cataclysm:ignitium_ingot"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "48499DF00D3DB4D3"
+      ],
+      "rewards": [
+        {
+          "id": "4B6CF8E3DF18CF70",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4B06DDD8F43E4025",
+      "title": "巨兽之眼",
+      "description": [
+        "巨兽之眼能帮你在下界找到灵魂锻造厂。"
+      ],
+      "x": 2.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "48A8D336474B794C",
+          "type": "item",
+          "item": "cataclysm:monstrous_eye"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "482F4193E9946C14"
+      ],
+      "rewards": [
+        {
+          "id": "42555CED81627139",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "474B74A3029F9ACF",
+      "title": "炼狱锻锤",
+      "description": [
+        "下界合金巨兽能吸收熔岩回血。把它引开再打，获胜后带走炼狱锻锤。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "42828FDD073E2726",
+          "type": "item",
+          "item": "cataclysm:infernal_forge"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4B06DDD8F43E4025"
+      ],
+      "rewards": [
+        {
+          "id": "48412DD8808B3F33",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "41BA4A55860A0460",
+      "title": "虚空之眼",
+      "description": [
+        "虚空之眼指向末地的废弃堡垒。到了位置却看不见建筑，往地下找找。"
+      ],
+      "x": 2.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4F0494AF88B76E6D",
+          "type": "item",
+          "item": "cataclysm:void_eye"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "482F4193E9946C14"
+      ],
+      "rewards": [
+        {
+          "id": "469036E7E1DBBC3C",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "426A8907510760D5",
+      "title": "守卫者护手",
+      "description": [
+        "末影守卫能打穿脚下的地板，交手时给自己留条退路。别忘了捡守卫者护手。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4E056AF283A5F5F0",
+          "type": "item",
+          "item": "cataclysm:gauntlet_of_guard"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "41BA4A55860A0460"
+      ],
+      "rewards": [
+        {
+          "id": "4D33472F12980CDC",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4D41096C12992D01",
+      "title": "深渊之眼",
+      "description": [
+        "深渊之眼能找到主世界海底的沉沦之城。下水前备好水下呼吸药水。"
+      ],
+      "x": 2.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "4BB9DECFA05E7D60",
+          "type": "item",
+          "item": "cataclysm:abyss_eye"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "482F4193E9946C14"
+      ],
+      "rewards": [
+        {
+          "id": "44C86C73A19771CE",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "43409524AD12DE1D",
+      "title": "准备深渊祭品",
+      "description": [
+        "给深渊祭坛准备一份祭品。核对材料时留意，金、铁和几种宝石都得用整块的。"
+      ],
+      "x": 4.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "40725B334F576BD9",
+          "type": "item",
+          "item": "cataclysm:abyssal_sacrifice"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4D41096C12992D01"
+      ],
+      "rewards": [
+        {
+          "id": "49A48EB1C30D5DBD",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "46E8BCE238B3D46E",
+      "title": "击败利维坦",
+      "description": [
+        "献上深渊祭品就能召来利维坦。它离开水面后会免疫伤害，在水里打更合适。打完记得捡潮汐利爪。"
+      ],
+      "x": 6.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "4A9B393D2FE5155B",
+          "type": "item",
+          "item": "cataclysm:tidal_claws"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "43409524AD12DE1D"
+      ],
+      "rewards": [
+        {
+          "id": "40A2CBE94E0F54A5",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

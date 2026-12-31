@@ -1,8 +1,8 @@
 {
-  "parent": "sinistergears:workshop/duel_clock",
+  "parent": "sinistergears:workshop/defeat_counterking",
   "display": {
     "icon": {
-      "item": "sinistergears:borrowed_second"
+      "item": "sinistergears:regent_signet"
     },
     "title": {
       "translate": "adv.sinistergears.borrowed_second"
@@ -22,7 +22,7 @@
         "items": [
           {
             "items": [
-              "sinistergears:borrowed_second"
+              "sinistergears:regent_signet"
             ]
           }
         ]

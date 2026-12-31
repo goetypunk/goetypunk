@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "无声的邀约",
-      "text": "落日铸庭埋在地底。$(l:sinistergears:gambit/divination)预言仪式$()会在地图上留下南门的位置。凿开两层青玻璃，沿内廊走到棋盘前。$(br2)王的六只脚都钉在北面的棋砖上。走近十二格，便听得见它们一根一根拔出铁钉。"
+      "text": "通过$(l:sinistergears:gambit/divination)预言仪式$()找到落日铸庭。敲开南门的青色玻璃，往北走就能看到棋盘。$(br2)非和平难度下，先王看见十二格内的玩家就会醒来。"
     },
     {
       "type": "patchouli:image",
@@ -15,17 +15,22 @@
         "sinistergears:textures/gui/ledger/counterking.png"
       ],
       "border": false,
-      "text": "六足撑起王躯。王冠合拢时，里面传出一声叹息。$(br)点按可跳过演出，亦可掀桌。"
+      "text": "唤醒先王的人两局都执白。吃子换来的白方援军也归他。"
     },
     {
       "type": "patchouli:text",
-      "text": "非和平难度下，唤醒先王的人执白。同行者可在场边观战。$(br2)离开棋庭中心四十格超过约十二秒、阵亡或跨维度，挑战都会终止。掉线有两分钟重连余量。$(br2)先王死后，铁皮心脏可令$(l:sinistergears:gambit/requiem)空冠$()重燃。",
+      "title": "同行与观棋",
+      "text": "在铸庭内按 G 观棋，按 Esc 离开。观棋时可以切换视角，只有执白的人能走棋和掀桌。$(br2)开场和半血的过场里，右击可同意跳过。没打开棋盘时按 Shift + G。场内存活的玩家都同意，过场才会提前结束。旁观模式不计票。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "唤醒先王的人执白，同行者可以观战。离棋盘中心超过 40 格约 12 秒、阵亡或跨维度都会结束挑战。掉线有两分钟可重连。$(br2)再战时，拿铁皮心脏右击$(l:sinistergears:gambit/requiem)空冠$()。",
       "title": "入席"
     },
     {
       "type": "patchouli:text",
       "title": "第二声钟",
-      "text": "王躯有四百点生命，护甲十五。单次至多损失二十点。第一盘开在醒来时。血流到一半，剑锋便再也压不下去。王又摆好了棋子。$(br2)$(l:sinistergears:gambit/table)执棋与掀桌$()$(br)$(l:sinistergears:gambit/requiem)两代王朝与战利品$()"
+      "text": "开战前和先王半血时各下一盘棋。先王基础生命 800 点，在诡厄朋克中有 1600 点。护甲 15，单次最多损失 20 点生命。两次受击至少相隔使徒保护时间的一半，默认 8 刻。$(br2)$(l:sinistergears:gambit/table)对弈与掀桌$()$(br)$(l:sinistergears:gambit/requiem)招式与战利品$()"
     }
   ]
 }

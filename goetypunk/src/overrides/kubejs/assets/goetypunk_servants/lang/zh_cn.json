@@ -1,0 +1,17 @@
+{
+  "goetypunk_servants.ponder.haunted_crank.text_1": "缠魂曲柄靠灵魂能量持续转动，不用一直按着右键。",
+  "goetypunk_servants.ponder.haunted_crank.text_2": "把存有灵魂能量的容器放进诅咒之笼。",
+  "goetypunk_servants.ponder.haunted_crank.text_3": "把灵魂蜡烛放在笼子正上方。放在旁边的方块上，曲柄不会转。",
+  "goetypunk_servants.ponder.haunted_crank.text_4": "每支蜡烛每秒消耗 20 点灵魂能量。多放一支，曲柄能带动的机器也就多一些。",
+  "goetypunk_servants.ponder.haunted_crank.text_5": "用传动杆把动力传给齿轮、动力搅拌器或动力冲压机。",
+  "message.goetypunk_servants.umvuthi.barter_done": "交易完成，记得捡起太阳鸟扔给你的东西。",
+  "message.goetypunk_servants.umvuthi.barter_start": "太阳鸟收下了 %s 个金块，请稍等。",
+  "message.goetypunk_servants.umvuthi.barter_start_owner": "太阳鸟正在给你准备物品。",
+  "message.goetypunk_servants.umvuthi.bless_owner": "你获得了太阳祝福。",
+  "message.goetypunk_servants.umvuthi.busy": "上一笔交易还没结束。",
+  "message.goetypunk_servants.umvuthi.need_gold": "和太阳鸟交易需要 %s 个金块。",
+  "message.goetypunk_servants.umvuthi.no_gold": "太阳鸟身上没有金块。",
+  "message.goetypunk_servants.umvuthi.not_friendly": "这只太阳鸟不愿意和你交易。",
+  "message.goetypunk_servants.umvuthi.paid": "太阳鸟收下了七个金块，你获得了太阳祝福。",
+  "message.goetypunk_servants.umvuthi.take_gold": "你从太阳鸟那里取回了 %s 个金块。"
+}

@@ -1,0 +1,95 @@
+{
+  "name": "灵魂战车",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:soul_chariot_blueprint",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:soul_chariot",
+      "scale": 0.68,
+      "text": "生命 180　护甲 20$(br)冲撞伤害 28，上限 6 辆。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:soul_chariot_blueprint",
+      "text": "战车蓝图在断梭纺机塔的物资桶里，找大轮背后的高台。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       ",
+            "       "
+          ],
+          [
+            " B   B ",
+            "       ",
+            "   A   "
+          ],
+          [
+            " CWGWC ",
+            "  CXC  ",
+            " BX0XB "
+          ],
+          [
+            " IMDMI ",
+            "W CIC W",
+            "IIMMMII"
+          ],
+          [
+            "WW   WW",
+            "       ",
+            "WTITITW"
+          ],
+          [
+            "       ",
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "连同心脏共 44 块。见思索第 4 幕。",
+      "advancement": "sinistergears:blueprints/soul_chariot"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 4 × 深 3$(br2)1 × 铁皮心脏$(br)3 × 咒纹机壳$(br)10 × 小齿轮$(br)4 × 黄铜块$(br)9 × 铁块$(br)6 × 切制铜块$(br)1 × 金块",
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/soul_chariot"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "1 × 紫水晶块$(br)3 × 铁栏杆$(br)5 × 诅咒金属块$(br)1 × 黑暗金属块$(br2)心脏在前排，从左数第 4 列，从下数第 3 层。",
+      "title": "心脏位置",
+      "advancement": "sinistergears:blueprints/soul_chariot"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "战车会冲到目标身后约 4 格，能越过一格宽的沟和一格高的坎。$(br2)沿途非友方生物各受 28 点伤害。迎面撞上会被抛高，擦边会被甩开，击退抗性越高，被撞飞的距离越短。",
+      "title": "冲撞路线"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "村民和牲畜也会被撞伤，离牧场远些。每锭黑暗金属能为战车回复 45 点生命。"
+    }
+  ]
+}

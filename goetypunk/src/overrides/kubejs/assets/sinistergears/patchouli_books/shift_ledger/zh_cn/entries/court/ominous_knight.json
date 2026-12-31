@@ -1,0 +1,129 @@
+{
+  "name": "不祥黑骑",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:ominous_knight_blueprint",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:ominous_knight",
+      "scale": 0.72,
+      "text": "生命 100　护甲 16$(br)跃击 25，挥砍 20。上限 6 名。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:ominous_knight_blueprint",
+      "text": "黑骑蓝图在废弃抽水站泵房的物资桶里。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "     ",
+            "     ",
+            "     "
+          ],
+          [
+            "     ",
+            "     ",
+            "T A  "
+          ],
+          [
+            "     ",
+            "     ",
+            "T I  "
+          ],
+          [
+            "     ",
+            "     ",
+            "GW0XI"
+          ],
+          [
+            " WMW ",
+            "  X  ",
+            " CMC "
+          ],
+          [
+            " C C ",
+            "     ",
+            " W W "
+          ],
+          [
+            " I I ",
+            "     ",
+            " I I "
+          ],
+          [
+            "     ",
+            "     ",
+            "     "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "连同心脏共 24 块。见思索第 2 幕。",
+      "advancement": "sinistergears:blueprints/ominous_knight"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 5 × 高 6 × 深 3$(br2)1 × 铁皮心脏$(br)2 × 咒纹机壳$(br)5 × 小齿轮$(br)6 × 铁块$(br)4 × 切制铜块$(br)1 × 金块$(br)1 × 紫水晶块",
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/ominous_knight"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "2 × 铁栏杆$(br)2 × 诅咒金属块$(br2)心脏在前排，从左数第 3 列，从下数第 4 层。",
+      "title": "心脏位置",
+      "advancement": "sinistergears:blueprints/ominous_knight"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "刚发现敌人时，相隔至少 5 格才能跃击。黑骑能跳高 5 格，最远跳出 10 格。落剑处周围 2.5 格内的敌人各受 25 点伤害。",
+      "title": "什么时候会跃击"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:cursed_ingot",
+      "text": "每锭诅咒金属回复 25 点生命。载着主人时，黑骑照样能挥剑迎敌。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/dive.png"
+      ],
+      "text": "起跳时就已确定落点。目标跑开，跃击可能落空。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "主人空手右击即可骑乘，免鞍。$(br2)不便起跳时改用挥砍，伤害 20 点。脱战 2 秒后可再次跃击。",
+      "title": "骑乘与近战"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/gallop.png"
+      ],
+      "text": "图中从上到下是左后、右后、左前、右前蹄。青色表示着地。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "常步时，四蹄依次落地。快步时，对角两蹄同落。$(br2)跑起来是三拍，疾驰时中间一拍拆开，四蹄还会短暂离地。",
+      "title": "图中的落蹄顺序"
+    }
+  ]
+}

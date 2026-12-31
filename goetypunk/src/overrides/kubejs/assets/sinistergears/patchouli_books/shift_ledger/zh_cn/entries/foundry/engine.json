@@ -1,0 +1,58 @@
+{
+  "name": "魂焰引擎",
+  "category": "sinistergears:foundry",
+  "icon": "sinistergears:soul_engine",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:soul_engine",
+      "text": "魂焰引擎用灵魂能量带动机器。侧面贴缄魂匣，顶部接传动杆。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:reliquary",
+      "text": "一块怨烬煤饼提供 12 SE，够一台引擎常速运转 60 秒，增压时能用 30 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "空手右击换挡。转速加倍，耗魂也加倍。$(br2)$(l)常速$()　32 RPM$(br)提供 2,048 SU$(br)每 5 秒消耗 1 SE$(br2)$(l)增压$()　64 RPM$(br)提供 4,096 SU$(br)每 2.5 秒消耗 1 SE",
+      "title": "怎么选挡"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:lever",
+      "text": "空转也耗魂。给红石信号或拆掉传动杆可停机。每次取用的 1 SE 没用完，停机或过载时也会保留。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "双匣试车",
+      "multiblock": {
+        "pattern": [
+          [
+            "  ",
+            "LR",
+            "  "
+          ],
+          [
+            "  ",
+            "0R",
+            "  "
+          ]
+        ],
+        "mapping": {
+          "L": "sinistergears:soul_lathe",
+          "R": "sinistergears:reliquary",
+          "0": "sinistergears:soul_engine"
+        }
+      },
+      "enable_visualize": false,
+      "text": "车床装在引擎正上方。上面的匣子供车床加工，下面的匣子给引擎供能。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:goggles",
+      "text": "常速下，车床占用 128 SU，还剩 1,920 SU 可带动别的机器。工程师护目镜能查看转速和停机原因。"
+    }
+  ]
+}

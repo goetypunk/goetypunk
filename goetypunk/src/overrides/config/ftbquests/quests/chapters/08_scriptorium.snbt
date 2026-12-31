@@ -1,0 +1,239 @@
+{
+  "id": "4C10BEFB280C60DE",
+  "group": "476650965AC7A934",
+  "order_index": 7,
+  "filename": "08_scriptorium",
+  "title": "铁魔法",
+  "icon": "irons_spellbooks:inscription_table",
+  "subtitle": [
+    "捡到的卷轴能直接施法。遇上喜欢的法术，抄进书里就能反复用。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "4A76589F37BAB3F5",
+      "title": "初学者日志",
+      "description": [
+        "用铜锭、线和纸装订一本日志。刚做好的书里还没有法术。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4CB8E4B69920A487",
+          "type": "item",
+          "item": "irons_spellbooks:copper_spell_book"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "4DE2CEEAC81E9A0C",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "480CC32AE4037CFC",
+      "title": "法术抄写台",
+      "description": [
+        "书和卷轴一起放上抄写台，就能把法术记进书里。以后也可以再取出来。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4D39A831F7276819",
+          "type": "item",
+          "item": "irons_spellbooks:inscription_table"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4A76589F37BAB3F5"
+      ],
+      "rewards": [
+        {
+          "id": "471A826A953226A7",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4A8BDC3BEA2A1973",
+      "title": "法术卷轴",
+      "description": [
+        "法师塔的箱子里值得翻一翻。直接拿卷轴施法，用过一次就没了。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "44F1AE7C81C3050B",
+          "type": "item",
+          "item": "irons_spellbooks:scroll"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "480CC32AE4037CFC"
+      ],
+      "rewards": [
+        {
+          "id": "448B28EE1FF87A73",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "485208DE253B7111",
+      "title": "自己撰写卷轴",
+      "description": [
+        "在卷轴撰写台上，换个触媒就能换一批法术。能写到几级还得看墨水的品质。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "411EF6DCB7F712A8",
+          "type": "item",
+          "item": "irons_spellbooks:scroll_forge"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4A8BDC3BEA2A1973"
+      ],
+      "rewards": [
+        {
+          "id": "422018753AFB6D83",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4C65E4D28AE01289",
+      "title": "奥术铁砧",
+      "description": [
+        "捡到重复的卷轴别急着扔。法术和等级都相同的两张，可以试着在奥术铁砧上合成高一级的卷轴。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4C1D49A10922374F",
+          "type": "item",
+          "item": "irons_spellbooks:arcane_anvil"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "485208DE253B7111"
+      ],
+      "rewards": [
+        {
+          "id": "4D50E679A78142CF",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4D201736922CD46B",
+      "title": "铁箍书卷",
+      "description": [
+        "用锁链和皮革装订铁箍书卷。换书时，记得从旧书里取回常用的卷轴。"
+      ],
+      "x": 2.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4F77535FB0AAE44F",
+          "type": "item",
+          "item": "irons_spellbooks:iron_spell_book"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4A76589F37BAB3F5"
+      ],
+      "rewards": [
+        {
+          "id": "4E8D75BF77A4E0B2",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4E7BE4DDA30F9C54",
+      "title": "学徒法术书",
+      "description": [
+        "去下界打疣猪兽，带两张疣猪皮回来做学徒法术书。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "44A3D30D7D4F4C85",
+          "type": "item",
+          "item": "irons_spellbooks:gold_spell_book"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4D201736922CD46B"
+      ],
+      "rewards": [
+        {
+          "id": "4BF5E9C9D50E4102",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4C1AA32C599BAF81",
+      "title": "奥术锭",
+      "description": [
+        "铜、铁、金都能配上奥术源质做奥术锭，哪种有富余就用哪种。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4D21D21FE1CD2E4F",
+          "type": "item",
+          "item": "irons_spellbooks:arcane_ingot"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4A8BDC3BEA2A1973"
+      ],
+      "rewards": [
+        {
+          "id": "46F3A4702F0FC870",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

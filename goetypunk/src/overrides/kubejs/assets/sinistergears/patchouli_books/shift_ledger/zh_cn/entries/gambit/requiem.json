@@ -1,0 +1,71 @@
+{
+  "name": "先王的招式与战利品",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:regent_signet",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking.png"
+      ],
+      "border": false,
+      "text": "第一阶段　白骨王朝$(br)看先王抬剑的方向。重劈落地时会震起碎石。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "躲开剑和冲击波",
+      "text": "先王举剑时，向侧面躲。它要横扫，就绕到背后。抬脚时注意内外两圈的震波。$(br2)拉开距离也要留神。蓄光后会射出三道激光，听到弩机上弦声则要躲开扇形弩箭。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "避开棋盘上的攻击",
+      "text": "棋盘亮起的格子会受到攻击。黑车走横竖，主教走斜线。半血后，两种走法会连着来。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking_inverted.png"
+      ],
+      "border": false,
+      "text": "第二阶段　倒悬王朝$(br)金面转到正面，先王开始踏步连斩。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "应付连续攻击",
+      "text": "第三刀能破盾，往侧面躲比举盾稳妥。激光和弩箭都会连发三轮。$(br2)激光扫过的地方会留下焦痕，余火不会继续伤人。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "先王的战利品",
+      "text": "每次击败逆刻先王，都能拿到一枚逆刻王印，还有铁面皇后和虚伪国王的制作蓝图各一张。两张蓝图只有先王会掉落。$(br2)临时援军没有掉落物。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:iron_queen_blueprint",
+      "text": "右击阅读蓝图，就能在铁皮心脏上查看皇后的搭法。$(br2)$(l:sinistergears:court/iron_queen)铁面皇后的用料和结构$()"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:false_king_blueprint",
+      "text": "虚伪国王的图纸要单独阅读。已经学会的蓝图可以留给同伴。$(br2)$(l:sinistergears:court/false_king)虚伪国王的用料和结构$()"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "逆刻王印",
+      "text": "手持王印右击，先王的王令便会落在你的脚下。身边没有机兵，脚下没有棋盘，也照样能用。$(br2)王令落下后，你可以离开原位，引敌人走进亮起的格子。",
+      "item": "sinistergears:regent_signet"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "倒悬王令",
+      "text": "主教沿两条斜线打出 20 点伤害。一秒后，战车沿十字打出 24 点伤害。留在正中的敌人会挨两下。$(br2)王令覆盖 15 格见方，牲畜也会受伤。它会避开驯服的宠物、队友和你在亲善之书里登记的人。王印冷却 25 秒。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "先王的空冠",
+      "text": "先王倒下后，原地会留下一顶空冠。用铁皮心脏右击它就能再战。空冠带不走，记下坐标方便往后回来。",
+      "item": "sinistergears:tin_heart"
+    }
+  ]
+}

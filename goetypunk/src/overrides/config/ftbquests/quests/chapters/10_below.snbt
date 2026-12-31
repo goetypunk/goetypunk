@@ -1,0 +1,299 @@
+{
+  "id": "47170E595491E0EA",
+  "group": "4F31C8FDB3C0CBDE",
+  "order_index": 9,
+  "filename": "10_below",
+  "title": "Alex 的洞穴",
+  "icon": "alexscaves:cave_tablet",
+  "subtitle": [
+    "在地下小屋找到石板，读懂上面的字，就能画出一张通往洞穴的地图。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "47B58CC7BC2A02F3",
+      "title": "地下小屋里的石板",
+      "description": [
+        "下矿时留意地下的小屋。箱子里能找到石板，屋里的勘探台也用得上。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "40058E5F84435FB2",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/cave_tablet"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "40BA349990E7E6FF",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "499D552636ABD419",
+      "title": "翻译洞穴石板",
+      "description": [
+        "带纸和石板去洞穴勘探台。用单片镜回看猜过的词，猜对三次就能拿到手稿。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "441B6918D210271B",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/cave_codex"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "47B58CC7BC2A02F3"
+      ],
+      "rewards": [
+        {
+          "id": "4A551579B01E576C",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4111D7F6C8062258",
+      "title": "给洞穴画张地图",
+      "description": [
+        "洞穴手稿配上纸就能做地图。想找别的洞穴，得换一份手稿。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4950E95C5EA2FBD8",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/cave_map"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "499D552636ABD419"
+      ],
+      "rewards": [
+        {
+          "id": "4F8423C34609408A",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4F35C8DAAD0F05B2",
+      "title": "装订《洞穴概论》",
+      "description": [
+        "留块石板装订《洞穴概论》。以后拿到重复的手稿，可以补进书里。"
+      ],
+      "x": 2.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4EAFDD744CDD8DA4",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/cave_book"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "47B58CC7BC2A02F3"
+      ],
+      "rewards": [
+        {
+          "id": "4AA90FB3DE45AAE2",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "45016D85ADD281A5",
+      "title": "磁场洞穴",
+      "description": [
+        "磁场洞穴的红蓝晶体会推拉穿金属盔甲的人。站不稳时，试试换身装备。"
+      ],
+      "x": 2.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4759B52D5FC41148",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/discover_magnetic_caves"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "47B58CC7BC2A02F3"
+      ],
+      "rewards": [
+        {
+          "id": "4FCFD56E5C80B8D6",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "41C75C7692D925F5",
+      "title": "原始洞穴",
+      "description": [
+        "抬头看看原始洞穴的日光琥珀，地下的这片亮光就来自那里。"
+      ],
+      "x": 2.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "41D9422AF83DA5A6",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/discover_primordial_caves"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "47B58CC7BC2A02F3"
+      ],
+      "rewards": [
+        {
+          "id": "4947699199109D43",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "483D9A3A4DEF11FC",
+      "title": "毒化洞穴",
+      "description": [
+        "毒化洞穴的辐射石里能找到铀矿。遇见酸液池，绕开走能省下一身盔甲。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4B0904B7CD522B63",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/discover_toxic_caves"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "499D552636ABD419"
+      ],
+      "rewards": [
+        {
+          "id": "4CECA99F73EA7E22",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "40810226ABEA40E1",
+      "title": "异寂空谷",
+      "description": [
+        "进洞时往上看一眼。夜行蝠常倒挂在洞顶，走到它们下方就容易挨打。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4ADED4EE02253495",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/discover_forlorn_hollows"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "499D552636ABD419"
+      ],
+      "rewards": [
+        {
+          "id": "44504E3874C1DCB9",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "45710F866FC8D1E0",
+      "title": "渊海陷窟",
+      "description": [
+        "渊海陷窟藏在海底。到了地图标记处还要往深处潜，水下呼吸药水给回程也留一瓶。"
+      ],
+      "x": 6.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "40B537288CE74E1C",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/discover_abyssal_chasm"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4111D7F6C8062258"
+      ],
+      "rewards": [
+        {
+          "id": "4064F81B7C667687",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4BC12A47E4E33885",
+      "title": "糖果龋洞",
+      "description": [
+        "到了姜饼镇，留神背包里的甜食。姜饼人会顺手拿走。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "41B9845DCC42D07D",
+          "type": "advancement",
+          "advancement": "alexscaves:alexscaves/discover_candy_cavity"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4111D7F6C8062258"
+      ],
+      "rewards": [
+        {
+          "id": "428C79CC2CBE4068",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

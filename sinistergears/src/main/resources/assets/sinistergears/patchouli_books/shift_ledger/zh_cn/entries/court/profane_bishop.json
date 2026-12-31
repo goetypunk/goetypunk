@@ -8,12 +8,12 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:profane_bishop",
       "scale": 0.84,
-      "text": "生命 76  护甲 11$(br)晚祷之矢 13。限 6。"
+      "text": "生命 76　护甲 11$(br)移速 0.20，远攻 13。上限 6 名。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:profane_bishop_blueprint",
-      "text": "废弃锅炉厂的检修廊上，物资桶里有一张亵渎主教蓝图。$(br2)右击阅读，解锁结构图和唤醒方法。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+      "text": "废弃锅炉厂的检修廊上有个物资桶，主教蓝图就在里面。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -62,7 +62,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "含心脏共 22 块。思索第 3 幕。",
+      "text": "连同心脏共 22 块。见思索第 3 幕。",
       "advancement": "sinistergears:blueprints/profane_bishop"
     },
     {
@@ -73,19 +73,19 @@
     },
     {
       "type": "patchouli:text",
-      "text": "1 × 紫水晶块$(br)2 × 铁栏杆$(br)2 × 诅咒金属块$(br2)从正面看，心脏在第一排，左起第 5 列，从地面数第 3 层。$(br2)手持一颗活力核心右击心脏。",
-      "title": "定位与唤醒",
+      "text": "1 × 紫水晶块$(br)2 × 铁栏杆$(br)2 × 诅咒金属块$(br2)心脏在前排，从左数第 5 列，从下数第 3 层。",
+      "title": "心脏位置",
       "advancement": "sinistergears:blueprints/profane_bishop"
     },
     {
       "type": "patchouli:text",
-      "text": "经书朝主教自己敞开，十字权杖高举。晚祷之矢每发 13 点，射程 24 格。$(br2)主教施法时横移，见到来箭会尝试闪避。敌人逼近，他便后撤。两侧要留出空地。",
-      "title": "战斗方式"
+      "text": "晚祷之矢能射 24 格，每发伤害 13 点。主教会侧身躲箭，敌人靠近也会后退，别让它挤进墙角。",
+      "title": "给主教留出走位空间"
     },
     {
       "type": "patchouli:spotlight",
       "item": "minecraft:gold_ingot",
-      "text": "主人手持金锭右击主教，每锭回复 19 点生命。灵魂能量无法修补。$(br2)长袍破损时，袖内关节和胸前活塞逐渐露出。$(br2)经书的封皮内侧，几颗乳牙嵌成了十字。"
+      "text": "长袍破损后能看到关节和活塞。用金锭修理，每锭回复 19 点生命。"
     }
   ]
 }

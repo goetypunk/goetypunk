@@ -1,7 +1,7 @@
 {
   "name": "两代王朝",
   "category": "sinistergears:gambit",
-  "icon": "sinistergears:borrowed_second",
+  "icon": "sinistergears:regent_signet",
   "sortnum": 2,
   "pages": [
     {
@@ -10,17 +10,17 @@
         "sinistergears:textures/gui/ledger/counterking.png"
       ],
       "border": false,
-      "text": "白骨王朝$(br)剑还高悬在冠顶，蓝光已经量好了棺木的长短。"
+      "text": "第一阶段　白骨王朝$(br)看先王抬剑的方向。重劈落地时会震起碎石。"
     },
     {
       "type": "patchouli:text",
       "title": "剑与王座",
-      "text": "蓝光标出落剑处。垂剑裁决劈向正前方，横移可避。朝圣钟摆横扫前方大半圈，侧面有路通往王背。$(br2)御座震庭的两次冲击分落内外圈。内圈一震，立刻贴近王座。金阶敕令的三道长廊之间也留有空隙。"
+      "text": "先王举剑时，向侧面躲。它要横扫，就绕到背后。抬脚时注意内外两圈的震波。$(br2)拉开距离也要留神。蓄光后会射出三道激光，听到弩机上弦声则要躲开扇形弩箭。"
     },
     {
       "type": "patchouli:text",
       "title": "左掌的黑车",
-      "text": "王车封疆亮起，斜走即可避开王印所在的行与列。$(br2)半血时，黑车里升起一名主教。倒悬敕杀沿两条斜线落下，黑车恰隔一秒封锁行列。两次杀招都经过王印。"
+      "text": "棋盘亮起的格子会受到攻击。黑车走横竖，主教走斜线。半血后，两种走法会连着来。"
     },
     {
       "type": "patchouli:image",
@@ -28,38 +28,43 @@
         "sinistergears:textures/gui/ledger/counterking_inverted.png"
       ],
       "border": false,
-      "text": "倒悬王朝$(br)金面转到了正面。那张脸在王的背上活埋了几百年。"
+      "text": "第二阶段　倒悬王朝$(br)金面转到正面，先王开始踏步连斩。"
     },
     {
       "type": "patchouli:text",
       "title": "金面的三拍",
-      "text": "弑君连斩踏步逼近，左右交替挥来，绕背或拉开。第三刀落地是还击的空隙。碎冠乱射由左至右扫过三轮，横穿亮线。$(br2)百足暴动左右换脚，以六足齐踏收尾。断头轮舞扫过内圈时，外圈剑风尚未抵达，趁隙向里冲。"
+      "text": "第三刀能破盾，往侧面躲比举盾稳妥。激光和弩箭都会连发三轮。$(br2)激光扫过的地方会留下焦痕，余火不会继续伤人。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "先王的战利品",
+      "text": "每次击败逆刻先王，都能拿到一枚逆刻王印，还有铁面皇后和虚伪国王的制作蓝图各一张。两张蓝图只有先王会掉落。$(br2)临时援军没有掉落物。"
     },
     {
       "type": "patchouli:spotlight",
-      "item": "sinistergears:borrowed_second",
-      "text": "王冠掉在地上，怀表的指针却还在走。先王留下借秒怀表、逆刻王印，以及铁面皇后或虚伪国王的制作蓝图一张。临时援军没有遗物。"
+      "item": "sinistergears:iron_queen_blueprint",
+      "text": "右击阅读蓝图，就能在铁皮心脏上查看皇后的搭法。$(br2)$(l:sinistergears:court/iron_queen)铁面皇后的用料和结构$()"
     },
     {
-      "type": "patchouli:text",
-      "text": "站在安全方格，右击怀表留下记号。五秒内重按可回到原处，最远二十四格。回溯成功才计入二十五秒冷却。$(br2)落点堵塞、有液体或失去支撑，表针都不会倒转。",
-      "title": "借来的五秒"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "指针下的血",
-      "text": "怀表记得脚步，却忘了伤口。回溯无法补回生命，也带不走诅咒。$(br2)内圈外沿适合留记号。剑风卷向外侧时回拨怀表，落点恰在剑锋扫过的地方。"
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:false_king_blueprint",
+      "text": "虚伪国王的图纸要单独阅读。已经学会的蓝图可以留给同伴。$(br2)$(l:sinistergears:court/false_king)虚伪国王的用料和结构$()"
     },
     {
       "type": "patchouli:spotlight",
       "title": "逆刻王印",
-      "text": "瞄准十六格内自己的常驻机兵，右击可与它易位。双方都得站稳，落脚处须干燥，并能容下对方。易位成功后，王印沉寂三十秒。$(br2)棋桌上，连王也只能挪一格。如今它愿意破例。",
+      "text": "手持王印右击，先王的王令便会落在你的脚下。身边没有机兵，脚下没有棋盘，也照样能用。$(br2)王令落下后，你可以离开原位，引敌人走进亮起的格子。",
       "item": "sinistergears:regent_signet"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "倒悬王令",
+      "text": "主教沿两条斜线打出 20 点伤害。一秒后，战车沿十字打出 24 点伤害。留在正中的敌人会挨两下。$(br2)王令覆盖 15 格见方，牲畜也会受伤。它会避开驯服的宠物、队友和你在亲善之书里登记的人。王印冷却 25 秒。"
     },
     {
       "type": "patchouli:spotlight",
       "title": "先王的空冠",
-      "text": "先王倒下之处，空冠里有一处凹陷，恰好容得下一颗铁皮心脏。手持心脏右击空冠，旧棋庭里便会响起新一局的钟声。$(br2)成功开局才消耗一颗心脏。空冠无法带走。",
+      "text": "先王倒下后，原地会留下一顶空冠。用铁皮心脏右击它就能再战。空冠带不走，记下坐标方便往后回来。",
       "item": "sinistergears:tin_heart"
     }
   ]

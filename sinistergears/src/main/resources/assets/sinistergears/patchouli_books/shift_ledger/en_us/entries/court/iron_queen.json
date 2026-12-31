@@ -13,7 +13,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:iron_queen_blueprint",
-      "text": "Occasionally in a boiler yard or loom tower. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()"
+      "text": "Only the $(l:sinistergears:gambit/chime)Counterking$() drops this blueprint. Each victory also yields the 虚伪国王 blueprint.$(br2)$(l:sinistergears:gambit/divination)Find the court$()"
     },
     {
       "type": "patchouli:multiblock",

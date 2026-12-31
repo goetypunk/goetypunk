@@ -1,0 +1,268 @@
+{
+  "id": "464F18C4DEF4B2EA",
+  "group": "4F31C8FDB3C0CBDE",
+  "order_index": 8,
+  "filename": "09_twilight",
+  "title": "暮色森林",
+  "icon": "twilightforest:magic_map_focus",
+  "subtitle": [
+    "魔法地图能标出主要建筑。打过巫妖以后，沼泽、黑暗森林和雪山这三条路可以分开走。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "4EC3AD88F09FBFFF",
+      "title": "打开魔法地图",
+      "description": [
+        "往花草围着的浅水池里扔颗钻石，前往暮色森林。到了那边，做张魔法地图展开看看。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "44547BE6FD0B5E3F",
+          "type": "item",
+          "item": "twilightforest:filled_magic_map"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "44D002B9B6BC22FE",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "440E4F865B6357A0",
+      "title": "娜迦庭院",
+      "description": [
+        "高墙围着的露天庭院里住着娜迦。举盾挡住冲撞，趁它停下来还手。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4E52CFE76B34B24E",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_naga"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4EC3AD88F09FBFFF"
+      ],
+      "rewards": [
+        {
+          "id": "4D1992D73FD9537C",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4BF898C2255A937C",
+      "title": "拆掉巫妖的护盾",
+      "description": [
+        "认准身边有金色盾牌的巫妖，把它射来的珍珠打回去就能破盾。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4626F9DFF2117705",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_lich"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "440E4F865B6357A0"
+      ],
+      "rewards": [
+        {
+          "id": "4683B3CF6CA4E68F",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4E2A9F7056B7A53E",
+      "title": "牛头人迷宫",
+      "description": [
+        "沼泽地下的迷宫里有只米诺菇。打倒它，吃掉它留下的肉，才能安稳地走进火焰沼泽。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4D5E3AAA9CDE6C9C",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_labyrinth"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4BF898C2255A937C"
+      ],
+      "rewards": [
+        {
+          "id": "4280291EFEBDBB62",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4F6E6A4AFA4A2FD8",
+      "title": "火焰沼泽的九头蛇",
+      "description": [
+        "九头蛇张嘴的时候才好下手。站得太远，很难打中。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "44864C1A041C7888",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_hydra"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4E2A9F7056B7A53E"
+      ],
+      "rewards": [
+        {
+          "id": "43A86590D969DFB0",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4E6255D044980FF7",
+      "title": "黑松骑士要塞",
+      "description": [
+        "带个首领奖杯去黑暗森林，摆上要塞入口的基座。里面有六位幻影骑士。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4A16822F5B84C32C",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_knights"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4BF898C2255A937C"
+      ],
+      "rewards": [
+        {
+          "id": "47D98E1B0AFEA6E2",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4296B468963934ED",
+      "title": "用陷阱对付暮初恶魂",
+      "description": [
+        "在高塔顶层的陷阱旁打小恶魂，给陷阱充能。等暮初恶魂飞到上方再启动。"
+      ],
+      "x": 8.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "48D1B3718071AC71",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_ur_ghast"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4E6255D044980FF7"
+      ],
+      "rewards": [
+        {
+          "id": "4408DE5FE33DDE61",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "43EDF1FC9344795E",
+      "title": "雪怪洞窟",
+      "description": [
+        "去积雪森林找雪怪首领。发狂时留神头顶的落冰，等它坐下来喘气再靠近。"
+      ],
+      "x": 6.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4636E1407A12E99B",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_yeti"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4BF898C2255A937C"
+      ],
+      "rewards": [
+        {
+          "id": "4382A6C0BAC9E7D0",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "456197E75C4BA2D0",
+      "title": "极光宫殿的冰雪女王",
+      "description": [
+        "女王脚下的冰盾能挡住攻击。到极光宫殿顶层后，尽量找个高处跟她打。"
+      ],
+      "x": 8.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4F3AE5B62986C206",
+          "type": "advancement",
+          "advancement": "twilightforest:progress_glacier"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "43EDF1FC9344795E"
+      ],
+      "rewards": [
+        {
+          "id": "45C2D331F6A57BF5",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

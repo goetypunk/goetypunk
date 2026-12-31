@@ -1,0 +1,18 @@
+{
+  "name": "极性聚晶",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:polarity_focus",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:polarity_focus",
+      "text": "风暴系聚晶，默认消耗 3 SE。施法 0.3 秒，冷却 0.8 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "施法吸回 8 格内看得见的掉落物，潜行施法则朝准星方向抛出。还在拾取冷却中或有归属保护的物品不会动。",
+      "title": "收集和抛出物品"
+    }
+  ]
+}

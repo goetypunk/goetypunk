@@ -261,7 +261,19 @@ final class RegentRig {
             eyes.xRot+=.108f;
         }else if(v!=null){
             float t=v.age(time)+partial;
-            motion.play(STRIKES[v.late?1:0][v.kind],t);
+            if(v.kind==Verdict.VOLLEY){
+                // Brace the casting arm, then kick the chassis back at each release.
+                float recoil=0;
+                for(int i=0;i<v.pulses();i++){
+                    float since=t-v.contact(i);
+                    if(since>=0 && since<8)recoil=Math.max(recoil,1-ease(since/8));
+                }
+                motion.play(STRIKES[v.late?1:0][Verdict.LANES],v.late?t*38f/42f:t*40f/28f);
+                carriage.xRot-=.112f*recoil;
+                rook.zRot+=.23f*recoil;
+                locks[0].zRot+=.54f*recoil;
+                locks[1].zRot-=.54f*recoil;
+            }else motion.play(STRIKES[v.late?1:0][v.kind],t);
             if(v.stepping())closeIn(v,t);
         }else{
             ModelPart eyes=phase>.52f?back:face;

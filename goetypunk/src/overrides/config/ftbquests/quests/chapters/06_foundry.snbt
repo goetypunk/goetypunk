@@ -1,0 +1,473 @@
+{
+  "id": "415F40A2DA466ADE",
+  "group": "476650965AC7A934",
+  "order_index": 5,
+  "filename": "06_foundry",
+  "title": "诡厄动力",
+  "icon": "sinistergears:tin_heart",
+  "subtitle": [
+    "装配线能做机兵的零件，唤醒机兵还得读过蓝图。路过地表的废厂时进去找找。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "49B1FA71F7CF1AE3",
+      "title": "装订《夜班簿》",
+      "description": [
+        "《夜班簿》里有工坊和机兵的搭法。拿书右击铁皮心脏还能查缺料。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4B10815E715FDAF2",
+          "type": "item",
+          "item": "sinistergears:shift_ledger"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "475F1E40E5FBD73A",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "490185BBD1536206",
+      "title": "丧钟薄板",
+      "description": [
+        "用动力冲压机把诅咒金属锭压成薄板。做一颗铁皮心脏得备两张。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "42E89DDD953B27E0",
+          "type": "item",
+          "item": "sinistergears:mourning_sheet"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "49B1FA71F7CF1AE3"
+      ],
+      "rewards": [
+        {
+          "id": "4B6FDB95992A0AC3",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "47889B1CE6147E94",
+      "title": "给齿轮包边",
+      "description": [
+        "让机械手把丧钟薄板装到普通齿轮上，做成空腔齿轮。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "42559B9719648D4B",
+          "type": "item",
+          "item": "sinistergears:hollow_cog"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "490185BBD1536206"
+      ],
+      "rewards": [
+        {
+          "id": "45A4FB873DA09ED4",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4F875340C53AD3BB",
+      "title": "缚魂齿轮",
+      "description": [
+        "把空腔齿轮送进诅咒注入器。等有了摄魂车床，这一步也能在工坊里做。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4C9C3AA897D38E2D",
+          "type": "item",
+          "item": "sinistergears:soul_cog"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "47889B1CE6147E94"
+      ],
+      "rewards": [
+        {
+          "id": "487257A5369D1600",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "47A05CE8AF0C5E37",
+      "title": "装配铁皮心脏",
+      "description": [
+        "铁皮心脏用精密构件装配，只走一轮。搭好机兵后，用活力核心右击心脏就能唤醒它。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4662D8AC4BAE2781",
+          "type": "item",
+          "item": "sinistergears:tin_heart"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4F875340C53AD3BB"
+      ],
+      "rewards": [
+        {
+          "id": "4E20FB5B11372EE5",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "475B0B66386AA01C",
+      "title": "一对咒纹机壳",
+      "description": [
+        "一批能做两个咒纹机壳，正好给缄魂匣和摄魂车床各留一个。"
+      ],
+      "x": 2.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4ED91F9125F67660",
+          "type": "item",
+          "item": "sinistergears:hexed_casing"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "49B1FA71F7CF1AE3"
+      ],
+      "rewards": [
+        {
+          "id": "4E62DD0A70479379",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "46B010B5C6A0F215",
+      "title": "缄魂匣",
+      "description": [
+        "缄魂匣能把燃料转成灵魂能量。让它紧挨着车床或引擎的侧面，上下叠放接不通。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4065699D875AD62A",
+          "type": "item",
+          "item": "sinistergears:reliquary"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "475B0B66386AA01C"
+      ],
+      "rewards": [
+        {
+          "id": "472FF1928186D3FF",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "43E078F8C7DE3564",
+      "title": "摄魂车床",
+      "description": [
+        "车床底部接动力，侧面放缄魂匣。转速达到 16 RPM，就能拿铁锭试车了。"
+      ],
+      "x": 6.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "444EC1B7973A1DF3",
+          "type": "item",
+          "item": "sinistergears:soul_lathe"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "46B010B5C6A0F215"
+      ],
+      "rewards": [
+        {
+          "id": "4EDE7E39FC8EB62E",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "403936C6E4FCBBB1",
+      "title": "让机械手代你唤醒机兵",
+      "description": [
+        "缠魂机械手按放置者学过的蓝图唤醒机兵，名额也算在放置者头上。"
+      ],
+      "x": 8.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "446AB877CCB304F4",
+          "type": "item",
+          "item": "sinistergears:soulbound_deployer"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4F875340C53AD3BB",
+        "4B8E42839A8F2F60"
+      ],
+      "rewards": [
+        {
+          "id": "4E980DD2E48FAD18",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4FBCC5012D118755",
+      "title": "升级车床",
+      "description": [
+        "给车床装上暮钟擒纵器，就能加工阴咒配方。做缚魂齿轮也能省些灵魂能量。"
+      ],
+      "x": 8.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "472312CB55DD78C4",
+          "type": "item",
+          "item": "sinistergears:dusk_escapement"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4F875340C53AD3BB"
+      ],
+      "rewards": [
+        {
+          "id": "437670533551A4A6",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "40C507827165553C",
+      "title": "诅咒机兵的蓝图",
+      "description": [
+        "地表废厂里的诅咒机兵有机会掉落制作蓝图。捡到蓝图后，记得右击阅读。"
+      ],
+      "x": 2.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "444018ED998562AF",
+          "type": "advancement",
+          "advancement": "sinistergears:blueprints/cursed_soldier"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "sinistergears:cursed_soldier_blueprint",
+      "dependencies": [
+        "49B1FA71F7CF1AE3"
+      ],
+      "rewards": [
+        {
+          "id": "4D35371D501627CC",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4B8E42839A8F2F60",
+      "title": "缠魂曲柄",
+      "description": [
+        "笼顶的灵魂蜡烛能带动附近的缠魂曲柄。做缠魂机械手也要用掉一只曲柄。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4A0D927A4CF533FA",
+          "type": "item",
+          "item": "goetypunk_servants:haunted_crank"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "47889B1CE6147E94"
+      ],
+      "rewards": [
+        {
+          "id": "427B55D5E94D105F",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4EF5B2332592EF26",
+      "title": "用灵魂带动工坊",
+      "description": [
+        "魂焰引擎靠缄魂匣供能，空手右击能换挡。空转也耗魂，停工时给它个红石信号。"
+      ],
+      "x": 8.0,
+      "y": -3.5,
+      "tasks": [
+        {
+          "id": "44C4660D4CB348E3",
+          "type": "item",
+          "item": "sinistergears:soul_engine"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "46B010B5C6A0F215",
+        "4F875340C53AD3BB"
+      ],
+      "rewards": [
+        {
+          "id": "4D91CE3F89AD9898",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "461C4664593B0BA1",
+      "title": "用昼印棋砖找铸庭",
+      "description": [
+        "做块昼印棋砖，照《夜班簿》举行预言仪式，拿到铸庭地图。标记指向地下铸庭的南门。"
+      ],
+      "x": 10.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "49B100203D1FDD75",
+          "type": "item",
+          "item": "sinistergears:ivory_seal"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "47A05CE8AF0C5E37"
+      ],
+      "rewards": [
+        {
+          "id": "43A5824E18395844",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "49E31BE65C05A2EE",
+      "title": "与逆刻先王开局",
+      "description": [
+        "非和平难度下，走近棋盘北面的先王就能开局。你执白，吃掉的棋子会在对局结束后帮你作战。"
+      ],
+      "x": 12.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "499B2EF3FCC5E631",
+          "type": "advancement",
+          "advancement": "sinistergears:workshop/duel_clock"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "sinistergears:jet_seal",
+      "dependencies": [
+        "461C4664593B0BA1"
+      ],
+      "rewards": [
+        {
+          "id": "4AF7D203D40220B2",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "43C3C2988BD4BB43",
+      "title": "逆刻王印",
+      "description": [
+        "手持王印右击，就能在脚下放出先王的王令，离开棋盘也能用。先王还会掉落铁面皇后和虚伪国王的蓝图，这两张图纸别处找不到。"
+      ],
+      "x": 14.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4F84F1A7ACE289FD",
+          "type": "advancement",
+          "advancement": "sinistergears:workshop/borrowed_second"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "sinistergears:regent_signet",
+      "dependencies": [
+        "49E31BE65C05A2EE"
+      ],
+      "rewards": [
+        {
+          "id": "4AC6163544F0A44B",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

@@ -8,12 +8,12 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:iron_queen",
       "scale": 0.65,
-      "text": "生命 260  护甲 24$(br)远射 20，横扫 40。限 3。"
+      "text": "生命 260　护甲 24$(br)远射 20，横扫 40。上限 3 名。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:iron_queen_blueprint",
-      "text": "废弃锅炉厂和断梭纺机塔的物资桶里，都有机会找到铁面皇后蓝图。$(br2)右击阅读，解锁结构图和唤醒方法。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+      "text": "这张蓝图只有$(l:sinistergears:gambit/chime)逆刻先王$()会掉落。每次击败他，还能拿到一张虚伪国王的蓝图。$(br2)$(l:sinistergears:gambit/divination)寻找落日铸庭$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -80,7 +80,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "含心脏共 59 块。思索第 5 幕。",
+      "text": "连同心脏共 59 块。见思索第 5 幕。",
       "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
@@ -91,31 +91,31 @@
     },
     {
       "type": "patchouli:text",
-      "text": "2 × 紫水晶块$(br)9 × 铁栏杆$(br)10 × 诅咒金属块$(br)4 × 黑暗金属块$(br2)从正面看，心脏在第一排，左起第 4 列，从地面数第 6 层。$(br2)手持一颗活力核心右击心脏。",
-      "title": "定位与唤醒",
+      "text": "2 × 紫水晶块$(br)9 × 铁栏杆$(br)10 × 诅咒金属块$(br)4 × 黑暗金属块$(br2)心脏在前排，从左数第 4 列，从下数第 6 层。",
+      "title": "心脏位置",
       "advancement": "sinistergears:blueprints/iron_queen"
     },
     {
       "type": "patchouli:text",
-      "text": "皇后静立时垂剑，接敌时换成正握。她边远射边逼近，每发 20 点。相距 6 格内力求近战，3 格内向前斜斩 150 度，剑下的敌人各受 40 点伤害。$(br2)高低差、剑路受阻或挥空都会让她另寻角度远射。",
-      "title": "战斗方式"
+      "text": "皇后边靠近边射击，每发 20 点伤害。进入 6 格内准备近战，3 格内横扫前方 150 度，伤害 40 点。剑够不着就换回远射。",
+      "title": "远射与横扫"
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:dark_ingot",
-      "text": "主人手持黑暗金属锭右击皇后，每锭回复 65 点生命。灵魂能量无法修补。$(br2)重伤时，银面从眉角裂向下颌。$(br2)主手空着，右击可摘戴面具。"
+      "text": "每锭黑暗金属回复 65 点生命。重伤时面具会裂开，主人空手右击可摘戴。"
     },
     {
       "type": "patchouli:image",
       "images": [
         "sinistergears:textures/gui/ledger/vault.png"
       ],
-      "text": "胸甲内壁刻着一行小字，越往下越浅。",
+      "text": "胸甲打开时，皇后会把近处的敌人关在里面。",
       "border": false
     },
     {
       "type": "patchouli:text",
-      "text": "孤身的敌人靠近到 1.75 格，皇后便可能将它锁进胸腔。挨过一剑仍活着的敌人，下次近身也可能被锁住。首领免疫。$(br2)禁锢持续 5 秒，每秒造成 10 点伤害。双方都不能移动或行动。分开时进入 10 秒冷却。",
+      "text": "皇后有时会把 1.75 格内的敌人关进胸腔，首领除外。$(br2)禁锢持续 5 秒，双方都不能行动，敌人每秒受 10 点伤害。冷却 10 秒。",
       "title": "胸腔禁锢"
     }
   ]

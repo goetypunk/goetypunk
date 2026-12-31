@@ -17,12 +17,12 @@
     {
       "type": "patchouli:text",
       "title": "Boiler yard",
-      "text": "Four sentries guard the broken smokestacks. Climb the stairs to find the barrel. Each contains the Profane Bishop plan and has a 25% chance of an Iron Queen plan."
+      "text": "Four sentries guard the broken smokestacks. Climb the stairs to find the Profane Bishop blueprint in the barrel."
     },
     {
       "type": "patchouli:text",
       "title": "Loom tower",
-      "text": "Six guards hold the floor and gallery. Take both ladders to the barrel behind the wheel. The Soul Chariot plan is guaranteed. The Iron Queen and False King drawings roll separately at 45% and 35%."
+      "text": "Six sentries guard the tower. Take both ladders to the barrel behind the wheel for the Soul Chariot blueprint.$(br2)Only the $(l:sinistergears:gambit/requiem)Counterking$() drops the Queen and King blueprints."
     },
     {
       "type": "patchouli:text",

@@ -1,0 +1,91 @@
+{
+  "name": "亵渎主教",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:profane_bishop_blueprint",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:profane_bishop",
+      "scale": 0.84,
+      "text": "生命 76　护甲 11$(br)移速 0.20，远攻 13。上限 6 名。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:profane_bishop_blueprint",
+      "text": "废弃锅炉厂的检修廊上有个物资桶，主教蓝图就在里面。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       "
+          ],
+          [
+            " G     "
+          ],
+          [
+            "BGB A  "
+          ],
+          [
+            " T BGB "
+          ],
+          [
+            " T  M  "
+          ],
+          [
+            " BWX0W "
+          ],
+          [
+            " C  X  "
+          ],
+          [
+            " I XMX "
+          ],
+          [
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "连同心脏共 22 块。见思索第 3 幕。",
+      "advancement": "sinistergears:blueprints/profane_bishop"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 7 × 深 1$(br2)1 × 铁皮心脏$(br)4 × 咒纹机壳$(br)2 × 小齿轮$(br)5 × 黄铜块$(br)1 × 铁块$(br)1 × 切制铜块$(br)3 × 金块",
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/profane_bishop"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "1 × 紫水晶块$(br)2 × 铁栏杆$(br)2 × 诅咒金属块$(br2)心脏在前排，从左数第 5 列，从下数第 3 层。",
+      "title": "心脏位置",
+      "advancement": "sinistergears:blueprints/profane_bishop"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "晚祷之矢能射 24 格，每发伤害 13 点。主教会侧身躲箭，敌人靠近也会后退，别让它挤进墙角。",
+      "title": "给主教留出走位空间"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:gold_ingot",
+      "text": "长袍破损后能看到关节和活塞。用金锭修理，每锭回复 19 点生命。"
+    }
+  ]
+}

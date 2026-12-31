@@ -1,5 +1,5 @@
 {
-  "name": "薄板、齿轮与织物",
+  "name": "薄板、齿轮与黑暗布料",
   "category": "sinistergears:foundry",
   "icon": "sinistergears:soul_cog",
   "sortnum": 4,
@@ -7,22 +7,22 @@
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:mourning_sheet",
-      "text": "动力冲压机能把一锭诅咒金属压成一张丧钟薄板。每枚空腔齿轮、每颗铁皮心脏各用一张。镇上的铜钟早已熔掉，钟声仍震得厂窗发颤。"
+      "text": "一锭诅咒金属能压成一张丧钟薄板。空腔齿轮和铁皮心脏各要一张。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:hollow_cog",
-      "text": "把机械动力的小齿轮放上传送带或置物台，用机械手把一张丧钟薄板压在齿轮上，制成空腔齿轮。"
+      "text": "机械手给普通齿轮装上丧钟薄板，就做成了空腔齿轮。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:soul_cog",
-      "text": "摄魂车床和诅咒注入器都能把空腔齿轮制成缚魂齿轮。基础车床耗 12 SE，装有暮钟擒纵器的车床耗 8 SE。"
+      "text": "车床和诅咒注入器都能做缚魂齿轮。车床每枚耗 12 SE，装上暮钟擒纵器降到 8 SE。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:dark_fabric",
-      "text": "动力搅拌器里放两根线、一份青金石和一块紫水晶碎片，无需加热，可得一份黑暗织物。"
+      "text": "线、青金石和紫水晶碎片能搅拌成黑暗布料，不用加热。"
     }
   ]
 }

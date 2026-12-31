@@ -204,8 +204,8 @@ def generate(dest,lang,pack):
         hp=[44,100,76,180,260,60][i]
         ac=[8,16,11,20,24,10][i]
         stat=t(f'生命 {hp}  护甲 {ac}',f'{hp} HP   Armor {ac}')+'$(br)'+t(
-            ['近战 9。数量不限。','跃击 25，挥砍 20。限 6。','晚祷之矢 13。限 6。','冲撞 28。限 6。','远射 20，横扫 40。限 3。','无攻击。限 3。'][i],
-            ['Melee 9. No limit.','Dive 25, slash 20. Limit 6.','Bolt 13. Limit 6.','Ram 28. Limit 6.','Bolt 20, sweep 40. Limit 3.','No attack. Limit 3.'][i])
+            ['近战 9。数量不限。','跃击 25，挥砍 20。限 6。','移速 0.20  远攻 13  限 6','冲撞 28。限 6。','远射 20，横扫 40。限 3。','无攻击。限 3。'][i],
+            ['Melee 9. No limit.','Dive 25, slash 20. Limit 6.','Speed 0.20   Bolt 13   Limit 6','Ram 28. Limit 6.','Bolt 20, sweep 40. Limit 3.','No attack. Limit 3.'][i])
         rows=[f'{bill[c]} × {t(labels,english)[c]}' for c in labels if c in bill]
         size=t(f'宽 {w} × 高 {h} × 深 {d}',f'{w} wide, {h} high, {d} deep')
         pos=t(f'面向正面，心脏在第一排，左起第 {x} 列，地面往上数第 {y} 层。',f'Face the front. Heart in the first row, {x} from the left and {y} from the ground.')

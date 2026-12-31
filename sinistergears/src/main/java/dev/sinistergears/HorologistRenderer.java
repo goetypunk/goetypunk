@@ -24,6 +24,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
     }
     private static final ResourceLocation[] FIRST=skins(""), SECOND=skins("_cracked");
     private static final ResourceLocation[] LIT=skins("_glow"), HOT=skins("_red_glow");
+    private final CrownDebris debris=new CrownDebris();
     static final ResourceLocation BOARD=SinisterGears.id("textures/gui/gambit/table.png");
     static final ResourceLocation FLAT=SinisterGears.id("textures/gui/gambit/plain.png");
     HorologistRenderer(EntityRendererProvider.Context ctx){
@@ -269,14 +270,15 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
     @Override public void render(Horologist boss,float yaw,float partial,PoseStack ms,MultiBufferSource buffers,int light){
         super.render(boss,yaw,partial,ms,buffers,light);
         if(!boss.isAlive()) return;
+        if(boss.guise()==4 && !boss.playing())debris.draw(boss,partial,ms,buffers);
         ms.pushPose();
         var pos=boss.getPosition(partial);
         ms.translate(-pos.x,-pos.y,-pos.z);
         if(boss.grand())FoundryDial.render(boss,partial,ms,buffers);
         if(boss.frame()!=null) table(boss,partial,ms,buffers);
         else if(boss.verdict()!=null){
-            warning(boss,partial,ms,buffers);
             Verdict v=boss.verdict();
+            warning(v,v.age(boss.level().getGameTime())+partial,ms,buffers);
             if(v.form==4)model.ancestor.glint(buffers.getBuffer(RenderType.entityTranslucent(FLAT)),ms,v,
                     v.age(boss.level().getGameTime())+partial);
         }
@@ -396,39 +398,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
         boolean echo=v.late && wave==0;
         int shade=v.late?0xeeff5438:0xef76caff,shine=v.late?0xffffca65:0xffffedb1;
         double rotate=Math.atan2(v.aim.z-v.source.z,v.aim.x-v.source.x);
-        if(v.kind==Verdict.LANES){
-            double f=ease(1-left/(v.late?11:21));
-            for(var lane:v.wave(wave)){
-                var p=lane.point(0,.5);var q=lane.point(f,.5);
-                beam(out,ms,p,q,.05,shine);
-                if(left<9){
-                    Vec3 top=q.add(0,.45+1.5*ease(1-left/9),0);
-                    beam(out,ms,q,top,.067,shade);
-                    beam(out,ms,p.add(0,4.9,0),top,left>0?.025:.09,shade);
-                    if(left<=0)beam(out,ms,p.add(0,.35,0),q.add(0,.35,0),.14,shine);
-                }
-            }
-        }else if(v.kind==Verdict.FORK || v.kind==Verdict.SWEEP || v.kind==Verdict.SCYTHE){
-            if(left>9)return;
-            for(var area:v.wave(wave)){
-                if(area.lane()){
-                    var tip=area.point(ease((6-left)/6),.5);
-                    beam(out,ms,area.point(0,.5),tip,.085,shine);
-                    if(left<=0)for(int j=1;j<=7;j++){
-                        var spot=area.point(j/8.,.5);
-                        beam(out,ms,spot,spot.add(0,(1-ease(-left/5))*(1.9-j*.18),0),.063,shade);
-                    }
-                }else{
-                    double frac=ease((9-left)/10);
-                    for(int i=0;i<48;i++){
-                        Vec3 u=area.point(i/48.,frac),w=area.point((i+1)/48.,frac);
-                        double lift=.04+Math.sin(frac*Math.PI)*.34;
-                        beam(out,ms,u.add(0,lift,0),w.add(0,lift,0),.046,shine);
-                        if(left<=0 && i%4==0)beam(out,ms,u,u.add(0,.96*(1-ease(-left/5)),0),.04,shade);
-                    }
-                }
-            }
-        }else if(v.kind==Verdict.BELL){
+        if(v.kind==Verdict.BELL){
             // A large rook / mitre silhouette and the corresponding lines of
             // travel, fixed to the square selected at cast time.
             if(left<0)return;
@@ -574,15 +544,17 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
             }
         }
     }
-    private static void warning(Horologist boss,float partial,PoseStack ms,MultiBufferSource buffers){
-        Verdict v=boss.verdict();
-        float age=v.age(boss.level().getGameTime())+partial;
+    static void warning(Verdict v,float age,PoseStack ms,MultiBufferSource buffers){
         var pen=buffers.getBuffer(RenderType.entityTranslucent(FLAT));
         for(int wave=0;wave<v.pulses();wave++){
             boolean echo=wave!=0;
             int begin=echo?v.contact(wave-1):0;
             if(age<begin)continue;
             float left=v.contact(wave)-age;
+            if(v.form==4 && v.kind!=Verdict.BELL){
+                if(left>=-16)CrownImpact.draw(pen,ms,v,wave,left);
+                continue;
+            }
             if(left< -5) continue;
             if(v.form==4)crown(pen,ms,v,wave,left);
             else trails(pen,ms,v,echo,left);
@@ -605,6 +577,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
             }
             float fill=1-Mth.clamp(left/(v.contact(wave)-begin),0,1);
             for(var a:v.wave(wave)){
+                if(v.form==4 && !a.tile())continue;
                 int n=a.lane()?1:72;
                 if(a.tile()){
                     // Paint over the complete slab. The illuminated centre

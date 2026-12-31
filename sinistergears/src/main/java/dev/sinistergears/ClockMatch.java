@@ -26,6 +26,9 @@ public final class ClockMatch {
     int target(){return move==0?-1:board.victim(move);}
     int age(long now){return (int)Math.max(0,now-start);}
     int duration(){return route==null?0:route.land;}
+    boolean windingUp(long now){
+        return !struck && route!=null && route.hit>=0 && age(now)==route.hit-4;
+    }
     boolean begin(int input,long now){
         if(!ready() || !board.legal().contains(input)) return false;
         start=now; move=input; struck=false;

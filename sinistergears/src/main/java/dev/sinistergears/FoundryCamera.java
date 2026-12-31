@@ -33,6 +33,44 @@ public final class FoundryCamera {
     private boolean captured,reveal;
     void invalidate(){captured=false;}
     private static final float PITCH=74f;
+    // Each viewer has an independent camera. The furthest setting stays
+    // below the vaulted roof, the closest above the tallest piece.
+    private static final double LOW=16, HIGH=36, NORMAL=32;
+    private static final double SLOPE=1/Math.tan(Math.toRadians(PITCH));
+    private double heightNow=NORMAL, fileNow, rankNow=12;
+    private double targetHeight=NORMAL, targetFile, targetRank=12;
+    private long sampled;
+    void recenter(){targetHeight=NORMAL;targetFile=0;targetRank=12;}
+    void zoom(double x,double y,double steps){
+        if(!ready() || reveal || !Double.isFinite(steps) || steps==0)return;
+        double h=Math.max(LOW,Math.min(HIGH,targetHeight-2*steps));
+        if(h==targetHeight)return;
+        // Approach the square under the pointer. Backing out gradually
+        // recentres so both back ranks always fit again at normal height.
+        double mid=12+(h-NORMAL)*SLOPE;
+        double span=Math.max(0,NORMAL-h)*.86;
+        Vec3 aim=ground(x,y);
+        if(h<targetHeight && aim!=null){
+            double ratio=(h-.05)/(heightNow-.05);
+            targetFile=court.file(aim)+(fileNow-court.file(aim))*ratio;
+            targetRank=court.rank(aim)+(rankNow-court.rank(aim))*ratio;
+        }else{
+            double factor=span/Math.max(.001,(NORMAL-targetHeight)*.86);
+            targetFile*=factor;
+            targetRank=mid+(targetRank-12-(targetHeight-NORMAL)*SLOPE)*factor;
+        }
+        targetHeight=h;
+        targetFile=Math.max(-span,Math.min(span,targetFile));
+        targetRank=Math.max(mid-span,Math.min(mid+span,targetRank));
+    }
+    private void glide(){
+        long now=System.nanoTime();
+        double alpha=sampled==0?1:1-Math.exp(-Math.min(.1,(now-sampled)*1e-9)*15);
+        sampled=now;
+        heightNow+=(targetHeight-heightNow)*alpha;
+        fileNow+=(targetFile-fileNow)*alpha;
+        rankNow+=(targetRank-rankNow)*alpha;
+    }
 
     private static double ease(double u){
         u=Math.min(1,Math.max(0,u));return u*u*(3-2*u);
@@ -113,7 +151,10 @@ public final class FoundryCamera {
             point=eye.add(sight.scale(d)).add(0,-mount.getEyeHeight(),0);
         }else{
             double rad=Math.toRadians(desired);
-            point=board.world(0,32-mount.getEyeHeight()-d*Math.sin(rad),12-d*Math.cos(rad));
+            FoundryCamera camera=screen.view();
+            camera.glide();
+            point=board.world(camera.fileNow,camera.heightNow-mount.getEyeHeight()-d*Math.sin(rad),
+                    camera.rankNow-d*Math.cos(rad));
             yaw=board.south().getOpposite().toYRot();
         }
         if(reverse)yaw+=180;
@@ -166,13 +207,17 @@ public final class FoundryCamera {
         return new int[]{Math.round(width*(1+p.x/p.w)*.5f),Math.round(height*(1-p.y/p.w)*.5f)};
     }
     public int[] point(int cell){return project((Chess.file(cell)-3.5)*5,(3.5-Chess.rank(cell))*5,.05);}
-    public int pick(double x,double y){
-        if(!ready() || reveal || width<=0 || height<=0)return -1;
+    private Vec3 ground(double x,double y){
+        if(!ready() || reveal || width<=0 || height<=0)return null;
         var inv=new Matrix4f(projection).invert();
         var ray=inv.transform(new Vector4f((float)(2*x/width-1),(float)(1-2*y/height),0,1));
-        if(Math.abs(ray.y)<1e-5)return -1;
+        if(Math.abs(ray.y)<1e-5)return null;
         double scale=(court.origin().y+.05-eye.y)/ray.y;
-        Vec3 hit=eye.add(ray.x*scale,ray.y*scale,ray.z*scale);
+        return eye.add(ray.x*scale,ray.y*scale,ray.z*scale);
+    }
+    public int pick(double x,double y){
+        Vec3 hit=ground(x,y);
+        if(hit==null)return -1;
         int f=(int)Math.floor(4+court.file(hit)/5),r=(int)Math.floor(4-court.rank(hit)/5);
         return f<0 || r<0 || f>7 || r>7?-1:f+r*8;
     }

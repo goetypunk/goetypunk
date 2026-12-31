@@ -1,0 +1,34 @@
+{
+  "name": "修理机兵",
+  "category": "sinistergears:service",
+  "icon": "goety:cursed_ingot",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "主人拿金属锭右击，每锭回复四分之一生命。$(br2)诅咒机兵、黑骑用诅咒金属锭。$(br)主教用金锭。$(br)战车、皇后、国王用黑暗金属锭。$(br2)拿《夜班簿》右击能查血量、材料和盾牌耐久。",
+      "title": "维修材料"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "血量降到三分之二时，装甲开始开裂。剩三分之一时缺口更大，修好就能复原。$(br2)机兵免疫中毒，火焰伤害减半。灵魂能量不能回血，国王的生命回复仍有效。",
+      "title": "怎么看破损程度"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/masks.png"
+      ],
+      "text": "国王和皇后重伤时，面具会部分破损。空手右击可以摘下或戴回面具。",
+      "border": false
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/bishop.png"
+      ],
+      "text": "主教受伤后长袍会破损，露出里面的齿轮。",
+      "border": false
+    }
+  ]
+}

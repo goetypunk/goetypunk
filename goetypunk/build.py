@@ -1,4 +1,4 @@
-"""Build a launcher-free Modrinth pack under both PCL-supported extensions."""
+"""Build one launcher-free Modrinth pack under the PCL ZIP and MRPACK filenames."""
 
 import argparse
 from datetime import datetime, timezone
@@ -8,12 +8,13 @@ import json
 import re
 import tempfile
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 INDEX = SRC / "modrinth.index.json"
 OUT = ROOT.parent / "dist" / "goetypunk"
+OVERRIDE_DIRS = ("overrides", "client-overrides", "server-overrides")
 
 
 def release_version(current, bump):
@@ -60,6 +61,24 @@ def preserve_previous(files):
     print(f"同版本旧文件已独立保存至 {saved}")
 
 
+def verify_direct_pack(archive, index):
+    """PCL detects Modrinth packs by the root manifest. Check bundled and downloaded files."""
+    names = archive.namelist()
+    if INDEX.name not in names or not any(name.startswith("overrides/") for name in names):
+        raise ValueError("整合包根目录缺少 modrinth.index.json 或 overrides/")
+    if len(set(names)) != len(names) or json.loads(archive.read(INDEX.name)) != index:
+        raise ValueError("整合包条目重复或清单与源码不同")
+    if not index.get("dependencies", {}).get("minecraft"):
+        raise ValueError("整合包清单缺少 Minecraft 版本")
+    for name in names:
+        if name != INDEX.name and name.partition("/")[0] not in OVERRIDE_DIRS:
+            raise ValueError(f"整合包根目录有多余文件 {name}")
+    for name in names + [entry["path"] for entry in index["files"]]:
+        filename = name.replace("\\", "/").rsplit("/", 1)[-1].casefold()
+        if filename.endswith((".exe", ".msi", ".mrpack")) or filename == "modpack.zip":
+            raise ValueError(f"整合包不应包含启动器或嵌套整合包，检查 {name}")
+
+
 def build(bump=None):
     version, manifest = prepare_index(bump)
     if not (SRC / "overrides").is_dir():
@@ -70,19 +89,20 @@ def build(bump=None):
         pack = Path(staging) / f"{stem}.mrpack"
         bundle = Path(staging) / f"{stem}.zip"
         with ZipFile(pack, "w", ZIP_DEFLATED) as inner:
-            inner.writestr(INDEX.name, manifest)
-            for folder in ("overrides", "client-overrides", "server-overrides"):
+            # A build with unchanged inputs should not create a new archive solely
+            # because the generated manifest was stamped with the current time.
+            inner.writestr(ZipInfo(INDEX.name), manifest, compress_type=ZIP_DEFLATED)
+            for folder in OVERRIDE_DIRS:
                 for path in sorted((SRC / folder).rglob("*")):
                     if path.is_file():
-                        if path.suffix.lower() in {".exe", ".msi", ".mrpack"}:
-                            raise ValueError(f"整合包不应包含启动器或嵌套整合包，检查 {path}")
                         inner.write(path, path.relative_to(SRC).as_posix())
-        # PCL detects a Modrinth pack by the root manifest for either extension.
-        # Keep overrides/PCL/ for the game instance, without bundling a launcher.
         with ZipFile(pack) as archive:
-            if archive.testzip() or archive.read(INDEX.name) != manifest:
-                raise ValueError("整合包压缩或清单校验失败")
+            verify_direct_pack(archive, json.loads(manifest))
+            if archive.testzip():
+                raise ValueError("整合包压缩校验失败")
         shutil.copyfile(pack, bundle)
+        if not filecmp.cmp(pack, bundle, shallow=False):
+            raise ValueError("PCL ZIP 与 MRPACK 文件内容不同")
         preserve_previous((pack, bundle))
         for path in (pack, bundle):
             dest = OUT / path.name

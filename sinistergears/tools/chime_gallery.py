@@ -17,7 +17,7 @@ def art():
         layer=render(ID,yaw,el,pose=poses,damage=0 if n==0 else 1,S=7.5,ao=True)
         layer.thumbnail((1030,1040),Image.Resampling.LANCZOS)
         layer.save(storage/f'dial{n}.png',optimize=True)
-    for k,item in enumerate(['duel_clock','borrowed_second']):
+    for k,item in enumerate(['duel_clock','regent_signet']):
         shutil.copyfile(ASSETS/'textures/item'/(item+'.png'),storage/('relic%d.png'%k))
     shutil.copyfile(ASSETS/'textures/gui/gambit/seal.png',storage/'seal.png')
     for k,name in enumerate(names):

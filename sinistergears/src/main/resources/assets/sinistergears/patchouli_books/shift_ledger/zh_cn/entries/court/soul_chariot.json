@@ -8,12 +8,12 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:soul_chariot",
       "scale": 0.68,
-      "text": "生命 180  护甲 20$(br)冲撞 28。限 6。"
+      "text": "生命 180　护甲 20$(br)冲撞伤害 28，上限 6 辆。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:soul_chariot_blueprint",
-      "text": "断梭纺机塔的大轮背后，物资桶里有一张灵魂战车蓝图。$(br2)右击阅读，解锁结构图和唤醒方法。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+      "text": "战车蓝图在断梭纺机塔的物资桶里，找大轮背后的高台。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -66,7 +66,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "含心脏共 44 块。思索第 4 幕。",
+      "text": "连同心脏共 44 块。见思索第 4 幕。",
       "advancement": "sinistergears:blueprints/soul_chariot"
     },
     {
@@ -77,19 +77,19 @@
     },
     {
       "type": "patchouli:text",
-      "text": "1 × 紫水晶块$(br)3 × 铁栏杆$(br)5 × 诅咒金属块$(br)1 × 黑暗金属块$(br2)从正面看，心脏在第一排，左起第 4 列，从地面数第 3 层。$(br2)手持一颗活力核心右击心脏。",
-      "title": "定位与唤醒",
+      "text": "1 × 紫水晶块$(br)3 × 铁栏杆$(br)5 × 诅咒金属块$(br)1 × 黑暗金属块$(br2)心脏在前排，从左数第 4 列，从下数第 3 层。",
+      "title": "心脏位置",
       "advancement": "sinistergears:blueprints/soul_chariot"
     },
     {
       "type": "patchouli:text",
-      "text": "战车瞄准目标，力求冲到它身后 4 格。车轮能越过一格宽的裂隙和一格高的台阶。高墙、宽沟会截停它。$(br2)沿途非友方各受 28 点伤害，村民和牲畜也在内。正撞将目标抛高，擦撞向外甩。击退抗性会减弱冲力。",
-      "title": "战斗方式"
+      "text": "战车会冲到目标身后约 4 格，能越过一格宽的沟和一格高的坎。$(br2)沿途非友方生物各受 28 点伤害。迎面撞上会被抛高，擦边会被甩开，击退抗性越高，被撞飞的距离越短。",
+      "title": "冲撞路线"
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:dark_ingot",
-      "text": "主人手持黑暗金属锭右击战车，每锭回复 45 点生命。灵魂能量无法修补。$(br2)手持夜班簿右击可查当前生命。$(br2)车轴上缠着一绺黑发。另一端埋在铸铁里。"
+      "text": "村民和牲畜也会被撞伤，离牧场远些。每锭黑暗金属能为战车回复 45 点生命。"
     }
   ]
 }

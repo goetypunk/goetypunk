@@ -1,0 +1,36 @@
+{
+  "name": "挑战逆刻先王",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:jet_seal",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "怎么开始对弈",
+      "text": "通过$(l:sinistergears:gambit/divination)预言仪式$()找到落日铸庭。敲开南门的青色玻璃，往北走就能看到棋盘。$(br2)非和平难度下，先王看见十二格内的玩家就会醒来。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking.png"
+      ],
+      "border": false,
+      "text": "唤醒先王的人两局都执白。吃子换来的白方援军也归他。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "同行与观棋",
+      "text": "在铸庭内按分号键观棋，按 Esc 离开。观棋时可以切换视角，只有执白的人能走棋和掀桌。$(br2)开场和半血的过场里，右击可同意跳过。没打开棋盘时按 Shift + 分号键。场内存活的玩家都同意，过场才会提前结束。旁观模式不计票。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "唤醒先王的人执白，同行者可以观战。离棋盘中心超过 40 格约 12 秒、阵亡或跨维度都会结束挑战。掉线有两分钟可重连。$(br2)再战时，拿铁皮心脏右击$(l:sinistergears:gambit/requiem)空冠$()。",
+      "title": "离场与重连"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "两盘棋之间",
+      "text": "开战前和先王半血时各下一盘棋。先王基础生命 800 点，在诡厄朋克中有 1600 点。护甲 15，单次最多损失 20 点生命。两次受击至少相隔使徒保护时间的一半，默认 8 刻。$(br2)$(l:sinistergears:gambit/table)对弈与掀桌$()$(br)$(l:sinistergears:gambit/requiem)招式与战利品$()"
+    }
+  ]
+}

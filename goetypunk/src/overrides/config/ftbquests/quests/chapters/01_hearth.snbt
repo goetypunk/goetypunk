@@ -1,0 +1,648 @@
+{
+  "id": "42F26772E1952E64",
+  "group": "40F6B46CD5087D54",
+  "order_index": 0,
+  "filename": "01_hearth",
+  "title": "一　生存与巫法入门",
+  "icon": "goety:totem_of_roots",
+  "subtitle": [
+    "六边形连成主线，圆形是分支。这一章的目标是搭好黑暗祭坛。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "45C77E1D402000E0",
+      "title": "工作台",
+      "description": [
+        "出门带张工作台，下矿时随时能补把镐。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "42BFF241333EFF10",
+          "type": "item",
+          "item": "minecraft:crafting_table"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "subtitle": "物品任务只检查你带了什么，不会收走材料。",
+      "rewards": [
+        {
+          "id": "414400FF2B99FD2D",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "42B7C7EB295BDD26",
+      "title": "石器时代",
+      "description": [
+        "挖到圆石就能换石镐了，接下来挖铁要用它。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "49B95F0F9F037A9B",
+          "type": "advancement",
+          "advancement": "minecraft:story/mine_stone"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "45C77E1D402000E0"
+      ],
+      "rewards": [
+        {
+          "id": "4F8B8C046B6B356D",
+          "type": "item",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "41400B678FA1DD35",
+      "title": "第一炉铁",
+      "description": [
+        "把粗铁烧成铁锭。想顺路挖点金子，记得留几锭铁做镐。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "461722AA68B57ABF",
+          "type": "advancement",
+          "advancement": "minecraft:story/smelt_iron"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "42B7C7EB295BDD26"
+      ],
+      "rewards": [
+        {
+          "id": "4E21BE6E55578506",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "44910FC1EAAAE124",
+      "title": "青金石",
+      "description": [
+        "附魔用得上青金石，做图腾和觉醒绿宝石也要用。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "445C577412EAF8B9",
+          "type": "item",
+          "item": "minecraft:lapis_lazuli"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "41400B678FA1DD35"
+      ],
+      "rewards": [
+        {
+          "id": "4ABB35E2A760C17F",
+          "type": "item",
+          "item": "minecraft:paper",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "4D89F70F22EA176B",
+      "title": "灵质从哪来",
+      "description": [
+        "幽灵有时会掉落灵质。它会在你脚下放火，带把弓省事些。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4E2E5C6F29DB5791",
+          "type": "item",
+          "item": "goety:ectoplasm"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "44910FC1EAAAE124"
+      ],
+      "rewards": [
+        {
+          "id": "48940EDAA1D4CAD7",
+          "type": "item",
+          "item": "minecraft:string",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "4D0D0428C0B88D44",
+      "title": "根之图腾",
+      "description": [
+        "把根之图腾放进快捷栏或图腾饰品栏，打怪就能攒下灵魂能量。"
+      ],
+      "x": 10.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4B3DACCF56166F99",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_totem_roots"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "4D89F70F22EA176B"
+      ],
+      "rewards": [
+        {
+          "id": "42EBB6E446299B22",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4D6B92AE5A3451DA",
+      "title": "诅咒金属锭",
+      "description": [
+        "用图腾把铁和金制成诅咒金属。做诅咒之笼要用到它。"
+      ],
+      "x": 12.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "427EA3E2836BA05B",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_cursed_ingot"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4D0D0428C0B88D44"
+      ],
+      "rewards": [
+        {
+          "id": "4ED79BFD5BD80D01",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4935B1083072ED99",
+      "title": "给祭坛供能",
+      "description": [
+        "诅咒之笼放在黑暗祭坛正下方。把存好灵魂能量的图腾装进去，祭坛就有了能量。"
+      ],
+      "x": 14.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "49CA3F47EACEA71D",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_cursed_cage"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4D6B92AE5A3451DA"
+      ],
+      "rewards": [
+        {
+          "id": "405E726FA4B7C7A1",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "44AFF84630C0DB29",
+      "title": "觉醒绿宝石",
+      "description": [
+        "黑暗祭坛要用两颗觉醒绿宝石，另外两颗留着做灵魂图腾。"
+      ],
+      "x": 16.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4B189015ACB0C6C3",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_magic_emerald"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4935B1083072ED99"
+      ],
+      "rewards": [
+        {
+          "id": "4613E9DCEBB7A097",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4C614EC6D8EC7874",
+      "title": "搭好黑暗祭坛",
+      "description": [
+        "祭坛上放启动仪式的物品，四周的基座用来摆供品。具体布置见《黑书》。"
+      ],
+      "x": 18.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "475C50D39473F408",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_dark_altar"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "44AFF84630C0DB29"
+      ],
+      "rewards": [
+        {
+          "id": "4E27AA7EE9CA9F79",
+          "type": "item",
+          "item": "minecraft:candle",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "48B66C8C6C440B9E",
+      "title": "带点干粮",
+      "description": [
+        "一捆干草能做三份面包，够带上赶一段路了。"
+      ],
+      "x": 2.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4B3C00385522E307",
+          "type": "item",
+          "item": "minecraft:bread"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "45C77E1D402000E0"
+      ],
+      "rewards": [
+        {
+          "id": "4BBFEE18B4DFA4E4",
+          "type": "item",
+          "item": "minecraft:wheat_seeds",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "49A9139140B7A67D",
+      "title": "门口挂盏灯",
+      "description": [
+        "灯笼能直接挂在屋檐下，天黑回家找门也方便。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4C5C752F575A7B90",
+          "type": "item",
+          "item": "minecraft:lantern"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "48B66C8C6C440B9E"
+      ],
+      "rewards": [
+        {
+          "id": "4D0214F98E806A30",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4B5170848E118177",
+      "title": "用盾挡箭",
+      "description": [
+        "挡住骷髅射来的箭，趁它重新拉弓时靠近。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "43DE56995172E562",
+          "type": "item",
+          "item": "minecraft:shield"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "41400B678FA1DD35"
+      ],
+      "rewards": [
+        {
+          "id": "45B213FEEE0E8A50",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4608E15FB6733E19",
+      "title": "铁盔甲",
+      "description": [
+        "铁不够做全套也没关系，有一件就算完成。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4AC3C3F58830FCEA",
+          "type": "advancement",
+          "advancement": "minecraft:story/obtain_armor"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4B5170848E118177"
+      ],
+      "rewards": [
+        {
+          "id": "4EF6A2F80CAE9CE9",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "46879564EAC3D338",
+      "title": "随身带一本《黑书》",
+      "description": [
+        "用书和绿宝石就能合成《黑书》。查法术、看仪式图都用得上。"
+      ],
+      "x": 8.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4A9AEF8E82F33CCF",
+          "type": "advancement",
+          "advancement": "goetypunk:black_book"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "minecraft:book",
+      "dependencies": [
+        "44910FC1EAAAE124"
+      ],
+      "rewards": [
+        {
+          "id": "455F2D44F8C9F945",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "410BA52DBA0B54DA",
+      "title": "寻找墓穴",
+      "description": [
+        "墓穴藏在地下。找不到入口的话，可以做一颗墓穴之眼来引路。"
+      ],
+      "x": 10.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4AE5754319E121AB",
+          "type": "advancement",
+          "advancement": "goety:goety/find_crypt"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "46879564EAC3D338"
+      ],
+      "rewards": [
+        {
+          "id": "4C3AAA4164A2731B",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "42AA59AF65D0F572",
+      "title": "空法术聚晶",
+      "description": [
+        "紫水晶碎片能做空法术聚晶。附近没晶洞，也可以用粗铁、下界石英和红石粉配合图腾来做。"
+      ],
+      "x": 10.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "497413ADDC461E9C",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_empty_focus"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4D0D0428C0B88D44"
+      ],
+      "rewards": [
+        {
+          "id": "44B099291DC99369",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "447C5C14C137CC60",
+      "title": "黑暗魔杖",
+      "description": [
+        "做好黑暗魔杖后，拿在手里按 N 就能装聚晶。"
+      ],
+      "x": 12.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "40EE7AD347F9E8B4",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_dark_wand"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "42AA59AF65D0F572"
+      ],
+      "rewards": [
+        {
+          "id": "4DC0172F9A37B868",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4656B2C967CBA7E4",
+      "title": "撕咬聚晶",
+      "description": [
+        "撕咬聚晶能让尖牙从地面冒出来。缺野蛮之牙时，试试用诅咒注入器加工骨块。"
+      ],
+      "x": 14.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4AE89BEC0F703BC9",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_biting_focus"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "447C5C14C137CC60"
+      ],
+      "rewards": [
+        {
+          "id": "4146254FDA1AD1F8",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "420D195AAF1421C7",
+      "title": "刷怪笼还有别的用处",
+      "description": [
+        "刷怪笼别急着拆。在上面装台诅咒注入器，以后用铁锭就能做诅咒金属锭。"
+      ],
+      "x": 14.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4C80C2BF651EE75D",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_infuser"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4D6B92AE5A3451DA"
+      ],
+      "rewards": [
+        {
+          "id": "4B9C7C99A909842B",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4FEF107974632F19",
+      "title": "灵魂蜡烛",
+      "description": [
+        "把灵魂蜡烛立在装有图腾的诅咒之笼上，能给附近的设备供能。"
+      ],
+      "x": 16.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "48C68B8945DC6D55",
+          "type": "advancement",
+          "advancement": "goety:goety/craft_soul_candlestick"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4935B1083072ED99"
+      ],
+      "rewards": [
+        {
+          "id": "413EE134A8476581",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "4C153A248E3B740D",
+      "title": "多做几个祭坛基座",
+      "description": [
+        "每份供品各占一个基座。哪怕是同一种材料，也得分开放。"
+      ],
+      "x": 18.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4DF33FE4EA185564",
+          "type": "item",
+          "item": "goety:pedestal"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "44AFF84630C0DB29"
+      ],
+      "rewards": [
+        {
+          "id": "4F86C98B30A936DE",
+          "type": "xp",
+          "xp": 10
+        }
+      ]
+    }
+  ]
+}

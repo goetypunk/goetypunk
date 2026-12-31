@@ -1,0 +1,28 @@
+{
+  "name": "搭建与唤醒",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:tin_heart",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:tin_heart",
+      "text": "右击阅读蓝图。空手右击心脏转向，潜行右击换图。缺块处有投影，放错会出现红框。$(br2)$(l:sinistergears:court/ruins)工业遗迹的四种蓝图$()$(br)$(l:sinistergears:gambit/requiem)先王掉落的两种蓝图$()"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:animation_core",
+      "text": "留出落脚的地方，用《夜班簿》检查结构。拿活力核心右击心脏，整座结构就会变成机兵。已达上限时，材料和核心都会保留。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "图中铁皮心脏在最前排。小齿轮指机械动力的普通齿轮。切制铜块可以氧化或涂蜡，要用整块。",
+      "title": "怎么看结构图"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "蓝图 sg_01 至 sg_06 如下。指向铁皮心脏长按 W 可看演示。$(br2)$(l:sinistergears:court/cursed_soldier)1　诅咒机兵$()$(br)$(l:sinistergears:court/ominous_knight)2　不祥黑骑$()$(br)$(l:sinistergears:court/profane_bishop)3　亵渎主教$()$(br)$(l:sinistergears:court/soul_chariot)4　灵魂战车$()$(br)$(l:sinistergears:court/iron_queen)5　铁面皇后$()$(br)$(l:sinistergears:court/false_king)6　虚伪国王$()",
+      "title": "六种机兵"
+    }
+  ]
+}

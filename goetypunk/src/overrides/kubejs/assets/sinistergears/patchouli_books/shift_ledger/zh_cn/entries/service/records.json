@@ -1,0 +1,18 @@
+{
+  "name": "工坊进度与半成品",
+  "category": "sinistergears:service",
+  "icon": "sinistergears:dusk_escapement",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在工坊进度里，从咒纹机壳往下看，就能查到自己做过哪些机器和零件。",
+      "title": "查看进度"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "半成品还能接着加工，分出来送回对应的装配线就行。$(br2)$(l:sinistergears:assembly/cores)活力核心的工序$()$(br)$(l:sinistergears:assembly/heart)铁皮心脏的工序$()$(br)$(l:sinistergears:assembly/escapement)暮钟擒纵器的工序$()",
+      "title": "分拣半成品"
+    }
+  ]
+}

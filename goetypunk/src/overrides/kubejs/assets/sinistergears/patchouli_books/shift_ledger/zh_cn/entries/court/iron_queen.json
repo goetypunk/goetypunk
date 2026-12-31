@@ -1,0 +1,122 @@
+{
+  "name": "铁面皇后",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:iron_queen_blueprint",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:iron_queen",
+      "scale": 0.65,
+      "text": "生命 260　护甲 24$(br)远射 20，横扫 40。上限 3 名。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:iron_queen_blueprint",
+      "text": "这张蓝图只有$(l:sinistergears:gambit/chime)逆刻先王$()会掉落。每次击败他，还能拿到一张虚伪国王的蓝图。$(br2)$(l:sinistergears:gambit/divination)寻找落日铸庭$()"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       "
+          ],
+          [
+            "   G   ",
+            "  T T  "
+          ],
+          [
+            "   W   ",
+            "  IAI  "
+          ],
+          [
+            "   X   ",
+            "  TIT  "
+          ],
+          [
+            "  BMB  ",
+            " MX0XM "
+          ],
+          [
+            "  DAD  ",
+            " WCDCW "
+          ],
+          [
+            "  WMW  ",
+            " BWTWB "
+          ],
+          [
+            "  ITI  ",
+            " T I T "
+          ],
+          [
+            "  CTC  ",
+            " M I M "
+          ],
+          [
+            " MXDXM ",
+            "XXMIMXX"
+          ],
+          [
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "T": "minecraft:iron_bars",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "连同心脏共 59 块。见思索第 5 幕。",
+      "advancement": "sinistergears:blueprints/iron_queen"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 9 × 深 2$(br2)1 × 铁皮心脏$(br)9 × 咒纹机壳$(br)7 × 小齿轮$(br)4 × 黄铜块$(br)8 × 铁块$(br)4 × 切制铜块$(br)1 × 金块",
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/iron_queen"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "2 × 紫水晶块$(br)9 × 铁栏杆$(br)10 × 诅咒金属块$(br)4 × 黑暗金属块$(br2)心脏在前排，从左数第 4 列，从下数第 6 层。",
+      "title": "心脏位置",
+      "advancement": "sinistergears:blueprints/iron_queen"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "皇后边靠近边射击，每发 20 点伤害。进入 6 格内准备近战，3 格内横扫前方 150 度，伤害 40 点。剑够不着就换回远射。",
+      "title": "远射与横扫"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "每锭黑暗金属回复 65 点生命。重伤时面具会裂开，主人空手右击可摘戴。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/vault.png"
+      ],
+      "text": "胸甲打开时，皇后会把近处的敌人关在里面。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "皇后有时会把 1.75 格内的敌人关进胸腔，首领除外。$(br2)禁锢持续 5 秒，双方都不能行动，敌人每秒受 10 点伤害。冷却 10 秒。",
+      "title": "胸腔禁锢"
+    }
+  ]
+}

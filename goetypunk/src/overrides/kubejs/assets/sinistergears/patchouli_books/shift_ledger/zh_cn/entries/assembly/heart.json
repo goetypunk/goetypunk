@@ -1,0 +1,28 @@
+{
+  "name": "铁皮心脏",
+  "category": "sinistergears:assembly",
+  "icon": "sinistergears:tin_heart",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "create:precision_mechanism",
+      "text": "做一颗铁皮心脏，要给精密构件装一枚缚魂齿轮。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:incomplete_heart",
+      "text": "接着装红石粉和丧钟薄板，冲压一次就能成形。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:tin_heart",
+      "text": "空手右击转向，潜行时空手右击换图。用《夜班簿》查缺料。$(br2)四种蓝图能在$(l:sinistergears:court/ruins)工业遗迹$()找到。皇后和国王的蓝图只有$(l:sinistergears:gambit/requiem)逆刻先王$()会掉落。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "搭好机兵，拿活力核心右击心脏就能唤醒它。$(br2)$(l:sinistergears:assembly/cores)制作活力核心$()$(br)$(l:sinistergears:assembly/duplex)用蓝图加农炮搭建双线工坊$()$(br)$(l:sinistergears:court/plans)查看搭建步骤$()",
+      "title": "心脏和核心怎么用"
+    }
+  ]
+}

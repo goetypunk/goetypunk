@@ -326,9 +326,42 @@ final class FieldTest {
                 "Knight approach from 18 blocks, leap peak "+peak+" and landing strike 25");
     }
 
+    private double walkSpeed,dodgeSpeed,retreatSpeed;
+    private void oldBishop(double old, double expected, boolean savedWithNewVersion) {
+        var before=BISHOP.type.get().create(world);
+        before.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(old);
+        var tag=before.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        if (!savedWithNewVersion) tag.remove("BishopPace");
+        var restored=BISHOP.type.get().create(world);
+        restored.readAdditionalSaveData(tag);
+        check(Math.abs(restored.getAttributeBaseValue(Attributes.MOVEMENT_SPEED)-expected)<1e-7,
+                "Bishop NBT "+old+" -> "+expected+" new="+savedWithNewVersion);
+    }
+    private boolean pace(int ticks) {
+        if(ticks==15){
+            prepare();
+            oldBishop(.24,.20,false);
+            oldBishop(.31,.31,false);
+            oldBishop(.24,.24,true);
+        }
+        int t=ticks-40;
+        if(t<0)return false;
+        bishop(t);
+        if(t==0)check(leader.getAttributeBaseValue(Attributes.MOVEMENT_SPEED)==.20,"New bishop speed 0.20");
+        if(t<20)walkSpeed=Math.max(walkSpeed,leader.getSpeed());
+        else if(t<=30)dodgeSpeed=Math.max(dodgeSpeed,leader.getSpeed());
+        else retreatSpeed=Math.max(retreatSpeed,leader.getSpeed());
+        if(t<62)return false;
+        log("PACE "+walkSpeed+" "+dodgeSpeed+" "+retreatSpeed);
+        check(Math.abs(walkSpeed-.192)<.0001 && Math.abs(dodgeSpeed-.268)<.0001 && Math.abs(retreatSpeed-.244)<.0001,
+              "Bishop strafe, sidestep and retreat under reduced speed");
+        if(!failures.isEmpty())throw new AssertionError(failures);
+        return true;
+    }
     boolean step(ServerLevel w,ServerPlayer observer,int elapsed) {
         world=w;
         player=observer;
+        if(Boolean.getBoolean("sg.bishopPace"))return pace(elapsed);
         int ticks=sceneTick(elapsed);
         if(ticks==15) prepare();
         if(ticks==25) immunities();
@@ -390,6 +423,7 @@ final class FieldTest {
     }
 
     void client(Minecraft mc,int elapsed) {
+        if(Boolean.getBoolean("sg.bishopPace"))return;
         int t=sceneTick(elapsed);
         mc.options.hideGui=t<450 || t>506 && t<540 || t>=593;
         int fov=t<451||t>=646?51:t<507?70:t<521?42:t<528?90:70;

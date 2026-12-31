@@ -66,8 +66,4 @@ public final class CourtBlueprint extends Item {
         }
         return InteractionResultHolder.sidedSuccess(held,level.isClientSide);
     }
-    @Override public void appendHoverText(ItemStack s,Level level,List<Component> lines,TooltipFlag flag){
-        lines.add(Component.translatable("court.sinistergears.read",role.title()).withStyle(ChatFormatting.AQUA));
-        lines.add(Component.translatable("court.sinistergears.find."+role.id).withStyle(ChatFormatting.GRAY));
-    }
 }

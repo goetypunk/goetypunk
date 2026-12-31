@@ -80,6 +80,12 @@
 	darkAnvilCap = false
 	#Whether creating items through Rituals will transfer damage from the original item, Default: false
 	ritualCraftDamage = false
+	#The amount of Soul Energy used to power the Sealer, Default: 1
+	#Range: > 0
+	sealerCost = 1
+	#How many seconds before Sealer needs to be powered with Soul Energy, Default: 60
+	#Range: > 0
+	sealerIntervalCost = 60
 
 ["Soul Taken"]
 	#Animals Killed, Default: 5

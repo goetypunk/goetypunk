@@ -1,0 +1,18 @@
+{
+  "name": "暮钟擒纵器",
+  "category": "sinistergears:assembly",
+  "icon": "sinistergears:dusk_escapement",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:incomplete_escapement",
+      "text": "给缚魂齿轮装电子管和黄铜板，再冲压。共做两轮。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:dusk_escapement",
+      "text": "两轮要两个电子管、两张黄铜板。车床装上擒纵器就能加工阴咒配方，每满 3 SE 省 1 SE。拆车床可取回。"
+    }
+  ]
+}

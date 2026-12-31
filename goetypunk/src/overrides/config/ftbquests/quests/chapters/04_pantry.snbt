@@ -1,0 +1,239 @@
+{
+  "id": "46B13537AA9CC62B",
+  "group": "476650965AC7A934",
+  "order_index": 3,
+  "filename": "04_pantry",
+  "title": "农夫乐事",
+  "icon": "farmersdelight:cooking_pot",
+  "subtitle": [
+    "一口锅架在营火上就能开饭。出趟远门，也可以把整锅炖菜带走。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "49D126E7ADCB8B99",
+      "title": "燧石刀",
+      "description": [
+        "一块燧石配根木棍就能做把刀，背包里的合成栏就够用。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4444CF7EAB5C4778",
+          "type": "item",
+          "item": "farmersdelight:flint_knife"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "42A122A7B7AAE74F",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4E7785E092CD3D94",
+      "title": "用砧板切菜",
+      "description": [
+        "食材放上砧板就能动刀了。试试把一整个南瓜切成片。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "459CC43889D9B2E7",
+          "type": "item",
+          "item": "farmersdelight:cutting_board"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "49D126E7ADCB8B99"
+      ],
+      "rewards": [
+        {
+          "id": "4AAB88B922FF6F05",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "424C8BEEB4BEE61F",
+      "title": "架起厨锅",
+      "description": [
+        "厨锅得有底火。架在营火上，看见界面里的小火苗就能下菜。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4C7F81BBB070BCA0",
+          "type": "item",
+          "item": "farmersdelight:cooking_pot"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4E7785E092CD3D94"
+      ],
+      "rewards": [
+        {
+          "id": "4A7E7E8C868D2EE8",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4B3EA2DE56F5CC26",
+      "title": "炖牛肉",
+      "description": [
+        "牛肉和胡萝卜、马铃薯一起炖。炖好了却盛不出来？看看容器槽里放碗了没。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "452D3B14FA1527C8",
+          "type": "item",
+          "item": "farmersdelight:beef_stew"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "424C8BEEB4BEE61F"
+      ],
+      "rewards": [
+        {
+          "id": "4B8CD4DE20DCC154",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4463D47377AAF40C",
+      "title": "一整盘烤鸡",
+      "description": [
+        "做一整盘能摆上桌的烤鸡。叫上朋友，各拿一只碗来分。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4AB3E5B79934774C",
+          "type": "item",
+          "item": "farmersdelight:roast_chicken_block"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4B3EA2DE56F5CC26"
+      ],
+      "rewards": [
+        {
+          "id": "43264EDA433C803D",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4A856EC89A4ED698",
+      "title": "把营火改成炉灶",
+      "description": [
+        "炉灶能给厨锅加热。锅挪开的时候，灶面还能同时烤几块肉。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4319640E486F8383",
+          "type": "item",
+          "item": "farmersdelight:stove"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4E7785E092CD3D94"
+      ],
+      "rewards": [
+        {
+          "id": "4982FB9345DE3DC0",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4BECF294661A8710",
+      "title": "大骨汤",
+      "description": [
+        "骨头配蘑菇就能煮汤。矿洞里没找到蘑菇，换发光浆果也行。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4D03335A93A08AFD",
+          "type": "item",
+          "item": "farmersdelight:bone_broth"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "424C8BEEB4BEE61F"
+      ],
+      "rewards": [
+        {
+          "id": "4310504777478BEA",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4482A43FB1B0D5C3",
+      "title": "苹果派",
+      "description": [
+        "烤好苹果派，放在砧板上切成四份，饿了随手拿一块。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4B462A6CC563B73A",
+          "type": "item",
+          "item": "farmersdelight:apple_pie"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4E7785E092CD3D94"
+      ],
+      "rewards": [
+        {
+          "id": "428E964950529BA6",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

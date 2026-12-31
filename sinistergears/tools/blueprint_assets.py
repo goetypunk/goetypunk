@@ -77,8 +77,6 @@ def loot():
                 [entry('minecraft:coal',6,2,6),entry('sinistergears:wraith_briquette',3,1,2)],
                 [entry('minecraft:string',6,3,7),entry('create:electron_tube',2),entry('minecraft:leather',4,1,3)])[i]
         pools=[pool(stock,3+i),pool([entry(ticket(roles[i+1]))])]
-        if i==1:pools.append(pool([entry(ticket(roles[4]))],chance=.25))
-        if i==2:pools.extend([pool([entry(ticket(roles[4]))],chance=.45),pool([entry(ticket(roles[5]))],chance=.35)])
         write(D/'loot_tables/chests'/(name+'.json'),dict(type='minecraft:chest',pools=pools))
 def items():
     for i,role in enumerate(roles):
@@ -99,8 +97,8 @@ def book(cn):
         tr('废弃抽水站的物资桶','Inside a broken pump house'),
         tr('废弃锅炉厂的物资桶','Upstairs in a boiler yard'),
         tr('断梭纺机塔的物资桶','Upper gallery of a derelict loom tower'),
-        tr('废弃锅炉厂或断梭纺机塔的物资桶','Occasionally in a boiler yard or loom tower'),
-        tr('断梭纺机塔的物资桶','Occasionally in a loom tower')]
+        tr('仅由逆刻先王掉落，每次一张','Only the Counterking drops this blueprint, one per defeat.'),
+        tr('仅由逆刻先王掉落，每次一张','Only the Counterking drops this blueprint, one per defeat.')]
     lang['entity.sinistergears.ruin_sentry']=tr('废墟诅咒机兵','Derelict Cursed Soldier')
     for k,z,e in [
         ('no_plans','尚未读过机兵制作蓝图。到地表工业遗迹寻找。','Seek blueprints in abandoned surface works first.'),
@@ -117,25 +115,26 @@ def book(cn):
         path=folder/(role+'.json')
         row=json.loads(path.read_text('utf8'))
         row['icon']=ticket(role)
-        if cn and any(page.get('item')==ticket(role) for page in row['pages']):
-            continue  # Preserve authored Chinese copy and page gates.
+        if any(page.get('item')==ticket(role) for page in row['pages']):
+            continue  # Preserve authored copy and page gates in both languages.
         for page in row['pages'][1:4]:
             page['advancement']='sinistergears:blueprints/'+role
         row['pages']=[page for page in row['pages'] if page.get('item')!=ticket(role)]
-        row['pages'].insert(1,dict(type='patchouli:spotlight',item=ticket(role),text=hints[i]+tr('。$(br2)右击阅读，解锁这份结构图和唤醒方法。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()','. Read to unlock the formation and its materials.$(br2)$(l:sinistergears:court/ruins)Abandoned works$()')))
+        source=tr('$(l:sinistergears:gambit/divination)寻找落日铸庭$()','$(l:sinistergears:gambit/divination)Find the court$()') if i>=4 else tr('$(l:sinistergears:court/ruins)工业遗迹与蓝图$()','$(l:sinistergears:court/ruins)Abandoned works$()')
+        row['pages'].insert(1,dict(type='patchouli:spotlight',item=ticket(role),text=hints[i]+tr('。$(br2)右击阅读，解锁这份结构图和唤醒方法。$(br2)',' Read to unlock the formation and its materials.$(br2)')+source))
         write(path,row)
     for k,z,e in zip(structures,['废弃抽水站','废弃锅炉厂','断梭纺机塔'],['Broken Pump','Boiler Yard','Loom Tower']):
         lang['structure.sinistergears.'+k]=tr(z,e)
     write(lf,lang)
-    if cn and (folder/'ruins.json').exists():return
+    if (folder/'ruins.json').exists():return
     path=folder/'plans.json'
     row=json.loads(path.read_text('utf8'))
-    row['pages'][0]['text']=tr('先到$(l:sinistergears:court/ruins)工业遗迹$()找蓝图，右击阅读。空手右击心脏转向，潜行空手右击切换已学结构。悬影标缺料，红框标错放。持夜班簿右击核对。','Read a blueprint from $(l:sinistergears:court/ruins)abandoned works$(). Use the heart empty-handed to turn it. Sneak-use to cycle known plans. Ghosts mark gaps and red shows errors.')
+    row['pages'][0]['text']=tr('右击阅读蓝图。四种来自$(l:sinistergears:court/ruins)工业遗迹$()，另两种由$(l:sinistergears:gambit/requiem)逆刻先王$()掉落。空手右击心脏转向，潜行空手右击切换已学结构。悬影标缺料，红框标错放。持夜班簿右击核对。','Read a blueprint from $(l:sinistergears:court/ruins)abandoned works$() or the $(l:sinistergears:gambit/requiem)Counterking$(). Use the heart empty-handed to turn it. Sneak-use to cycle known plans. Ghosts mark gaps and red shows errors.')
     write(path,row)
     parts=[('工业遗迹','主世界地表散落着三种废厂。每处只布防一次。守卫最大生命 44。初始生命在上限的 1/3 至 2/3 之间随机，盾可格挡三次。$(br2)击败一名守卫可得 1 至 3 枚诅咒金属锭，另有 35% 机会得到诅咒机兵制作蓝图。','Abandoned works','Three types of surface works appear in the Overworld. Each has one garrison. Initial health varies continuously from 1/3 to 2/3 of 44. Each defeated sentry drops 1 to 3 cursed ingots and has a 35% chance of dropping a Cursed Soldier Blueprint.'),
         ('废弃抽水站','两名机兵看守停转的游梁。进泵房搜索物资桶，里面收着不祥黑骑的图纸。','Broken pump','Two sentries guard the leaning walking beam. Find the supply barrel in the pump house to recover the Ominous Knight drawing.'),
-        ('废弃锅炉厂','四名机兵看守残破的双烟囱。走上钢梁旁的楼梯，在高处找桶。每桶一张亵渎主教蓝图，另有 25% 机会找到铁面皇后蓝图。','Boiler yard','Four sentries guard the broken smokestacks. Climb the stairs to find the barrel. Each contains the Profane Bishop plan and has a 25% chance of an Iron Queen plan.'),
-        ('断梭纺机塔','六名机兵分守底层与回廊。循两层木梯上行，在大轮后的高台搜寻。灵魂战车图纸必定出现。铁面皇后与虚伪国王的图纸各有 45% 和 35% 机会出现，可同时找到。','Loom tower','Six guards hold the floor and gallery. Take both ladders to the barrel behind the wheel. The Soul Chariot plan is guaranteed. The Iron Queen and False King drawings roll separately at 45% and 35%.'),
+        ('废弃锅炉厂','四名机兵看守残破的双烟囱。走上钢梁旁的楼梯，在高处找桶。每桶一张亵渎主教蓝图。','Boiler yard','Four sentries guard the broken smokestacks. Climb the stairs to find the barrel. It contains the Profane Bishop plan.'),
+        ('断梭纺机塔','六名机兵分守底层与回廊。循两层木梯上行，在大轮后的高台搜寻。灵魂战车图纸必定出现。铁面皇后与虚伪国王的图纸只有逆刻先王会掉落。','Loom tower','Six guards hold the floor and gallery. Take both ladders to the barrel behind the wheel. The Soul Chariot plan is guaranteed. Only the Counterking drops the Iron Queen and False King blueprints.'),
         ('归档','手持图纸右击，首次阅读消耗一张，在本世界永久学会对应结构。重复阅读会保留图纸。可送给同伴。$(br2)缠魂机械手按绑定主人的记录唤醒。未学会时不会消耗核心或拆除结构。','Filing a drawing','Use a plan to learn it permanently in this world. Only first readings consume a sheet. Pass spare copies to friends. A Soulbound Deployer uses its owner’s knowledge. A locked design spends neither materials nor core.')]
     write(folder/'ruins.json',dict(name=tr('工业遗迹与蓝图','Abandoned works'),category='sinistergears:court',icon=ticket(roles[0]),sortnum=-1,pages=[dict(type='patchouli:text',title=tr(z,e),text=tr(zd,ed)) for z,zd,e,ed in parts]))
 if __name__=='__main__':

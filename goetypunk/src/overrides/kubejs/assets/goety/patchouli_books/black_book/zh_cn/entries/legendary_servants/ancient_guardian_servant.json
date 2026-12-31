@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "沉睡在荒古要塞的岩石哨兵。\n\n击杀后掉落怪怖之锚与尖刺之盾；喂食荒古尖刺可回复 20 点生命。\n\n大地类仆从，可被大地长袍回血。"
+      "text": "用怪怖之锚举行大地仪式。守卫者阵亡后会留下锚和尖刺之盾。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:ancient_guardian_servant",
       "scale": 0.45,
-      "text": "以仪式召唤，见下一页。"
+      "text": "穿占卜长袍可为它疗伤。每喂一枚荒古尖刺，恢复 20 点生命。"
     },
     {
       "type": "goety:ritual",

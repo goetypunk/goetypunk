@@ -1,0 +1,770 @@
+{
+  "id": "4F5957BD085A7094",
+  "group": "40F6B46CD5087D54",
+  "order_index": 2,
+  "filename": "03_revelation",
+  "title": "三　启示录",
+  "icon": "goety_revelation:broken_halo",
+  "subtitle": [
+    "本章经文选自《圣经》新标点和合本中的 13 卷书。出处标在任务标题下方。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [
+    {
+      "id": "4E3C9A1640993BF1",
+      "linked_quest": "45B5BBD916D4FA67",
+      "x": -2.0,
+      "y": -1.0,
+      "size": 0.85,
+      "shape": "diamond"
+    },
+    {
+      "id": "4F0FAF9686880F31",
+      "linked_quest": "469FE82C7977C44C",
+      "x": -2.0,
+      "y": 1.0,
+      "size": 0.85,
+      "shape": "diamond"
+    }
+  ],
+  "quests": [
+    {
+      "id": "415BF3A60E1100FF",
+      "title": "破碎之环",
+      "description": [
+        "他必用手将冠冕摔落于地。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "48A5DCB40FB000FB",
+          "type": "advancement",
+          "advancement": "goety_revelation:broken"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "icon": "goety_revelation:broken_halo",
+      "subtitle": "《以赛亚书 28:2》",
+      "min_required_dependencies": 1,
+      "dependencies": [
+        "45B5BBD916D4FA67",
+        "469FE82C7977C44C"
+      ],
+      "rewards": [
+        {
+          "id": "4998EB461A8DEC52",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4E1DA0173DBF70C2",
+      "title": "找到霜眠之庭",
+      "description": [
+        "你曾进入雪库，或见过雹仓吗？"
+      ],
+      "x": 2.0,
+      "y": -3.5,
+      "tasks": [
+        {
+          "id": "43B76A1F7FDA2FB0",
+          "type": "advancement",
+          "advancement": "goety_revelation:find_the_frostyard"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety:freezing_lamp",
+      "subtitle": "《约伯记 38:22》",
+      "dependencies": [
+        "415BF3A60E1100FF"
+      ],
+      "rewards": [
+        {
+          "id": "4833C12F9C77F0A0",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4F2A3391B0FED734",
+      "title": "击败寒冰隐士",
+      "description": [
+        "因为冬天已往，雨水止住过去了。"
+      ],
+      "x": 4.0,
+      "y": -3.5,
+      "tasks": [
+        {
+          "id": "4D69A926A93BDB37",
+          "type": "advancement",
+          "advancement": "goety_revelation:kill_ice_hermit"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:ice_heart",
+      "subtitle": "《雅歌 2:11》",
+      "dependencies": [
+        "4E1DA0173DBF70C2"
+      ],
+      "rewards": [
+        {
+          "id": "41672D9AEAC5D4F1",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4013B526885EF824",
+      "title": "寒寂之花",
+      "description": [
+        "亚伦的杖已经发了芽，生了花苞，开了花，结了熟杏。"
+      ],
+      "x": 6.0,
+      "y": -3.5,
+      "tasks": [
+        {
+          "id": "497B76597B766F69",
+          "type": "advancement",
+          "advancement": "goety_revelation:get_frostbloom"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:frostbloom_staff",
+      "subtitle": "《民数记 17:8》",
+      "dependencies": [
+        "4F2A3391B0FED734"
+      ],
+      "rewards": [
+        {
+          "id": "4D0C45CB1E408CB9",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "41D774D9142193E0",
+      "title": "天启长弓",
+      "description": [
+        "骑在马上的，拿着弓，并有冠冕赐给他。"
+      ],
+      "x": 2.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "42C20709C4D967E1",
+          "type": "item",
+          "item": "goety_revelation:bow_of_revelation"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:bow_of_revelation",
+      "subtitle": "《启示录 6:2》",
+      "dependencies": [
+        "415BF3A60E1100FF"
+      ],
+      "rewards": [
+        {
+          "id": "4CB3571CF72EFD95",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "446CDD802BE91C0A",
+      "title": "召唤亚波伦",
+      "description": [
+        "有无底坑的使者作它们的王，按着希伯来话，名叫亚巴顿，希腊话，名叫亚玻伦。"
+      ],
+      "x": 2.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4D4B9E17F1E48AF0",
+          "type": "advancement",
+          "advancement": "goety_revelation:summon_apollyon"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:apollyon_hat",
+      "subtitle": "《启示录 9:11》",
+      "dependencies": [
+        "415BF3A60E1100FF"
+      ],
+      "rewards": [
+        {
+          "id": "46DE762C125ECF41",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4282C778ACAE0463",
+      "title": "亲手击败亚波伦",
+      "description": [
+        "他们必倒在我的脚下。"
+      ],
+      "x": 4.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4B12837063324ED8",
+          "type": "advancement",
+          "advancement": "goety_revelation:kill_apollyon"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "minecraft:netherite_sword",
+      "subtitle": "《诗篇 18:38》",
+      "dependencies": [
+        "446CDD802BE91C0A"
+      ],
+      "rewards": [
+        {
+          "id": "427E264363521187",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4BB3A9024A439F99",
+      "title": "让仆从击败亚波伦",
+      "description": [
+        "「你去杀他吧！」"
+      ],
+      "x": 4.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "4E8D10B5F3898FAD",
+          "type": "advancement",
+          "advancement": "goety_revelation:servant_kill_apollyon"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety:unholy_hat",
+      "subtitle": "《撒母耳记下 1:15》",
+      "dependencies": [
+        "446CDD802BE91C0A"
+      ],
+      "rewards": [
+        {
+          "id": "42884AF797378EDC",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "49283BEB7931A3CD",
+      "title": "晋升之环",
+      "description": [
+        "你务要至死忠心，我就赐给你那生命的冠冕。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4748E61BCE8B326B",
+          "type": "item",
+          "item": "goety_revelation:ascension_halo"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "icon": "goety_revelation:ascension_halo",
+      "subtitle": "《启示录 2:10》",
+      "dependencies": [
+        "415BF3A60E1100FF"
+      ],
+      "rewards": [
+        {
+          "id": "4788897A1392F7E4",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4E223418A31CFE85",
+      "title": "末日勋章",
+      "description": [
+        "这日来到，好像毁灭从全能者来到。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "45BA3452575194EF",
+          "type": "advancement",
+          "advancement": "goety_revelation:doom"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:doom_medal",
+      "subtitle": "《约珥书 1:15》",
+      "dependencies": [
+        "49283BEB7931A3CD"
+      ],
+      "rewards": [
+        {
+          "id": "43459435A95EB2B8",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "419874FA1CFFB6D8",
+      "title": "阅读神锻卷轴",
+      "description": [
+        "我观看，见有一只手向我伸出来，手中有一书卷。"
+      ],
+      "x": 6.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "435B9FF2191AD466",
+          "type": "advancement",
+          "advancement": "goety_revelation:read_god_scroll"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:god_forging_scroll",
+      "subtitle": "《以西结书 2:9》",
+      "dependencies": [
+        "49283BEB7931A3CD"
+      ],
+      "rewards": [
+        {
+          "id": "434BC74B0FF6E798",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4920028085F4AFC0",
+      "title": "神灵金属锭",
+      "description": [
+        "他试炼我之后，我必如精金。"
+      ],
+      "x": 8.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4F1C8C140E0B7E55",
+          "type": "advancement",
+          "advancement": "goety_revelation:apocalyptium_ingot"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:apocalyptium_ingot",
+      "subtitle": "《约伯记 23:10》",
+      "dependencies": [
+        "419874FA1CFFB6D8"
+      ],
+      "rewards": [
+        {
+          "id": "47F9AEA526947DEC",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "46581FFAA592C638",
+      "title": "集齐神灵金护甲",
+      "description": [
+        "要穿戴　神所赐的全副军装，就能抵挡魔鬼的诡计。"
+      ],
+      "x": 10.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "433CD16120C63FC4",
+          "type": "advancement",
+          "advancement": "goety_revelation:apocalyptium_set"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:apocalyptium_helmet",
+      "subtitle": "《以弗所书 6:11》",
+      "dependencies": [
+        "4920028085F4AFC0"
+      ],
+      "rewards": [
+        {
+          "id": "4180B769F5128FD3",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4AA458B3B8527394",
+      "title": "命运之矛头",
+      "description": [
+        "惟有一个兵拿枪扎他的肋旁，随即有血和水流出来。"
+      ],
+      "x": 10.0,
+      "y": -3.5,
+      "tasks": [
+        {
+          "id": "4129F4EE5F1284C1",
+          "type": "advancement",
+          "advancement": "goety_revelation:the_tip_of_the_longinus"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:the_tip_of_the_longinus",
+      "subtitle": "《约翰福音 19:34》",
+      "dependencies": [
+        "4920028085F4AFC0"
+      ],
+      "rewards": [
+        {
+          "id": "45F06DE52266ED48",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4499B82AF21A7320",
+      "title": "天启七印",
+      "description": [
+        "我看见坐宝座的右手中有书卷，里外都写着字，用七印封严了。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "46555A46EEDE1729",
+          "type": "advancement",
+          "advancement": "goety_revelation:revelation"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "goety_revelation:revelation",
+      "subtitle": "《启示录 5:1》",
+      "dependencies": [
+        "49283BEB7931A3CD"
+      ],
+      "rewards": [
+        {
+          "id": "426D22EC656B4866",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4E36B83F8D1AA134",
+      "title": "炼狱聚晶",
+      "description": [
+        "有烈火在他前头行，烧灭他四围的敌人。"
+      ],
+      "x": 8.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4685E007F6832385",
+          "type": "item",
+          "item": "goety_revelation:revelation_focus"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:revelation_focus",
+      "subtitle": "《诗篇 97:3》",
+      "dependencies": [
+        "4499B82AF21A7320"
+      ],
+      "rewards": [
+        {
+          "id": "4069A1B29EDB8C05",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "487892ABC4903799",
+      "title": "维度意志",
+      "description": [
+        "他要执掌权柄，从这海直到那海，从大河直到地极。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "45C5DE7E4380C39F",
+          "type": "advancement",
+          "advancement": "goety_revelation:will"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "goety_revelation:dimensional_will",
+      "subtitle": "《诗篇 72:8》",
+      "dependencies": [
+        "4499B82AF21A7320"
+      ],
+      "rewards": [
+        {
+          "id": "43E9DD1FEB0ABBBB",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "48DCE77C7B81DAC7",
+      "title": "寂灭之星",
+      "description": [
+        "天上的星辰坠落于地，如同无花果树被大风摇动，落下未熟的果子一样。"
+      ],
+      "x": 10.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "487D493C63D2F048",
+          "type": "advancement",
+          "advancement": "goety_revelation:quietus"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "goety_revelation:quietus_star",
+      "subtitle": "《启示录 6:13》",
+      "dependencies": [
+        "487892ABC4903799"
+      ],
+      "rewards": [
+        {
+          "id": "4EDAF767618061BC",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "4B7B25A0ACB2CE4B",
+      "title": "凋灵寂灭聚晶",
+      "description": [
+        "与你争战的必如无有，成为虚无。"
+      ],
+      "x": 12.0,
+      "y": 3.5,
+      "tasks": [
+        {
+          "id": "48A74010B0300906",
+          "type": "item",
+          "item": "goety_revelation:wither_quietus_focus"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:wither_quietus_focus",
+      "subtitle": "《以赛亚书 41:12》",
+      "dependencies": [
+        "48DCE77C7B81DAC7"
+      ],
+      "rewards": [
+        {
+          "id": "4375EECAA3F5E1F4",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "42C3BBEF3794AC6B",
+      "title": "恶蝗蛰针",
+      "description": [
+        "有尾巴像蝎子，尾巴上的毒钩能伤人五个月。"
+      ],
+      "x": 12.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4F32915E5CA044C0",
+          "type": "item",
+          "item": "goety_revelation:the_needle"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "goety_revelation:the_needle",
+      "subtitle": "《启示录 9:10》",
+      "dependencies": [
+        "48DCE77C7B81DAC7"
+      ],
+      "rewards": [
+        {
+          "id": "4C5D1C2EC6F783DB",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "422538AADB350A5A",
+      "title": "解开终末之谜",
+      "description": [
+        "使人明白箴言和譬喻，懂得智慧人的言词和谜语。"
+      ],
+      "x": 10.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "45286E552AD90D30",
+          "type": "advancement",
+          "advancement": "goety_revelation:puzzle"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "goety_revelation:puzzle_item",
+      "subtitle": "《箴言 1:6》",
+      "dependencies": [
+        "487892ABC4903799"
+      ],
+      "rewards": [
+        {
+          "id": "4D8B6C2D4C490828",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "492D48F42C2F7912",
+      "title": "第一枚神秘碎片",
+      "description": [
+        "「把剩下的零碎收拾起来，免得有糟蹋的。」"
+      ],
+      "x": 12.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "46BBB41EE9EC854A",
+          "type": "item",
+          "item": "goety_revelation:mystery_fragment"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "icon": "goety_revelation:mystery_fragment",
+      "subtitle": "《约翰福音 6:12》",
+      "dependencies": [
+        "422538AADB350A5A"
+      ],
+      "rewards": [
+        {
+          "id": "4327D9989F7FE20B",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "49DB9BB589272AF8",
+      "title": "永恒怀表",
+      "description": [
+        "日头在天当中停住，不急速下落，约有一日之久。"
+      ],
+      "x": 12.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4469DCE079A69AAB",
+          "type": "advancement",
+          "advancement": "goety_revelation:time"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "icon": "goety_revelation:eternal_watch",
+      "subtitle": "《约书亚记 10:13》",
+      "dependencies": [
+        "422538AADB350A5A"
+      ],
+      "rewards": [
+        {
+          "id": "4E62211E780E8A7B",
+          "type": "xp",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "46F65E2D70215846",
+      "title": "终末之环",
+      "description": [
+        "我是初，我是终。"
+      ],
+      "x": 14.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4E66F6F26D8EEA42",
+          "type": "advancement",
+          "advancement": "goety_revelation:end"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "icon": "minecraft:nether_star",
+      "subtitle": "《启示录 21:6》",
+      "dependencies": [
+        "49DB9BB589272AF8",
+        "42C3BBEF3794AC6B"
+      ],
+      "rewards": [
+        {
+          "id": "4A5827F649784C8E",
+          "type": "xp",
+          "xp": 250
+        }
+      ]
+    }
+  ]
+}

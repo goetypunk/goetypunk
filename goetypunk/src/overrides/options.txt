@@ -219,6 +219,7 @@ key_key.ponder.ponder:key.keyboard.w
 key_create.keyinfo.toolmenu:key.keyboard.left.alt
 key_create.keyinfo.toolbelt:key.keyboard.left.alt
 key_create.keyinfo.rotate_menu:key.keyboard.unknown
+key_simulated.keyinfo.rotate_mode:key.keyboard.right.alt
 key_gui.xaero_minimap_settings:key.keyboard.y
 key_gui.xaero_minimap_server_profiles:key.keyboard.apostrophe
 key_gui.xaero_zoom_in:key.keyboard.period
@@ -287,7 +288,7 @@ key_key.goety.dismiss:key.keyboard.keypad.decimal
 key_key.goetyawaken.wither.fly_up:key.keyboard.space
 key_key.goetyawaken.wither.fly_down:key.keyboard.left.control
 key_key.goetyawaken.open_access_focus:key.keyboard.left.bracket
-soundCategory_master:0.0
+soundCategory_master:1.0
 soundCategory_music:1.0
 soundCategory_record:1.0
 soundCategory_weather:1.0
@@ -304,3 +305,4 @@ modelPart_right_sleeve:true
 modelPart_left_pants_leg:true
 modelPart_right_pants_leg:true
 modelPart_hat:true
+key_key.sinistergears.board:key.keyboard.semicolon

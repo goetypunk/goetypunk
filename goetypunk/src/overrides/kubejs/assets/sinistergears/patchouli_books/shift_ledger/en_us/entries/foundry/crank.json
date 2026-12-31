@@ -2,7 +2,7 @@
   "name": "Haunted Crank",
   "category": "sinistergears:foundry",
   "icon": "goetypunk_servants:haunted_crank",
-  "sortnum": 5,
+  "sortnum": 6,
   "pages": [
     {
       "type": "sinistergears:altar",

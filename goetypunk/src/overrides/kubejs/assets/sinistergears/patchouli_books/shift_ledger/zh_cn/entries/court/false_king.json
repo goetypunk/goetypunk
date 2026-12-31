@@ -1,0 +1,123 @@
+{
+  "name": "虚伪国王",
+  "category": "sinistergears:court",
+  "icon": "sinistergears:false_king_blueprint",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "entity": "sinistergears:false_king",
+      "scale": 0.74,
+      "text": "生命 60　护甲 10$(br)不会攻击，上限 3 名。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:false_king_blueprint",
+      "text": "这张蓝图只有$(l:sinistergears:gambit/chime)逆刻先王$()会掉落。每次击败他，还能拿到一张铁面皇后的蓝图。$(br2)$(l:sinistergears:gambit/divination)寻找落日铸庭$()"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "唤醒结构",
+      "multiblock": {
+        "pattern": [
+          [
+            "       ",
+            "       "
+          ],
+          [
+            "   G   ",
+            " G E G "
+          ],
+          [
+            " GWCWG ",
+            " BGGGB "
+          ],
+          [
+            " XIIIX ",
+            "  WGW  "
+          ],
+          [
+            " BMAMB ",
+            "  GGG A"
+          ],
+          [
+            " WDMDW ",
+            "BMX0XMB"
+          ],
+          [
+            "  XDX  ",
+            "WXMDMXW"
+          ],
+          [
+            " IWMWI ",
+            " CBGBC "
+          ],
+          [
+            " CXXXC ",
+            " XMAMX "
+          ],
+          [
+            "BMMNMMB",
+            "BGMDMGB"
+          ],
+          [
+            "       ",
+            "       "
+          ]
+        ],
+        "mapping": {
+          "0": "sinistergears:tin_heart",
+          "X": "sinistergears:hexed_casing",
+          "W": "create:cogwheel[axis=z]",
+          "B": "create:brass_block",
+          "I": "minecraft:iron_block",
+          "C": "minecraft:cut_copper",
+          "G": "minecraft:gold_block",
+          "A": "minecraft:amethyst_block",
+          "M": "goety:cursed_metal_block",
+          "D": "goety:dark_metal_block",
+          "E": "minecraft:diamond_block",
+          "N": "minecraft:netherite_block"
+        }
+      },
+      "enable_visualize": false,
+      "text": "连同心脏共 87 块。见思索第 6 幕。",
+      "advancement": "sinistergears:blueprints/false_king"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "宽 7 × 高 9 × 深 2$(br2)1 × 铁皮心脏$(br)13 × 咒纹机壳$(br)10 × 小齿轮$(br)12 × 黄铜块$(br)5 × 铁块$(br)5 × 切制铜块$(br)15 × 金块",
+      "title": "备料清单",
+      "advancement": "sinistergears:blueprints/false_king"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "3 × 紫水晶块$(br)16 × 诅咒金属块$(br)5 × 黑暗金属块$(br)1 × 钻石块$(br)1 × 下界合金块$(br2)心脏在前排，从左数第 4 列，从下数第 5 层。",
+      "title": "心脏位置",
+      "advancement": "sinistergears:blueprints/false_king"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "国王每 10 秒为 200 格内同一主人的其他机兵加一次增益。$(br2)力量 III、抗性提升 II、生命回复 III，随机一种，持续 15 秒。",
+      "title": "国王能帮到哪些机兵"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:dark_ingot",
+      "text": "黑暗金属锭每锭回复 15 点生命。重伤会损坏金面具，主人空手右击可摘戴。"
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/king.png"
+      ],
+      "text": "国王在撤退时也能给其他机兵提供增益。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "敌人逼近到 8 格内，国王会尽量退到 12 格外。受伤也会逃，着火还会找水。$(br2)退路至少留 2 格宽、4 格高。",
+      "title": "留好退路"
+    }
+  ]
+}

@@ -19,8 +19,8 @@ names={
 'key.categories.sinistergears':('诡厄动力','Sinister Gears'),
 'adv.sinistergears.duel_clock':('王座有客','Wind the wager'),
 'adv.sinistergears.duel_clock.desc':('坐到逆刻先王对面，执白开局。','Take the white pieces against the Counterking.'),
-'adv.sinistergears.borrowed_second':('最后一秒归我','The last second is mine'),
-'adv.sinistergears.borrowed_second.desc':('击败终局司钟人，取得借秒怀表。','Defeat the Last Horologist and recover the Borrowed Second.')
+'adv.sinistergears.borrowed_second':('逆刻王印','The Counterking’s Signet'),
+'adv.sinistergears.borrowed_second.desc':('取得逆刻先王掉落的王印','Claim the signet dropped by the Counterking.')
 }
 strings={
 'title':('终局棋庭','The Last Game'),
@@ -90,13 +90,14 @@ def generate():
     save(DATA/'forge/tags/entity_types/bosses.json',dict(replace=False,values=[boss]))
     for key in ['duel_clock','borrowed_second']:
         save(ASSETS/'models/item'/(key+'.json'),dict(parent='minecraft:item/generated',textures={'layer0':sg('item/'+key)}))
-        trophy=key=='borrowed_second'
-        if not trophy:continue
-        save(mod/'advancements/workshop'/(key+'.json'),dict(parent=sg('workshop/'+('duel_clock' if trophy else 'tin_heart')),
-            display=dict(icon=dict(item=sg(key)),title=dict(translate='adv.sinistergears.'+key),
-                description=dict(translate='adv.sinistergears.'+key+'.desc'),frame='challenge' if trophy else 'goal',
-                show_toast=True,announce_to_chat=trophy,hidden=trophy),
-            criteria=dict(get=dict(trigger='minecraft:inventory_changed',conditions=dict(items=[dict(items=[sg(key)])])))))
+    # Retain this advancement ID and criterion for existing worlds and FTB Quests.
+    key='borrowed_second'
+    signet=sg('regent_signet')
+    save(mod/'advancements/workshop'/(key+'.json'),dict(parent=sg('workshop/defeat_counterking'),
+        display=dict(icon=dict(item=signet),title=dict(translate='adv.sinistergears.'+key),
+            description=dict(translate='adv.sinistergears.'+key+'.desc'),frame='challenge',
+            show_toast=True,announce_to_chat=True,hidden=True),
+        criteria=dict(get=dict(trigger='minecraft:inventory_changed',conditions=dict(items=[dict(items=[signet])])))))
     from empty_crown import drops
     drops()
 if __name__=='__main__':generate()

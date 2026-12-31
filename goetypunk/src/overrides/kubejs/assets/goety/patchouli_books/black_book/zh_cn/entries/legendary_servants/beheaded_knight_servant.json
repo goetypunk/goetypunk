@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "抱着自己头颅的骑士，仍旧记得如何挥剑。\n\n击杀后掉落碎裂巨剑；喂食骑士金属锭可回复 20 点生命。"
+      "text": "夜间举行死灵仪式，用暮色森林的骑士胸甲召唤无头骑士。仪式会献祭一名村民。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:beheaded_knight_servant",
       "scale": 0.45,
-      "text": "以仪式召唤，见下一页。"
+      "text": "每锭骑士金属回复 20 点生命。阵亡后留下碎裂巨剑。"
     },
     {
       "type": "goety:ritual",

@@ -1,0 +1,51 @@
+{
+  "name": "对弈与掀桌",
+  "category": "sinistergears:gambit",
+  "icon": "minecraft:clock",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/ivory.png"
+      ],
+      "text": "白金色的棋子归你，黑色的归先王。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "text": "白方先走。左键选子和落点，右键取消。按 Tab 切换棋符，按 V 切换视角。$(br2)实景棋盘里，滚轮上滑拉近，下滑抬高视角，中键复位。每个人都能单独调整。$(br2)按 Esc 暂离棋局，按分号键或右击先王返回。",
+      "title": "移动棋子"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "兵直进斜吃，马走日字，象走斜线，车走直线，后兼有车和象的走法。王每次走一格，不能走进对方的攻击范围。$(br2)选中棋子可以查看合法落点。",
+      "title": "各子走法"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每吃一枚棋子，棋局结束时就多一名援军。先王也一样。兵、马、象、车、后分别对应机兵、黑骑、主教、战车和皇后。",
+      "title": "吃子和援军"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "将死黑王，先王会有六秒不能行动。和棋时双方照常获得援军。$(br2)两盘棋的起始棋力约为 700 和 1500 分。用同一顶空冠复活一次，各加 100 分，最高 3200 分。",
+      "title": "胜负与和棋"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "随时可以掀桌，吃过的子仍算数。只有执白的玩家受罚。$(br2)第一局　灵魂饥饿 I 30 秒，缓慢 I 60 秒。$(br2)第二局　灵魂饥饿 II 30 秒，缓慢 II 和虚弱 II 各 60 秒。",
+      "title": "掀桌"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "将杀的奖励",
+      "text": "将杀的一方额外得到一名虚伪国王。它能为友军提供增益，敌人无法锁定或伤害它。和棋和掀桌都没有这份奖励。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "援军能留多久",
+      "text": "临时援军不占名额，第二盘棋期间停战，挑战结束时消失。先王对你从棋局里得到的援军造成三倍伤害，常驻机兵不受影响。"
+    }
+  ]
+}

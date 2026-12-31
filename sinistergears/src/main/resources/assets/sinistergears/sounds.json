@@ -1,0 +1,98 @@
+{
+  "crown_reign": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/reign",
+        "stream": true
+      }
+    ]
+  },
+  "crown_turn": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/turn",
+        "stream": true
+      }
+    ]
+  },
+  "crown_madness": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/madness",
+        "stream": true
+      }
+    ]
+  },
+  "crown_ratchet": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/ratchet",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.ratchet"
+  },
+  "crown_laser": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/laser",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.laser"
+  },
+  "crown_crash": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/crash",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.crash"
+  },
+  "crown_release": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/release",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.release"
+  },
+  "counterking.move": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/move",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.move"
+  },
+  "counterking.land": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/land",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.land"
+  },
+  "counterking.strike": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/strike",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.strike"
+  },
+  "counterking.shatter": {
+    "sounds": [
+      {
+        "name": "sinistergears:counterking/shatter",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.sinistergears.shatter"
+  }
+}

@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "末地深处走出的战争机械，为湮灭而生。\n\n击杀后掉落 4 个传送门碎片；喂食湮灭之瓶可回复 20 点生命。"
+      "text": "用眼之水晶举行末地仪式，须献祭一只湮灭猎影。当心，自己养的那只也算。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:obliterator_servant",
       "scale": 0.5,
-      "text": "以仪式召唤，见下一页。"
+      "text": "虚空长袍和湮灭之瓶都能治疗它，每瓶回复 20 点生命。阵亡后留下四块传送门碎片。"
     },
     {
       "type": "goety:ritual",

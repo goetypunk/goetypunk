@@ -350,8 +350,10 @@ final class FoundryTest {
             p.setShiftKeyDown(false);
             ring(w,p);
             if(Boolean.getBoolean("sg.lastLight")){
+                if(h.voting())h.decide(p,1,0,Gambit.Decision.SKIP);
                 h.decide(p,1,0,Gambit.Decision.OVERTURN);
                 h.setHealth(1);
+                if(h.voting())h.decide(p,2,0,Gambit.Decision.SKIP);
                 h.decide(p,2,0,Gambit.Decision.OVERTURN);
                 h.setNoAi(true);
                 rehearse(w,p);

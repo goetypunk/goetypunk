@@ -14,7 +14,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Play White both times. Pick a piece, then a marked square. Green means move, red means capture. Right-click cancels. Tab switches symbols.$(br2)Esc looks away. Press G or use the boss to return. You can rebind the key.",
+      "text": "White moves first. Select a piece and its destination. Right-click cancels. Tab changes symbols. V changes views.$(br2)On the live board, scroll up to move closer, down to rise. Middle-click resets your camera.$(br2)Esc looks away. G returns.",
       "title": "Your move"
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Expect about 700, then 1500. Mate the black king for a six-second opening.$(br2)Stalemate, insufficient material, threefold repetition and fifty moves without a pawn move or capture draw automatically. Both sides keep their captures.",
+      "text": "Initial ratings are roughly 700 and 1500. Mate the black king for a six-second opening.$(br2)Stalemate, insufficient material, threefold repetition and fifty moves without a pawn move or capture draw automatically. Both sides keep their captures.",
       "title": "Game over"
     },
     {
@@ -45,7 +45,12 @@
     {
       "type": "patchouli:text",
       "title": "Dismissal",
-      "text": "Recruits take no permanent slots. Survivors wait through game two, then fight again. The kings vanish when the Counterking dies. Ending a challenge dismisses all recruits."
+      "text": "Recruits take no permanent slots. The king deals triple damage to opposing chess recruits. All temporary units disappear at the end of the encounter."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The crown remembers",
+      "text": "Each successful revival through the same crown raises both ratings by 100. Each stops at 3200. Other crowns keep their own count.$(br2)The king deals double attack damage to your chess recruits. The king awarded for checkmate remains invulnerable."
     }
   ]
 }

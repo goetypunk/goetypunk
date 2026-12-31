@@ -1,7 +1,7 @@
 {
   "name": "The two reigns",
   "category": "sinistergears:gambit",
-  "icon": "sinistergears:borrowed_second",
+  "icon": "sinistergears:regent_signet",
   "sortnum": 2,
   "pages": [
     {
@@ -10,17 +10,17 @@
         "sinistergears:textures/gui/ledger/counterking.png"
       ],
       "border": false,
-      "text": "The Ivory Reign$(br)Blue light marks the ground before the blade falls."
+      "text": "The Ivory Reign$(br)Watch the raised blade and listen for the ratchet."
     },
     {
       "type": "patchouli:text",
       "title": "Blade and throne",
-      "text": "Sidestep the straight Verdict. Circle behind the Pendulum. Tremor hits close, then far. Move in after the first pulse. Stand in the gaps between the three lit Aisles."
+      "text": "Step aside as the sword drops. Get behind a sweep. Dodge the broad beams or the fan of bolts at range. Scorch marks are harmless."
     },
     {
       "type": "patchouli:text",
       "title": "Read the left hand",
-      "text": "The rook hits its rank and file. Leave the seal diagonally.$(br2)At half health the bishop rises from the rook. The Inverted Edict hits both diagonals first. One second later the rook strikes. The seal is hit twice."
+      "text": "The rook strikes ranks and files. In the second phase the bishop strikes the diagonals just before the rook."
     },
     {
       "type": "patchouli:image",
@@ -28,38 +28,43 @@
         "sinistergears:textures/gui/ledger/counterking_inverted.png"
       ],
       "border": false,
-      "text": "The Inverted Reign$(br)The smiths buried a second king upon the back of the first."
+      "text": "The Inverted Reign$(br)The golden face turns forward. The king advances with each cut."
     },
     {
       "type": "patchouli:text",
       "title": "Three beats",
-      "text": "Regicide advances, cuts twice, then cleaves down. Wait for the third blow. Cross the three fans of Shattered Crown.$(br2)Stampede changes feet before a final stomp. For the Waltz, move out first and rush back in to avoid the outer ring."
+      "text": "Sidestep the third cut. It disables a raised shield for five seconds. Watch for three volleys or three laser bursts."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The spoils",
+      "text": "Each victory yields the Counterking’s Signet and two blueprints, one for the Iron Queen and one for the False King. Only the Counterking drops these plans. Temporary armies drop no equipment."
     },
     {
       "type": "patchouli:spotlight",
-      "item": "sinistergears:borrowed_second",
-      "text": "The king drops a Borrowed Second, the Counterking’s Signet and one blueprint for either the Iron Queen or the False King. Temporary armies drop no equipment."
+      "item": "sinistergears:iron_queen_blueprint",
+      "text": "Read this blueprint to see the Queen’s frame at a Tin Heart.$(br2)$(l:sinistergears:court/iron_queen)Iron Queen materials and assembly$()"
     },
     {
-      "type": "patchouli:text",
-      "text": "Use the watch while standing on a safe square. Use it again within five seconds to return from up to 24 blocks away. A return starts a 25 s cooldown.$(br2)The square must remain clear, dry and supported.",
-      "title": "Borrow five seconds"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "A note in the margin",
-      "text": "The watch remembers a place, not lost health or curses. Mark the inside edge of the inner ring. Once the first sweep passes, wind back to the space the blade has left."
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:false_king_blueprint",
+      "text": "Read the King’s blueprint separately. Spare copies can go to a companion.$(br2)$(l:sinistergears:court/false_king)False King materials and assembly$()"
     },
     {
       "type": "patchouli:spotlight",
       "title": "Royal exchange",
-      "text": "Aim at your own permanent courtier within 16 blocks and use the signet to swap places. Both must be grounded, with dry space to fit each other. Cooldown 30 seconds.",
+      "text": "Use the signet to cast the fallen king’s edict at your feet. No board or servants are needed.$(br2)The centre stays where you cast it. Step away and draw enemies onto the lit squares.",
       "item": "sinistergears:regent_signet"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The inverted edict",
+      "text": "The bishop strikes both diagonals for 20 damage. One second later the rook strikes the rank and file for 24. Enemies in the centre can take both hits.$(br2)The 15-block square hits livestock. It spares tamed pets, teammates and players in your Grimoire of Goodwill. Cooldown is 25 seconds."
     },
     {
       "type": "patchouli:spotlight",
       "title": "An empty crown",
-      "text": "Use a Tin Heart on the empty crown left where the king fell to start a fresh encounter on the same board. Success consumes one heart. Mining the crown destroys it.",
+      "text": "Use a Tin Heart on the empty crown left where the king fell to start a fresh encounter on the same board. Success consumes one heart. Mining the crown destroys it. Each revival adds 100 to both ratings, up to 3200 each.",
       "item": "sinistergears:tin_heart"
     }
   ]

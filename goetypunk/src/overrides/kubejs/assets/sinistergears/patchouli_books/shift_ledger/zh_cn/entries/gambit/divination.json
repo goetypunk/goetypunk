@@ -1,0 +1,29 @@
+{
+  "name": "寻找落日铸庭",
+  "category": "sinistergears:gambit",
+  "icon": "minecraft:filled_map",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "goety:crystal_ball",
+      "title": "预言仪式",
+      "text": "在主世界布置预言仪式。除了祭坛，还要准备水晶球、骷髅头颅和 16 支点燃的蜡烛。$(br2)$(l:sinistergears:gambit/foundry)昼印、夜印棋砖配方$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "制作探险家地图",
+      "text": "供品用两色棋砖、时钟、紫水晶碎片和灵质，各一件。拿空地图启动仪式，花 10 点灵魂能量就能得到铸庭地图。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "从南门进去",
+      "text": "铸庭在森林、针叶林或平原地下。地图标的是南门，入口约在 Y = -21。找带青灯的铜拱门。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "墓室与守卫",
+      "text": "棋盘两侧各有三间墓室，里面有随葬箱和受损的机兵。还没准备好开战的话，绕开棋盘北面。"
+    }
+  ]
+}

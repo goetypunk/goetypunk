@@ -1,0 +1,268 @@
+{
+  "id": "44FFE691C082AFFA",
+  "group": "4F31C8FDB3C0CBDE",
+  "order_index": 10,
+  "filename": "11_aether",
+  "title": "天境",
+  "icon": "aether:cold_parachute",
+  "subtitle": [
+    "浮岛上的石头和木头都能做工具。去青铜地牢时多带一把镐，打首领用得上。"
+  ],
+  "default_quest_shape": "circle",
+  "quest_links": [],
+  "quests": [
+    {
+      "id": "4F20B27B6D031180",
+      "title": "去天境砍棵树",
+      "description": [
+        "用萤石搭门框，朝里倒水就能去天境。到了岛上，砍些天根木做工具。"
+      ],
+      "x": 0.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4D11B7B55A81DE75",
+          "type": "item",
+          "item": "aether:skyroot_log"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "rewards": [
+        {
+          "id": "4588AC74728445C5",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4E4EB70DBDBCBD25",
+      "title": "开采圣石",
+      "description": [
+        "用天根木镐挖天然圣石能多拿一份。记得朝岛内挖，脚下可能就是虚空。"
+      ],
+      "x": 2.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "44BDBE8C95DEDA96",
+          "type": "item",
+          "item": "aether:holystone"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4F20B27B6D031180"
+      ],
+      "rewards": [
+        {
+          "id": "4BC4098748C58C49",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "447DA8306CA6590E",
+      "title": "寒风云落伞",
+      "description": [
+        "踩空时，寒风云落伞能救急。它只能用一次，放在快捷栏里好拿。"
+      ],
+      "x": 2.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4E93BA1AABC0327E",
+          "type": "item",
+          "item": "aether:cold_parachute"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4F20B27B6D031180"
+      ],
+      "rewards": [
+        {
+          "id": "4602BFE51F74A6BA",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4539D16F00CBE2B9",
+      "title": "神能火把",
+      "description": [
+        "神能晶片做的火把能照明，也能给孵化器保温。"
+      ],
+      "x": 4.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "49A906D459790D8B",
+          "type": "item",
+          "item": "aether:ambrosium_torch"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4E4EB70DBDBCBD25"
+      ],
+      "rewards": [
+        {
+          "id": "4D79CBD9725825B6",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "46A99D230EB0664C",
+      "title": "孵化恐鸟",
+      "description": [
+        "把恐鸟蛋放进孵化器，添些神能火把，剩下的就得耐心等了。"
+      ],
+      "x": 6.0,
+      "y": -1.75,
+      "tasks": [
+        {
+          "id": "4B337784DD08BEFC",
+          "type": "item",
+          "item": "aether:incubator"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4539D16F00CBE2B9"
+      ],
+      "rewards": [
+        {
+          "id": "4A3A91F73AC60E2A",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4C3048526B8F94A0",
+      "title": "紫晶石",
+      "description": [
+        "圣石镐能挖紫晶矿。除了做镐，记得给神能炉也留一颗紫晶石。"
+      ],
+      "x": 4.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4DA862C4F3BDF215",
+          "type": "item",
+          "item": "aether:zanite_gemstone"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4E4EB70DBDBCBD25"
+      ],
+      "rewards": [
+        {
+          "id": "4383F5871C032BE2",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4247251D220F98A9",
+      "title": "神能炉",
+      "description": [
+        "神能炉烧的是神能晶片，能给物品附神，也能修理盔甲。"
+      ],
+      "x": 6.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4DCEACB6259D8A67",
+          "type": "item",
+          "item": "aether:altar"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.25,
+      "dependencies": [
+        "4C3048526B8F94A0"
+      ],
+      "rewards": [
+        {
+          "id": "43D13F96C7553976",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4D988E779281CCF9",
+      "title": "别让重力晶矿飞走",
+      "description": [
+        "重力晶矿会往上飘，挖的时候别拆顶上的石头。带回来的矿石还要放进神能炉。"
+      ],
+      "x": 8.0,
+      "y": 0.0,
+      "tasks": [
+        {
+          "id": "4EB30E55B9BC23BC",
+          "type": "item",
+          "item": "aether:enchanted_gravitite"
+        }
+      ],
+      "shape": "hexagon",
+      "size": 1.0,
+      "dependencies": [
+        "4247251D220F98A9"
+      ],
+      "rewards": [
+        {
+          "id": "4202E2A2C1008E07",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "4398E71B314B63F0",
+      "title": "青铜地牢的钥匙",
+      "description": [
+        "滑行魔石得用镐对付。等它撞墙再上去敲，打赢后用青铜钥匙开宝箱。"
+      ],
+      "x": 6.0,
+      "y": 1.75,
+      "tasks": [
+        {
+          "id": "4DD8BC7960664E04",
+          "type": "item",
+          "item": "aether:bronze_dungeon_key"
+        }
+      ],
+      "shape": "circle",
+      "size": 1.0,
+      "optional": true,
+      "dependencies": [
+        "4C3048526B8F94A0"
+      ],
+      "rewards": [
+        {
+          "id": "4A2AD9141D0AC0EF",
+          "type": "xp",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}

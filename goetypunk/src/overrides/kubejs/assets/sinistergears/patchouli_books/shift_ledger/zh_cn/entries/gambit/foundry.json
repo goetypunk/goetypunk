@@ -1,0 +1,31 @@
+{
+  "name": "落日铸庭的棋盘",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:ivory_seal",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/foundry_board.png"
+      ],
+      "text": "白方右下角是白格。小点标出棋砖，红点标出铁皮心脏。",
+      "border": false
+    },
+    {
+      "type": "patchouli:text",
+      "title": "棋盘尺寸",
+      "text": "棋盘长宽各 40 格，分为八行八列。每格 5×5，中心放同色棋砖。四面各留五格走道，上方留五格净空。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "sinistergears:ivory_seal",
+      "recipe2": "sinistergears:jet_seal"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "白方走道",
+      "text": "两色棋砖各 32 块。白方走道中间并排放两颗铁皮心脏。自己搭的棋盘不会生成先王。"
+    }
+  ]
+}

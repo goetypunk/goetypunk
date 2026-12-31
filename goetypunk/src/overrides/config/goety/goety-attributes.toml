@@ -711,7 +711,7 @@
 			#How much natural armor points Redstone Cubes have, Default: 0.0
 			#Range: 0.0 ~ 1.7976931348623157E308
 			redstoneCubeArmor = 0.0
-			#How much damage Redstone Monstrosities deals, Default: 21.0
+			#How much damage Redstone Monstrosities deals, Default: 25.0
 			#Range: 1.0 ~ 1.7976931348623157E308
 			redstoneMonstrosityDamage = 21.0
 			#How much Max Health Redstone Monstrosities have, Default: 600.0
@@ -1084,7 +1084,7 @@
 			#How much damage Brood Mothers melee attack deals, Default: 6.0
 			#Range: 1.0 ~ 1.7976931348623157E308
 			broodMotherDamage = 6.0
-			#How much Max Health Brood Mothers have, Default: 96.0
+			#How much Max Health Brood Mothers have, Default: 128.0
 			#Range: 1.0 ~ 1.7976931348623157E308
 			broodMotherHealth = 96.0
 			#How much natural Armor Brood Mothers have, Default: 0.0
@@ -1210,6 +1210,41 @@
 			#How much Max Health Mossy Skeleton Servants have, Default: 20.0
 			#Range: 1.0 ~ 1.7976931348623157E308
 			mossySkeletonServantHealth = 20.0
+
+		[Attributes."Summoned Mobs"."Grave Monstrosity"]
+			#How much Max Health Grave Monstrosities have, Default: 480.0
+			#Range: 1.0 ~ 1.7976931348623157E308
+			graveMonstrosityHealth = 480.0
+			#How much natural armor points Grave Monstrosities have, Default: 0.0
+			#Range: 0.0 ~ 1.7976931348623157E308
+			graveMonstrosityArmor = 0.0
+			#How much damage Grave Monstrosities deals, Default: 16.0
+			#Range: 1.0 ~ 1.7976931348623157E308
+			graveMonstrosityDamage = 16.0
+			#How much following/detection range Grave Monstrosities have, Default: 50.0
+			#Range: 1.0 ~ 2048.0
+			graveMonstrosityFollowRange = 50.0
+			#Grave Monstrosities attack HP percent damage, Default: 0.05
+			#Range: 0.0 ~ 1.0
+			graveMonstrosityHPPercentDamage = 0.05
+			#How many blocks or distance away an attack can be from Grave Monstrosities to damage them, Default: 20.0
+			#Range: 6.0 ~ 1.7976931348623157E308
+			graveMonstrosityHurtRange = 20.0
+			#The maximum amount of damage an Grave Monstrosities can attain per hit, Default: 25.0
+			#Range: 1.0 ~ 1.7976931348623157E308
+			graveMonstrosityDamageCap = 25.0
+			#How much Max Health Grave Cubes have, Default: 10.0
+			#Range: 1.0 ~ 1.7976931348623157E308
+			graveCubeHealth = 10.0
+			#How much natural armor points Grave Cubes have, Default: 0.0
+			#Range: 0.0 ~ 1.7976931348623157E308
+			graveCubeArmor = 0.0
+			#How much damage Grave Cubes deals, Default: 4.0
+			#Range: 1.0 ~ 1.7976931348623157E308
+			graveCubeDamage = 4.0
+			#How much following/detection range Grave Cubes have, Default: 16.0
+			#Range: 1.0 ~ 2048.0
+			graveCubeFollowRange = 16.0
 
 	[Attributes.Illagers]
 		#How much Max Health Conquillager have, Default: 24.0

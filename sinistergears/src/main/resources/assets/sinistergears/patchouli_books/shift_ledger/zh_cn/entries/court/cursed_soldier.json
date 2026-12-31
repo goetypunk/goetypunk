@@ -8,12 +8,12 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:cursed_soldier",
       "scale": 1.15,
-      "text": "生命 44  护甲 8$(br)近战 9。数量不限。"
+      "text": "生命 44　护甲 8$(br)近战伤害 9，数量不限。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:cursed_soldier_blueprint",
-      "text": "地表工业遗迹的守卫倒下时，有 35% 概率掉落这张蓝图。$(br2)右击阅读，解锁结构图和唤醒方法。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
+      "text": "废厂守卫有 35% 的概率掉落诅咒机兵蓝图。$(br2)$(l:sinistergears:court/ruins)工业遗迹与蓝图$()"
     },
     {
       "type": "patchouli:multiblock",
@@ -46,7 +46,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "含心脏共 7 块。思索第 1 幕。",
+      "text": "连同心脏共 7 块。见思索第 1 幕。",
       "advancement": "sinistergears:blueprints/cursed_soldier"
     },
     {
@@ -57,19 +57,19 @@
     },
     {
       "type": "patchouli:text",
-      "text": "从正面看，心脏在第一排，左起第 2 列，从地面数第 2 层。$(br2)手持一颗活力核心右击心脏。",
-      "title": "定位与唤醒",
+      "text": "心脏在前排，从左数第 2 列，从下数第 2 层。",
+      "title": "心脏位置",
       "advancement": "sinistergears:blueprints/cursed_soldier"
     },
     {
       "type": "patchouli:text",
-      "text": "诅咒机兵持剑近战，每剑 9 点。盾上一枚亮铆钉抵一次格挡。第一击崩掉侧沿，第二击裂纹横贯盾面，第三击整面盾碎裂。$(br2)盾背有五道细长的抓痕。最深的那道里嵌着半片指甲。",
-      "title": "战斗方式"
+      "text": "每剑造成 9 点伤害。盾牌能挡三次攻击，挨打后会逐渐碎裂。盾上还有几枚亮铆钉，就能再挡几次。",
+      "title": "看盾牌判断耐久"
     },
     {
       "type": "patchouli:spotlight",
       "item": "goety:cursed_ingot",
-      "text": "主人手持诅咒金属锭右击机兵。每锭回复 11 点生命，灵魂能量无法修补。$(br2)每锭还补回一次格挡。机兵满血或盾已碎，也能修盾。"
+      "text": "每锭诅咒金属回复 11 点生命，补一次格挡。盾碎了也能修。"
     }
   ]
 }

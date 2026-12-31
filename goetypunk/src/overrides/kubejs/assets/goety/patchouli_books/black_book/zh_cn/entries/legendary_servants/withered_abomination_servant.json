@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "被凋零腐蚀到只剩憎恨的躯体。"
+      "text": "专家下界仪式要四个凋灵骷髅头颅和一只活的凋灵骷髅。启动用的灵魂之星来自 Bosses of Mass Destruction。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:withered_abomination_servant",
       "scale": 0.45,
-      "text": "以仪式召唤，见下一页。"
+      "text": "穿下界长袍可为它疗伤。"
     },
     {
       "type": "goety:ritual",

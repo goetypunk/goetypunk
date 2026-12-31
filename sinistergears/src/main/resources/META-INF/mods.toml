@@ -3,13 +3,13 @@ loaderVersion="[47,)"
 license="MIT"
 [[mods]]
 modId="sinistergears"
-version="1.9.0"
+version="1.11.5"
 displayName="诡厄动力 · 逆刻先王 | Sinister Gears · The Counterking"
 logoFile="sinistergears.png"
 authors="Sinister Gears Workshop"
 description='''
 Face the Counterking on a life-sized chessboard. Awaken a clockwork court, automate the Soul Lathe and turn souls into shaft power.
-在沉日铸庭与逆刻先王对弈。双响棋钟第二次敲响时，背后的金面将取代白骨王朝。用铁皮心脏唤醒六种机兵，用魂焰引擎驱动工坊。
+在地下的落日铸庭和逆刻先王下棋。吃掉的棋子会在战斗中帮你。想自己造机兵，可以去地表的废厂找蓝图，回来用机械手装配铁皮心脏。
 '''
 [[dependencies.sinistergears]]
 modId="forge"

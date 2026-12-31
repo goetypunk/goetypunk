@@ -8,7 +8,7 @@
       "type": "patchouli:entity",
       "entity": "sinistergears:profane_bishop",
       "scale": 0.84,
-      "text": "76 HP   Armor 11$(br)Bolt 13. Limit 6."
+      "text": "76 HP   Armor 11$(br)Speed 0.20   Bolt 13   Limit 6"
     },
     {
       "type": "patchouli:spotlight",

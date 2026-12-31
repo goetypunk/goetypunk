@@ -8,6 +8,10 @@ import net.minecraft.world.phys.Vec3;
 
 /** Short, walkable firing lanes. A bolt has its own cooldown independent of the feet. */
 final class BishopFootwork {
+    // 1.9.0 stored this base value on each existing bishop. The first
+    // impulse of an evasive step must scale with the new pace too.
+    static final double OLD_SPEED=.24;
+    private static final double DODGE_IMPULSE=.415*CourtPiece.BISHOP.speed/OLD_SPEED;
     private final CourtServant bishop;
     private int side, nextStep, nextScan, hurtAt;
     private boolean retreating;
@@ -101,7 +105,7 @@ final class BishopFootwork {
         // still apply, and the step cannot be repeated during these nine ticks.
         Vec3 v=bishop.getDeltaMovement();
         if (v.horizontalDistanceSqr()<.16) {
-            bishop.setDeltaMovement(v.multiply(.22,1,.22).add(out.scale(.415)));
+            bishop.setDeltaMovement(v.multiply(.22,1,.22).add(out.scale(DODGE_IMPULSE)));
             bishop.hasImpulse=true;
         }
         return true;

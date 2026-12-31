@@ -1,0 +1,18 @@
+{
+  "name": "恶蝗蛰针",
+  "icon": "goety_revelation:the_needle",
+  "category": "goety:revelation/crafts",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "戴在手部，刺击能穿透护甲。$(br2)专家下界仪式要献上六种剑，用寂灭之星启动。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goety_revelation:needle"
+    }
+  ],
+  "extra_recipe_mappings": {
+    "goety_revelation:the_needle": 1
+  }
+}

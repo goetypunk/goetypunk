@@ -1,0 +1,31 @@
+{
+  "name": "The Counterking",
+  "category": "sinistergears:gambit",
+  "icon": "sinistergears:jet_seal",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "An invitation",
+      "text": "Find the entrance with $(l:sinistergears:gambit/divination)Divination$(). Break the two panes of cyan glass and follow the passage to the board. The king sleeps in the north. Walk within 12 blocks in sight to wake him."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "sinistergears:textures/gui/ledger/counterking.png"
+      ],
+      "border": false,
+      "text": "Six feet rise, twenty vanes lock. Click to skip the close-up or overturn immediately."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Outside Peaceful the player who wakes the king plays White. Death, changing dimensions or leaving the 40-block arena for about 12 seconds ends the battle. You have two minutes to reconnect.$(br2)Offer a Tin Heart to the $(l:sinistergears:gambit/requiem)empty crown$() to play again.",
+      "title": "The invitation"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Two chimes",
+      "text": "In this pack, the king starts with 800 health (400 before the boss bonus) and 15 armour. Each hit takes at most 20 health. He plays Black on waking and stops all damage at half health for another game.$(br2)$(l:sinistergears:gambit/table)Play and overturn$()$(br)$(l:sinistergears:gambit/requiem)Dynasties and spoils$()"
+    }
+  ]
+}

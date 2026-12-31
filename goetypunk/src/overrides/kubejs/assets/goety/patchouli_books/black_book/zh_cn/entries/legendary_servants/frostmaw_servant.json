@@ -5,13 +5,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "冰原的旧日暴君，吐息所及皆为永冻。"
+      "text": "霜牙的冰霜仪式要用冰霜结晶，另献祭一头劫掠兽。选在雪地能省不少材料。"
     },
     {
       "type": "patchouli:entity",
       "entity": "goetypunk_servants:frostmaw_servant",
       "scale": 0.4,
-      "text": "以仪式召唤，见下一页。"
+      "text": "霜牙的吐息能冻住敌人。穿冰霜长袍可以为它疗伤。"
     },
     {
       "type": "goety:ritual",

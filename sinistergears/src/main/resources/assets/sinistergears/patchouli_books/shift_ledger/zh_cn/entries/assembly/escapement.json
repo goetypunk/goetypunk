@@ -7,12 +7,12 @@
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:incomplete_escapement",
-      "text": "旧厂的钟早拆了。报时声还从墙洞里传出来。传送带上放缚魂齿轮。第一台机械手装电子管，第二台装黄铜板，末端冲压。半成品送回第一站，照样加工第二轮。"
+      "text": "给缚魂齿轮装电子管和黄铜板，再冲压。共做两轮。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "sinistergears:dusk_escapement",
-      "text": "两轮共用两个电子管、两张黄铜板。手持暮钟擒纵器右击车床安装，可解锁阴咒配方。每满 3 SE 省 1 SE。拆掉车床可回收擒纵器。"
+      "text": "两轮要两个电子管、两张黄铜板。车床装上擒纵器就能加工阴咒配方，每满 3 SE 省 1 SE。拆车床可取回。"
     }
   ]
 }

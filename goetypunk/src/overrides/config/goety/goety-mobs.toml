@@ -294,8 +294,6 @@
 	#How far servants can guard from their guarding location, Default: 16
 	#Range: > 2
 	servantGuardingRange = 16
-	#Whether Redstone Monstrosity breaks leaves and certain blocks if mob griefing is enabled, Default: true
-	redstoneMonstrosityLeafBreak = true
 	#Servants, when on staying mode, will load chunks around it, Default: true
 	stayingServantChunkLoad = true
 	#Servants, when on following mode, will load chunks around it, Default: true
@@ -332,6 +330,11 @@
 	servantsCanWearPumpkin = false
 	#Whether Trampler Servants when summoned as hostile will convert into their hostile counterpart, Default: true
 	tramplerHostileConvert = true
+	#How much Soul Energy is needed to create a Monstrosity, Default: 50000
+	#Range: > 0
+	monstrositySoulCost = 50000
+	#Whether Monstrosities breaks leaves and certain blocks if mob griefing is enabled, Default: true
+	monstrosityLeafBreak = true
 
 	[Servants."Geo Servants"]
 		#How much Soul Energy it cost per second for a Geo Servant to heal, Default: 1
@@ -435,6 +438,8 @@
 		#How much Soul Energy it cost per second for an Undead Servant to heal, Default: 1
 		#Range: > 0
 		undeadServantsHealCost = 1
+		#Whether Zombie Mountaineers, when summoned as hostile and without owner, will convert into their hostile counterpart, Default: true
+		zombieMountaineerHostileConvert = true
 
 	[Servants."Storm Servants"]
 		#How much Soul Energy it cost per second for a Storm Servant to heal, Default: 1
