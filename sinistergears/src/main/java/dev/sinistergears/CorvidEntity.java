@@ -20,6 +20,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -49,9 +50,12 @@ import java.util.EnumSet;
 
 /** Goety owns the command, allegiance, attack-target and guard-position state. */
 public final class CorvidEntity extends Summoned implements FlyingAnimal {
+    @Override public MobType getMobType() { return GearTypes.MOB; }
+
     private static final EntityDataAccessor<ItemStack> CARGO =
             SynchedEntityData.defineId(CorvidEntity.class, EntityDataSerializers.ITEM_STACK);
-    private static final int RADIUS = 8;
+    private boolean overdriven;
+    public int gatherRadius() { return overdriven ? 12 : 8; }
     private static final boolean HAS_PATROL = supportsPatrol();
 
     // Patrol routes were added between Goety 2.5.54 and 2.5.61.
@@ -86,7 +90,11 @@ public final class CorvidEntity extends Summoned implements FlyingAnimal {
 
     /** Reissue orders to the closest of the caster's birds, or wind a new one. */
     public static boolean summon(ServerLevel level, LivingEntity caster) {
-        HitResult hit = caster.pick(RADIUS, 1.0f, false);
+        return summon(level, caster, false);
+    }
+
+    public static boolean summon(ServerLevel level, LivingEntity caster, boolean boosted) {
+        HitResult hit = caster.pick(boosted ? 12 : 8, 1.0f, false);
         BlockPos station = hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
                 && input(level, block.getBlockPos()) != null ? block.getBlockPos() : null;
         CorvidEntity bird = level.getEntitiesOfClass(CorvidEntity.class, caster.getBoundingBox().inflate(32),
@@ -111,6 +119,7 @@ public final class CorvidEntity extends Summoned implements FlyingAnimal {
             bird.setPersistenceRequired();
             if (!level.addFreshEntity(bird)) return false;
         }
+        bird.overdriven = boosted;
         if (HAS_PATROL) bird.clearPatrol();
         bird.setCommandPos(null, true);
         bird.setPriorityTarget(null);
@@ -189,12 +198,14 @@ public final class CorvidEntity extends Summoned implements FlyingAnimal {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        overdriven = tag.getBoolean("GearDrive");
         entityData.set(CARGO, ItemStack.of(tag.getCompound("CorvidCargo")));
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (overdriven) tag.putBoolean("GearDrive", true);
         if (!cargo().isEmpty()) tag.put("CorvidCargo", cargo().save(new CompoundTag()));
     }
 
@@ -251,7 +262,7 @@ public final class CorvidEntity extends Summoned implements FlyingAnimal {
             if (pickup == null && cargo().isEmpty() && tickCount % 12 == 0) {
                 IItemHandler handler = input(level(), base);
                 if (handler != null) {
-                    pickup = level().getEntitiesOfClass(ItemEntity.class, new AABB(base).inflate(RADIUS),
+                    pickup = level().getEntitiesOfClass(ItemEntity.class, new AABB(base).inflate(gatherRadius()),
                                     e -> eligible(e, center) && (e.getId() != avoidId || tickCount >= avoidUntil))
                             .stream().sorted(Comparator.comparingDouble(CorvidEntity.this::distanceToSqr))
                             .filter(e -> allowed(e) && spaceFor(handler, e.getItem()) > 0)
@@ -291,7 +302,7 @@ public final class CorvidEntity extends Summoned implements FlyingAnimal {
         }
 
         private boolean eligible(ItemEntity e, Vec3 center) {
-            return e.isAlive() && !e.hasPickUpDelay() && !e.getItem().isEmpty() && e.distanceToSqr(center) <= RADIUS * RADIUS;
+            return e.isAlive() && !e.hasPickUpDelay() && !e.getItem().isEmpty() && e.distanceToSqr(center) <= gatherRadius() * gatherRadius();
         }
 
         // ItemEntity.getOwner() exposes the thrower only, not the player reserved for pickup.

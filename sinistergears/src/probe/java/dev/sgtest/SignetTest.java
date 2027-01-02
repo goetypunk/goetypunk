@@ -7,6 +7,11 @@ import com.Polarice3.Goety.common.items.ModItems;
 import com.Polarice3.Goety.common.items.magic.MagicFocus;
 import com.Polarice3.Goety.utils.FocusReservation;
 import com.Polarice3.Goety.utils.SEHelper;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
+import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
+import com.simibubi.create.content.kinetics.deployer.BeltDeployerCallbacks;
+import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 import dev.sinistergears.FocusItems;
 import dev.sinistergears.Gambit;
 import dev.sinistergears.RoyalOrder;
@@ -15,8 +20,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,9 +40,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
@@ -48,12 +58,23 @@ import java.util.List;
 import static dev.sgtest.SepulchreTest.check;
 
 /** The standing order uses a real client and survival wand. The crouch
- * geometry and the two other focus completions run separately on the server. */
+ * geometry and the two other focus completions run separately on the server.
+ * With sg.crypt and sg.signet, pass sg.wand=true to run all three on the Tesla Staff.
+ * sg.turbine=true skips previously verified recipes and includes all six gear foci.
+ * sg.wandLine=true runs just the machine upgrade. sg.keepWand=true adds a named enchanted input
+ * with a physically socketed focus during that isolated line test. */
 final class SignetTest {
+    private static final boolean GEARED=Boolean.getBoolean("sg.wand");
+    private static final boolean TURBINE=GEARED && Boolean.getBoolean("sg.turbine");
+    private static final boolean LINE_ONLY=GEARED && Boolean.getBoolean("sg.wandLine");
+    private static final boolean KEEP_WAND=Boolean.getBoolean("sg.keepWand");
+    private static final BlockPos DEPLOYER_POS=new BlockPos(4,233,6);
+    private static final boolean STUDY=GEARED && !TURBINE && Boolean.getBoolean("sg.wandPhoto");
+    private static final String WAND_NAME=GEARED?"Tesla Staff":"dark wand";
     private static final InteractionHand HAND=InteractionHand.MAIN_HAND;
     private static final Vec3 ORIGIN=new Vec3(.5,231,.5);
     private static final Vec3 VANTAGE=ORIGIN.add(0,0,10);
-    private static final AABB ROOM=new AABB(ORIGIN,ORIGIN).inflate(32);
+    private static final AABB ROOM=new AABB(ORIGIN,ORIGIN).inflate(52);
     private static final int BANK=160, COST=40, DURATION=20, COOLDOWN=500;
     private final List<Integer> losses=new ArrayList<>();
     private final List<Integer> expectedCharges=new ArrayList<>(List.of(COST));
@@ -72,6 +93,95 @@ final class SignetTest {
         var result=ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
         if(result==null)throw new AssertionError("unregistered ingredient "+id);
         return result;
+    }
+
+    private static Item wandItem(){
+        return GEARED?FocusItems.ESCAPEMENT_WAND.get():ModItems.DARK_WAND.get();
+    }
+
+    private static void placeDeployer(ServerLevel w,ServerPlayer p){
+        var block=AllBlocks.DEPLOYER.get();
+        var state=block.defaultBlockState().setValue(BlockStateProperties.FACING,Direction.DOWN);
+        check(w.isEmptyBlock(DEPLOYER_POS) && w.setBlockAndUpdate(DEPLOYER_POS,state),"placed Create deployer");
+        block.setPlacedBy(w,DEPLOYER_POS,state,p,new ItemStack(block));
+    }
+
+    // Let Create select the recipe and run its actual belt activation, including held-item
+    // consumption. Only the transport between operations is supplied by the test.
+    private static ItemStack deploy(DeployerBlockEntity machine,ItemStack input,Item part,Item wrong,int step){
+        var hand=machine.getPlayer();
+        hand.setItemInHand(HAND,new ItemStack(wrong));
+        check(machine.getRecipe(input.copy())==null,"wand step "+step+" rejects "+wrong);
+        hand.setItemInHand(HAND,new ItemStack(part));
+        var recipe=machine.getRecipe(input);
+        if(recipe==null)throw new AssertionError("wand step "+step+" missing recipe for "+input+" + "+part);
+        var carried=new TransportedItemStack(input);
+        var outputs=new ArrayList<TransportedItemStack>();
+        var handler=new TransportedItemStackHandlerBehaviour(machine,(distance,process)->
+                outputs.addAll(process.apply(carried).getOutputs()));
+        BeltDeployerCallbacks.activate(carried,handler,machine,recipe);
+        check(hand.getMainHandItem().isEmpty() && outputs.size()==1 && outputs.get(0).stack.getCount()==1,
+                "wand step "+step+" consumed "+part+" and yielded one "+(outputs.isEmpty()?"nothing":outputs.get(0).stack));
+        // A conveyor may unload between stations. Preserve only data that survives a save.
+        return ItemStack.of(outputs.get(0).stack.save(new CompoundTag()));
+    }
+
+    private static ItemStack craftWand(ServerLevel w,ServerPlayer p){
+        if(!GEARED || TURBINE)return new ItemStack(wandItem());
+        var grid=new TransientCraftingContainer(new CraftingMenu(0,p.getInventory()),3,3);
+        for(int slot:new int[]{0,2})grid.setItem(slot,new ItemStack(item("create:brass_sheet")));
+        grid.setItem(1,new ItemStack(item("sinistergears:dusk_escapement")));
+        for(int slot:new int[]{3,5})grid.setItem(slot,new ItemStack(item("sinistergears:soul_cog")));
+        grid.setItem(4,new ItemStack(item("create:precision_mechanism")));
+        grid.setItem(7,new ItemStack(item("goety:dark_ingot")));
+        check(w.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,grid,w).isEmpty(),
+                "retired seven-part crafting-table recipe no longer matches");
+        var machine=(DeployerBlockEntity)w.getBlockEntity(DEPLOYER_POS);
+        check(machine!=null && machine.getPlayer()!=null,"deployer initialized in server world");
+        try{
+            var cog=item("sinistergears:soul_cog");
+            var sheet=item("create:brass_sheet");
+            var parts=List.of(item("create:precision_mechanism"),cog,cog,sheet,sheet,item("sinistergears:dusk_escapement"));
+            var original=new ItemStack(ModItems.DARK_WAND.get());
+            var socketed=new ItemStack(FocusItems.REGENT_FOCUS.get());
+            if(KEEP_WAND){
+                original.setHoverName(Component.literal("钟楼里的风"));
+                original.enchant(Enchantments.UNBREAKING,2);
+                if(LINE_ONLY){
+                    socketed.setHoverName(Component.literal("第六拍"));
+                    check(IWand.getItemHandler(original).insertItem(0,socketed.copy(),false).isEmpty()
+                            && ItemStack.matches(IWand.getFocus(original),socketed),
+                            "dark wand has a named Royal Order focus in its own Goety slot");
+                }
+            }
+            ItemStack result=original.copy();
+            for(int i=0;i<parts.size();i++){
+                result=deploy(machine,result,parts.get(i),parts.get((i+2)%parts.size()),i+1);
+                var sequence=result.getTagElement("SequencedAssembly");
+                if(i+1<parts.size()){
+                    check(result.is(item("sinistergears:incomplete_wand")) && sequence!=null
+                            && sequence.getInt("Step")==i+1,"incomplete wand saved at step "+(i+1));
+                }else{
+                    check(result.is(wandItem()) && result.getItem() instanceof IWand && sequence==null,
+                            "one six-step pass yields the finished Goety wand with no assembly tag");
+                }
+            }
+            if(KEEP_WAND){
+                check(result.hasCustomHoverName() && result.getHoverName().equals(original.getHoverName()),
+                        "deployer upgrade retains the original wand name");
+                check(result.isEnchanted() && result.getEnchantmentTags().equals(original.getEnchantmentTags()),
+                        "deployer upgrade retains the original wand enchantments");
+                if(LINE_ONLY){
+                    check(ItemStack.matches(IWand.getItemHandler(result).getStackInSlot(0),socketed)
+                            && ItemStack.matches(IWand.getFocus(result),socketed)
+                            && ((IWand)result.getItem()).getSpell(result)==((MagicFocus)socketed.getItem()).getSpell(),
+                            "upgraded wand preserves the named socketed focus and resolves its spell");
+                }
+            }
+            return result;
+        }finally{
+            w.removeBlock(DEPLOYER_POS,false);
+        }
     }
 
     private static ItemStack craft(ServerLevel w,ServerPlayer p,String id,String first,String second,
@@ -109,16 +219,21 @@ final class SignetTest {
 
     private void equip(ServerLevel w,ServerPlayer p){
         var mark=Gambit.SIGNET.get();
-        check(mark==item("sinistergears:regent_signet") && !(mark instanceof MagicFocus),
-                "existing mark id retained as an ingredient");
         p.setItemInHand(HAND,new ItemStack(mark));
-        check(!p.gameMode.useItem(p,w,p.getMainHandItem(),HAND).consumesAction() && !p.isUsingItem()
-                && !p.getCooldowns().isOnCooldown(mark) && w.getEntitiesOfClass(RoyalOrder.class,ROOM).isEmpty(),
-                "using the mark alone does nothing");
-        var crystal=craft(w,p,"regent_focus","create:precision_mechanism","sinistergears:soul_cog",COST,DURATION,COOLDOWN);
-        var castle=craft(w,p,"castle_focus","create:brass_hand","minecraft:blaze_rod",16,10,160);
-        var guard=craft(w,p,"guard_focus","create:brass_sheet","sinistergears:tin_heart",30,15,600);
-        var wand=new ItemStack(ModItems.DARK_WAND.get());
+        if(!TURBINE){
+            check(mark==item("sinistergears:regent_signet") && !(mark instanceof MagicFocus),
+                    "existing mark id retained as an ingredient");
+            check(!p.gameMode.useItem(p,w,p.getMainHandItem(),HAND).consumesAction() && !p.isUsingItem()
+                    && !p.getCooldowns().isOnCooldown(mark) && w.getEntitiesOfClass(RoyalOrder.class,ROOM).isEmpty(),
+                    "using the mark alone does nothing");
+        }
+        var crystal=TURBINE?new ItemStack(FocusItems.REGENT_FOCUS.get()):
+                craft(w,p,"regent_focus","create:precision_mechanism","sinistergears:soul_cog",COST,DURATION,COOLDOWN);
+        var castle=TURBINE?new ItemStack(FocusItems.CASTLE_FOCUS.get()):
+                craft(w,p,"castle_focus","create:brass_hand","minecraft:blaze_rod",16,10,160);
+        var guard=TURBINE?new ItemStack(FocusItems.GUARD_FOCUS.get()):
+                craft(w,p,"guard_focus","create:brass_sheet","sinistergears:tin_heart",30,15,600);
+        var wand=craftWand(w,p);
         var totem=new ItemStack(ModItems.TOTEM_OF_SOULS.get());
         ITotem.setSoulsAmount(totem,BANK);
         p.setItemInHand(InteractionHand.OFF_HAND,totem);
@@ -127,10 +242,16 @@ final class SignetTest {
         p.getInventory().setItem(2,crystal);
         p.getInventory().setItem(3,castle);
         p.getInventory().setItem(4,guard);
+        if(TURBINE){
+            p.getInventory().setItem(5,new ItemStack(FocusItems.CORVID_FOCUS.get()));
+            p.getInventory().setItem(6,new ItemStack(FocusItems.FLYWHEEL_FOCUS.get()));
+            p.getInventory().setItem(7,new ItemStack(FocusItems.POLARITY_FOCUS.get()));
+            TurbineTest.types(w,wand);
+        }
         FocusReservation.toggle(p,FocusReservation.Source.INVENTORY,2);
         check(IWand.resolveFocus(wand,p).is(crystal.getItem())
                 && ((IWand)wand.getItem()).getSpell(wand)==((MagicFocus)crystal.getItem()).getSpell(),
-                "Goety dark wand resolves the crafted focus from the hotbar");
+                WAND_NAME+" resolves the selected focus from the hotbar");
         check(SEHelper.getSoulAmountInt(p)==BANK,"offhand soul totem supplies "+BANK+" SE");
         p.inventoryMenu.broadcastChanges();
         center=witness(w,0,0);
@@ -140,37 +261,61 @@ final class SignetTest {
             if(e.getEntity()==p)losses.add(e.getSoulChange());
         });
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingEntityUseItemEvent.Start.class,e->{
-            if(e.getEntity()==p && e.getItem().is(ModItems.DARK_WAND.get()) && !cast){
+            if(e.getEntity()==p && e.getItem().is(wandItem()) && !cast){
                 useTicks=0;
                 System.out.println("SG SIGNET server wand charge "+e.getDuration());
             }
         });
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingEntityUseItemEvent.Tick.class,e->{
-            if(e.getEntity()==p && e.getItem().is(ModItems.DARK_WAND.get()) && !cast)useTicks++;
+            if(e.getEntity()==p && e.getItem().is(wandItem()) && !cast)useTicks++;
         });
         equipped=true;
     }
 
     private volatile String orderPhoto;
+    private boolean chargePhoto;
+    private void photo(Minecraft mc,String file){
+        Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),
+                message->System.out.println("SG CRYPT PHOTO "+file));
+    }
+
     void client(Minecraft mc){
         if(!equipped || failure!=null || mc.level==null || mc.player==null || mc.gameMode==null)return;
         try{
             if(orderPhoto!=null){
                 String file=orderPhoto;
                 orderPhoto=null;
-                Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),
-                        message->System.out.println("SG CRYPT PHOTO "+file));
+                photo(mc,file);
             }
             if(mode!=0){
                 mc.options.keyShift.setDown(false);
                 mc.options.keyUse.setDown(false);
+                if(mode==6) {
+                    if(++mcTicks==1) {
+                        mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                        mc.player.setXRot(-9);
+                        mc.options.hideGui=true;
+                    }
+                    if(mcTicks==21)photo(mc,"wand-guard-front.png");
+                    if(mcTicks==24){mc.player.setYRot(230);mc.player.setYHeadRot(230);}
+                    if(mcTicks==30)photo(mc,"wand-guard-angle.png");
+                    if(mcTicks==34){
+                        mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                        mc.player.setXRot(10);
+                    }
+                    if(mcTicks==49)photo(mc,"wand-guard.png");
+                }
                 if(mode==4){
                     if(++mcTicks==3){
                         mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
                         mc.player.setXRot(12);
                     }else if(mcTicks==16){
-                        Screenshot.grab(mc.gameDirectory,"royal-guard.png",mc.getMainRenderTarget(),
-                                message->System.out.println("SG CRYPT PHOTO royal-guard.png"));
+                        photo(mc,GEARED?"wand-guard.png":"royal-guard.png");
+                    }else if(GEARED && mcTicks==18){
+                        mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                        mc.player.setXRot(-12);
+                    }else if(GEARED && mcTicks==24){
+                        photo(mc,"wand-guard-front.png");
                     }
                 }
                 return;
@@ -180,12 +325,16 @@ final class SignetTest {
                     mc.player.setYRot(180);
                     mc.player.setYHeadRot(180);
                     mc.player.setXRot(2);
+                    if(GEARED && !chargePhoto && mc.player.isUsingItem() && mc.player.getTicksUsingItem()>=12){
+                        chargePhoto=true;
+                        photo(mc,"wand-charge.png");
+                    }
                 }
                 mc.options.keyUse.setDown(!cast);
                 return;
             }
             var p=mc.player;
-            if(!p.getMainHandItem().is(ModItems.DARK_WAND.get()) || !p.getInventory().getItem(1).is(Gambit.SIGNET.get())
+            if(!p.getMainHandItem().is(wandItem()) || !p.getInventory().getItem(1).is(Gambit.SIGNET.get())
                     || !p.getInventory().getItem(2).is(FocusItems.REGENT_FOCUS.get()) || SEHelper.getSoulAmountInt(p)!=BANK
                     || !p.getInventory().getItem(3).is(item("sinistergears:castle_focus"))
                     || !p.getInventory().getItem(4).is(item("sinistergears:guard_focus"))
@@ -193,24 +342,33 @@ final class SignetTest {
             if(frames==0){
                 if(mc.screen!=null)return;
                 mc.options.hideGui=false;
-                for(int slot:new int[]{1,2,3,4}){
+                for(int slot=GEARED?0:1;slot<=(TURBINE?7:4);slot++){
                     var stack=p.getInventory().getItem(slot);
                     var lines=stack.getTooltipLines(p,TooltipFlag.NORMAL).stream().map(line->line.getString()).toList();
                     System.out.println("SG SIGNET TOOLTIP "+stack.getDescriptionId()+" "+lines);
                     check(!lines.isEmpty() && lines.stream().noneMatch(s->s.contains(".sinistergears.")),
                             "localized "+stack.getDescriptionId());
                 }
-                mc.setScreen(new InventoryScreen(p));
+                if(TURBINE){
+                    TurbineTest.tooltips(p);
+                    // Hover the slots within this screen without moving the system cursor.
+                    mc.setScreen(new InventoryScreen(p){
+                        @Override public void render(net.minecraft.client.gui.GuiGraphics graphics,int x,int y,float partial){
+                            super.render(graphics,leftPos+(frames<14?15:51),topPos+150,partial);
+                        }
+                    });
+                }else mc.setScreen(new InventoryScreen(p));
             }
             if(++frames==10 && mc.screen instanceof InventoryScreen){
-                String file="edict-inventory.png";
+                String file=TURBINE?"tesla-tooltip.png":GEARED?"wand-inventory.png":"edict-inventory.png";
                 Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),message->{
                     saved=new java.io.File(mc.gameDirectory,"screenshots/"+file).isFile();
                     System.out.println(saved?"SG CRYPT PHOTO "+file:"SG SIGNET screenshot failed "+message.getString());
                 });
             }
-            if(frames==14 && mc.screen instanceof InventoryScreen)mc.screen.onClose();
-            if(frames>=20 && mc.screen==null && p.onGround() && !p.isShiftKeyDown()){
+            if(TURBINE && frames==19 && mc.screen instanceof InventoryScreen)photo(mc,"gear-focus.png");
+            if(frames==(TURBINE?23:14) && mc.screen instanceof InventoryScreen)mc.screen.onClose();
+            if(frames>=(TURBINE?29:20) && mc.screen==null && p.onGround() && !p.isShiftKeyDown()){
                 p.setYRot(180);
                 p.setYHeadRot(180);
                 p.setXRot(2);
@@ -240,19 +398,32 @@ final class SignetTest {
 
     boolean step(ServerLevel w,ServerPlayer p,int tick){
         if(failure!=null)throw new AssertionError("client: "+failure,failure);
-        if(tick>560)throw new AssertionError("focus timeout mode="+mode+" equipped="+equipped+" started="+started+
+        if(tick>(GEARED?900:560))throw new AssertionError("focus timeout mode="+mode+" equipped="+equipped+" started="+started+
                 " useTicks="+useTicks+" SE="+SEHelper.getSoulAmountInt(p)+" losses="+losses);
         if(tick==85){
             w.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,w.getServer());
             w.setDayTime(30000);
             w.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false,w.getServer());
             p.setGameMode(GameType.SURVIVAL);
-            for(var pos:BlockPos.betweenClosed(-27,230,-13,13,230,13))
+            for(var pos:BlockPos.betweenClosed(-49,230,-13,13,230,14))
                 w.setBlock(pos,Blocks.POLISHED_BLACKSTONE.defaultBlockState(),2);
             p.teleportTo(w,VANTAGE.x,VANTAGE.y,VANTAGE.z,180,2);
             p.setDeltaMovement(Vec3.ZERO);
             p.fallDistance=0;
             p.getInventory().selected=0;
+            if(GEARED && !TURBINE)placeDeployer(w,p);
+        }
+        if(TURBINE && Boolean.getBoolean("sg.turbineWorkshop")){
+            if(tick<105 || !p.onGround())return false;
+            p.teleportTo(w,ORIGIN.x,ORIGIN.y,ORIGIN.z,0,0);
+            p.setDeltaMovement(Vec3.ZERO);
+            TurbineTest.workshop(w,p);
+            return true;
+        }
+        if(LINE_ONLY){
+            if(tick<100)return false;
+            craftWand(w,p);
+            return true;
         }
         if(!equipped){
             if(tick>=105 && p.onGround())equip(w,p);
@@ -273,12 +444,22 @@ final class SignetTest {
             return false;
         }
         long age=w.getGameTime()-impactStart;
-        if(age==17)orderPhoto="edict-bishop.png";
-        if(age==39)orderPhoto="edict-rook.png";
+        if(age==17)orderPhoto=GEARED?"wand-rook.png":"edict-rook.png";
+        if(age==39)orderPhoto=GEARED?"wand-bishop.png":"edict-bishop.png";
+        if(STUDY){
+            if(age==52){
+                mode=6;
+                center.discard(); target.discard(); diagonal.discard();
+                p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+                var spell=((MagicFocus)FocusItems.GUARD_FOCUS.get()).getSpell();
+                spell.SpellResult(w,p,p.getMainHandItem(),com.Polarice3.Goety.utils.WandUtil.getStats(p,spell));
+            }
+            return age>125;
+        }
         if(age==5){
             p.gameMode.useItem(p,w,p.getMainHandItem(),HAND);
             check(!p.isUsingItem() && orders.size()==1 && losses.size()==1,
-                    "dark wand refuses immediate recast during focus cooldown");
+                    WAND_NAME+" refuses immediate recast during focus cooldown");
         }
         if(age==6){
             // Shift the actual victim off the aim ray but keep it inside
@@ -300,7 +481,7 @@ final class SignetTest {
         long since=age-56;
         if(since>=0 && since<=50)waves(w,since,"crouched");
         if(since<50)return false;
-        if(!Boolean.getBoolean("sg.alt"))return true;
+        if(!GEARED && !Boolean.getBoolean("sg.alt"))return true;
         return alternate(w,p,since-50);
     }
 
@@ -316,7 +497,7 @@ final class SignetTest {
         var active=w.getEntitiesOfClass(RoyalOrder.class,ROOM);
         boolean fixed=age==50 ? active.isEmpty() : active.size()==1 && active.get(0)==order
                 && order.position().distanceToSqr(ORIGIN)<.001 && center.position().distanceToSqr(ORIGIN)>1;
-        int bishop=age>=24?20:0,rook=age>=44?24:0;
+        int rook=age>=24?(GEARED?30:24):0,bishop=age>=44?(GEARED?25:20):0;
         check(fixed && center.getHealth()==100-bishop-rook && diagonal.getHealth()==100-bishop
                 && target.getHealth()==100-rook,modeName+" order +"+age+" center/diagonal/rank hp "
                 +center.getHealth()+"/"+diagonal.getHealth()+"/"+target.getHealth()+" markers "+active.size());
@@ -342,11 +523,18 @@ final class SignetTest {
         look(p,180,-65);
         probeRay(w,p,null,"open sky refuses an ordinary cast");
         look(p,90,0);
-        center.moveTo(VANTAGE.add(-26,0,0));
-        probeRay(w,p,null,"26-block creature beyond wand reach");
-        center.moveTo(VANTAGE.add(-23.5,0,0));
-        probeRay(w,p,center.position(),"creature just inside 24-block reach");
+        center.moveTo(VANTAGE.add(-46,0,0));
+        probeRay(w,p,null,"46-block creature beyond royal order reach");
+        center.moveTo(VANTAGE.add(-45,0,0));
+        probeRay(w,p,center.position(),"creature at exactly 45 blocks");
         center.moveTo(ORIGIN);
+        var far=BlockPos.containing(VANTAGE.add(-45,0,0));
+        look(p,90,(float)Math.toDegrees(Math.atan2(p.getEyeHeight(),44.85)));
+        probeRay(w,p,Vec3.atBottomCenterOf(far),"floor block centered 45 across");
+        look(p,90,1.8f);
+        w.setBlock(far.west(),Blocks.IRON_BLOCK.defaultBlockState(),2);
+        probeRay(w,p,null,"block 46 across is outside royal order reach");
+        w.setBlock(far.west(),Blocks.AIR.defaultBlockState(),2);
         // Off-center top hit on a raised block must snap to its upper face.
         var block=BlockPos.containing(VANTAGE.add(6,0,0));
         w.setBlock(block,Blocks.IRON_BLOCK.defaultBlockState(),2);
@@ -380,7 +568,7 @@ final class SignetTest {
         try{
             check(SEHelper.isOnCooldown(p,IWand.resolveFocus(wand,p)) && ((IWand)wand.getItem()).cannotCast(p,wand),
                     "crouching shares the standing regent cooldown");
-            check(spell.conditionsMet(w,p) && p.pick(24,1,false).getType()==net.minecraft.world.phys.HitResult.Type.MISS,
+            check(spell.conditionsMet(w,p) && p.pick(45,1,false).getType()==net.minecraft.world.phys.HitResult.Type.MISS,
                     "crouched cast accepts open sky");
             spell.SpellResult(w,p,wand,com.Polarice3.Goety.utils.WandUtil.getStats(p,spell));
         }finally{
@@ -434,15 +622,36 @@ final class SignetTest {
             select(p,3);
         }
         if(age==12){
+            if(TURBINE){
+                var spell=((MagicFocus)FocusItems.CASTLE_FOCUS.get()).getSpell();
+                look(p,90,0);
+                unit.moveTo(VANTAGE.add(-25,0,0));
+                unit.setOnGround(true);
+                check(!spell.conditionsMet(w,p),"exchange still refuses a soldier 25 blocks away");
+                unit.moveTo(VANTAGE.add(-24,0,0));
+                unit.setOnGround(true);
+                check(spell.conditionsMet(w,p),"exchange accepts an owned soldier at 24 blocks");
+                unit.moveTo(ORIGIN);
+                unit.setOnGround(true);
+            }
             look(p,180,0);
             complete(w,p,FocusItems.CASTLE_FOCUS.get(),16,10,160);
             check(p.distanceToSqr(ORIGIN)<.1 && unit.distanceToSqr(ORIGIN.add(0,0,10))<.1,
                     "castle focus exchanged soldier and standing owner");
             var resistance=net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE;
+            int duration=GEARED?100:60;
             check(unit.hasEffect(resistance) && unit.getEffect(resistance).getAmplifier()==2
-                    && unit.getEffect(resistance).getDuration()==60 && p.hasEffect(resistance)
-                    && p.getEffect(resistance).getAmplifier()==2 && p.getEffect(resistance).getDuration()==60,
-                    "both endpoints gained Resistance III for 3 seconds");
+                    && unit.getEffect(resistance).getDuration()==duration && p.hasEffect(resistance)
+                    && p.getEffect(resistance).getAmplifier()==2 && p.getEffect(resistance).getDuration()==duration,
+                    "both endpoints gained Resistance III for "+duration+" ticks");
+            var speed=net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED;
+            if(GEARED){
+                check(unit.hasEffect(speed) && unit.getEffect(speed).getAmplifier()==1
+                        && unit.getEffect(speed).getDuration()==100 && p.hasEffect(speed)
+                        && p.getEffect(speed).getAmplifier()==1 && p.getEffect(speed).getDuration()==100,
+                        "Tesla Staff gives both endpoints Speed II for 100 ticks");
+                p.removeEffect(speed);
+            }else check(!p.hasEffect(speed) && !unit.hasEffect(speed),"ordinary exchange gives no Speed bonus");
             p.removeEffect(resistance);
             unit.discard();
             p.teleportTo(w,ORIGIN.x,ORIGIN.y,ORIGIN.z,0,-24);
@@ -465,16 +674,38 @@ final class SignetTest {
         }
         if(mode!=4)return false;
         int elapsed=(int)(age-mark);
-        if(elapsed>=28 && elapsed<=94 && (elapsed-28)%22==0){
+        int charges=GEARED?4:3;
+        if(elapsed>=28 && elapsed<=28+charges*22 && (elapsed-28)%22==0){
             int hit=(elapsed-28)/22;
             float before=p.getHealth();
             check(attacker.isAlive() && p.isAlive() && before>2,"live guard challenge "+(hit+1));
             var source=hit==1?w.damageSources().arrow(
                     new net.minecraft.world.entity.projectile.Arrow(w,attacker),attacker):w.damageSources().mobAttack(attacker);
             p.hurt(source,2);
-            check(hit<3?p.getHealth()==before:p.getHealth()<before,
+            check(hit<charges?p.getHealth()==before:p.getHealth()<before,
                     "royal guard hit "+(hit+1)+" health "+before+" to "+p.getHealth());
         }
-        return elapsed>95;
+        if(!GEARED)return elapsed>95;
+        if(TURBINE && elapsed==118){
+            attacker.discard();
+            check(w.getEntitiesOfClass(RoyalGuard.class,ROOM).isEmpty(),"four charges spent, no marker left");
+            // A guard-breaking hit displaces the player. Restore an exact block
+            // center and a clear sight line before the range boundary checks.
+            p.teleportTo(w,ORIGIN.x,ORIGIN.y,ORIGIN.z,0,0);
+            p.setDeltaMovement(Vec3.ZERO);
+            TurbineTest.workshop(w,p);
+            return true;
+        }
+        // Isolate lifetime from charge depletion in a second spell-only check.
+        if(elapsed==120){
+            check(w.getEntitiesOfClass(RoyalGuard.class,ROOM).isEmpty(),"four charges spent, no marker left");
+            var spell=((MagicFocus)FocusItems.GUARD_FOCUS.get()).getSpell();
+            spell.SpellResult(w,p,p.getMainHandItem(),com.Polarice3.Goety.utils.WandUtil.getStats(p,spell));
+        }
+        if(elapsed==439 || elapsed==440){
+            int active=w.getEntitiesOfClass(RoyalGuard.class,ROOM).size();
+            check(active==(elapsed==439?1:0),"Tesla guard lifetime +"+(elapsed-120)+" markers "+active);
+        }
+        return elapsed>=440;
     }
 }

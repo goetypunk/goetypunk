@@ -80,10 +80,9 @@ def generate(dest,lang,pack):
         t('先办齐一套车床和缄魂匣，再试做一枚缚魂齿轮。','Set up the two machines and make a Soulbound Cog.'))
     chapter('assembly',t('二 · 装配线','II · Assembly'),'tin_heart',
         t('擒纵器节省灵魂。两条传送带共用一根轴，一条造心，一条复制活力核心。','Save souls with an escapement. Drive both production lines from one shaft.'))
-    chapter('magic',t('三 · 聚晶与报丧鸦','III · Foci'),'corvid_focus',
-        t('三种聚晶各有一份差事。收货、护厂、搬运。','A courier, a moving blade and a way to sort dropped goods.'))
-    chapter('court',t('四 · 铁皮王庭','IV · The Court'),'minecraft:golden_helmet',
-        t('先看唤醒，再挑选机兵。每份图纸都列出用量、心脏位置、战斗方式与维修材料。','Start with Awakening. Every plan lists the bill, heart position, attacks and repairs.'))
+    manual=assets/'patchouli_books/shift_ledger'/lang
+    for group in ('magic','court'):
+        categories[group]=json.loads((manual/'categories'/(group+'.json')).read_text('utf8'))
     chapter('service',t('五 · 维修与排障','V · Service'),'create:wrench',
         t('当工坊比平时安静，先检查停机信号，再听齿轮。','When the hall falls silent, check redstone first.'))
     entry('foundry/start',t('第一夜','The first night'),'shift_ledger',
@@ -171,17 +170,12 @@ def generate(dest,lang,pack):
         spot('soulbound_deployer',t('亲手放下完成绑定。戴工程师护目镜查看主人。它保留机械手的使用、攻击和装配功能。','Place the hand yourself to bind it. Read its owner with goggles. It retains the usual Use, Punch and assembly functions.')),
         txt(t('让手掌正对第 2 格的铁皮心脏，中间留空一格。保持使用模式，给它接动力并送入活力核心。$(br2)唤醒的机兵归放置者所有，共享名额。普通机械手能参与零件装配，唤醒要用已绑定的手。','Point at a heart two blocks away with one clear space. Supply power and a core in Use mode.$(br2)Servants count toward the placer’s limit. Ordinary Deployers assemble parts. Only the bound hand can awaken them.'),t('自动唤醒','Awakening')),
         txt(t('拿扳手点掌切换到攻击模式。由它击杀的生物会按诡厄巫法的规则为主人结算灵魂能量。记得随身带上储魂容器。$(br2)主人离线时应得的灵魂会记账，等下次登录结算。','Wrench the palm to switch to Punch. Kills credit the owner according to Goety’s soul rules. Carry a soul vessel.$(br2)If the owner is offline, the credit is held until login.'),t('代收灵魂','Soul collection')))
-    entry('magic/corvid_focus',item('corvid_focus'),'corvid_focus',
-        recipe('corvid_focus',t('把聚晶装进魔杖。默认耗 16 SE，施法 1 秒，冷却 3 秒。','Fit to a wand. Base cost 16 SE. Cast 1 s, cooldown 3 s.')),
-        mob('brass_corvid',1.45,t('生命 20，护甲 4，攻击 5。','20 HP, 4 armor, 5 damage.')),
-        txt(t('瞄准 8 格内能从上方接收物品的容器施法。鸦会收集容器周围 8 格的掉落物，衔回并放入容器。$(br2)对空施法让它跟随。空手右击取回喙里的货。','Cast at a container within 8 blocks that accepts items from above. The bird brings drops from an 8-block radius back to it.$(br2)Cast into air for Follow. Use an empty hand to take its cargo.'),t('设定收货站','Delivery station')),
-        txt(t('若附近已有你的报丧鸦，聚晶会优先指挥 32 格内最近的一只。否则它会尝试在你身边召来新鸦。$(br2)让肩膀两侧留空，给收货站留一条飞行通道。','The focus commands your nearest bird within 32 blocks. Otherwise it tries to summon one beside you.$(br2)Leave space beside your shoulders and keep a clear flight path to the station.'),t('召回与改派','New orders')))
-    entry('magic/flywheel_focus',item('flywheel_focus'),'flywheel_focus',
-        recipe('flywheel_focus',t('风系。默认耗 12 SE，施法 0.5 秒，冷却 2 秒。','Wind. Base cost 12 SE. Cast 0.5 s, cooldown 2 s.')),
-        txt(t('默认以自身为中心，半径 4 格，基础伤害 6，击退可见的敌怪。瞄准 8 格内旋转中的机器，把旋刃移到所指表面。$(br2)转速收益到 128 RPM 封顶，最多增加 1 格半径和 6 点伤害。','Sweep visible enemies around you for 6 base damage in a radius of 4. Aim at a running machine within 8 blocks to center the sweep on its face.$(br2)At 128 RPM the bonus caps at +1 radius and +6 damage.'),t('借轴挥刃','Remote sweep')))
-    entry('magic/polarity_focus',item('polarity_focus'),'polarity_focus',
-        recipe('polarity_focus',t('风暴系。默认耗 3 SE，施法 0.3 秒，冷却 0.8 秒。','Storm. Base cost 3 SE. Cast 0.3 s, cooldown 0.8 s.')),
-        txt(t('站立施法，吸回 8 格内能看见的掉落物。潜行施法，改为抛向准星所指处。$(br2)它会放过还不能拾取的物品、受他人保护的物品和隔墙的掉落物。','Cast to draw visible drops within 8 blocks toward you. Sneak-cast to throw them at the crosshair.$(br2)Pickup delays, other owners’ claims and walls still protect items.'),t('吸引与投送','Draw and throw')))
+    # These are shared, hand-authored spreads. Preserve their Gear bonuses
+    # and keep the assembly guide out of Patchouli's crafting-table renderer.
+    for path in sorted((manual/'entries/magic').glob('*.json')):
+        entries['magic/'+path.stem]=json.loads(path.read_text('utf8'))
+    assembly_page=entries['magic/escapement_wand']['pages'][0]
+    assert assembly_page['type']=='patchouli:spotlight' and assembly_page['item']==id_of('escapement_wand')
     entry('court/plans',t('搭建与唤醒','Awakening'),'tin_heart',
         spot('tin_heart',t('放下心脏，空手右击转向，潜行空手右击换图。悬浮方块表示缺料，红框标出错放之处。持夜班簿右击核对。','Place the heart. Use empty-handed to turn it, sneak-use to cycle plans. Ghost blocks show gaps. Red means a mismatch. Inspect with this book.')),
         spot('goety:animation_core',t('结构备齐后让开落脚点，持活力核心右击心脏。成功后消耗结构和一颗核心。达到该种上限时会保留材料。','Stand clear. Use an Animation Core on the heart. Success consumes the frame and one core. Full rosters keep the materials intact.')),
@@ -253,20 +247,21 @@ def generate(dest,lang,pack):
             +l('assembly/cores','活力核心工序','Animation Cores')+'$(br)'
             +l('assembly/heart','铁皮心脏工序','Tin Hearts')+'$(br)'
             +l('assembly/escapement','擒纵器工序','Escapements'),t('半成品','Work in progress')))
-    # Both languages of the chess chapter are handwritten, including the
-    # crypt entrance and the single-use socket. Never recreate the retired recipe.
-    manual=assets/'patchouli_books/shift_ledger'/lang
+    # Both languages of the chess chapter are handwritten.
     categories['gambit']=json.loads((manual/'categories/gambit.json').read_text('utf8'))
     for page in (manual/'entries/gambit').glob('*.json'):
         entries['gambit/'+page.stem]=json.loads(page.read_text('utf8'))
     # Keep both the base book and KubeJS patches limited to survival equipment.
     content=json.dumps([entries,categories],ensure_ascii=False)
     assert '_spawn_egg' not in content and ':creative_' not in content
+    if pack and lang=='zh_cn':
+        for group in ('magic','court'):
+            write(out/'categories'/(group+'.json'),categories[group])
     if not pack:
         write(out/'templates/altar.json',altar())
         for key,d in categories.items():write(out/'categories'/(key+'.json'),d)
     for key,d in entries.items():
-        if not pack or key in ('foundry/machines','foundry/crank','assembly/hand'):
+        if not pack or key in ('foundry/machines','foundry/crank','assembly/hand') or (lang=='zh_cn' and key.startswith('magic/')):
             write(out/'entries'/(key+'.json'),d)
     print(lang,'pack' if pack else 'standalone',len(categories),'categories',len(entries),'entries',
           sum(len(d['pages']) for d in entries.values()),'pages')

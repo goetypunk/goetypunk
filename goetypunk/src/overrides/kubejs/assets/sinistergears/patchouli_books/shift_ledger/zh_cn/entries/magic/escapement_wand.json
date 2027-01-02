@@ -1,0 +1,18 @@
+{
+  "name": "特斯拉法杖",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:escapement_wand",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:escapement_wand",
+      "text": "把黑暗魔杖放上传送带。让机械手依次装上一个精密构件、两枚缚魂齿轮、两张黄铜板，再装上$(l:sinistergears:assembly/escapement)暮钟擒纵器$()。$(br2)每次只装一件，走完六步就能拿到特斯拉法杖。它能加强全部六种齿轮系聚晶。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "聚晶加成",
+      "text": "$(l:sinistergears:magic/corvid_focus)铜羽$()指定容器和拾取物品的范围都增至 12 格。$(br)$(l:sinistergears:magic/flywheel_focus)飞轮$()的基础伤害提高到 8 点。$(br)$(l:sinistergears:magic/polarity_focus)极性$()的基础范围增至 10 格。$(br2)$(l:sinistergears:magic/regent_focus)王印$()由战车打出 30 点伤害，一秒后主教再打 25 点。$(br)$(l:sinistergears:magic/castle_focus)易位$()后双方获得 5 秒抗性提升 III 和速度 II。$(br)$(l:sinistergears:magic/guard_focus)禁卫$()能召来四枚棋兵，守护 16 秒。"
+    }
+  ]
+}

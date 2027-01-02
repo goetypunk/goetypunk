@@ -1,0 +1,26 @@
+SG CRYPT PASS placed Create deployer
+SG CRYPT PASS retired seven-part crafting-table recipe no longer matches
+SG CRYPT PASS deployer initialized in server world
+SG CRYPT PASS dark wand has a named Royal Order focus in its own Goety slot
+SG CRYPT PASS wand step 1 rejects soul_cog
+SG CRYPT PASS wand step 1 consumed precision_mechanism and yielded one 1 incomplete_wand
+SG CRYPT PASS incomplete wand saved at step 1
+SG CRYPT PASS wand step 2 rejects brass_sheet
+SG CRYPT PASS wand step 2 consumed soul_cog and yielded one 1 incomplete_wand
+SG CRYPT PASS incomplete wand saved at step 2
+SG CRYPT PASS wand step 3 rejects brass_sheet
+SG CRYPT PASS wand step 3 consumed soul_cog and yielded one 1 incomplete_wand
+SG CRYPT PASS incomplete wand saved at step 3
+SG CRYPT PASS wand step 4 rejects dusk_escapement
+SG CRYPT PASS wand step 4 consumed brass_sheet and yielded one 1 incomplete_wand
+SG CRYPT PASS incomplete wand saved at step 4
+SG CRYPT PASS wand step 5 rejects precision_mechanism
+SG CRYPT PASS wand step 5 consumed brass_sheet and yielded one 1 incomplete_wand
+SG CRYPT PASS incomplete wand saved at step 5
+SG CRYPT PASS wand step 6 rejects soul_cog
+SG CRYPT PASS wand step 6 consumed dusk_escapement and yielded one 1 escapement_wand
+SG CRYPT PASS one six-step pass yields the finished Goety wand with no assembly tag
+SG CRYPT PASS deployer upgrade retains the original wand name
+SG CRYPT PASS deployer upgrade retains the original wand enchantments
+SG CRYPT PASS upgraded wand preserves the named socketed focus and resolves its spell
+SG CRYPT END

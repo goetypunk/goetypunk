@@ -29,6 +29,7 @@ public final class RoyalOrder extends Entity {
     private static final EntityDataAccessor<Long> START=SynchedEntityData.defineId(RoyalOrder.class,EntityDataSerializers.LONG);
     private UUID owner;
     private Verdict pattern;
+    private float damageScale=1f;
 
     public static void init(){}
     public RoyalOrder(EntityType<? extends RoyalOrder> type,Level level){
@@ -44,9 +45,14 @@ public final class RoyalOrder extends Entity {
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(8,6,8);}
 
     static boolean cast(ServerPlayer player,Vec3 square){
+        return cast(player,square,false);
+    }
+    static boolean cast(ServerPlayer player,Vec3 square,boolean geared){
         ServerLevel world=player.serverLevel();
         var seal=new RoyalOrder(TYPE.get(),world);
         seal.owner=player.getUUID();
+        // Snapshot both impacts now. A later hand swap cannot change the active order.
+        seal.damageScale=geared?1.25f:1f;
         seal.setPos(square);
         seal.setYRot(player.getYRot());
         seal.entityData.set(START,world.getGameTime());
@@ -58,7 +64,7 @@ public final class RoyalOrder extends Entity {
     Verdict decree(){
         long start=entityData.get(START);
         if(pattern==null || pattern.at!=start)
-            pattern=new Verdict(Verdict.BELL,true,start,position(),position(),0,4);
+            pattern=Verdict.playerOrder(start,position());
         return pattern;
     }
 
@@ -106,7 +112,7 @@ public final class RoyalOrder extends Entity {
                     || v.wave(beat).stream().noneMatch(zone->zone.contains(e.position()))
                     || world.clip(new ClipContext(eye,e.getEyePosition(),ClipContext.Block.COLLIDER,
                             ClipContext.Fluid.NONE,this)).getType()!=HitResult.Type.MISS)continue;
-            if(e.hurt(damageSources().playerAttack(user),v.damageAt(beat)))
+            if(e.hurt(damageSources().playerAttack(user),v.damageAt(beat)*damageScale))
                 e.knockback(v.impulse(beat),getX()-e.getX(),getZ()-e.getZ());
         }
     }

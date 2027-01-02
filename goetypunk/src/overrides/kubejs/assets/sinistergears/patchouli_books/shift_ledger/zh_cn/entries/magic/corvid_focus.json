@@ -7,17 +7,17 @@
     {
       "type": "patchouli:crafting",
       "recipe": "sinistergears:corvid_focus",
-      "text": "每次消耗 16 SE，施法 1 秒，冷却 3 秒。"
+      "text": "齿轮系，基础消耗 16 SE，施法 1 秒，冷却 3 秒。"
     },
     {
       "type": "patchouli:entity",
       "entity": "sinistergears:brass_corvid",
       "scale": 1.45,
-      "text": "生命 20，护甲 4，攻击伤害 5。"
+      "text": "齿轮系仆从。生命 20，护甲 4，攻击伤害 5。"
     },
     {
       "type": "patchouli:text",
-      "text": "对准 8 格内的容器施法，报丧鸦会收集容器周围 8 格内的掉落物，从顶部送进去。$(br2)对空施法让它跟随。空手右击能取回它嘴里的东西。",
+      "text": "对准 8 格内的容器施法，报丧鸦会收集容器周围 8 格内的掉落物，从顶部送进去。$(br2)换用$(l:sinistergears:magic/escapement_wand)特斯拉法杖$()，瞄准容器的距离和拾取半径都增至 12 格。$(br2)对空施法让它跟随。空手右击能取回它嘴里的东西。",
       "title": "指定收货点"
     },
     {

@@ -31,9 +31,9 @@ public final class RoyalOrderRenderer extends EntityRenderer<RoyalOrder> {
         HorologistRenderer.warning(v,age,ms,buffers,false);
         ms.popPose();
         float change=v.contact(0);
-        if(age<change+5)bishop.draw(ms,buffers,seal.getYRot(),age,change);
-        // Let the first piece break apart before the rook fully assembles.
-        if(age>=change+3)rook.draw(ms,buffers,seal.getYRot(),age-change-3,v.contact(1)-change-3);
+        if(age<change+5)rook.draw(ms,buffers,seal.getYRot(),age,change);
+        // The bishop opens its missal while the last wheel fragments disperse.
+        if(age>=change+3)bishop.draw(ms,buffers,seal.getYRot(),age-change-3,v.contact(1)-change-3);
     }
 
     /** A separate copy of the white chessman, anchored to the cast and never to the camera. */

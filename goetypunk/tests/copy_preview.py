@@ -177,11 +177,13 @@ def collect(pack, index, slots):
                     for i in range(int(page) + 1, len(books[path]['pages']) + 1):
                         rows.append(book_row(f"{code.rsplit('-', 1)[0]}-{i:02}", f'{path}  #{i}', books, lang))
         if prefix == 'N' and any(r['source'].endswith('/entries/magic/polarity_focus.json  #1') for r in rows):
-            for section, focus in enumerate(('regent_focus','castle_focus','guard_focus'),4):
-                path = next((name for name in books if name.endswith('/entries/magic/'+focus+'.json')), None)
-                if path:
-                    for i in range(1, len(books[path]['pages']) + 1):
-                        rows.append(book_row(f'N03-{section:02}-{i:02}', f'{path}  #{i}', books, lang))
+            # The original reader ends after Polarity. Follow the in-game order
+            # for the remaining Gear foci and staff, keeping the old review IDs.
+            extra = sorted((entry['sortnum'], name) for name, entry in books.items()
+                           if '/entries/magic/' in name and entry.get('sortnum', 0) >= 3)
+            for position, path in extra:
+                for i in range(1, len(books[path]['pages']) + 1):
+                    rows.append(book_row(f'N03-{position+1:02}-{i:02}', f'{path}  #{i}', books, lang))
         sections.append(dict(part=part, title=title, items=rows))
 
     # Refuse to silently omit new content if a future version needs a larger ID map.

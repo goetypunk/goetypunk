@@ -395,7 +395,7 @@ public final class HorologistRenderer extends MobRenderer<Horologist,HorologistR
         }
     }
     private static void crown(VertexConsumer out,PoseStack ms,Verdict v,int wave,float left,boolean silhouette){
-        boolean echo=v.late && wave==0;
+        boolean echo=v.kind==Verdict.BELL ? v.bishopAt(wave) : v.late && wave==0;
         int shade=v.late?0xeeff5438:0xef76caff,shine=v.late?0xffffca65:0xffffedb1;
         double rotate=Math.atan2(v.aim.z-v.source.z,v.aim.x-v.source.x);
         if(v.kind==Verdict.BELL){

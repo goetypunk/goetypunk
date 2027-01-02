@@ -33,6 +33,9 @@ import java.util.List;
 public final class FocusItems {
     private FocusItems() {}
 
+    public static final RegistryObject<Item> ESCAPEMENT_WAND = SinisterGears.ITEMS.register(
+            "escapement_wand", EscapementWand::new);
+
     public static final RegistryObject<Item> CORVID_FOCUS = SinisterGears.ITEMS.register(
             "corvid_focus", () -> new MagicFocus(new CorvidSpell()));
     public static final RegistryObject<Item> FLYWHEEL_FOCUS = SinisterGears.ITEMS.register(
@@ -55,12 +58,12 @@ public final class FocusItems {
         @Override public int defaultSoulCost() { return 16; }
         @Override public int defaultCastDuration() { return 20; }
         @Override public int defaultSpellCooldown() { return 60; }
-        @Override public SpellType getSpellType() { return SpellType.NECROMANCY; }
+        @Override public SpellType getSpellType() { return GearTypes.SPELL; }
         @Override public SoundEvent CastingSound() { return SoundEvents.EVOKER_PREPARE_SUMMON; }
 
         @Override
         public void SpellResult(ServerLevel level, LivingEntity caster, ItemStack wand, SpellStat stats) {
-            if (CorvidEntity.summon(level, caster)) {
+            if (CorvidEntity.summon(level, caster, rightStaff(wand))) {
                 playSound(level, caster, SoundEvents.CHAIN_PLACE, 0.65f, 1.6f);
                 level.sendParticles(ParticleTypes.SOUL, caster.getX(), caster.getY(0.75), caster.getZ(),
                         7, 0.3, 0.22, 0.3, 0.02);
@@ -76,7 +79,7 @@ public final class FocusItems {
         @Override public int defaultSoulCost() { return 12; }
         @Override public int defaultCastDuration() { return 10; }
         @Override public int defaultSpellCooldown() { return 40; }
-        @Override public SpellType getSpellType() { return SpellType.WIND; }
+        @Override public SpellType getSpellType() { return GearTypes.SPELL; }
         @Override public SoundEvent CastingSound() { return SoundEvents.GRINDSTONE_USE; }
 
         @Override
@@ -130,7 +133,7 @@ public final class FocusItems {
         @Override public int defaultSoulCost() { return 3; }
         @Override public int defaultCastDuration() { return 6; }
         @Override public int defaultSpellCooldown() { return 16; }
-        @Override public SpellType getSpellType() { return SpellType.STORM; }
+        @Override public SpellType getSpellType() { return GearTypes.SPELL; }
         @Override public SoundEvent CastingSound() { return SoundEvents.LODESTONE_COMPASS_LOCK; }
         @Override public SpellStat defaultStats() { return super.defaultStats().setRange(8); }
         @Override public List<Enchantment> acceptedEnchantments() { return List.of(ModEnchantments.RANGE.get()); }

@@ -1,0 +1,113 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "goety:dark_wand"
+  },
+  "transitionalItem": {
+    "item": "sinistergears:incomplete_wand"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        },
+        {
+          "item": "sinistergears:soul_cog"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        },
+        {
+          "item": "sinistergears:soul_cog"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        },
+        {
+          "item": "create:brass_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        },
+        {
+          "item": "create:brass_sheet"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        },
+        {
+          "item": "sinistergears:dusk_escapement"
+        }
+      ],
+      "results": [
+        {
+          "item": "sinistergears:incomplete_wand"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "item": "sinistergears:escapement_wand"
+    }
+  ]
+}

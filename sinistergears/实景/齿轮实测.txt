@@ -1,0 +1,124 @@
+第一轮，法杖、流派、王印、易位、禁卫和工坊法术
+
+SG CRYPT PASS Tesla Staff uses Goety's gear type
+SG CRYPT PASS regent_focus matches gear staff only
+SG CRYPT PASS castle_focus matches gear staff only
+SG CRYPT PASS guard_focus matches gear staff only
+SG CRYPT PASS corvid_focus matches gear staff only
+SG CRYPT PASS flywheel_focus matches gear staff only
+SG CRYPT PASS polarity_focus matches gear staff only
+SG CRYPT PASS cursed_soldier gear servant
+SG CRYPT PASS ominous_knight gear servant
+SG CRYPT PASS profane_bishop gear servant
+SG CRYPT PASS soul_chariot gear servant
+SG CRYPT PASS iron_queen gear servant
+SG CRYPT PASS false_king gear servant
+SG CRYPT PASS brass corvid is a gear servant, cows excluded
+SG CRYPT PASS Tesla Staff resolves the selected focus from the hotbar
+SG CRYPT PASS offhand soul totem supplies 160 SE
+SG CRYPT PASS staged center witness on plain stone
+SG CRYPT PASS staged rank witness on plain stone
+SG CRYPT PASS staged diagonal witness on plain stone
+SG CRYPT PASS localized item.sinistergears.escapement_wand
+SG CRYPT PASS localized item.sinistergears.regent_signet
+SG CRYPT PASS localized item.sinistergears.regent_focus
+SG CRYPT PASS localized item.sinistergears.castle_focus
+SG CRYPT PASS localized item.sinistergears.guard_focus
+SG CRYPT PASS localized item.sinistergears.corvid_focus
+SG CRYPT PASS localized item.sinistergears.flywheel_focus
+SG CRYPT PASS localized item.sinistergears.polarity_focus
+SG CRYPT PASS main hand equipment modifiers produce 4 damage, 1.6 attack speed
+SG CRYPT PASS localized staff school, selected focus and equipment tooltip [特斯拉法杖, §3灵魂消耗:§3 40, §f施法时间:§f 1.0s, §f冷却:§f 25.0s, §d聚晶:§d 王印聚晶, 按住SHIFT以获取更多信息。, 当你持有法杖时，按X键以切换法术聚晶, 强化§6齿轮§r法术, , 在主手时：,  4 攻击伤害,  1.6 攻击速度]
+SG CRYPT PASS regent_focus tooltip includes 齿轮
+SG CRYPT PASS castle_focus tooltip includes 齿轮
+SG CRYPT PASS guard_focus tooltip includes 齿轮
+SG CRYPT PASS corvid_focus tooltip includes 齿轮
+SG CRYPT PASS flywheel_focus tooltip includes 齿轮
+SG CRYPT PASS polarity_focus tooltip includes 齿轮
+SG CRYPT PASS standing cast on a creature 10 blocks away after 20 server use ticks, order (0.5, 231.0, 0.5)
+SG CRYPT PASS Goety cooldown for regent_focus is 500 ticks [{Item:3381,Time:499,TotalTime:500}]
+SG CRYPT PASS one 40 SE debit [40]
+SG CRYPT PASS Tesla Staff refuses immediate recast during focus cooldown
+SG CRYPT PASS aimed order +23 center/diagonal/rank hp 100.0/100.0/100.0 markers 1
+SG CRYPT PASS aimed order +24 center/diagonal/rank hp 70.0/100.0/70.0 markers 1
+SG CRYPT PASS aimed order +43 center/diagonal/rank hp 70.0/100.0/70.0 markers 1
+SG CRYPT PASS aimed order +44 center/diagonal/rank hp 45.0/75.0/70.0 markers 1
+SG CRYPT PASS aimed order +50 center/diagonal/rank hp 45.0/75.0/70.0 markers 0
+SG CRYPT PASS both waves share one debit and one cooldown
+SG CRYPT PASS ray probe at the same firing position
+SG CRYPT PASS open sky refuses an ordinary cast valid=false origin=none
+SG CRYPT PASS 46-block creature beyond royal order reach valid=false origin=none
+SG CRYPT PASS creature at exactly 45 blocks valid=true origin=(-44.5, 231.0, 10.5)
+SG CRYPT PASS floor block centered 45 across valid=true origin=(-44.5, 231.0, 10.5)
+SG CRYPT PASS block 46 across is outside royal order reach valid=false origin=none
+SG CRYPT PASS upper surface centered on raised block valid=true origin=(6.5, 232.0, 10.5)
+SG CRYPT PASS half slab uses its actual surface height valid=true origin=(6.5, 231.5, 10.5)
+SG CRYPT PASS occluder top wins over creature behind it valid=true origin=(0.5, 233.0, 5.5)
+SG CRYPT PASS crouching shares the standing regent cooldown
+SG CRYPT PASS crouched cast accepts open sky
+SG CRYPT PASS crouching locks the order at the caster's feet
+SG CRYPT PASS crouched order +23 center/diagonal/rank hp 100.0/100.0/100.0 markers 1
+SG CRYPT PASS crouched order +24 center/diagonal/rank hp 70.0/100.0/70.0 markers 1
+SG CRYPT PASS crouched order +43 center/diagonal/rank hp 70.0/100.0/70.0 markers 1
+SG CRYPT PASS crouched order +44 center/diagonal/rank hp 45.0/75.0/70.0 markers 1
+SG CRYPT PASS crouched order +50 center/diagonal/rank hp 45.0/75.0/70.0 markers 0
+SG CRYPT PASS staged an owned soldier
+SG CRYPT PASS exchange still refuses a soldier 25 blocks away
+SG CRYPT PASS exchange accepts an owned soldier at 24 blocks
+SG CRYPT PASS castle_focus ready on the same wand with independent cooldown
+SG CRYPT PASS castle_focus base price 16 SE, Goety price here 16
+SG CRYPT PASS castle_focus debited 16 SE against quote 16 (events [40, 16])
+SG CRYPT PASS Goety cooldown for castle_focus is 160 ticks [{Item:3381,Time:381,TotalTime:500},{Item:3382,Time:160,TotalTime:160}]
+SG CRYPT PASS castle focus exchanged soldier and standing owner
+SG CRYPT PASS both endpoints gained Resistance III for 100 ticks
+SG CRYPT PASS Tesla Staff gives both endpoints Speed II for 100 ticks
+SG CRYPT PASS guard_focus ready on the same wand with independent cooldown
+SG CRYPT PASS guard_focus base price 30 SE, Goety price here 30
+SG CRYPT PASS guard_focus debited 30 SE against quote 30 (events [40, 16, 30])
+SG CRYPT PASS Goety cooldown for guard_focus is 600 ticks [{Item:3381,Time:369,TotalTime:500},{Item:3382,Time:148,TotalTime:160},{Item:3383,Time:600,TotalTime:600}]
+SG CRYPT PASS guard focus produced a guard marker
+SG CRYPT PASS one charge per focus, 86 SE total
+SG CRYPT PASS neither alternate focus cast a damaging order
+SG CRYPT PASS staged daylight-safe melee attacker
+SG CRYPT PASS live guard challenge 1
+SG CRYPT PASS royal guard hit 1 health 20.0 to 20.0
+SG CRYPT PASS live guard challenge 2
+SG CRYPT PASS royal guard hit 2 health 20.0 to 20.0
+SG CRYPT PASS live guard challenge 3
+SG CRYPT PASS royal guard hit 3 health 20.0 to 20.0
+SG CRYPT PASS live guard challenge 4
+SG CRYPT PASS royal guard hit 4 health 20.0 to 20.0
+SG CRYPT PASS live guard challenge 5
+SG CRYPT PASS royal guard hit 5 health 20.0 to 18.0
+SG CRYPT PASS four charges spent, no marker left
+SG CRYPT PASS dark wand socketed flywheel_focus
+SG CRYPT PASS Tesla Staff socketed flywheel_focus
+SG CRYPT PASS flywheel hit with dark wand 6.0, Tesla Staff 8.0
+SG CRYPT PASS dark wand socketed polarity_focus
+SG CRYPT FAILED java.lang.AssertionError: dark wand polarity at 8, 9, 10 and 11 blocks [false, false, false, false]
+
+第二轮，在固定站位下对照三种工坊法术
+
+SG CRYPT PASS dark wand socketed flywheel_focus
+SG CRYPT PASS Tesla Staff socketed flywheel_focus
+SG CRYPT PASS flywheel hit with dark wand 6.0, Tesla Staff 8.0
+SG CRYPT PASS barrel ten blocks from player
+SG CRYPT PASS dark wand socketed corvid_focus
+SG CRYPT PASS dark wand corvid gathers within 8 and cannot bind the barrel
+SG CRYPT PASS Tesla Staff socketed corvid_focus
+SG CRYPT PASS Tesla Staff binds the same corvid at 10 and raises radius to 12
+SG CRYPT PASS dark wand socketed corvid_focus
+SG CRYPT PASS ordinary recast removes the corvid bonus
+SG CRYPT PASS dark wand socketed polarity_focus
+SG DROP d2=64.0 seen=true delay=false physics=true gravity=true v=(-0.743206823937878, 0.30678081301052806, 0.0) shift=false nbt=null
+SG DROP d2=81.0 seen=true delay=false physics=true gravity=true v=(0.0, 0.0, 0.0) shift=false nbt=null
+SG DROP d2=100.0 seen=true delay=false physics=true gravity=true v=(0.0, 0.0, 0.0) shift=false nbt=null
+SG DROP d2=121.0 seen=true delay=false physics=true gravity=true v=(0.0, 0.0, 0.0) shift=false nbt=null
+SG CRYPT PASS dark wand polarity at 8, 9, 10 and 11 blocks [true, false, false, false]
+SG CRYPT PASS Tesla Staff socketed polarity_focus
+SG DROP d2=64.0 seen=true delay=false physics=true gravity=true v=(-0.743206823937878, 0.30678081301052806, 0.0) shift=false nbt=null
+SG DROP d2=81.0 seen=true delay=false physics=true gravity=true v=(-0.7792963111160505, 0.325935845940415, 0.0) shift=false nbt=null
+SG DROP d2=100.0 seen=true delay=false physics=true gravity=true v=(-0.8118264983794907, 0.3455872553977537, 0.0) shift=false nbt=null
+SG DROP d2=121.0 seen=true delay=false physics=true gravity=true v=(0.0, 0.0, 0.0) shift=false nbt=null
+SG CRYPT PASS Tesla Staff polarity at 8, 9, 10 and 11 blocks [true, true, true, false]
+SG CRYPT END

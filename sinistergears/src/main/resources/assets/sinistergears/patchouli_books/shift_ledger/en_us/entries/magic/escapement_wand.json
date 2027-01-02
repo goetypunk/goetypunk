@@ -1,0 +1,18 @@
+{
+  "name": "Tesla Staff",
+  "category": "sinistergears:magic",
+  "icon": "sinistergears:escapement_wand",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "sinistergears:escapement_wand",
+      "text": "Put a Dark Wand on a belt. Have Deployers fit a Precision Mechanism, two Soulbound Cogs, two Brass Sheets and a $(l:sinistergears:assembly/escapement)Dusk Escapement$(), in that order.$(br2)One part per step. A single pass always yields the staff, which boosts all six Gear foci."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Focus bonuses",
+      "text": "$(l:sinistergears:magic/corvid_focus)Corvid$() targets and gathers within 12 blocks.$(br)$(l:sinistergears:magic/flywheel_focus)Flywheel$() deals 8 base damage.$(br)$(l:sinistergears:magic/polarity_focus)Polarity$() reaches 10 blocks.$(br2)$(l:sinistergears:magic/regent_focus)Royal Signet$() hits for 30 with the rook, then 25 with the bishop.$(br)$(l:sinistergears:magic/castle_focus)Castling$() grants both allies Resistance III and Speed II for 5 seconds.$(br)$(l:sinistergears:magic/guard_focus)Royal Guard$() calls four pawns for 16 seconds."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+独立 Forge 1.20.1 测试世界 · 诡厄巫法 2.5.62.2 · 诡厄动力 1.11.8
+
+本次核对长柄模型和持杖实景。相较 1.11.7，正式模组中只有版本信息和三份物品模型发生变化。
+SG CRYPT PASS existing mark id retained as an ingredient
+SG CRYPT PASS using the mark alone does nothing
+SG CRYPT PASS four-item shapeless crafting yields one regent_focus
+SG CRYPT PASS recipe requires the mark
+SG CRYPT PASS crafted Goety MagicFocus with goety:focuses tag
+SG CRYPT PASS regent_focus defaults 40 SE, 20 tick cast, 500 tick cooldown
+SG CRYPT PASS four-item shapeless crafting yields one castle_focus
+SG CRYPT PASS recipe requires the mark
+SG CRYPT PASS crafted Goety MagicFocus with goety:focuses tag
+SG CRYPT PASS castle_focus defaults 16 SE, 10 tick cast, 160 tick cooldown
+SG CRYPT PASS four-item shapeless crafting yields one guard_focus
+SG CRYPT PASS recipe requires the mark
+SG CRYPT PASS crafted Goety MagicFocus with goety:focuses tag
+SG CRYPT PASS guard_focus defaults 30 SE, 15 tick cast, 600 tick cooldown
+SG CRYPT PASS escapement wand shaped recipe yields one Goety wand
+SG CRYPT PASS escapement wand recipe requires a precision mechanism
+SG CRYPT PASS escapement wand resolves the crafted focus from the hotbar
+SG CRYPT PASS offhand soul totem supplies 160 SE
+SG CRYPT PASS staged center witness on plain stone
+SG CRYPT PASS staged rank witness on plain stone
+SG CRYPT PASS staged diagonal witness on plain stone
+SG SIGNET TOOLTIP item.sinistergears.escapement_wand [擒纵魔杖]
+SG CRYPT PASS localized item.sinistergears.escapement_wand
+SG SIGNET TOOLTIP item.sinistergears.regent_signet [先王刻印]
+SG CRYPT PASS localized item.sinistergears.regent_signet
+SG SIGNET TOOLTIP item.sinistergears.regent_focus [王印聚晶, §b原始消耗:§b 40, §d法术类型:§d §2死灵§2, 已保留, 当使用魔杖施法时:, 按住SHIFT以获取更多信息。]
+SG CRYPT PASS localized item.sinistergears.regent_focus
+SG SIGNET TOOLTIP item.sinistergears.castle_focus [易位聚晶, §b原始消耗:§b 16, §d法术类型:§d §b烈风§b, 当使用魔杖施法时:, 按住SHIFT以获取更多信息。]
+SG CRYPT PASS localized item.sinistergears.castle_focus
+SG SIGNET TOOLTIP item.sinistergears.guard_focus [禁卫聚晶, §b原始消耗:§b 30, §d法术类型:§d §7占卜§7, 当使用魔杖施法时:, 按住SHIFT以获取更多信息。]
+SG CRYPT PASS localized item.sinistergears.guard_focus
+SG CRYPT PHOTO wand-inventory.png
+SG SIGNET server wand charge 20
+SG CRYPT PHOTO wand-charge.png
+SG CRYPT PASS standing cast on a creature 10 blocks away after 20 server use ticks, order (0.5, 231.0, 0.5)
+SG CRYPT PASS Goety cooldown for regent_focus is 500 ticks [{Item:3380,Time:499,TotalTime:500}]
+SG CRYPT PASS one 40 SE debit [40]
+SG CRYPT PHOTO wand-bishop.png
+SG CRYPT PHOTO wand-rook.png
+SG CRYPT PHOTO wand-guard-front.png
+SG CRYPT PHOTO wand-guard-angle.png
+SG CRYPT PHOTO wand-guard.png
+SG CRYPT END

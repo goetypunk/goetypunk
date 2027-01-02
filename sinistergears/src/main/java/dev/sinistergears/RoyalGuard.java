@@ -30,7 +30,7 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-/** One non-interactive marker carries all three projections. Only the server spends them. */
+/** One non-interactive marker carries the orbiting projections. Only the server spends them. */
 @Mod.EventBusSubscriber(modid=SinisterGears.ID)
 public final class RoyalGuard extends Entity {
     public static final RegistryObject<EntityType<RoyalGuard>> TYPE=SinisterGears.ENTITIES.register("royal_guard",
@@ -39,8 +39,9 @@ public final class RoyalGuard extends Entity {
                     .build(SinisterGears.id("royal_guard").toString()));
     private static final EntityDataAccessor<Integer> OWNER=SynchedEntityData.defineId(RoyalGuard.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> COUNT=SynchedEntityData.defineId(RoyalGuard.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> SLOTS=SynchedEntityData.defineId(RoyalGuard.class,EntityDataSerializers.INT);
     private static final Map<ServerPlayer,RoyalGuard> ACTIVE=new IdentityHashMap<>();
-    private static final int CAPACITY=3, DURATION=12*20;
+    private static final int NORMAL_SLOTS=3, GEARED_SLOTS=4;
     private ServerPlayer caster;
     private long expires;
 
@@ -50,7 +51,11 @@ public final class RoyalGuard extends Entity {
         noPhysics=true;
         setNoGravity(true);
     }
-    @Override protected void defineSynchedData(){entityData.define(OWNER,-1);entityData.define(COUNT,0);}
+    @Override protected void defineSynchedData(){
+        entityData.define(OWNER,-1);
+        entityData.define(COUNT,0);
+        entityData.define(SLOTS,NORMAL_SLOTS);
+    }
     @Override protected void readAdditionalSaveData(CompoundTag tag){}
     @Override protected void addAdditionalSaveData(CompoundTag tag){}
     @Override public boolean canChangeDimensions(){return false;}
@@ -60,6 +65,9 @@ public final class RoyalGuard extends Entity {
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(1.5,2,1.5);}
 
     public static boolean cast(ServerPlayer player){
+        return cast(player,false);
+    }
+    static boolean cast(ServerPlayer player,boolean geared){
         if(!player.isAlive() || player.isSpectator() || player.isRemoved())return false;
         ServerLevel world=player.serverLevel();
         RoyalGuard guard=ACTIVE.get(player);
@@ -70,8 +78,10 @@ public final class RoyalGuard extends Entity {
             guard.entityData.set(OWNER,player.getId());
         }
         guard.setPos(player.position());
-        guard.expires=world.getGameTime()+DURATION;
-        guard.entityData.set(COUNT,CAPACITY);
+        int slots=geared?GEARED_SLOTS:NORMAL_SLOTS;
+        guard.expires=world.getGameTime()+(geared?16:12)*20;
+        guard.entityData.set(SLOTS,slots);
+        guard.entityData.set(COUNT,slots);
         if(fresh){
             if(!world.addFreshEntity(guard))return false;
             RoyalGuard previous=ACTIVE.put(player,guard);
@@ -96,7 +106,7 @@ public final class RoyalGuard extends Entity {
 
     // Keep each slot on its own orbit after a hit so the surviving guards never jump.
     double angle(int slot,float partial){
-        return Math.PI*2*((level().getGameTime()%160+partial)/160.0+slot/(double)CAPACITY);
+        return Math.PI*2*((level().getGameTime()%160+partial)/160.0+slot/(double)entityData.get(SLOTS));
     }
     static Vec3 offset(Player player,double angle){
         return new Vec3(.95*Math.cos(angle),player.getBbHeight()*.41+.035*Math.sin(2*angle),.95*Math.sin(angle));

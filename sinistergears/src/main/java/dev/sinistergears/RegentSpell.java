@@ -28,7 +28,9 @@ import net.minecraftforge.common.util.FakePlayer;
  * All target checks here are side-effect free: the wand runs them before
  * spending souls. No caster-specific state is kept on the item singleton. */
 abstract class RegentSpell extends Spell {
-    private static final int RANGE=24;
+    private static final int EXCHANGE_RANGE=24;
+    @Override public final SpellType getSpellType(){return GearTypes.SPELL;}
+
     private static boolean ready(ServerLevel world,LivingEntity caster){
         return caster instanceof ServerPlayer player && !(player instanceof FakePlayer)
                 && player.level()==world && player.isAlive() && !player.isSpectator()
@@ -39,10 +41,11 @@ abstract class RegentSpell extends Spell {
         return ready(world,caster);
     }
     static final class Edict extends RegentSpell {
+        private static final int RANGE=45;
+        @Override public SpellStat defaultStats(){return super.defaultStats().setRange(RANGE);}
         @Override public int defaultSoulCost(){return 40;}
         @Override public int defaultCastDuration(){return 20;}
         @Override public int defaultSpellCooldown(){return 500;}
-        @Override public SpellType getSpellType(){return SpellType.NECROMANCY;}
         @Override public SoundEvent CastingSound(){return SoundEvents.BELL_RESONATE;}
         // The block outline caps the entity ray. Nothing behind the selected
         // block can pull the seal through a wall, even during the last tick.
@@ -80,7 +83,7 @@ abstract class RegentSpell extends Spell {
             if(!ready(world,caster))return;
             ServerPlayer player=(ServerPlayer)caster;
             Vec3 square=anchor(world,player);
-            if(square!=null)RoyalOrder.cast(player,square);
+            if(square!=null)RoyalOrder.cast(player,square,rightStaff(wand));
         }
     }
 
@@ -88,10 +91,9 @@ abstract class RegentSpell extends Spell {
         @Override public int defaultSoulCost(){return 30;}
         @Override public int defaultCastDuration(){return 15;}
         @Override public int defaultSpellCooldown(){return 600;}
-        @Override public SpellType getSpellType(){return SpellType.GEOMANCY;}
         @Override public SoundEvent CastingSound(){return SoundEvents.AMETHYST_BLOCK_CHIME;}
         @Override public void SpellResult(ServerLevel world,LivingEntity caster,ItemStack wand,SpellStat stats){
-            if(ready(world,caster))RoyalGuard.cast((ServerPlayer)caster);
+            if(ready(world,caster))RoyalGuard.cast((ServerPlayer)caster,rightStaff(wand));
         }
     }
 
@@ -99,7 +101,6 @@ abstract class RegentSpell extends Spell {
         @Override public int defaultSoulCost(){return 16;}
         @Override public int defaultCastDuration(){return 10;}
         @Override public int defaultSpellCooldown(){return 160;}
-        @Override public SpellType getSpellType(){return SpellType.WIND;}
         @Override public SoundEvent CastingSound(){return SoundEvents.CHAIN_PLACE;}
         @Override public boolean conditionsMet(ServerLevel world,LivingEntity caster,SpellStat stats){
             return ready(world,caster) && ally(world,(ServerPlayer)caster)!=null;
@@ -108,17 +109,17 @@ abstract class RegentSpell extends Spell {
             if(!ready(world,caster))return;
             ServerPlayer player=(ServerPlayer)caster;
             var unit=ally(world,player);
-            if(unit!=null)castle(world,player,unit);
+            if(unit!=null)castle(world,player,unit,rightStaff(wand));
         }
     }
 
     private static CourtServant ally(ServerLevel world,ServerPlayer player){
         var eye=player.getEyePosition();
-        var end=player.pick(RANGE,1,false).getLocation();
+        var end=player.pick(EXCHANGE_RANGE,1,false).getLocation();
         var hit=ProjectileUtil.getEntityHitResult(player,eye,end,new AABB(eye,end).inflate(1),
                 e->e instanceof LivingEntity && e.isPickable() && !e.isSpectator(),eye.distanceToSqr(end));
         if(hit==null || !(hit.getEntity() instanceof CourtServant unit) || unit.hired()
-                || !player.getUUID().equals(unit.getOwnerId()) || player.distanceToSqr(unit)>RANGE*RANGE
+                || !player.getUUID().equals(unit.getOwnerId()) || player.distanceToSqr(unit)>EXCHANGE_RANGE*EXCHANGE_RANGE
                 || !player.hasLineOfSight(unit) || unit.busyForCastling() || !free(unit) || !free(player)
                 || !fits(world,unit,player) || !fits(world,player,unit))return null;
         return unit;
@@ -150,7 +151,7 @@ abstract class RegentSpell extends Spell {
         return true;
     }
 
-    private static void castle(ServerLevel world,ServerPlayer player,CourtServant unit){
+    private static void castle(ServerLevel world,ServerPlayer player,CourtServant unit,boolean geared){
         Vec3 from=player.position(),to=unit.position();
         unit.getNavigation().stop();
         unit.teleportTo(from.x,from.y,from.z);
@@ -160,7 +161,8 @@ abstract class RegentSpell extends Spell {
             e.setDeltaMovement(Vec3.ZERO);
             e.fallDistance=0;
             e.hurtMarked=true;
-            e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,60,2),player);
+            e.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,geared?100:60,2),player);
+            if(geared)e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,100,1),player);
             world.sendParticles(ParticleTypes.END_ROD,e.getX(),e.getY(.55),e.getZ(),28,.43,.69,.43,.05);
             world.playSound(null,e.blockPosition(),SoundEvents.BELL_RESONATE,SoundSource.PLAYERS,1.3f,.72f);
         }

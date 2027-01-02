@@ -382,9 +382,13 @@
   "adv.sinistergears.defeat_counterking.desc": "Defeat the Counterking",
   "entity.sinistergears.royal_order": "Inverted Edict",
   "item.sinistergears.regent_focus": "Royal Signet Focus",
-  "item.sinistergears.regent_focus.info": "Cast the second-phase edict at a creature or block within 24 blocks. Sneak to centre it on yourself. The bishop strikes first, then the rook.",
+  "item.sinistergears.regent_focus.info": "Aim at a creature or block within 45 blocks. Sneak to centre the edict on yourself. The rook strikes in a cross, then the bishop hits the diagonals one second later.",
   "item.sinistergears.castle_focus": "Castling Focus",
   "item.sinistergears.castle_focus.info": "Trade places with your permanent courtier. Both of you briefly gain Resistance.",
   "item.sinistergears.guard_focus": "Royal Guard Focus",
-  "item.sinistergears.guard_focus.info": "Summon three orbiting guards. Each stops one melee or projectile hit."
+  "item.sinistergears.guard_focus.info": "Each of the three guards blocks a melee hit or projectile. The Tesla Staff summons a fourth.",
+  "item.sinistergears.incomplete_wand": "Unfinished Tesla Staff",
+  "item.sinistergears.escapement_wand": "Tesla Staff",
+  "spell.goety.gear": "§6Gear§r",
+  "tooltip.sinistergears.gear_affinity": "Empowers %s spells"
 }

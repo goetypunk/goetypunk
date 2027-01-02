@@ -59,7 +59,7 @@
     {
       "type": "patchouli:text",
       "title": "Using the seal",
-      "text": "$(l:sinistergears:magic/regent_focus)Royal Signet Focus$()$(br)Aim the two strikes or sneak to cast at your feet.$(br2)$(l:sinistergears:magic/castle_focus)Castling Focus$()$(br)Swap with a courtier.$(br2)$(l:sinistergears:magic/guard_focus)Royal Guard Focus$()$(br)Three pawns shield you."
+      "text": "$(l:sinistergears:magic/regent_focus)Royal Signet Focus$()$(br)Aim within 45 blocks or sneak to cast at your feet. The rook strikes before the bishop.$(br2)$(l:sinistergears:magic/castle_focus)Castling Focus$()$(br)Swap with a courtier.$(br2)$(l:sinistergears:magic/guard_focus)Royal Guard Focus$()$(br)Three pawns shield you."
     },
     {
       "type": "patchouli:spotlight",

@@ -155,9 +155,13 @@
   "entity.sinistergears.royal_order": "倒悬王令",
   "item.sinistergears.regent_signet": "先王刻印",
   "item.sinistergears.regent_focus": "王印聚晶",
-  "item.sinistergears.regent_focus.info": "向 24 格内瞄准的生物或方块施放二阶段王令。潜行时改为在脚下施放。主教封斜线，战车封十字。",
+  "item.sinistergears.regent_focus.info": "瞄准 45 格内的生物或方块，潜行时改为以自身为中心。战车封十字，一秒后主教封斜线。",
   "item.sinistergears.castle_focus": "易位聚晶",
   "item.sinistergears.castle_focus.info": "与瞄准的常驻机兵交换位置，双方短暂获得抗性提升。",
   "item.sinistergears.guard_focus": "禁卫聚晶",
-  "item.sinistergears.guard_focus.info": "召来三名禁卫环绕护身。每名禁卫能挡一次近战或弹射物伤害。"
+  "item.sinistergears.guard_focus.info": "召来三名禁卫，每名能挡一次近战或弹射物伤害。用特斯拉法杖可多召一名。",
+  "item.sinistergears.incomplete_wand": "装配中的特斯拉法杖",
+  "item.sinistergears.escapement_wand": "特斯拉法杖",
+  "spell.goety.gear": "§6齿轮§r",
+  "tooltip.sinistergears.gear_affinity": "强化%s法术"
 }

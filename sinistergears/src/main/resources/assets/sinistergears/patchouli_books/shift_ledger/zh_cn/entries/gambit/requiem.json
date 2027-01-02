@@ -59,7 +59,7 @@
     {
       "type": "patchouli:text",
       "title": "刻印的用处",
-      "text": "$(l:sinistergears:magic/regent_focus)王印聚晶$()$(br)朝目标施放二阶段王令。潜行时落在自己脚下。$(br2)$(l:sinistergears:magic/castle_focus)易位聚晶$()$(br)与自己的机兵交换位置。$(br2)$(l:sinistergears:magic/guard_focus)禁卫聚晶$()$(br)三枚金色棋兵替你挡下攻击。"
+      "text": "$(l:sinistergears:magic/regent_focus)王印聚晶$()$(br)瞄准 45 格内的目标，战车封十字，主教封斜线。潜行时落在脚下。$(br2)$(l:sinistergears:magic/castle_focus)易位聚晶$()$(br)与自己的机兵交换位置。$(br2)$(l:sinistergears:magic/guard_focus)禁卫聚晶$()$(br)三枚金色棋兵替你挡下攻击。"
     },
     {
       "type": "patchouli:spotlight",

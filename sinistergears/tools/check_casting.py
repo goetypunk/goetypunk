@@ -60,6 +60,22 @@ with zipfile.ZipFile(jar) as j:
     print('JAR',len(names),'entries,',len(resources),'byte-identical resources, release classes only')
     print('SHA256',hashlib.sha256(jar.read_bytes()).hexdigest())
 
+wand_recipe=obj(res/'data/sinistergears/recipes/escapement_wand.json')
+wand_id='sinistergears:escapement_wand'
+unfinished='sinistergears:incomplete_wand'
+assert wand_recipe['type']=='create:sequenced_assembly' and wand_recipe['loops']==1
+assert wand_recipe['ingredient']=={'item':'goety:dark_wand'}
+assert wand_recipe['transitionalItem']['item']==unfinished
+steps=wand_recipe['sequence']
+parts=['create:precision_mechanism','sinistergears:soul_cog','sinistergears:soul_cog',
+       'create:brass_sheet','create:brass_sheet','sinistergears:dusk_escapement']
+assert len(steps)==len(parts)
+for step,part in zip(steps,parts):
+    assert step['type']=='create:deploying' and not step.get('keepHeldItem', False)
+    assert [ingredient['item'] for ingredient in step['ingredients']]==[unfinished,part]
+    assert [result['item'] for result in step['results']]==[unfinished]
+result,=wand_recipe['results']
+assert result['item']==wand_id and result.get('count',1)==1 and result.get('chance',1)==1
 langs=[obj(assets/'lang'/(code+'.json')) for code in ('en_us','zh_cn')]
 assert langs[0].keys()==langs[1].keys()
 for code,lang in zip(('en_us','zh_cn'),langs):
@@ -70,13 +86,32 @@ for code,lang in zip(('en_us','zh_cn'),langs):
     keys+=[p+str(n)+s for p in ('strings','bastion','spiral','decree','warning') for n in range(1,5) for s in ('','b')]
     assert all(lang['gambit.sinistergears.'+k].strip() for k in keys)
     entries=[obj(p) for p in (assets/'patchouli_books/shift_ledger'/code/'entries').rglob('*.json')]
-    assert len(entries)==34 and sum(len(e['pages']) for e in entries)==166
+    assert len(entries)==35 and sum(len(e['pages']) for e in entries)==168
+    staff_name='特斯拉法杖' if code=='zh_cn' else 'Tesla Staff'
+    assert lang['item.sinistergears.escapement_wand']==staff_name
+    magic={e['icon']:e for e in entries if e['category']=='sinistergears:magic'}
+    wand=magic['sinistergears:escapement_wand']
+    assert staff_name in lang['item.sinistergears.incomplete_wand'] and wand['name']==staff_name
+    intro=wand['pages'][0]
+    assert intro['type']=='patchouli:spotlight' and intro['item']==wand_id and 'recipe' not in intro
+    assert '$(l:sinistergears:assembly/escapement)' in intro['text']
+    gear='齿轮系' if code=='zh_cn' else 'Gear'
+    for name in ('corvid_focus','flywheel_focus','polarity_focus','regent_focus','castle_focus','guard_focus'):
+        spell=magic['sinistergears:'+name]['pages']
+        assert gear in spell[0]['text']
+        assert any('$(l:sinistergears:magic/escapement_wand)' in page.get('text','') for page in spell)
+        assert '$(l:sinistergears:magic/'+name+')' in wand['pages'][1]['text']
+    order=magic['sinistergears:regent_focus']['pages']
+    assert '45' in order[0]['text'] and '24' in magic['sinistergears:castle_focus']['pages'][0]['text']
+    rook,bishop=('战车','主教') if code=='zh_cn' else ('rook','bishop')
+    assert order[1]['text'].index(rook)<order[1]['text'].index(bishop)
+    assert '$(l:sinistergears:magic/escapement_wand)' in magic['sinistergears:corvid_focus']['pages'][2]['text']
     assert not any('spawn_egg' in json.dumps(e) for e in entries)
     for entry in entries:
         for page in entry['pages']:
             for img in page.get('images',[]):
                 if img.startswith('sinistergears:'):assert (assets/img.partition(':')[2]).is_file(),img
-    print(code,len(lang),'translations; 34 entries, 166 pages')
+    print(code,len(lang),'translations; 35 entries, 168 pages')
 studio=project/'gallery/沉日铸庭/动作工程'
 total=0
 for i,role in enumerate(ids):

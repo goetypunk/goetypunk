@@ -35,6 +35,8 @@ import java.util.*;
 import static dev.sinistergears.CourtPiece.*;
 
 public class CourtServant extends Summoned {
+    @Override public MobType getMobType() { return GearTypes.MOB; }
+
     public static final int CUT = 1, CAST = 2, BRACE = 3, CHARGE = 4, DECREE = 5, IMPACT = 6, LEAP = 7,
             IMPRISON = 8, RELEASE = 9;
     public static final int SHIELD_MAX = 3;

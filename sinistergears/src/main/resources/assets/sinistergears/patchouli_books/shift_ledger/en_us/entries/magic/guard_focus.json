@@ -7,12 +7,12 @@
     {
       "type": "patchouli:crafting",
       "recipe": "sinistergears:guard_focus",
-      "text": "Geomancy. Base cost 30 SE, 0.75 seconds to cast, 30-second cooldown.$(br2)Three golden pawns circle you for 12 seconds."
+      "text": "Gear. Base cost 30 SE, 0.75 seconds to cast, 30-second cooldown.$(br2)Three golden pawns circle you for 12 seconds."
     },
     {
       "type": "patchouli:text",
       "title": "The royal guard",
-      "text": "One pawn shatters to stop each incoming melee hit or projectile from a creature. A hit stopped by your shield costs no pawn.$(br2)The guard does not prevent fall damage, lava, explosions or suffocation."
+      "text": "Each pawn shatters to stop a melee hit or projectile from a creature. A hit stopped by your shield costs no pawn.$(br2)The guard does not prevent fall damage, lava, explosions or suffocation.$(br2)The $(l:sinistergears:magic/escapement_wand)Tesla Staff$() summons four pawns for 16 seconds."
     }
   ]
 }

@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "sinistergears:flywheel_focus",
-      "text": "Wind. Base cost 12 SE. Cast 0.5 s, cooldown 2 s."
+      "text": "Gear. Base cost 12 SE. Cast 0.5 s, cooldown 2 s."
     },
     {
       "type": "patchouli:text",
-      "text": "Sweep visible enemies around you for 6 base damage in a radius of 4. Aim at a running machine within 8 blocks to center the sweep on its face.$(br2)At 128 RPM the bonus caps at +1 radius and +6 damage.",
+      "text": "Sweep visible enemies within 4 blocks for 6 base damage. The $(l:sinistergears:magic/escapement_wand)Tesla Staff$() raises that to 8.$(br2)Aim at a running machine within 8 blocks to centre the sweep on its face. At 128 RPM the bonus caps at +1 radius and +6 damage.",
       "title": "Remote sweep"
     }
   ]

@@ -59,11 +59,41 @@ def check_ledger():
         pages = {n[len(prefix):]: json.loads(jar.read(n)) for n in jar.namelist()
                  if n.startswith(prefix) and n.endswith('.json')}
         assert 'data/sinistergears/recipes/duel_clock.json' not in jar.namelist()
+        wand='sinistergears:escapement_wand'
+        wand_tags=json.loads(jar.read('data/goety/tags/items/wands.json'))
+        assert not wand_tags.get('replace') and wand in wand_tags['values']
+        wand_path='data/sinistergears/recipes/escapement_wand.json'
+        recipe=read(assets/wand_path) if (assets/wand_path).is_file() else json.loads(jar.read(wand_path))
+        assert recipe['type']=='create:sequenced_assembly' and recipe['loops']==1
+        assert recipe['ingredient']['item']=='goety:dark_wand'
+        interim=recipe['transitionalItem']['item']
+        assert interim=='sinistergears:incomplete_wand'
+        expected=['create:precision_mechanism', 'sinistergears:soul_cog', 'sinistergears:soul_cog',
+                  'create:brass_sheet', 'create:brass_sheet', 'sinistergears:dusk_escapement']
+        assert [s['ingredients'][1]['item'] for s in recipe['sequence']]==expected
+        assert all(s['type']=='create:deploying' and s['ingredients'][0]['item']==interim
+                   and s['results'][0]['item']==interim for s in recipe['sequence'])
+        result,=recipe['results']
+        assert result['item']==wand and result.get('chance',1)==1 and result.get('count',1)==1
     overrides = assets / prefix
     pages.update({p.relative_to(overrides).as_posix(): read(p) for p in overrides.rglob('*.json')})
     counts = Counter(n.split('/')[0] for n in pages)
-    assert counts['categories'] == 6 and counts['entries'] == 35
-    assert sum(len(v.get('pages', [])) for v in pages.values()) == 167
+    assert counts['categories'] == 6 and counts['entries'] == 36
+    assert sum(len(v.get('pages', [])) for v in pages.values()) == 169
+    staff=pages['entries/magic/escapement_wand.json']
+    assert staff['name']==lang['item.sinistergears.escapement_wand']=='特斯拉法杖'
+    assert '齿轮系仆从' in pages['categories/court.json']['description']
+    for focus in ('corvid_focus','flywheel_focus','polarity_focus','regent_focus','castle_focus','guard_focus'):
+        spell=pages[f'entries/magic/{focus}.json']['pages']
+        assert '齿轮系' in spell[0]['text']
+        assert any('$(l:sinistergears:magic/escapement_wand)' in page.get('text','') for page in spell)
+        assert f'$(l:sinistergears:magic/{focus})' in staff['pages'][1]['text']
+    edict=pages['entries/magic/regent_focus.json']['pages']
+    assert '45 格' in edict[0]['text'] and '24 格' in pages['entries/magic/castle_focus.json']['pages'][0]['text']
+    assert edict[1]['text'].index('战车')<edict[1]['text'].index('主教')
+    wand_page=staff['pages'][0]
+    assert wand_page['type']=='patchouli:spotlight' and wand_page['item']==wand and 'recipe' not in wand_page
+    assert '黑暗魔杖' in wand_page['text'] and '机械手' in wand_page['text']
     blob = json.dumps(pages, ensure_ascii=False)
     for link in re.findall(r'\$\(l:sinistergears:([^)]+)\)', blob):
         assert f'entries/{link}.json' in pages, link

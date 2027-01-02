@@ -73,6 +73,8 @@ public final class SinisterGears {
     public static final RegistryObject<Item> COG = item("soul_cog", Rarity.UNCOMMON);
     public static final RegistryObject<Item> CORE = item("incomplete_core", Rarity.COMMON);
     public static final RegistryObject<Item> HEART_BLANK = item("incomplete_heart", Rarity.COMMON);
+    public static final RegistryObject<Item> WAND_BLANK = ITEMS.register("incomplete_wand",
+            () -> new Item(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> PART = item("incomplete_escapement", Rarity.COMMON);
     public static final RegistryObject<Item> ESCAPEMENT = item("dusk_escapement", Rarity.RARE);
 
@@ -91,6 +93,7 @@ public final class SinisterGears {
         WorksDecor.register();
         for (var block : BLOCKS.getEntries()) if(!block.getId().equals(CROWN.getId()))
             ITEMS.register(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));
+        GearTypes.init();
         FocusItems.register();
         ServantEgg.register();
         CourtBlueprint.register();
@@ -104,7 +107,7 @@ public final class SinisterGears {
         DerelictWorks.register(bus);
         TABS.register("workshop", () -> CreativeModeTab.builder().title(Component.translatable("tab.sinistergears"))
                 .icon(() -> new ItemStack(COG.get())).displayItems((params, output) -> {
-                    for (var entry : ITEMS.getEntries()) if (entry != PART && entry != CORE && entry != HEART_BLANK) output.accept(entry.get());
+                    for (var entry : ITEMS.getEntries()) if (entry != PART && entry != CORE && entry != HEART_BLANK && entry != WAND_BLANK) output.accept(entry.get());
                 }).build());
         BLOCKS.register(bus);
         ITEMS.register(bus);

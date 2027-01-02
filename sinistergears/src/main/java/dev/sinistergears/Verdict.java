@@ -83,6 +83,12 @@ public final class Verdict {
     private final SunkenCourt court;
     public final float yaw;
     private final Cadence rhythm;
+    private final boolean rookFirst;
+
+    static Verdict playerOrder(long at, Vec3 square) {
+        return new Verdict(BELL,true,at,square,square,0,4,null,null,0,0,true);
+    }
+    boolean bishopAt(int beat) { return late && beat==(rookFirst ? 1 : 0); }
     private final List<List<Zone>> waves;
     // Both distances are fixed at cast. A new obstacle can only shorten
     // the second one. Retaining the first keeps completed footsteps intact.
@@ -98,10 +104,17 @@ public final class Verdict {
     }
     private Verdict(int kind,boolean late,long at,Vec3 source,Vec3 aim,float yaw,int form,Vec3 trace,SunkenCourt court,
                     double step,double stop){
+        this(kind,late,at,source,aim,yaw,form,trace,court,step,stop,false);
+    }
+    private Verdict(int kind,boolean late,long at,Vec3 source,Vec3 aim,float yaw,int form,Vec3 trace,SunkenCourt court,
+                    double step,double stop,boolean rookFirst){
+        this.rookFirst=rookFirst;
         this.court=court;
         this.kind=Mth.clamp(kind,1,form==4?VOLLEY:BELL);this.late=late;this.at=at;this.source=source;this.aim=aim;this.yaw=yaw;
         this.form=form;this.traced=trace!=null;this.trace=traced?trace:aim;
-        rhythm=form==4?(late?MADNESS:REIGN)[this.kind-1]:legacyCadence();
+        // The player calls the rook first. Keep each piece's damage and the boss's original timing.
+        rhythm=rookFirst ? new Cadence(58,new Beat(24,24),new Beat(44,20))
+                : form==4?(late?MADNESS:REIGN)[this.kind-1]:legacyCadence();
         hit=contact(0);
         again=pulses()>1?contact(1):-1;
         stride=combo() && Double.isFinite(step)?Mth.clamp(step,0,.54):0;
@@ -330,9 +343,7 @@ public final class Verdict {
                 }
             }
             case BELL -> {
-                // In the inverted reign the bishop speaks first, then the
-                // rook. The chosen square (including its edges) never moves.
-                boolean diagonal=late && beat==0;
+                boolean diagonal=bishopAt(beat);
                 Vec3 middle=throne();
                 int lo=court==null?-2:-4,hi=court==null?2:3;
                 double pitch=court==null?3:SunkenCourt.PITCH;

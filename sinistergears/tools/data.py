@@ -54,6 +54,8 @@ def assembly(start,partial,result,loops,steps):
             if arm.startswith('*'): row['keepHeldItem']=True
         seq.append(row)
     recipe(result.split(':')[-1],dict(type='create:sequenced_assembly',ingredient=item(start),transitionalItem=item(partial),loops=loops,sequence=seq,results=[item(result)]))
+assembly('g:dark_wand','incomplete_wand','escapement_wand',1,
+         ['c:precision_mechanism','soul_cog','soul_cog','c:brass_sheet','c:brass_sheet','dusk_escapement'])
 assembly('soul_cog','incomplete_escapement','dusk_escapement',2,['c:electron_tube','c:brass_sheet',None])
 assembly('g:empty_focus','incomplete_core','g:animation_core',1,['*g:animation_core','soul_cog','c:brass_sheet',None])
 assembly('c:precision_mechanism','incomplete_heart','tin_heart',1,['soul_cog','m:redstone','mourning_sheet',None])
@@ -70,6 +72,8 @@ for tag in ['mineable/pickaxe','needs_stone_tool']:
     write(root/'data/minecraft/tags/blocks'/(tag+'.json'),dict(replace=False,values=list(map(name,blocks))))
 focus=['corvid_focus','flywheel_focus','polarity_focus','regent_focus','castle_focus','guard_focus']
 write(root/'data/goety/tags/items/focuses.json',dict(replace=False,values=list(map(name,focus))))
+write(root/'data/goety/tags/items/wands.json',dict(replace=False,values=[name('escapement_wand')]))
+write(root/'data/goety/tags/items/staffs.json',dict(replace=False,values=[name('escapement_wand')]))
 formation_ids=json.loads((data/'court/formations.json').read_text('utf8'))['patterns']
 write(root/'data/goety/tags/entity_types/no_heal_servants.json',
       dict(replace=False,values=list(map(name,formation_ids))))
